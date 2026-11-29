@@ -1,6 +1,34 @@
 {
-  "checked": "2026-11-28T05:11:00Z",
+  "checked": "2026-11-29T05:03:00Z",
   "entries": [
+    {
+      "date": "2026-11-28",
+      "label": "Sat 28 Nov",
+      "chips": ["Unlisted hotfix"],
+      "state": "new",
+      "title": "Dire Maul Tribute chest now holds fewer blues if you reset bosses",
+      "blocks": [
+        {
+          "heading": "Dungeons",
+          "items": [
+            "Dire Maul: the chest at the end of a Tribute run now holds up to 3 blue items. You lose one for each penalty in the run, down to 1.",
+            "Wowhead's tests suggest you lose one for resetting a guard, Captain Kromcrush or King Gordok, and one for pulling the Captain from his post without talking to him.",
+            "In those tests, runs that used a Gordok Ogre Suit on the Captain still got all 3. Wowhead says groups used to reset a boss and walk past it without losing anything.",
+            "Wowhead calls Tribute runs a good source of gold."
+          ]
+        },
+        {
+          "heading": "Also",
+          "items": [
+            "Blizzard hasn't listed or confirmed this. Wowhead reported it on Sat 28 Nov, from players' testing, and doesn't say when it went in.",
+            "Blizzard has posted no new fixes or blue posts since Wed 25 Nov. ForeverChanges, a fan site that reads the game files, has found nothing newer either.",
+            "Rogue: poisons and Blinding Powder still bind to you. Blizzard hasn't said when that will end.",
+            "The list still doesn't mention the 1 copper Auction House deposit or the two mail fixes.",
+            "Still no word on the proper fix for boats and zeppelins, on other progress lost in the 9 Nov outage, on when Item Restoration will be switched back on, or on when you can look inside lockboxes again."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-11-26",
       "label": "Thu 26 Nov",
@@ -1118,6 +1146,10 @@
     }
   ],
   "sources": [
+    {
+      "title": "Wowhead: Dire Maul Tribute chest rewards cut when you reset bosses (28 Nov)",
+      "url": "https://www.wowhead.com/forever/news/dire-maul-tribute-chest-rewards-reduced-when-resetting-bosses-in-wow-forever-383989"
+    },
     {
       "title": "ForeverChanges: item and recipe changes filed with the 25 Nov fixes that Blizzard hasn't listed",
       "url": "https://foreverchanges.pro/patch-notes"

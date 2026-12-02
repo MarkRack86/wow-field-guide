@@ -1,19 +1,61 @@
 {
-  "checked": "2026-12-01T05:04:00Z",
+  "checked": "2026-12-02T05:13:00Z",
   "notes": [
     {
-      "ids": [13468, 13463, 250354, 9179, 250342, 247240, 250340],
+      "ids": [118, 858, 929, 1710, 3928, 13446, 4596, 247239, 247240, 247241, 247242, 2456, 18253],
+      "date": "2026-12-02",
+      "text": "Blizzard’s 1 Dec hotfixes made healing potions restore 25% more health, rejuvenation and discolored potions included. Food and bandages heal 25% more too.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026"
+    },
+    {
+      "ids": [1251, 2581, 3530, 3531, 6450, 6451, 8544, 8545, 14529, 14530],
+      "date": "2026-12-02",
+      "text": "Blizzard’s 1 Dec hotfixes made bandages heal 25% more, along with food and healing potions.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026"
+    },
+    {
+      "ids": [2681, 2684, 5478, 5527, 4594, 274976, 8364, 6887, 13932, 18254],
+      "date": "2026-12-02",
+      "text": "Blizzard’s 1 Dec hotfixes made food heal 25% more, along with bandages and healing potions.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026"
+    },
+    {
+      "ids": [2678],
+      "date": "2026-12-02",
+      "text": "Two Cooking recipes, Skywall Souffle and Pincer Bites, now need it instead of Simple Flour: Blizzard listed this in its 1 Dec hotfixes. ForeverChanges, a fan site that reads the game files, saw it from about 25 Nov. Vendors have paid only 1 copper for it since 5 Nov.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026"
+    },
+    {
+      "ids": [2589],
+      "date": "2026-12-02",
+      "text": "A new use: Blizzard’s 1 Dec hotfixes made two Engineering patterns, SAF-T Tabs and the SAF-T Copper Bomb, need Linen Cloth instead of a Linen Cloak.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026"
+    },
+    {
+      "ids": [13443],
+      "date": "2026-12-02",
+      "text": "No hotfix has changed it. Blizzard’s 1 Dec hotfixes give 25% more mana from drinks, but they don’t mention mana potions.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026"
+    },
+    {
+      "ids": [13510, 11139, 250332, 8846, 4625, 1210, 2996, 2605, 2604],
+      "date": "2026-12-02",
+      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 1 Dec notes, doesn’t mention it, and nor do the unlisted changes reported up to 2 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026"
+    },
+    {
+      "ids": [13468, 13463, 250354, 9179, 250342, 250340],
       "date": "2026-12-01",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 25 Nov notes, doesn’t mention it, and nor do the unlisted changes reported up to 1 Dec.",
       "source": "Blizzard",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-25-2026"
-    },
-    {
-      "ids": [2678],
-      "date": "2026-11-30",
-      "text": "Blizzard cut what vendors pay for it to 1 copper, from 2, on 5 Nov, and no hotfix since has changed it. ForeverChanges, a fan site that reads the game files, says two Cooking recipes, Skywall Souffle and Pincer Bites, have used it instead of Simple Flour since about 25 Nov. Blizzard hasn’t listed that.",
-      "source": "ForeverChanges",
-      "url": "https://foreverchanges.pro/patch-notes"
     },
     {
       "ids": [9303, 250334, 13465, 2775, 6370, 13423, 4364],
@@ -30,7 +72,7 @@
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-25-2026"
     },
     {
-      "ids": [250346, 249424, 6050, 4340, 9197, 14529, 3372],
+      "ids": [250346, 249424, 6050, 4340, 9197, 3372],
       "date": "2026-11-28",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 25 Nov notes, doesn’t mention it, and nor do the unlisted changes reported up to 28 Nov.",
       "source": "Blizzard",
@@ -44,7 +86,7 @@
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-25-2026"
     },
     {
-      "ids": [250337, 13464, 247242, 247239, 2321, 4289],
+      "ids": [250337, 13464, 2321, 4289],
       "date": "2026-11-27",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 25 Nov notes, doesn’t mention it, and nor do the unlisted changes reported up to 26 Nov.",
       "source": "Blizzard",
@@ -86,7 +128,7 @@
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-23-2026"
     },
     {
-      "ids": [13519, 13442, 9295, 14256, 13760, 9262, 5635, 4387, 6663, 5633, 4382, 5631, 3357, 3818, 249430, 250345, 4375, 4371, 247241, 250380, 730, 4361, 6149, 3391, 250344, 118, 818, 250933, 6217],
+      "ids": [13519, 13442, 9295, 14256, 13760, 9262, 5635, 4387, 6663, 5633, 4382, 5631, 3357, 3818, 249430, 250345, 4375, 4371, 250380, 730, 4361, 6149, 3391, 250344, 818, 250933, 6217],
       "date": "2026-11-23",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 20 Nov notes, doesn’t mention it, and nor do the unlisted fixes reported since.",
       "source": "Blizzard",
@@ -142,7 +184,7 @@
       "url": "https://wow.gg/guides/wow-forever-new-recipes-alchemy"
     },
     {
-      "ids": [13497, 13454, 18253, 250955, 5642, 10286, 2553, 12803, 5640, 250948, 18255, 250338, 3396, 9233, 9260, 8956, 7067, 2325],
+      "ids": [13497, 13454, 250955, 5642, 10286, 2553, 12803, 5640, 250948, 18255, 250338, 3396, 9233, 9260, 8956, 7067, 2325],
       "date": "2026-11-20",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 19 Nov notes, doesn’t mention it.",
       "source": "Blizzard",
@@ -156,7 +198,7 @@
       "url": "https://www.wowhead.com/forever/news/auction-house-minimum-deposit-reduced-to-1-copper-in-wow-forever-383917"
     },
     {
-      "ids": [13512, 13511, 9210, 250336, 246948, 250986, 16203, 250950, 250951, 10559, 3395, 7069, 9298, 249409, 765, 2447, 2449, 2452, 2455, 3369, 3382, 3388, 5634, 250954, 7910, 13446, 8827, 9036, 9187, 11084, 9293, 4623, 3830, 2450, 249399, 8839, 3577, 9155, 8925],
+      "ids": [13512, 13511, 9210, 250336, 246948, 250986, 16203, 250950, 250951, 10559, 3395, 7069, 9298, 249409, 765, 2447, 2449, 2452, 2455, 3369, 3382, 3388, 5634, 250954, 7910, 8827, 9036, 9187, 11084, 9293, 4623, 3830, 2450, 249399, 8839, 3577, 9155, 8925],
       "date": "2026-11-19",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 17 Nov notes, doesn’t mention it.",
       "source": "Blizzard",
@@ -289,7 +331,7 @@
       "url": "https://warcraft.wiki.gg/wiki/Blueprint:_Fermenter"
     },
     {
-      "ids": [255729, 13491, 13456, 9296, 249431, 14530, 3823, 250941],
+      "ids": [255729, 13491, 13456, 9296, 249431, 3823, 250941],
       "date": "2026-11-15",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 13 Nov notes, doesn’t mention it, and nor does any Blizzard post since.",
       "source": "Blizzard",

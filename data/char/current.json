@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-02T12:55:03Z",
+  "at": "2026-12-02T13:55:03Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
@@ -10,15 +10,15 @@
         "cur": [],
         "up": [
           [8746,"Interlaced Cowl","P",28,690,0.7,"33 armor"],
-          [7048,"Azure Silk Hood","U",24,999,3.5,"+8 Sta, +10 frost damage, 34 armor"],
-          [7050,"Silk Headband","U",27,1670,4.9,"+8 Sta, +9 spell power, 36 armor"]
+          [7048,"Azure Silk Hood","U",24,1099,3.5,"+8 Sta, +10 frost damage, 34 armor"],
+          [7050,"Silk Headband","U",27,1599,4.9,"+8 Sta, +9 spell power, 36 armor"]
         ]
       },
       "SHOULDER": {
         "cur": [[6664,"Voodoo Mantle","U",null,2.5]],
         "up": [
-          [4251,"Hillman's Shoulders","U",21,1000,0.9,"+5 Sta, +3 Spi, 65 armor"],
-          [4252,"Dark Leather Shoulders","U",23,4449,2.4,"+7 Agi, 68 armor"]
+          [4251,"Hillman's Shoulders","U",21,1079,0.9,"+5 Sta, +3 Spi, 65 armor"],
+          [4252,"Dark Leather Shoulders","U",23,4400,2.4,"+7 Agi, 68 armor"]
         ]
       },
       "BACK": {
@@ -28,8 +28,8 @@
       "CHEST": {
         "cur": [[5317,"Dry Moss Tunic","U",null,5.5]],
         "up": [
-          [6263,"Blue Overalls","U",15,3000,0.6,"+4 Str, +4 Sta, 34 armor"],
-          [5781,"Murloc Scale Breastplate","U",14,3500,2.5,"+5 Str, +3 Agi, 76 armor"]
+          [6263,"Blue Overalls","U",15,3091,0.6,"+4 Str, +4 Sta, 34 armor"],
+          [5781,"Murloc Scale Breastplate","U",14,3300,2.5,"+5 Str, +3 Agi, 76 armor"]
         ]
       },
       "WRIST": {
@@ -42,8 +42,8 @@
       "HANDS": {
         "cur": [[5299,"Gloves of the Moon","U",null,3.5]],
         "up": [
-          [7285,"Nimble Leather Gloves","U",19,590,0.9,"+4 Agi, +4 Sta, 52 armor"],
-          [7348,"Fletcher's Gloves","U",20,760,14.4,"1.4% crit, 53 armor"]
+          [7285,"Nimble Leather Gloves","U",19,588,0.9,"+4 Agi, +4 Sta, 52 armor"],
+          [7348,"Fletcher's Gloves","U",20,750,14.4,"1.4% crit, 53 armor"]
         ]
       },
       "WAIST": {
@@ -62,7 +62,7 @@
       "MAIN_HAND": {
         "cur": [[5322,"Demolition Hammer","U",null,97.0]],
         "up": [
-          [7958,"Bronze Battle Axe","U",22,6744,4.5,"18.3 DPS, +10 Str"],
+          [7958,"Bronze Battle Axe","U",22,6690,4.5,"18.3 DPS, +10 Str"],
           [12249,"Merciless Axe","U",26,39900,20.5,"21.1 DPS, +12 Str"]
         ]
       },

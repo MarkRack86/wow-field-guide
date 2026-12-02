@@ -1,6 +1,104 @@
 {
-  "checked": "2026-12-01T05:02:00Z",
+  "checked": "2026-12-02T05:12:00Z",
   "entries": [
+    {
+      "date": "2026-12-01",
+      "label": "Tue 1 Dec",
+      "chips": ["Hotfixes"],
+      "state": "new",
+      "title": "More health from Stamina, food and potions, but monsters hit harder",
+      "blocks": [
+        {
+          "heading": "Health and damage",
+          "items": [
+            "Stamina now gives 15 health per point above 20, up from 10.",
+            "Food, bandages and healing potions now heal 25% more. That includes rejuvenation and discolored potions.",
+            "Drinks now restore 25% more mana.",
+            "Monsters out in the world now deal 20% more damage. In dungeons for level 50 and up, monsters deal 10% more. Lower-level dungeons are unchanged.",
+            "Blizzard says the extra damage goes with the extra health. It expects about 25% more health for a typical levelling character, and about 35% more at level 60 in dungeon or PvP gear.",
+            "Blizzard says this is part of a plan to stop players dying so quickly in PvP. More PvP changes will follow."
+          ]
+        },
+        {
+          "heading": "Classes",
+          "items": [
+            "Druid: Demoralizing Roar now tags the monsters it hits as yours.",
+            "Druid: for Feral, Feral Charge in Cat Form no longer breaks Prowl when it fails with No Path Available or No Line of Sight.",
+            "Mage: for Arcane, Frostfire Bolt no longer gets double the bonus from Arcane Blast stacks. Clearcasting no longer rolls its chance at lower ranks, or twice at the top rank.",
+            "Mage: for Fire, a second Pyroblast cast straight after the first no longer keeps a Heating Up bonus.",
+            "Mage: for Frost, Fingers of Frost now rolls once per wave of Blizzard, not once per target hit. Blizzard says it will still very likely trigger during a full channel.",
+            "Mage: Frigid Power is now a Magic effect, so it can be dispelled.",
+            "Priest: Soulstone now works properly with Spirit of Redemption.",
+            "Priest: Shadow Focus now makes Mana Burn more likely to land.",
+            "Rogue: Hack and Slash now comes back properly after you're resurrected in a battleground.",
+            "Rogue: Sap no longer raises your weapon skill. Blizzard says that's because Sap doesn't break Stealth in Forever, unlike in Classic Era.",
+            "Shaman: Windfury Totem's extra attacks now get its attack power bonus. Before, they didn't.",
+            "Warlock: the Succubus and Incubus now have the right spell critical strike chance.",
+            "Warlock: for Affliction, Wrack is no longer put on your action bars when you learn it or change specialisation.",
+            "Warlock: for Demonology, you no longer lose Demonic Sacrifice when you log in with a Demonic Pact pet out.",
+            "Warlock: for Destruction, Bane of Havoc no longer stops working when your target changes or disappears.",
+            "Undead: Touch of the Grave can no longer trigger on targets that are rooted, or held by crowd control that breaks on damage, such as Frost Nova."
+          ]
+        },
+        {
+          "heading": "Dungeons",
+          "items": [
+            "Dire Maul: Immol'thar and Tsu'zee now come back when the dungeon resets. So do Rattlegore in Scholomance, and Timmy the Cruel and Ramstein the Gorger in Stratholme.",
+            "Stratholme: loot from Jarien and Sothos now goes to the whole group. Before, only the player who opened the chest could take it.",
+            "Stratholme: the gates and doors now close and open properly when Baron Rivendare starts and stops fighting.",
+            "Excavation Site: Wetlands: Muculet Rot is weaker.",
+            "Blackmaw Hold: the Blackmaw and Legashi monsters outside now give up the chase at a sensible distance.",
+            "City of Dalaran: the Sewer Grate lever no longer stays inactive for long periods."
+          ]
+        },
+        {
+          "heading": "Monsters and NPCs",
+          "items": [
+            "Summit of Eternity: Blackthorne's Ward, cast by Blackthorne Cultists, can no longer be removed by ordinary dispels. It now reduces damage taken properly, too.",
+            "Executor Asharell no longer disappears straight after being killed.",
+            "Furze can no longer be attacked. Blizzard says Furze has a quest for players who are Friendly with Timbermaw Hold."
+          ]
+        },
+        {
+          "heading": "Quests",
+          "items": [
+            "Tanaris: the Model 4711-FTZ Power Source is now removed from your bags after \"Tanaris Field Sampling\".",
+            "Dustwallow Marsh: on \"The Return of the King?\", you can no longer fail to spy on Jaina."
+          ]
+        },
+        {
+          "heading": "Items",
+          "items": [
+            "Druid: the Plated Armorfish no longer has its armour multiplied in Bear Form and Dire Bear Form.",
+            "Bleed effects on some items, such as the Barman Shanker, are no longer partly reduced by the target's armour."
+          ]
+        },
+        {
+          "heading": "Known issue",
+          "items": [
+            "Legacy: Wowhead says the Reagent Economy talent still switches off when you die, so your class spells need their reagents again. Logging out and back in switches it back on. Blizzard's notes don't mention it yet."
+          ]
+        },
+        {
+          "heading": "Not in Blizzard's list",
+          "items": [
+            "Warrior: ForeverChanges, a fan site that reads the game files, says Weaponmaster now teaches its weapon specialisations as passive spells."
+          ]
+        },
+        {
+          "heading": "Also",
+          "items": [
+            "Blizzard has now listed the item and recipe changes from Thu 26 Nov, all but the breastplate: see below. It has also listed the Shadow Focus change from Wed 25 Nov, but only for Mana Burn.",
+            "Raids: Wowhead says a new Blizzard video shows Barrow Deeps as a 10-player raid with 8 bosses. Its last part stays locked until you beat the first 5. Hyjal Summit is for 20 players, and Onyxia's Lair returns for 40, as you remember it. They open on Wed 9 Dec.",
+            "The Battle.net app now offers a WoW: Forever PTR, a test realm, in place of the Forever Beta. Wowhead says its servers haven't been updated yet, but the next update may be testable there soon.",
+            "The fixes are dated Tue 1 Dec. Blizzard posted them at about 10pm UK time that day.",
+            "Rogue: poisons and Blinding Powder still bind to you. Blizzard hasn't said when that will end.",
+            "The list still doesn't mention the 1 copper Auction House deposit or the two mail fixes.",
+            "Still no word on the proper fix for boats and zeppelins, on other progress lost in the 9 Nov outage, on when Item Restoration will be switched back on, or on when you can look inside lockboxes again."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-11-28",
       "label": "Sat 28 Nov",
@@ -57,7 +155,7 @@
         {
           "heading": "Also",
           "items": [
-            "Blizzard's own list doesn't mention these changes. ForeverChanges, a fan site that reads the game files, files them with the fixes for Wed 25 Nov. Playfulls, another such site, found the four item changes on Thu 26 Nov. Only ForeverChanges reports the recipe changes.",
+            "Blizzard listed all of these but the breastplate in its fixes for Tue 1 Dec: see above. ForeverChanges, a fan site that reads the game files, first filed them with the fixes for Wed 25 Nov. Playfulls, another such site, found the four item changes on Thu 26 Nov.",
             "Blizzard has posted no new fixes since Wed 25 Nov. Thu 26 Nov was Thanksgiving in the US.",
             "Rogue: poisons and Blinding Powder still bind to you. Blizzard hasn't said when that will end.",
             "The list still doesn't mention the 1 copper Auction House deposit or the two mail fixes.",
@@ -156,7 +254,7 @@
         {
           "heading": "Not in Blizzard's list",
           "items": [
-            "Priest: ForeverChanges, a fan site, says Shadow Focus now also makes Mana Burn and Vampiric Embrace more likely to hit.",
+            "Priest: ForeverChanges, a fan site, says Shadow Focus now also makes Mana Burn and Vampiric Embrace more likely to hit. Blizzard listed the Mana Burn part on Tue 1 Dec: see above.",
             "Rogue: ForeverChanges says the Legacy talent Reagent Economy now covers poisons and Vanish too, so they need no reagents from vendors. It first saw this at about 8:30pm UK time on Tue 24 Nov."
           ]
         },
@@ -1147,6 +1245,30 @@
     }
   ],
   "sources": [
+    {
+      "title": "Blizzard: WoW: Forever Hotfixes, 1 Dec 2026",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026"
+    },
+    {
+      "title": "Blizzard forums: WoW: Forever Hotfixes, 1 Dec 2026",
+      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-1-2026/2403040/17"
+    },
+    {
+      "title": "ForeverChanges: the 1 Dec fixes, and a Weaponmaster change Blizzard hasn't listed",
+      "url": "https://foreverchanges.pro/patch-notes"
+    },
+    {
+      "title": "Wowhead: Reagent Economy switches off when you die (1 Dec)",
+      "url": "https://www.wowhead.com/forever/news/bugged-reagent-economy-legacy-talent-stops-working-after-death-in-wow-forever-384014"
+    },
+    {
+      "title": "Wowhead: Blizzard's video on the first raids (1 Dec)",
+      "url": "https://www.wowhead.com/forever/news/no-onyxia-changes-and-possible-rep-locked-bosses-blizzard-releases-raid-teaser-384036"
+    },
+    {
+      "title": "Wowhead: a WoW: Forever PTR appears in the Battle.net app (1 Dec)",
+      "url": "https://www.wowhead.com/forever/news/wow-forever-ptr-added-to-battle-net-launcher-384019"
+    },
     {
       "title": "Wowhead: Dire Maul Tribute chest rewards cut when you reset bosses (28 Nov)",
       "url": "https://www.wowhead.com/forever/news/dire-maul-tribute-chest-rewards-reduced-when-resetting-bosses-in-wow-forever-383989"

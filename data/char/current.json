@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-03T15:55:04Z",
+  "at": "2026-12-03T16:55:04Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
@@ -10,15 +10,15 @@
         "cur": [],
         "up": [
           [8746,"Interlaced Cowl","P",28,688,0.7,"33 armor"],
-          [7048,"Azure Silk Hood","U",24,1030,3.5,"+8 Sta, +10 frost damage, 34 armor"],
-          [7050,"Silk Headband","U",27,1499,4.9,"+8 Sta, +9 spell power, 36 armor"]
+          [7048,"Azure Silk Hood","U",24,1089,3.5,"+8 Sta, +10 frost damage, 34 armor"],
+          [7050,"Silk Headband","U",27,1450,4.9,"+8 Sta, +9 spell power, 36 armor"]
         ]
       },
       "SHOULDER": {
         "cur": [[6664,"Voodoo Mantle","U",null,2.5]],
         "up": [
-          [4251,"Hillman's Shoulders","U",21,1050,0.9,"+5 Sta, +3 Spi, 65 armor"],
-          [4252,"Dark Leather Shoulders","U",23,4149,2.4,"+7 Agi, 68 armor"]
+          [4251,"Hillman's Shoulders","U",21,1049,0.9,"+5 Sta, +3 Spi, 65 armor"],
+          [4252,"Dark Leather Shoulders","U",23,4146,2.4,"+7 Agi, 68 armor"]
         ]
       },
       "BACK": {
@@ -60,7 +60,7 @@
       "MAIN_HAND": {
         "cur": [[5322,"Demolition Hammer","U",null,97.0]],
         "up": [
-          [7958,"Bronze Battle Axe","U",22,7498,4.5,"18.3 DPS, +10 Str"],
+          [7958,"Bronze Battle Axe","U",22,7399,4.5,"18.3 DPS, +10 Str"],
           [12249,"Merciless Axe","U",26,18000,20.5,"21.1 DPS, +12 Str"]
         ]
       },

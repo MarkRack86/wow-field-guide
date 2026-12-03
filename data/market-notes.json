@@ -1,6 +1,20 @@
 {
-  "checked": "2026-12-02T05:13:00Z",
+  "checked": "2026-12-03T05:00:00Z",
   "notes": [
+    {
+      "ids": [2673],
+      "date": "2026-12-03",
+      "text": "No hotfix has changed it. Blizzard’s 1 Dec hotfixes made food heal 25% more, but they don’t mention raw meat.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026"
+    },
+    {
+      "ids": [13513, 18256, 4363, 4359, 6052, 4232],
+      "date": "2026-12-03",
+      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 1 Dec notes, doesn’t mention it, and nor do the unlisted changes reported up to 3 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026"
+    },
     {
       "ids": [118, 858, 929, 1710, 3928, 13446, 4596, 247239, 247240, 247241, 247242, 2456, 18253],
       "date": "2026-12-02",

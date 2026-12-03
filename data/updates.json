@@ -1,11 +1,11 @@
 {
-  "checked": "2026-12-02T05:12:00Z",
+  "checked": "2026-12-03T04:57:00Z",
   "entries": [
     {
       "date": "2026-12-01",
       "label": "Tue 1 Dec",
       "chips": ["Hotfixes"],
-      "state": "new",
+      "state": "",
       "title": "More health from Stamina, food and potions, but monsters hit harder",
       "blocks": [
         {

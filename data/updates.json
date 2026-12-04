@@ -1,6 +1,55 @@
 {
-  "checked": "2026-12-03T04:57:00Z",
+  "checked": "2026-12-04T05:05:00Z",
   "entries": [
+    {
+      "date": "2026-12-03",
+      "label": "Thu 3 Dec",
+      "chips": ["Hotfixes"],
+      "state": "new",
+      "title": "Fishing contest fix, Dire Maul buffs now end when you die, plus class fixes",
+      "blocks": [
+        {
+          "heading": "Classes",
+          "items": [
+            "Paladin: for Retribution, Eye for an Eye now hits whoever struck you, not your current target. It also no longer deals damage when a heal over time crits on you.",
+            "Paladin: for Retribution, Sanctified Judgements no longer gives back more mana than it should when you also have Benediction.",
+            "Rogue: for Assassination, Relentless Strikes now works at the rank you've learned. Before, it always acted as if you had all 5 points in it.",
+            "Rogue: for Subtlety, Preparation now resets Shank's cooldowns properly.",
+            "Warlock: for Demonology, Demonic Aegis no longer makes Demon Skin and Demon Armor drop off when you enter or leave a dungeon."
+          ]
+        },
+        {
+          "heading": "Dungeons",
+          "items": [
+            "Dire Maul: the buffs from a Tribute run now end when you die. Warcraft Tavern says other world buffs already work that way in Forever.",
+            "Stratholme: Baron Rivendare now opens the outer gate when he dies or resets."
+          ]
+        },
+        {
+          "heading": "Events",
+          "items": [
+            "Stranglethorn Fishing Extravaganza: Tastyfish schools now keep appearing until the contest ends, even after all the winners are declared."
+          ]
+        },
+        {
+          "heading": "Quests",
+          "items": [
+            "Blackrock Depths: \"A Crumpled-Up Note\" no longer drops for Horde players."
+          ]
+        },
+        {
+          "heading": "Also",
+          "items": [
+            "Raids: Blizzard says the first raids open at 11pm UK time on Wed 9 Dec, at the same moment worldwide. The entry at the bottom has the details.",
+            "The fixes are dated Thu 3 Dec. Blizzard posted them just after midnight UK time, early on Fri 4 Dec.",
+            "Legacy: Blizzard's notes still don't mention the Reagent Economy problem Wowhead reported on Tue 1 Dec, where the talent switches off when you die.",
+            "Rogue: poisons and Blinding Powder still bind to you. Blizzard hasn't said when that will end.",
+            "The list still doesn't mention the 1 copper Auction House deposit or the two mail fixes.",
+            "Still no word on the proper fix for boats and zeppelins, on other progress lost in the 9 Nov outage, on when Item Restoration will be switched back on, or on when you can look inside lockboxes again."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-01",
       "label": "Tue 1 Dec",
@@ -1236,15 +1285,43 @@
       "label": "Wed 9 Dec",
       "chips": ["Coming"],
       "state": "",
-      "title": "First raids open",
+      "title": "First raids open at 11pm UK time",
       "blocks": [
         {
-          "note": "Barrow Deeps, Hyjal Summit and Onyxia's Lair for level 60 characters. The World tab counts down to it."
+          "note": "Barrow Deeps, Hyjal Summit and Onyxia's Lair open for level 60 characters at 11pm UK time, at the same moment worldwide. The World tab counts down the days."
+        },
+        {
+          "items": [
+            "Barrow Deeps: 10 players and 8 bosses. You can reach it from Mount Hyjal, Winterspring or Blackmaw Hold.",
+            "Hyjal Summit: 20 players and 13 bosses, at the top of Mount Hyjal by the World Tree.",
+            "Onyxia's Lair: 40 players, in Dustwallow Marsh. Everyone needs the Drakefire Amulet in their bags. Horde start its quest chain with Warlord Goretooth in the Badlands.",
+            "Raids reset every Wednesday at 4am UK time."
+          ]
         }
       ]
     }
   ],
   "sources": [
+    {
+      "title": "Blizzard: WoW: Forever Hotfixes, 3 Dec 2026",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-3-2026"
+    },
+    {
+      "title": "Blizzard forums: WoW: Forever Hotfixes, 3 Dec 2026",
+      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-3-2026/2403040/18"
+    },
+    {
+      "title": "Wowhead: the 3 Dec hotfixes, led by the Eye for an Eye fix",
+      "url": "https://www.wowhead.com/forever/news/eye-for-an-eye-talent-fix-wow-forever-hotfixes-for-december-3rd-384091"
+    },
+    {
+      "title": "Warcraft Tavern: the 3 Dec hotfixes, with the Tastyfish and Dire Maul fixes",
+      "url": "https://www.warcrafttavern.com/forever/news/class-fixes-tastyfish-schools-wow-forever-hotfixes-for-december-3/"
+    },
+    {
+      "title": "Blizzard: WoW: Forever raids go live on 9 Dec, with times and attunement (3 Dec)",
+      "url": "https://worldofwarcraft.blizzard.com/news/24320506/world-of-warcraft-forever-raids-go-live-december-9"
+    },
     {
       "title": "Blizzard: WoW: Forever Hotfixes, 1 Dec 2026",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026"

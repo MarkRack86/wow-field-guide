@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-04T03:55:02Z",
+  "at": "2026-12-04T04:55:02Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
@@ -17,7 +17,7 @@
       "SHOULDER": {
         "cur": [[6664,"Voodoo Mantle","U",null,2.5]],
         "up": [
-          [4251,"Hillman's Shoulders","U",21,980,0.9,"+5 Sta, +3 Spi, 65 armor"],
+          [4251,"Hillman's Shoulders","U",21,1055,0.9,"+5 Sta, +3 Spi, 65 armor"],
           [4252,"Dark Leather Shoulders","U",23,3799,2.4,"+7 Agi, 68 armor"]
         ]
       },
@@ -27,7 +27,7 @@
       },
       "CHEST": {
         "cur": [[5317,"Dry Moss Tunic","U",null,5.5]],
-        "up": [[5781,"Murloc Scale Breastplate","U",14,2022,2.5,"+5 Str, +3 Agi, 76 armor"]]
+        "up": [[5781,"Murloc Scale Breastplate","U",14,2000,2.5,"+5 Str, +3 Agi, 76 armor"]]
       },
       "WRIST": {
         "cur": [[15453,"Savannah Bracers","U",null,1.7]],
@@ -50,7 +50,7 @@
       },
       "LEGS": {
         "cur": [[5327,"Greasy Tinker's Pants","U",null,5.8]],
-        "up": [[7373,"Dusky Leather Leggings","U",28,15000,2.4,"+13 Agi, 86 armor"]]
+        "up": [[7373,"Dusky Leather Leggings","U",28,12000,2.4,"+13 Agi, 86 armor"]]
       },
       "FEET": {"cur":[[6668,"Draftsman Boots","U",null,8.0]],"up":[]},
       "FINGER": {
@@ -60,7 +60,7 @@
       "MAIN_HAND": {
         "cur": [[5322,"Demolition Hammer","U",null,97.0]],
         "up": [
-          [7958,"Bronze Battle Axe","U",22,6098,4.5,"18.3 DPS, +10 Str"],
+          [7958,"Bronze Battle Axe","U",22,6069,4.5,"18.3 DPS, +10 Str"],
           [12249,"Merciless Axe","U",26,15000,20.5,"21.1 DPS, +12 Str"]
         ]
       },

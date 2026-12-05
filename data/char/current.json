@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-05T04:55:03Z",
+  "at": "2026-12-05T05:55:03Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
@@ -10,14 +10,14 @@
         "cur": [],
         "up": [
           [8746,"Interlaced Cowl","P",28,687,0.7,"33 armor"],
-          [7048,"Azure Silk Hood","U",24,1150,3.5,"+8 Sta, +10 frost damage, 34 armor"],
+          [7048,"Azure Silk Hood","U",24,1130,3.5,"+8 Sta, +10 frost damage, 34 armor"],
           [7050,"Silk Headband","U",27,1486,4.9,"+8 Sta, +9 spell power, 36 armor"]
         ]
       },
       "SHOULDER": {
         "cur": [[6664,"Voodoo Mantle","U",null,2.5]],
         "up": [
-          [4251,"Hillman's Shoulders","U",21,1124,0.9,"+5 Sta, +3 Spi, 65 armor"],
+          [4251,"Hillman's Shoulders","U",21,1155,0.9,"+5 Sta, +3 Spi, 65 armor"],
           [4252,"Dark Leather Shoulders","U",23,4997,2.4,"+7 Agi, 68 armor"]
         ]
       },
@@ -33,8 +33,8 @@
         "cur": [[15453,"Savannah Bracers","U",null,1.7]],
         "up": [
           [4795,"Bear Bracers","U",20,2000,0.8,"+5 Sta, 37 armor"],
-          [4794,"Wolf Bracers","U",20,6763,1.7,"+4 Agi, +2 Sta, 37 armor"],
-          [18948,"Barbaric Bracers","R",27,13884,7.3,"+4 Str, +4 Agi, +6 Sta, 47 armor"]
+          [4794,"Wolf Bracers","U",20,6764,1.7,"+4 Agi, +2 Sta, 37 armor"],
+          [18948,"Barbaric Bracers","R",27,13885,7.3,"+4 Str, +4 Agi, +6 Sta, 47 armor"]
         ]
       },
       "HANDS": {
@@ -60,7 +60,7 @@
       "MAIN_HAND": {
         "cur": [[5322,"Demolition Hammer","U",null,97.0]],
         "up": [
-          [7958,"Bronze Battle Axe","U",22,5467,4.5,"18.3 DPS, +10 Str"],
+          [7958,"Bronze Battle Axe","U",22,6042,4.5,"18.3 DPS, +10 Str"],
           [12249,"Merciless Axe","U",26,32007,20.5,"21.1 DPS, +12 Str"]
         ]
       },

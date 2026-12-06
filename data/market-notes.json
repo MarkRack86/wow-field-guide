@@ -1,6 +1,13 @@
 {
-  "checked": "2026-12-05T05:10:00Z",
+  "checked": "2026-12-06T05:05:00Z",
   "notes": [
+    {
+      "ids": [247786],
+      "date": "2026-12-06",
+      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 4 Dec notes, doesn’t mention it, and Blizzard has posted no new fixes since.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-4-2026"
+    },
     {
       "ids": [255725],
       "date": "2026-12-05",

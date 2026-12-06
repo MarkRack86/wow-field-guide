@@ -1,22 +1,22 @@
 {
  "refresh": {
-  "at": "2026-12-06T22:55:10Z",
+  "at": "2026-12-06T23:55:09Z",
   "ok": true,
   "date": "2026-12-06",
-  "snapshot": "2026-12-06T22:20:16Z",
+  "snapshot": "2026-12-06T23:19:34Z",
   "new": true,
   "items": 443,
   "of": 463,
-  "alerts": 8,
+  "alerts": 12,
   "character": "synced",
   "level": 27,
   "notes": []
  },
  "speed": {
-  "at": "2026-12-06T22:55:10Z",
+  "at": "2026-12-06T23:55:09Z",
   "ok": true,
-  "id": "2026-12-06T22",
-  "units": 99475,
-  "minutes": 60
+  "id": "2026-12-06T23",
+  "units": 101540,
+  "minutes": 59
  }
 }

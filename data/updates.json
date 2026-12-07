@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-06T05:03:00Z",
+  "checked": "2026-12-07T05:06:00Z",
   "entries": [
     {
       "date": "2026-12-04",
@@ -1329,12 +1329,12 @@
     {
       "date": "2026-12-07",
       "label": "Mon 7 Dec",
-      "chips": ["Coming"],
-      "state": "",
+      "chips": ["Due today"],
+      "state": "due",
       "title": "Class changes due: buffs for Shamans, Rogues and Shadow Priests, and tank changes",
       "blocks": [
         {
-          "note": "Blizzard posted this class tuning on Fri 4 Dec. Part went live that day and the rest goes live on Mon 7 Dec. Only the Hunter cuts were in its fixes for 4 Dec, so the changes below should arrive on Monday. Blizzard says it is closing the gap between the strongest and weakest classes, now that more players have reached 60. More tuning may follow."
+          "note": "Blizzard posted this class tuning on Fri 4 Dec. Part went live that day and the rest goes live on Mon 7 Dec. Only the Hunter cuts were in its fixes for 4 Dec, so the changes below should arrive on Monday. By early on Mon 7 Dec, UK time, Blizzard hadn't posted them as live. Blizzard says it is closing the gap between the strongest and weakest classes, now that more players have reached 60. More tuning may follow."
         },
         {
           "heading": "Classes",

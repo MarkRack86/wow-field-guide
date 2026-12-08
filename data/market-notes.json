@@ -1,24 +1,24 @@
 {
-  "checked": "2026-12-07T05:20:00Z",
+  "checked": "2026-12-08T05:09:00Z",
   "notes": [
     {
-      "ids": [250343, 250347, 250335, 3486, 1206],
-      "date": "2026-12-07",
-      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 4 Dec notes, doesn’t mention it, and Blizzard has posted no new fixes since.",
+      "ids": [9224, 250955],
+      "date": "2026-12-08",
+      "text": "Blizzard’s 7 Dec hotfixes fixed a bug: Potion of Demon Slaying now raises ranged attack power against demons, and Potion of Beast Slaying against beasts. Before, they didn’t.",
       "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-4-2026"
+      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-7-2026/2403040/20"
+    },
+    {
+      "ids": [250351, 250333, 9088, 8838, 8951, 6051, 2770, 2319, 250343, 250347, 250335, 3486, 1206, 247786],
+      "date": "2026-12-08",
+      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 7 Dec notes, doesn’t mention it.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-7-2026"
     },
     {
       "ids": [3478],
       "date": "2026-12-07",
       "text": "No hotfix has changed it lately. Blizzard’s 10 Nov hotfixes made it give Blacksmithing skill-ups up to 90, up from 75. Its notes since, up to 4 Dec, don’t mention it.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-4-2026"
-    },
-    {
-      "ids": [247786],
-      "date": "2026-12-06",
-      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 4 Dec notes, doesn’t mention it, and Blizzard has posted no new fixes since.",
       "source": "Blizzard",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-4-2026"
     },
@@ -247,7 +247,7 @@
       "url": "https://wow.gg/guides/wow-forever-new-recipes-alchemy"
     },
     {
-      "ids": [13497, 13454, 250955, 5642, 10286, 2553, 12803, 5640, 250948, 18255, 250338, 3396, 9233, 9260, 8956, 7067, 2325],
+      "ids": [13497, 13454, 5642, 10286, 2553, 12803, 5640, 250948, 18255, 250338, 3396, 9233, 9260, 8956, 7067, 2325],
       "date": "2026-11-20",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 19 Nov notes, doesn’t mention it.",
       "source": "Blizzard",
@@ -275,7 +275,7 @@
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-17-2026"
     },
     {
-      "ids": [14342, 250992, 250949, 250338, 250350, 250937, 250348, 250329, 13453, 9224, 248823, 250983, 250989, 250947, 2555, 250389, 5637, 2458, 279970, 250939, 2454, 279956],
+      "ids": [14342, 250992, 250949, 250338, 250350, 250937, 250348, 250329, 13453, 248823, 250983, 250989, 250947, 2555, 250389, 5637, 2458, 279970, 250939, 2454, 279956],
       "date": "2026-11-18",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 17 Nov notes, doesn’t mention it.",
       "source": "Blizzard",

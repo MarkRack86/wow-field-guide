@@ -1,6 +1,89 @@
 {
-  "checked": "2026-12-07T05:06:00Z",
+  "checked": "2026-12-08T05:09:00Z",
   "entries": [
+    {
+      "date": "2026-12-07",
+      "label": "Mon 7 Dec",
+      "chips": ["Hotfixes"],
+      "state": "new",
+      "title": "Class changes are live, and boss loot now goes only to players at the kill",
+      "blocks": [
+        {
+          "heading": "Classes",
+          "items": [
+            "The rest of the class changes Blizzard posted on Fri 4 Dec are now live. Blizzard lists them in its fixes for Mon 7 Dec. The Hunter cuts went live on Fri 4 Dec: see below.",
+            "Blizzard says it tuned the classes because more players have now reached 60. It expects more tuning as more players reach 60 and get better gear, and will announce it.",
+            "Hunter and Priest: some talents left over from early in Forever's development were still open to players. That is fixed, and Blizzard has given back any points spent on them.",
+            "Druid: Natural Reaction now gives 2/4/6/8/10% dodge by rank, up from 1/2/3/4/5%.",
+            "Druid: Thick Hide now adds 1/2/3 armour per level by rank, up from 0.66/1.33/2.",
+            "Druid: Lacerate now deals 20% weapon damage per stack, up from 10%.",
+            "Druid: Maul, Lacerate and Primal Bite now make less threat. Maul's multiplier falls from 1.75 to 1.2 and Primal Bite's from 3 to 2.1. Lacerate's falls from 3.33 to 1.5 on the hit and to 2.3 on the bleed.",
+            "Paladin: Righteous Fury now adds 80% threat, up from 33%.",
+            "Paladin: Seal of Fury, Judgement of Fury and Holy Shield deal about 18% less damage. Seal of Fury now turns all of its damage into an absorb shield, up from half.",
+            "Paladin: Improved Righteous Fury now cuts damage taken while Righteous Fury is on by 4/8/12% by rank, up from 3/6/9%.",
+            "Paladin: for Holy, Holy Shock heals 20% more before other bonuses. Oath of Light's benefits are about 50% bigger.",
+            "Priest: for Shadow, Shadow Weaving now adds 3% Shadow damage per stack, up from 2%.",
+            "Priest: for Shadow, Improved Mind Flay now adds 18/25% damage to each later tick by rank, up from 10/20%.",
+            "Rogue: Eviscerate deals 11% more damage, Deadly Poison 35% more and Instant Poison 20% more. Garrote and Rupture deal 18% more.",
+            "Rogue: for Assassination, Mutilate now deals 100% weapon damage, up from 90%. Its bonus against poisoned targets is now 50%, up from 20%.",
+            "Rogue: for Combat, Aggression now adds 10/20/30% to Eviscerate and Sinister Strike damage by rank, up from 5/10/15%.",
+            "Rogue: for Subtlety, Hemorrhage now deals 145% weapon damage, up from 100%, or 210% with a dagger, up from 145%. It now raises your Rupture and Garrote damage by 40%, up from 15%.",
+            "Rogue: for Subtlety, when Boot Knife triggers it also cuts the cost of your next finishing move by 10 Energy. Death Mark stores up to 50% more damage.",
+            "Shaman: for Elemental, Call of Thunder also cuts the mana cost of Lightning Bolt and Chain Lightning by 50%.",
+            "Shaman: for Elemental, Lightning Mastery's cooldown is now 2 minutes, down from 3.",
+            "Shaman: for Enhancement, Maelstrom Weapon also adds 1/3/5/7/9% spell hit chance by rank.",
+            "Shaman: for Enhancement, each Maelstrom Weapon stack also makes Lightning Bolt deal 3/6/9/12/15% more damage, by rank."
+          ]
+        },
+        {
+          "heading": "Dungeons",
+          "items": [
+            "Bind on Pickup loot from a boss now goes only to players who were there when it died. That includes the Tribute chest at the end of Dire Maul."
+          ]
+        },
+        {
+          "heading": "Items",
+          "items": [
+            "Potion of Demon Slaying now raises ranged attack power against demons, and Potion of Beast Slaying against beasts. Before, they didn't.",
+            "Some items now show the expertise they give, such as the Deathbone set's 5-piece bonus. Blizzard says only the display was wrong.",
+            "Warlock: the Draconic Infused Emblem no longer triggers when Soul Link transfers 0 damage.",
+            "Druid: Whitemane's Chapeau now cuts the cast time of Revive, as it should."
+          ]
+        },
+        {
+          "heading": "Professions",
+          "items": [
+            "Tailoring: a bug hid Pattern: Cenarion Herb Bag from Mishta's vendor list. That is fixed."
+          ]
+        },
+        {
+          "heading": "Quests",
+          "items": [
+            "Burning Steppes: on \"A Taste of Flame\", the Black Dragonflight Molt from the Frenzied Black Drake now drops for everyone in your group.",
+            "Badlands: \"Badlands Reagent Run\" now shows more places to find buzzards for Buzzard Gizzards. There are more buzzards in the zone, too."
+          ]
+        },
+        {
+          "heading": "Not in Blizzard's list",
+          "items": [
+            "Wowhead says a recent hotfix cut the vendor price of six crafting materials from high-level dungeon bosses by 80%. They are Golem Heart, Maker's Spark, Essence of Anarchy, Undeath Engine, Bottled Screams and Lich's Index Finger.",
+            "Wowhead also says five items from the Undermine Satchel, a weekly quest reward, now bind to you when you get them, so you can't trade them. They are the Gold Nugget, Huge Quartz Gem, Silver Necklace, Gold Ring and Golden Statue.",
+            "Wowhead reported both on Mon 7 Dec. Blizzard's notes don't list them."
+          ]
+        },
+        {
+          "heading": "Also",
+          "items": [
+            "The fixes are dated Mon 7 Dec. Blizzard posted them at about 1:20am UK time on Tue 8 Dec.",
+            "Raids: the first raids open at 11pm UK time on Wed 9 Dec. The entry at the bottom has the details.",
+            "Legacy: Blizzard's notes still don't mention the Reagent Economy problem Wowhead reported on Tue 1 Dec, where the talent switches off when you die.",
+            "Rogue: poisons and Blinding Powder still bind to you. Blizzard hasn't said when that will end.",
+            "The list still doesn't mention the 1 copper Auction House deposit or the two mail fixes.",
+            "Still no word on the proper fix for boats and zeppelins, on other progress lost in the 9 Nov outage, on when Item Restoration will be switched back on, or on when you can look inside lockboxes again."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-04",
       "label": "Fri 4 Dec",
@@ -36,7 +119,7 @@
         {
           "heading": "Also",
           "items": [
-            "Blizzard also posted class changes due on Mon 7 Dec, with buffs for Shamans, Rogues, Shadow Priests and Holy Paladins, and changes for Paladin and Druid tanks. The entry at the bottom has the details.",
+            "Blizzard also posted class changes due on Mon 7 Dec, with buffs for Shamans, Rogues, Shadow Priests and Holy Paladins, and changes for Paladin and Druid tanks. They went live then: see above.",
             "The fixes are dated Fri 4 Dec. Blizzard posted them at about 2am UK time on Sat 5 Dec.",
             "Game time: some players who bought game time had a long wait before it reached their account. Blizzard says that's fixed.",
             "Legacy: Blizzard's notes still don't mention the Reagent Economy problem Wowhead reported on Tue 1 Dec, where the talent switches off when you die.",
@@ -1327,42 +1410,6 @@
       ]
     },
     {
-      "date": "2026-12-07",
-      "label": "Mon 7 Dec",
-      "chips": ["Due today"],
-      "state": "due",
-      "title": "Class changes due: buffs for Shamans, Rogues and Shadow Priests, and tank changes",
-      "blocks": [
-        {
-          "note": "Blizzard posted this class tuning on Fri 4 Dec. Part went live that day and the rest goes live on Mon 7 Dec. Only the Hunter cuts were in its fixes for 4 Dec, so the changes below should arrive on Monday. By early on Mon 7 Dec, UK time, Blizzard hadn't posted them as live. Blizzard says it is closing the gap between the strongest and weakest classes, now that more players have reached 60. More tuning may follow."
-        },
-        {
-          "heading": "Classes",
-          "items": [
-            "Druid: Natural Reaction will give 2/4/6/8/10% dodge by rank, up from 1/2/3/4/5%.",
-            "Druid: Thick Hide will add 1/2/3 armour per level by rank, up from 0.66/1.33/2.",
-            "Druid: Lacerate will deal 20% weapon damage per stack, up from 10%.",
-            "Druid: Maul, Lacerate and Primal Bite will make less threat. Maul's multiplier falls from 1.75 to 1.2 and Primal Bite's from 3 to 2.1. Lacerate's falls from 3.33 to 1.5 on the hit and to 2.3 on the bleed.",
-            "Paladin: Righteous Fury will add 80% threat, up from 33%.",
-            "Paladin: Seal of Fury, Judgement of Fury and Holy Shield will deal about 18% less damage. Seal of Fury will turn all of its damage into an absorb shield, up from half.",
-            "Paladin: Improved Righteous Fury will cut damage taken while Righteous Fury is on by 4/8/12% by rank, up from 3/6/9%.",
-            "Paladin: for Holy, Holy Shock will heal 20% more before other bonuses. Oath of Light's benefits rise by about 50%.",
-            "Priest: for Shadow, Shadow Weaving will add 3% Shadow damage per stack, up from 2%.",
-            "Priest: for Shadow, Improved Mind Flay will add 18/25% damage to each later tick by rank, up from 10/20%.",
-            "Rogue: Eviscerate will deal 11% more damage, Deadly Poison 35% more and Instant Poison 20% more. Garrote and Rupture will deal 18% more.",
-            "Rogue: for Assassination, Mutilate will deal 100% weapon damage, up from 90%. Its bonus against poisoned targets rises to 50%, from 20%.",
-            "Rogue: for Combat, Aggression will add 10/20/30% to Eviscerate and Sinister Strike damage by rank, up from 5/10/15%.",
-            "Rogue: for Subtlety, Hemorrhage will deal 145% weapon damage, up from 100%, or 210% with a dagger, up from 145%. It will raise your Rupture and Garrote damage by 40%, up from 15%.",
-            "Rogue: for Subtlety, Boot Knife will also cut the cost of your next finishing move by 10 Energy when it triggers. Death Mark will store up to 50% more damage.",
-            "Shaman: for Elemental, Call of Thunder will also cut the mana cost of Lightning Bolt and Chain Lightning by 50%.",
-            "Shaman: for Elemental, Lightning Mastery's cooldown drops to 2 minutes, from 3.",
-            "Shaman: for Enhancement, Maelstrom Weapon will also add 1/3/5/7/9% spell hit chance by rank.",
-            "Shaman: for Enhancement, each Maelstrom Weapon stack will also make Lightning Bolt deal 3/6/9/12/15% more damage, by rank."
-          ]
-        }
-      ]
-    },
-    {
       "date": "2026-12-09",
       "label": "Wed 9 Dec",
       "chips": ["Coming"],
@@ -1384,6 +1431,22 @@
     }
   ],
   "sources": [
+    {
+      "title": "Blizzard: WoW: Forever Hotfixes, 7 Dec 2026",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-7-2026"
+    },
+    {
+      "title": "Blizzard forums: WoW: Forever Hotfixes, 7 Dec 2026",
+      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-7-2026/2403040/20"
+    },
+    {
+      "title": "Wowhead: the 7 Dec hotfixes, with the class tuning now live",
+      "url": "https://www.wowhead.com/forever/news/off-screen-talents-fixed-class-tuning-now-live-wow-forever-hotfixes-for-december-384134"
+    },
+    {
+      "title": "Wowhead: vendor prices cut on some high-level dungeon crafting materials (7 Dec)",
+      "url": "https://www.wowhead.com/forever/news/vendor-price-nerfed-on-some-end-game-dungeon-crafting-materials-in-wow-forever-384132"
+    },
     {
       "title": "Blizzard: WoW: Forever Hotfixes, 4 Dec 2026",
       "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315281"

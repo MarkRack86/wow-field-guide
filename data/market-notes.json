@@ -1,6 +1,41 @@
 {
-  "checked": "2026-12-08T05:09:00Z",
+  "checked": "2026-12-09T05:12:00Z",
   "notes": [
+    {
+      "ids": [248682, 248683, 248684, 248685, 248702, 248703, 248704, 248686, 248687, 248688, 248689, 248705, 248706, 248707, 248690, 248691, 248692, 248693, 248694, 248708, 248709, 248710],
+      "date": "2026-12-09",
+      "text": "Blizzard’s 8 Dec hotfixes changed the crate and writ quests. A new one-time quest, “You’re Hired!”, asks for 3 more stocked Waylaid Crates, and writs now turn up slightly more often. Crates are world drops you fill with materials and hand in for Merchant’s Favor, the currency for Forever’s new recipes.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-8-2026"
+    },
+    {
+      "ids": [10558, 2592, 4306, 4338, 14047],
+      "date": "2026-12-09",
+      "text": "Blizzard’s 8 Dec hotfixes fixed a bug: stocking a Waylaid Crate with Wool Cloth, Silk Cloth, Mageweave Cloth, Runecloth or Gold Power Cores gave a lower-tier turn-in crate than it should.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-8-2026"
+    },
+    {
+      "ids": [15802],
+      "date": "2026-12-09",
+      "text": "Blizzard’s 8 Dec hotfixes fixed a bug: finishing the quest “Sacred Cloth” didn’t teach Tailors to make these, as it should. Those who missed out can learn them from Meilosh with Tailoring above 240.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-8-2026"
+    },
+    {
+      "ids": [8831],
+      "date": "2026-12-09",
+      "text": "No hotfix has changed it lately. Blizzard’s 19 Nov hotfixes made the Tauren racial Cultivation work properly on it. Its notes since, up to 8 Dec, don’t mention it.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-8-2026"
+    },
+    {
+      "ids": [13481, 2304],
+      "date": "2026-12-09",
+      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 8 Dec notes, doesn’t mention it.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-8-2026"
+    },
     {
       "ids": [9224, 250955],
       "date": "2026-12-08",
@@ -156,7 +191,7 @@
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-25-2026"
     },
     {
-      "ids": [13496, 9264, 250976, 7068, 8845, 7075, 8836, 250946, 4342, 4291, 250932, 10558, 250330, 3825, 3713, 250945, 3828, 250938, 2836, 2457],
+      "ids": [13496, 9264, 250976, 7068, 8845, 7075, 8836, 250946, 4342, 4291, 250932, 250330, 3825, 3713, 250945, 3828, 250938, 2836, 2457],
       "date": "2026-11-26",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 25 Nov notes, doesn’t mention it, and nor do the unlisted changes reported up to 25 Nov.",
       "source": "Blizzard",
@@ -287,20 +322,6 @@
       "text": "Dust Stormers and Cyclone Warriors in Silithus, levels 55 to 59, drop it about 4 to 5% of the time, and Alchemists can transmute it from Essence of Water. Forever added recipes that use it, such as Champion’s Legplates, which take 10. No hotfix has changed it.",
       "source": "Timesaver",
       "url": "https://timesaver.gg/blog/wow-forever-essence-of-air-and-earth-farm"
-    },
-    {
-      "ids": [248686],
-      "date": "2026-11-18",
-      "text": "Waylaid Crates are world drops you fill with materials and hand in for Merchant’s Favor, the currency for Forever’s new recipes, so their price follows demand for Favor. This one takes 10 each of Stranglekelp, Bruiseweed, Wild Steelbloom, Grave Moss and Kingsblood. Blizzard’s 17 Nov hotfixes fixed some crate conversions that gave an obsolete turn-in item.",
-      "source": "Method",
-      "url": "https://www.method.gg/wow-forever/how-to-get-waylaid-crates-and-merchants-favor-in-wow-forever"
-    },
-    {
-      "ids": [248682, 248683, 248684, 248685, 248702, 248703, 248704, 248687, 248688, 248689, 248705, 248706, 248707, 248690, 248691, 248692, 248693, 248694, 248708, 248709, 248710],
-      "date": "2026-11-18",
-      "text": "Waylaid Crates are world drops you fill with materials and hand in for Merchant’s Favor, the currency for Forever’s new recipes, so their price follows demand for Favor and the cost of filling them. Blizzard’s 17 Nov hotfixes fixed some crate conversions that gave an obsolete turn-in item.",
-      "source": "Method",
-      "url": "https://www.method.gg/wow-forever/how-to-get-waylaid-crates-and-merchants-favor-in-wow-forever"
     },
     {
       "ids": [21547],

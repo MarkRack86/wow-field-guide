@@ -1,11 +1,88 @@
 {
-  "checked": "2026-12-08T05:09:00Z",
+  "checked": "2026-12-09T05:11:00Z",
   "entries": [
+    {
+      "date": "2026-12-08",
+      "label": "Tue 8 Dec",
+      "chips": ["Hotfixes"],
+      "state": "new",
+      "title": "Craftsman's Writs become one-time quests that pay more, and pets get more health",
+      "blocks": [
+        {
+          "heading": "Classes",
+          "items": [
+            "Hunter and Warlock: all pets now have 25% more base health, and their health scaling is 25% higher. Blizzard says this allows for the Stamina increase on Tue 1 Dec.",
+            "Hunter and Warlock: pet auto attacks now deal 20% less damage. Blizzard says a bug had raised pet damage by mistake.",
+            "Hunter: Mend Pet heals 25% more.",
+            "Hunter: pets were getting too much hit chance from you. They now get it from your ranged hit chance.",
+            "Hunter: the cut to Summon Hawk's damage went too far. Blizzard has corrected it.",
+            "Warlock: Health Funnel heals 25% more.",
+            "Paladin and Warlock: some players didn't learn Apprentice riding when they got their level 40 mount. If you've done the quests but don't have the skill, get on your class mount and you'll learn it."
+          ]
+        },
+        {
+          "heading": "Items",
+          "items": [
+            "Healthstones of every rank heal 25% more. Blizzard says this and the changes below allow for the Stamina increase.",
+            "These also heal 25% more: Whipper Root Tuber, Enriched Manna Biscuit, Alterac Manna Biscuit, Tea with Sugar, Crystal Restore, Night Dragon's Breath, Razorlash Root, Restoring Balm, Tessa's Tonic, Ankh of Life, the Major and Minor Recombobulators, and the Orbs of Noh'Orahil and Dar'Orahil.",
+            "Tea with Sugar, Razorlash Root and Tessa's Tonic restore no more mana than before. Their tooltips will be updated later.",
+            "These absorb 25% more damage: the Arena Grand Master trinket, every version of the Talisman of Arathor and Defiler's Talisman, the Gnomish Harm Prevention Belt and Jang'thraze the Protector. So do Mark of the Red Flight and Blazing Emblem, which absorb Fire damage.",
+            "Lesser Arcanum of Constitution now gives 50% more health. Its tooltip will be updated later.",
+            "Iceblade Hacker, Warblade of Caer Darrow, Dreadfrost Saber and the Defias Enforcer's Garb set: their bonuses no longer trigger from attacks that deal no damage, or twice from Execute.",
+            "Paladin: the Revelation enchant was wrongly used up by the first cast of Holy Shock and Light's Vigil. That is fixed, so both can now crit."
+          ]
+        },
+        {
+          "heading": "Professions",
+          "items": [
+            "Craftsman's Writs are now one-time quests, not daily ones. They give more reputation and gold.",
+            "Journeyman writs: 175 reputation, up from 75, and up to 1 gold, up from 50 silver.",
+            "Expert writs: 225 reputation, up from 125, and up to 2 gold 50 silver, up from 1 gold. They now need level 20.",
+            "Artisan writs: 300 reputation, up from 200, and up to 6 gold, up from 2 gold. They now need level 35.",
+            "Dokimi and Marcy Baker have two new one-time quests. \"You're Hired!\" opens after \"Shipping Label\": hand in 3 more stocked Waylaid Crates for 3,000 reputation, 25 Merchant's Favor and a Sealed Journeyman Writ.",
+            "\"Special Deliveries\" opens after \"You're Hired!\": fill 3 Craftsman's Writs for 4,000 reputation, 30 Merchant's Favor and your choice of a Sealed Journeyman, Expert or Artisan Writ. Writs you fill from now on count, even before you take the quest.",
+            "Blizzard has changed how often Waylaid Crates and Craftsman's Writs turn up, so writs are slightly more common.",
+            "The map now shows where to deliver a writ, even if you don't have the item it asks for.",
+            "Stocking a crate with Wool Cloth, Silk Cloth, Mageweave Cloth, Runecloth or Gold Power Cores gave a lower-tier turn-in crate than it should. That is fixed.",
+            "Blizzard says it has greatly cut the crafting cost of many recipes that come from reputations. They now give more reputation, and their required levels match each tier of profession skill. Its notes don't say which recipes.",
+            "Blizzard wants to make higher-tier crafting easier to reach. Forged Delivery Receipts and Forger's Quills still work. It is looking at a way to show which writs you've done.",
+            "Engineering: you can buy Schematic: Gyrofreeze Ice Reflector from Xizzer Fizzbolt again.",
+            "Leatherworking: you can buy Pattern: Stormshroud Pants from Leonard Porter and Werg Thickblade again.",
+            "Tailoring: finishing \"Sacred Cloth\" now teaches Mooncloth Boots, as it should. If you missed them, talk to Meilosh with Tailoring above 240."
+          ]
+        },
+        {
+          "heading": "Quests",
+          "items": [
+            "\"More Valuable Than Gold\": the document box from this quest now binds to you when you pick it up.",
+            "Paladin: on \"A Lesson in Divinity\" at Bandarion Keep, Danitha Morr now more reliably gives you a new Symbol of Life if you lose yours.",
+            "\"Old Fire-Eye\": you can no longer sell the Moonsilver Blade to a vendor. Ott in Tarren Mill gives you a new one if you need it."
+          ]
+        },
+        {
+          "heading": "Races",
+          "items": [
+            "Undead: Touch of the Grave now deals 4% of your maximum health as damage, down from 5%, and heals 25% more. Blizzard says this corrects for the Stamina increase: the damage stays as it was, and the healing now matches bigger health pools."
+          ]
+        },
+        {
+          "heading": "Also",
+          "items": [
+            "The fixes are dated Tue 8 Dec. Blizzard posted them at about 1am UK time on Wed 9 Dec.",
+            "Raids: the first raids open at 11pm UK time on Wed 9 Dec. Blizzard says Darkmoon decks become usable about two hours earlier. The entry at the bottom has the details.",
+            "Legacy: Blizzard's notes still don't mention the Reagent Economy problem Wowhead reported on Tue 1 Dec, where the talent switches off when you die.",
+            "Rogue: poisons and Blinding Powder still bind to you. Blizzard hasn't said when that will end.",
+            "The list still doesn't mention the 1 copper Auction House deposit or the two mail fixes.",
+            "Still no word on the proper fix for boats and zeppelins, on other progress lost in the 9 Nov outage, on when Item Restoration will be switched back on, or on when you can look inside lockboxes again."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-07",
       "label": "Mon 7 Dec",
       "chips": ["Hotfixes"],
-      "state": "new",
+      "state": "",
       "title": "Class changes are live, and boss loot now goes only to players at the kill",
       "blocks": [
         {
@@ -1412,8 +1489,8 @@
     {
       "date": "2026-12-09",
       "label": "Wed 9 Dec",
-      "chips": ["Coming"],
-      "state": "",
+      "chips": ["Due today"],
+      "state": "due",
       "title": "First raids open at 11pm UK time",
       "blocks": [
         {
@@ -1424,13 +1501,38 @@
             "Barrow Deeps: 10 players and 8 bosses. You can reach it from Mount Hyjal, Winterspring or Blackmaw Hold.",
             "Hyjal Summit: 20 players and 13 bosses, at the top of Mount Hyjal by the World Tree.",
             "Onyxia's Lair: 40 players, in Dustwallow Marsh. Everyone needs the Drakefire Amulet in their bags. Horde start its quest chain with Warlord Goretooth in the Badlands.",
-            "Raids reset every Wednesday at 4am UK time."
+            "Raids reset every Wednesday at 4am UK time.",
+            "Darkmoon decks: Blizzard says they become usable about two hours before the raids open, so at about 9pm UK time. Warcraft Tavern says you can then hand them in at the Darkmoon Faire for the Darkmoon Card trinkets: Beasts for Blue Dragon, Elementals for Maelstrom, Portals for Twisting Nether and Warlords for Heroism. It says the Faire is in Mulgore until early on Mon 14 Dec."
           ]
         }
       ]
     }
   ],
   "sources": [
+    {
+      "title": "Blizzard: WoW: Forever Hotfixes, 8 Dec 2026",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-8-2026"
+    },
+    {
+      "title": "Blizzard forums: WoW: Forever Hotfixes, 8 Dec 2026",
+      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-8-2026/2403040/21"
+    },
+    {
+      "title": "Wowhead: the 8 Dec hotfixes, with more pet health and the writ changes",
+      "url": "https://www.wowhead.com/forever/news/buffs-to-pet-health-and-changes-to-writs-wow-forever-hotfixes-for-december-8-384153"
+    },
+    {
+      "title": "Warcraft Tavern: the 8 Dec hotfixes, with the writ and pet changes",
+      "url": "https://www.warcrafttavern.com/forever/news/craftsmans-writs-pet-adjustments-wow-forever-hotfixes-for-december-8"
+    },
+    {
+      "title": "Blizzard forums: Darkmoon decks usable about two hours before the raids open (9 Dec)",
+      "url": "https://us.forums.blizzard.com/en/wow/t/darkmoon-decks-still-cant-be-used/2443604"
+    },
+    {
+      "title": "Warcraft Tavern: Darkmoon decks can be handed in from 9 Dec, with the Faire in Mulgore",
+      "url": "https://www.warcrafttavern.com/forever/news/darkmoon-decks-will-be-redeemable-tomorrow-in-wow-forever"
+    },
     {
       "title": "Blizzard: WoW: Forever Hotfixes, 7 Dec 2026",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-7-2026"

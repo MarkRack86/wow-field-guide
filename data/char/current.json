@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-09T02:55:03Z",
+  "at": "2026-12-09T03:55:03Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
@@ -10,15 +10,15 @@
         "cur": [],
         "up": [
           [8746,"Interlaced Cowl","P",28,680,0.7,"33 armor"],
-          [7048,"Azure Silk Hood","U",24,1278,3.5,"+8 Sta, +10 frost damage, 34 armor"],
+          [7048,"Azure Silk Hood","U",24,1254,3.5,"+8 Sta, +10 frost damage, 34 armor"],
           [7050,"Silk Headband","U",27,1700,4.9,"+8 Sta, +9 spell power, 36 armor"]
         ]
       },
       "SHOULDER": {
         "cur": [[6664,"Voodoo Mantle","U",null,2.5]],
         "up": [
-          [4251,"Hillman's Shoulders","U",21,1190,0.9,"+5 Sta, +3 Spi, 65 armor"],
-          [4252,"Dark Leather Shoulders","U",23,4049,2.4,"+7 Agi, 68 armor"]
+          [4251,"Hillman's Shoulders","U",21,1299,0.9,"+5 Sta, +3 Spi, 65 armor"],
+          [4252,"Dark Leather Shoulders","U",23,3500,2.4,"+7 Agi, 68 armor"]
         ]
       },
       "BACK": {
@@ -32,7 +32,7 @@
       "WRIST": {
         "cur": [[15453,"Savannah Bracers","U",null,1.7]],
         "up": [
-          [4795,"Bear Bracers","U",20,4000,0.8,"+5 Sta, 37 armor"],
+          [4795,"Bear Bracers","U",20,3960,0.8,"+5 Sta, 37 armor"],
           [4794,"Wolf Bracers","U",20,9900,1.7,"+4 Agi, +2 Sta, 37 armor"],
           [18948,"Barbaric Bracers","R",27,11267,7.3,"+4 Str, +4 Agi, +6 Sta, 47 armor"]
         ]
@@ -40,14 +40,14 @@
       "HANDS": {
         "cur": [[5299,"Gloves of the Moon","U",null,3.5]],
         "up": [
-          [7285,"Nimble Leather Gloves","U",19,584,0.9,"+4 Agi, +4 Sta, 52 armor"],
+          [7285,"Nimble Leather Gloves","U",19,599,0.9,"+4 Agi, +4 Sta, 52 armor"],
           [7348,"Fletcher's Gloves","U",20,700,14.4,"1.4% crit, 53 armor"]
         ]
       },
       "WAIST": {
         "cur": [[13011,"Silver-lined Belt","R",null,2.9]],
         "up": [
-          [4249,"Dark Leather Belt","U",20,699,1.5,"+4 Agi, +4 Sta, 48 armor"],
+          [4249,"Dark Leather Belt","U",20,706,1.5,"+4 Agi, +4 Sta, 48 armor"],
           [4456,"Raptor Hide Belt","U",28,1900,6.3,"+6 Str, +6 Sta, 55 armor"]
         ]
       },
@@ -66,8 +66,8 @@
       "MAIN_HAND": {
         "cur": [[5322,"Demolition Hammer","U",null,97.0]],
         "up": [
-          [7958,"Bronze Battle Axe","U",22,5900,4.5,"18.3 DPS, +10 Str"],
-          [3852,"Golden Iron Destroyer","U",29,10000,29.1,"22.9 DPS, +11 Str, +4 spell power"]
+          [7958,"Bronze Battle Axe","U",22,7370,4.5,"18.3 DPS, +10 Str"],
+          [3852,"Golden Iron Destroyer","U",29,8900,29.1,"22.9 DPS, +11 Str, +4 spell power"]
         ]
       },
       "RANGED": {"cur":[[263412,"Totem of Charged Flames","U",null,0]],"up":[]}

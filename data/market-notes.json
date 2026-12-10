@@ -1,6 +1,13 @@
 {
-  "checked": "2026-12-09T05:12:00Z",
+  "checked": "2026-12-10T05:08:00Z",
   "notes": [
+    {
+      "ids": [250363, 11135, 250936, 11176, 4357, 10644],
+      "date": "2026-12-10",
+      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 9 Dec notes, doesn’t mention it.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026"
+    },
     {
       "ids": [248682, 248683, 248684, 248685, 248702, 248703, 248704, 248686, 248687, 248688, 248689, 248705, 248706, 248707, 248690, 248691, 248692, 248693, 248694, 248708, 248709, 248710],
       "date": "2026-12-09",

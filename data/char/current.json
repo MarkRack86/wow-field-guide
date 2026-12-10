@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-10T22:55:03Z",
+  "at": "2026-12-10T23:55:03Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
@@ -10,24 +10,24 @@
         "cur": [],
         "up": [
           [8746,"Interlaced Cowl","P",28,685,0.7,"33 armor"],
-          [7048,"Azure Silk Hood","U",24,1498,3.5,"+8 Sta, +10 frost damage, 34 armor"],
-          [7050,"Silk Headband","U",27,1965,4.9,"+8 Sta, +9 spell power, 36 armor"]
+          [7048,"Azure Silk Hood","U",24,1430,3.5,"+8 Sta, +10 frost damage, 34 armor"],
+          [7050,"Silk Headband","U",27,1963,4.9,"+8 Sta, +9 spell power, 36 armor"]
         ]
       },
       "SHOULDER": {
         "cur": [[6664,"Voodoo Mantle","U",null,2.5]],
         "up": [
-          [4251,"Hillman's Shoulders","U",21,1230,0.9,"+5 Sta, +3 Spi, 65 armor"],
+          [4251,"Hillman's Shoulders","U",21,1425,0.9,"+5 Sta, +3 Spi, 65 armor"],
           [4252,"Dark Leather Shoulders","U",23,4900,2.4,"+7 Agi, 68 armor"]
         ]
       },
       "BACK": {
         "cur": [[15501,"Outrunner's Cloak of Power","U",null,3.0]],
-        "up": [[2316,"Dark Leather Cloak","U",17,540,0.9,"+2 Str, +3 Agi, 18 armor"]]
+        "up": [[2316,"Dark Leather Cloak","U",17,560,0.9,"+2 Str, +3 Agi, 18 armor"]]
       },
       "CHEST": {
         "cur": [[17005,"Boorguard Tunic","U",null,7.4]],
-        "up": [[5781,"Murloc Scale Breastplate","U",14,4085,0.6,"+5 Str, +3 Agi, 76 armor"]]
+        "up": [[5781,"Murloc Scale Breastplate","U",14,4084,0.6,"+5 Str, +3 Agi, 76 armor"]]
       },
       "WRIST": {
         "cur": [[15453,"Savannah Bracers","U",null,1.7]],
@@ -40,7 +40,7 @@
       "HANDS": {
         "cur": [[5299,"Gloves of the Moon","U",null,3.5]],
         "up": [
-          [7285,"Nimble Leather Gloves","U",19,599,0.9,"+4 Agi, +4 Sta, 52 armor"],
+          [7285,"Nimble Leather Gloves","U",19,598,0.9,"+4 Agi, +4 Sta, 52 armor"],
           [7348,"Fletcher's Gloves","U",20,960,14.4,"1.4% crit, 53 armor"]
         ]
       },
@@ -53,7 +53,10 @@
       },
       "LEGS": {
         "cur": [[5327,"Greasy Tinker's Pants","U",null,5.8]],
-        "up": [[5963,"Barbaric Leggings","U",29,3190,8.9,"+7 Str, +7 Agi, +7 Sta, 87 armor"]]
+        "up": [
+          [7373,"Dusky Leather Leggings","U",28,3027,2.4,"+13 Agi, 86 armor"],
+          [5963,"Barbaric Leggings","U",29,3190,8.9,"+7 Str, +7 Agi, +7 Sta, 87 armor"]
+        ]
       },
       "FEET": {"cur":[[6668,"Draftsman Boots","U",null,8.0]],"up":[]},
       "FINGER": {
@@ -63,8 +66,8 @@
       "MAIN_HAND": {
         "cur": [[5322,"Demolition Hammer","U",null,97.0]],
         "up": [
-          [7958,"Bronze Battle Axe","U",22,9500,4.5,"18.3 DPS, +10 Str"],
-          [3852,"Golden Iron Destroyer","U",29,22523,29.1,"22.9 DPS, +11 Str, +4 spell power"]
+          [7958,"Bronze Battle Axe","U",22,9900,4.5,"18.3 DPS, +10 Str"],
+          [3852,"Golden Iron Destroyer","U",29,22522,29.1,"22.9 DPS, +11 Str, +4 spell power"]
         ]
       },
       "RANGED": {"cur":[[263412,"Totem of Charged Flames","U",null,0]],"up":[]}
@@ -73,7 +76,7 @@
   "guild": null,
   "ilvl": null,
   "level": 27,
-  "login": 1796512499000,
+  "login": 1796944461000,
   "name": "Brakka",
   "profs": [
     [
@@ -251,6 +254,7 @@
     "Rune-Inscribed Parchment",
     "Samophlange",
     "Sarkoth",
+    "Satyr Horns",
     "Searching for the Lost Satchel",
     "Securing the Lines",
     "Serena Bloodfeather",
@@ -312,34 +316,30 @@
   "qnow": [
     "Amongst the Ruins",
     "Calling in the Reserves",
-    "Journey to Tarren Mill",
     "Leaders of the Fang",
     "Ordanus",
-    "Satyr Horns",
     "Serpentbloom",
     "Smart Drinks",
     "Steelsnap",
     "The Book of Ur",
     "The Essence of Aku'Mai",
-    "The Lost Pages",
     "The Sacred Flame",
     "Troll Charm",
-    "Trouble at the Docks",
-    "Warsong Supplies"
+    "Trouble at the Docks"
   ],
   "race": "Orc",
   "reps": [
-    ["Everlook","Neutral",2066,3000],
+    ["Everlook","Neutral",2116,3000],
     ["Thunder Bluff","Friendly",3580,6000],
-    ["Ratchet","Friendly",1033,6000],
+    ["Ratchet","Friendly",1133,6000],
     ["Orgrimmar","Honored",4222,12000],
     ["Darkspear Trolls","Honored",658,12000],
-    ["Booty Bay","Neutral",2066,3000],
+    ["Booty Bay","Neutral",2116,3000],
     ["Warsong Outriders","Neutral",285,3000],
     ["Durotar Supply and Logistics","Neutral",2000,3000],
-    ["Gadgetzan","Neutral",2066,3000],
+    ["Gadgetzan","Neutral",2116,3000],
     ["Undercity","Neutral",2645,3000],
-    ["Powderfuse","Neutral",2066,3000]
+    ["Powderfuse","Neutral",2116,3000]
   ],
   "ruleset": "Normal",
   "surname": "Keltorra",
@@ -358,5 +358,5 @@
       ]
     ]
   ],
-  "xp": 20489
+  "xp": 33288
 }

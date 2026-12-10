@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-10T20:55:03Z",
+  "at": "2026-12-10T21:55:03Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
@@ -10,30 +10,30 @@
         "cur": [],
         "up": [
           [8746,"Interlaced Cowl","P",28,685,0.7,"33 armor"],
-          [7048,"Azure Silk Hood","U",24,1500,3.5,"+8 Sta, +10 frost damage, 34 armor"],
-          [7050,"Silk Headband","U",27,2050,4.9,"+8 Sta, +9 spell power, 36 armor"]
+          [7048,"Azure Silk Hood","U",24,1690,3.5,"+8 Sta, +10 frost damage, 34 armor"],
+          [7050,"Silk Headband","U",27,1985,4.9,"+8 Sta, +9 spell power, 36 armor"]
         ]
       },
       "SHOULDER": {
         "cur": [[6664,"Voodoo Mantle","U",null,2.5]],
         "up": [
-          [4251,"Hillman's Shoulders","U",21,1200,0.9,"+5 Sta, +3 Spi, 65 armor"],
-          [4252,"Dark Leather Shoulders","U",23,4915,2.4,"+7 Agi, 68 armor"]
+          [4251,"Hillman's Shoulders","U",21,1399,0.9,"+5 Sta, +3 Spi, 65 armor"],
+          [4252,"Dark Leather Shoulders","U",23,4920,2.4,"+7 Agi, 68 armor"]
         ]
       },
       "BACK": {
         "cur": [[15501,"Outrunner's Cloak of Power","U",null,3.0]],
-        "up": [[2316,"Dark Leather Cloak","U",17,579,0.9,"+2 Str, +3 Agi, 18 armor"]]
+        "up": [[2316,"Dark Leather Cloak","U",17,550,0.9,"+2 Str, +3 Agi, 18 armor"]]
       },
       "CHEST": {
         "cur": [[17005,"Boorguard Tunic","U",null,7.4]],
-        "up": [[5781,"Murloc Scale Breastplate","U",14,4080,0.6,"+5 Str, +3 Agi, 76 armor"]]
+        "up": [[5781,"Murloc Scale Breastplate","U",14,4086,0.6,"+5 Str, +3 Agi, 76 armor"]]
       },
       "WRIST": {
         "cur": [[15453,"Savannah Bracers","U",null,1.7]],
         "up": [
-          [4795,"Bear Bracers","U",20,3389,0.8,"+5 Sta, 37 armor"],
-          [4794,"Wolf Bracers","U",20,5589,1.7,"+4 Agi, +2 Sta, 37 armor"],
+          [4795,"Bear Bracers","U",20,3279,0.8,"+5 Sta, 37 armor"],
+          [4794,"Wolf Bracers","U",20,5588,1.7,"+4 Agi, +2 Sta, 37 armor"],
           [18948,"Barbaric Bracers","R",27,16030,7.3,"+4 Str, +4 Agi, +6 Sta, 47 armor"]
         ]
       },
@@ -41,14 +41,14 @@
         "cur": [[5299,"Gloves of the Moon","U",null,3.5]],
         "up": [
           [7285,"Nimble Leather Gloves","U",19,600,0.9,"+4 Agi, +4 Sta, 52 armor"],
-          [7348,"Fletcher's Gloves","U",20,1000,14.4,"1.4% crit, 53 armor"]
+          [7348,"Fletcher's Gloves","U",20,976,14.4,"1.4% crit, 53 armor"]
         ]
       },
       "WAIST": {
         "cur": [[13011,"Silver-lined Belt","R",null,2.9]],
         "up": [
           [4249,"Dark Leather Belt","U",20,701,1.5,"+4 Agi, +4 Sta, 48 armor"],
-          [4456,"Raptor Hide Belt","U",28,2085,6.3,"+6 Str, +6 Sta, 55 armor"]
+          [4456,"Raptor Hide Belt","U",28,2084,6.3,"+6 Str, +6 Sta, 55 armor"]
         ]
       },
       "LEGS": {
@@ -63,8 +63,8 @@
       "MAIN_HAND": {
         "cur": [[5322,"Demolition Hammer","U",null,97.0]],
         "up": [
-          [7958,"Bronze Battle Axe","U",22,9800,4.5,"18.3 DPS, +10 Str"],
-          [3852,"Golden Iron Destroyer","U",29,22511,29.1,"22.9 DPS, +11 Str, +4 spell power"]
+          [7958,"Bronze Battle Axe","U",22,9500,4.5,"18.3 DPS, +10 Str"],
+          [3852,"Golden Iron Destroyer","U",29,22524,29.1,"22.9 DPS, +11 Str, +4 spell power"]
         ]
       },
       "RANGED": {"cur":[[263412,"Totem of Charged Flames","U",null,0]],"up":[]}

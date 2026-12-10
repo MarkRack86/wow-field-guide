@@ -1,11 +1,90 @@
 {
-  "checked": "2026-12-09T05:11:00Z",
+  "checked": "2026-12-10T05:05:00Z",
   "entries": [
+    {
+      "date": "2026-12-09",
+      "label": "Wed 9 Dec",
+      "chips": ["Raids"],
+      "state": "new",
+      "title": "The first raids are open",
+      "blocks": [
+        {
+          "note": "Barrow Deeps, Hyjal Summit and Onyxia's Lair opened for level 60 characters at 11pm UK time on Wed 9 Dec, at the same moment worldwide. Warcraft Tavern reported them live a few minutes later."
+        },
+        {
+          "items": [
+            "Barrow Deeps: 10 players and 8 bosses. You can reach it from Mount Hyjal, Winterspring or Blackmaw Hold.",
+            "Barrow Deeps: the last three bosses are behind a locked door. Warcraft Tavern says it probably won't open for at least a week.",
+            "Hyjal Summit: 20 players and 13 bosses, at the top of Mount Hyjal by the World Tree.",
+            "Onyxia's Lair: 40 players, in Dustwallow Marsh. Everyone needs the Drakefire Amulet in their bags. Horde start its quest chain with Warlord Goretooth in the Badlands.",
+            "Raids reset every Wednesday at 4am UK time."
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "label": "Wed 9 Dec",
+      "chips": ["Hotfixes"],
+      "state": "new",
+      "title": "World buffs now reach every capital city, and Darkmoon decks work",
+      "blocks": [
+        {
+          "heading": "World buffs",
+          "items": [
+            "Warchief's Blessing, Might of Stormwind and Rallying Cry of the Dragonslayer now reach players in all six capital cities: Orgrimmar, Undercity, Thunder Bluff, Stormwind, Ironforge and Darnassus.",
+            "Warchief's Blessing and Might of Stormwind no longer reach players in Durotar, the Barrens, Elwynn Forest, Westfall or Redridge Mountains.",
+            "Blizzard says this keeps players gathering in the capitals and makes every capital worth a visit for the buffs. It also stops low-level characters in those zones from being buffed all the time. A new character can still go to a nearby capital to get them."
+          ]
+        },
+        {
+          "heading": "Items",
+          "items": [
+            "Darkmoon Faire decks now work. You can hand them in at the Darkmoon Faire for the Darkmoon Card trinkets.",
+            "Warcraft Tavern says the Faire is in Mulgore until early on Mon 14 Dec. It says Beasts gives Blue Dragon, Elementals gives Maelstrom, Portals gives Twisting Nether and Warlords gives Heroism."
+          ]
+        },
+        {
+          "heading": "Professions",
+          "items": [
+            "Enchanting: Enchant Bracer - Lesser Deflection and Enchant Necklace - Deflection now give +5 Defense, as their tooltips say. Before, they gave +2."
+          ]
+        },
+        {
+          "heading": "Dungeons",
+          "items": [
+            "Stratholme: Premium Grimm Tobacco now always brings out Ezra Grimm.",
+            "Stratholme: Grand Crusader Dathrohan now always transforms at 40% health."
+          ]
+        },
+        {
+          "heading": "Quests",
+          "items": [
+            "\"The Man in the Iron Chains\": once you're freed from the cell near the last boss, you can hand it in to Mason Connery at the entrance to Alcaz Prison.",
+            "Paladin: if you didn't loot The Bloody Missive, or lost it after finishing \"Elrick, Paladin of the Silver Hand\", you can buy it from Bartender Lillian at the Theramore Inn.",
+            "Searing Gorge: on \"Release Them\", you can loot the Twilight Artifact much sooner.",
+            "\"Amulet of Secrets\": Blizzard has adjusted how quickly Magregan Deepshadow respawns. Its notes don't say by how much.",
+            "Gamepad: on \"Wet Job\", the Carved Figurine is now easier to use with a gamepad."
+          ]
+        },
+        {
+          "heading": "Also",
+          "items": [
+            "The fixes are dated Wed 9 Dec. Blizzard posted them on the evening of Wed 9 Dec, before the raids opened.",
+            "Raids: the first raids opened at 11pm UK time on Wed 9 Dec. The entry above has the details.",
+            "Legacy: Blizzard's notes still don't mention the Reagent Economy problem Wowhead reported on Tue 1 Dec, where the talent switches off when you die.",
+            "Rogue: Blizzard's notes still don't say when poisons and Blinding Powder will stop binding to you.",
+            "The list still doesn't mention the 1 copper Auction House deposit or the two mail fixes.",
+            "Still no word in the notes on the proper fix for boats and zeppelins, on other progress lost in the 9 Nov outage, on when Item Restoration will be switched back on, or on when you can look inside lockboxes again."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-08",
       "label": "Tue 8 Dec",
       "chips": ["Hotfixes"],
-      "state": "new",
+      "state": "",
       "title": "Craftsman's Writs become one-time quests that pay more, and pets get more health",
       "blocks": [
         {
@@ -69,7 +148,7 @@
           "heading": "Also",
           "items": [
             "The fixes are dated Tue 8 Dec. Blizzard posted them at about 1am UK time on Wed 9 Dec.",
-            "Raids: the first raids open at 11pm UK time on Wed 9 Dec. Blizzard says Darkmoon decks become usable about two hours earlier. The entry at the bottom has the details.",
+            "Raids: the first raids open at 11pm UK time on Wed 9 Dec. Blizzard says Darkmoon decks become usable about two hours earlier. The Wed 9 Dec raids entry has the details.",
             "Legacy: Blizzard's notes still don't mention the Reagent Economy problem Wowhead reported on Tue 1 Dec, where the talent switches off when you die.",
             "Rogue: poisons and Blinding Powder still bind to you. Blizzard hasn't said when that will end.",
             "The list still doesn't mention the 1 copper Auction House deposit or the two mail fixes.",
@@ -152,7 +231,7 @@
           "heading": "Also",
           "items": [
             "The fixes are dated Mon 7 Dec. Blizzard posted them at about 1:20am UK time on Tue 8 Dec.",
-            "Raids: the first raids open at 11pm UK time on Wed 9 Dec. The entry at the bottom has the details.",
+            "Raids: the first raids open at 11pm UK time on Wed 9 Dec. The Wed 9 Dec raids entry has the details.",
             "Legacy: Blizzard's notes still don't mention the Reagent Economy problem Wowhead reported on Tue 1 Dec, where the talent switches off when you die.",
             "Rogue: poisons and Blinding Powder still bind to you. Blizzard hasn't said when that will end.",
             "The list still doesn't mention the 1 copper Auction House deposit or the two mail fixes.",
@@ -246,7 +325,7 @@
         {
           "heading": "Also",
           "items": [
-            "Raids: Blizzard says the first raids open at 11pm UK time on Wed 9 Dec, at the same moment worldwide. The entry at the bottom has the details.",
+            "Raids: Blizzard says the first raids open at 11pm UK time on Wed 9 Dec, at the same moment worldwide. The Wed 9 Dec raids entry has the details.",
             "The fixes are dated Thu 3 Dec. Blizzard posted them just after midnight UK time, early on Fri 4 Dec.",
             "Legacy: Blizzard's notes still don't mention the Reagent Economy problem Wowhead reported on Tue 1 Dec, where the talent switches off when you die.",
             "Rogue: poisons and Blinding Powder still bind to you. Blizzard hasn't said when that will end.",
@@ -1485,30 +1564,25 @@
           ]
         }
       ]
-    },
-    {
-      "date": "2026-12-09",
-      "label": "Wed 9 Dec",
-      "chips": ["Due today"],
-      "state": "due",
-      "title": "First raids open at 11pm UK time",
-      "blocks": [
-        {
-          "note": "Barrow Deeps, Hyjal Summit and Onyxia's Lair open for level 60 characters at 11pm UK time, at the same moment worldwide. The World tab counts down the days."
-        },
-        {
-          "items": [
-            "Barrow Deeps: 10 players and 8 bosses. You can reach it from Mount Hyjal, Winterspring or Blackmaw Hold.",
-            "Hyjal Summit: 20 players and 13 bosses, at the top of Mount Hyjal by the World Tree.",
-            "Onyxia's Lair: 40 players, in Dustwallow Marsh. Everyone needs the Drakefire Amulet in their bags. Horde start its quest chain with Warlord Goretooth in the Badlands.",
-            "Raids reset every Wednesday at 4am UK time.",
-            "Darkmoon decks: Blizzard says they become usable about two hours before the raids open, so at about 9pm UK time. Warcraft Tavern says you can then hand them in at the Darkmoon Faire for the Darkmoon Card trinkets: Beasts for Blue Dragon, Elementals for Maelstrom, Portals for Twisting Nether and Warlords for Heroism. It says the Faire is in Mulgore until early on Mon 14 Dec."
-          ]
-        }
-      ]
     }
   ],
   "sources": [
+    {
+      "title": "Warcraft Tavern: the first raids are live (9 Dec)",
+      "url": "https://www.warcrafttavern.com/forever/news/wow-forevers-first-raids-are-now-live"
+    },
+    {
+      "title": "Blizzard: WoW: Forever Hotfixes, 9 Dec 2026",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026"
+    },
+    {
+      "title": "Blizzard forums: WoW: Forever Hotfixes, 9 Dec 2026",
+      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-9-2026/2403040"
+    },
+    {
+      "title": "Wowhead Blue Tracker: Blizzard's 9 Dec hotfixes",
+      "url": "https://www.wowhead.com/forever/blue-tracker/news/us/wow-forever-hotfixes-december-9-2026-world-of-warcraft-blizzard-news-24315281"
+    },
     {
       "title": "Blizzard: WoW: Forever Hotfixes, 8 Dec 2026",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-8-2026"

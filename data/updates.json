@@ -1,11 +1,74 @@
 {
-  "checked": "2026-12-10T05:05:00Z",
+  "checked": "2026-12-11T04:57:00Z",
   "entries": [
+    {
+      "date": "2026-12-10",
+      "label": "Thu 10 Dec",
+      "chips": ["Hotfixes"],
+      "state": "new",
+      "title": "The first raids get easier, plus Hunter trap and quest fixes",
+      "blocks": [
+        {
+          "heading": "Classes",
+          "items": [
+            "Hunter: Explosive Trap now hits its targets reliably, and it can now trigger the Entrapment talent.",
+            "Hunter: two or more Hunters can now have an Explosive Trap or a Frost Trap on the same target at once."
+          ]
+        },
+        {
+          "heading": "Dungeons",
+          "items": [
+            "Blackrock Spire: Rend Blackhand, Pyroguard Emberseer and Lord Valthalak now count as elite.",
+            "Blackrock Spire: the Chromatic Elite Guards now respawn with General Drakkisath.",
+            "Ruins of Lordaeron: Ghoul Plague is weaker. Blizzard doesn't say by how much."
+          ]
+        },
+        {
+          "heading": "Raids",
+          "items": [
+            "Barrow Deeps and Hyjal Summit: every enemy deals 25% less melee damage. Many bosses have 10 to 20% less health, and many of their attacks deal 10 to 50% less damage.",
+            "Blizzard says many early bosses hit too hard, had too much health and needed more healing than it wants. It wants groups who can clear Upper Blackrock Spire, Stratholme, Scholomance or Shaper's Terrace to make good progress on their first visit.",
+            "Known issue: the Hyjal Summit quest \"The Wild King Must Die\" gives no rewards. Blizzard plans to fix it next week. If you finish it before then, you'll get the rewards in a later hotfix."
+          ]
+        },
+        {
+          "heading": "Monsters",
+          "items": [
+            "Riverglades: Murloc Tideskimmers now take 1.5 seconds to drink a healing potion, and it heals them less.",
+            "Felblood Scar: Ashen Acolytes no longer cast Shadow Bolt from long range over and over. They now sometimes use other spells too."
+          ]
+        },
+        {
+          "heading": "Items",
+          "items": [
+            "Draconic Infused Emblem: it's now unique-equipped, as intended, so you can wear only one."
+          ]
+        },
+        {
+          "heading": "Quests",
+          "items": [
+            "Searing Gorge: on \"Suntara Stones\", deleting the Singed Letter now abandons the quest, and abandoning the quest deletes the letter.",
+            "Searing Gorge: if you've escorted Dorius before, you can now pick up the Singed Letter near where he dies without escorting him there again."
+          ]
+        },
+        {
+          "heading": "Also",
+          "items": [
+            "The fixes are dated Thu 10 Dec. Blizzard posted them at about 2am UK time on Fri 11 Dec.",
+            "Raids: Blizzard posted the raid changes first, at about 11:20pm UK time on Thu 10 Dec, and said they were already live.",
+            "Legacy: Blizzard's notes still don't mention the Reagent Economy problem Wowhead reported on Tue 1 Dec, where the talent switches off when you die.",
+            "Rogue: Blizzard's notes still don't say when poisons and Blinding Powder will stop binding to you.",
+            "The list still doesn't mention the 1 copper Auction House deposit or the two mail fixes.",
+            "Still no word in the notes on the proper fix for boats and zeppelins, on other progress lost in the 9 Nov outage, on when Item Restoration will be switched back on, or on when you can look inside lockboxes again."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-09",
       "label": "Wed 9 Dec",
       "chips": ["Raids"],
-      "state": "new",
+      "state": "",
       "title": "The first raids are open",
       "blocks": [
         {
@@ -26,7 +89,7 @@
       "date": "2026-12-09",
       "label": "Wed 9 Dec",
       "chips": ["Hotfixes"],
-      "state": "new",
+      "state": "",
       "title": "World buffs now reach every capital city, and Darkmoon decks work",
       "blocks": [
         {
@@ -1567,6 +1630,22 @@
     }
   ],
   "sources": [
+    {
+      "title": "Blizzard forums: WoW: Forever Hotfixes, 10 Dec 2026",
+      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-10-2026/2403040/23"
+    },
+    {
+      "title": "Wowhead Blue Tracker: Blizzard's 10 Dec hotfixes",
+      "url": "https://www.wowhead.com/forever/blue-tracker/news/us/wow-forever-hotfixes-december-10-2026-world-of-warcraft-blizzard-news-24315281"
+    },
+    {
+      "title": "Warcraft Tavern: the 10 Dec raid nerfs, and the Wild King quest bug",
+      "url": "https://www.warcrafttavern.com/forever/news/barrow-deeps-hyjal-summit-raid-nerfs-wow-forever-hotfixes-for-december-10"
+    },
+    {
+      "title": "Blizzard forums: WoW Forever Raid Adjustments, 10 Dec 2026",
+      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-adjustments-%E2%80%93-december-10/2446356"
+    },
     {
       "title": "Warcraft Tavern: the first raids are live (9 Dec)",
       "url": "https://www.warcrafttavern.com/forever/news/wow-forevers-first-raids-are-now-live"

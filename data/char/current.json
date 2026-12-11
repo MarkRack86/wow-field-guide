@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-11T03:55:03Z",
+  "at": "2026-12-11T04:55:03Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
@@ -11,13 +11,13 @@
         "up": [
           [8746,"Interlaced Cowl","P",28,685,0.7,"33 armor"],
           [7048,"Azure Silk Hood","U",24,1531,3.5,"+8 Sta, +10 frost damage, 34 armor"],
-          [7050,"Silk Headband","U",27,1961,4.9,"+8 Sta, +9 spell power, 36 armor"]
+          [7050,"Silk Headband","U",27,1900,4.9,"+8 Sta, +9 spell power, 36 armor"]
         ]
       },
       "SHOULDER": {
         "cur": [[6664,"Voodoo Mantle","U",null,2.5]],
         "up": [
-          [4251,"Hillman's Shoulders","U",21,1588,0.9,"+5 Sta, +3 Spi, 65 armor"],
+          [4251,"Hillman's Shoulders","U",21,1499,0.9,"+5 Sta, +3 Spi, 65 armor"],
           [4252,"Dark Leather Shoulders","U",23,4920,2.4,"+7 Agi, 68 armor"]
         ]
       },
@@ -41,7 +41,7 @@
         "cur": [[5299,"Gloves of the Moon","U",null,3.5]],
         "up": [
           [7285,"Nimble Leather Gloves","U",19,598,0.9,"+4 Agi, +4 Sta, 52 armor"],
-          [7348,"Fletcher's Gloves","U",20,958,14.4,"1.4% crit, 53 armor"]
+          [7348,"Fletcher's Gloves","U",20,960,14.4,"1.4% crit, 53 armor"]
         ]
       },
       "WAIST": {
@@ -53,7 +53,7 @@
       },
       "LEGS": {
         "cur": [[5327,"Greasy Tinker's Pants","U",null,5.8]],
-        "up": [[5963,"Barbaric Leggings","U",29,3150,8.9,"+7 Str, +7 Agi, +7 Sta, 87 armor"]]
+        "up": [[5963,"Barbaric Leggings","U",29,3190,8.9,"+7 Str, +7 Agi, +7 Sta, 87 armor"]]
       },
       "FEET": {"cur":[[6668,"Draftsman Boots","U",null,8.0]],"up":[]},
       "FINGER": {
@@ -63,9 +63,9 @@
       "MAIN_HAND": {
         "cur": [[5322,"Demolition Hammer","U",null,97.0]],
         "up": [
-          [7958,"Bronze Battle Axe","U",22,9843,4.5,"18.3 DPS, +10 Str"],
+          [7958,"Bronze Battle Axe","U",22,9870,4.5,"18.3 DPS, +10 Str"],
           [12249,"Merciless Axe","U",26,19499,20.5,"21.1 DPS, +12 Str"],
-          [3852,"Golden Iron Destroyer","U",29,22522,29.1,"22.9 DPS, +11 Str, +4 spell power"]
+          [3852,"Golden Iron Destroyer","U",29,22521,29.1,"22.9 DPS, +11 Str, +4 spell power"]
         ]
       },
       "RANGED": {"cur":[[263412,"Totem of Charged Flames","U",null,0]],"up":[]}

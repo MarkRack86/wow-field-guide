@@ -235,6 +235,20 @@ def refresh(tmp, env):
         current.update(char)  # like the old database merge: parts that failed to sync keep their previous values
         build_latest.save_pretty(path("data", "char", "current.json"), current)
         level, char_state = current.get("level"), "synced"
+    alts = {}
+    adir = os.path.join(out, "alts")
+    for fn in sorted(os.listdir(adir)) if os.path.isdir(adir) else []:
+        slug, a = fn[:-5], load(os.path.join(adir, fn))
+        if not fn.endswith(".json") or not a or not re.match(r"^[a-z0-9]{1,30}$", slug):
+            continue
+        if a.get("missing"):
+            alts[slug] = "not found on Blizzard"
+            continue
+        dest = path("data", "char", slug + ".json")
+        cur = load(dest, {}) or {}
+        cur.update(a)  # parts that failed to sync keep their previous values
+        build_latest.save_pretty(dest, cur)
+        alts[slug] = "synced, level %s" % cur.get("level")
 
     rf = refresh_module()
     new = save_hourly(prices)
@@ -243,7 +257,7 @@ def refresh(tmp, env):
     snap = parse(prices.get("snap") or prices.get("at"))
     set_status("refresh", {"at": now(), "ok": True, "date": day, "snapshot": prices.get("snap"), "new": new,
                            "items": summary.get("items"), "of": summary.get("of"), "alerts": summary.get("alerts"),
-                           "character": char_state, "level": level, "notes": notes})
+                           "character": char_state, "level": level, "alts": alts, "notes": notes})
     set_status("speed", spd)
     extra = ([", level %s" % level] if level else []) + ([", speed over %s min" % spd_info["minutes"]] if spd_info else []) + \
         ([] if new else [", same snapshot"])

@@ -89,6 +89,21 @@ def build(root):
     path = os.path.join(root, "data", "char", "current.json")
     if os.path.exists(path):
         docs["char/current"] = load(path)
+    # The characters the page can switch between: the main one, then each alt in config/char.json, with the
+    # class and professions to show until Blizzard has synced the alt. Each synced alt is its own doc, char/<slug>.
+    cfg = load(os.path.join(root, "config", "char.json")) if os.path.exists(os.path.join(root, "config", "char.json")) else {}
+    roster = [{"slug": "", "name": cfg.get("name") or "", "surname": cfg.get("surname") or ""}]
+    for alt in (cfg or {}).get("alts") or []:
+        slug = "".join(ch for ch in (alt.get("name") or "").lower() if ch.isalnum())[:30]
+        if not slug:
+            continue
+        roster.append({"slug": slug, "name": alt.get("name") or "", "surname": alt.get("surname") or "",
+                       "cls": alt.get("cls") or "", "faction": alt.get("faction") or "", "profs": alt.get("profs") or []})
+        path = os.path.join(root, "data", "char", slug + ".json")
+        if os.path.exists(path):
+            docs["char/" + slug] = load(path)
+    if roster[0]["name"]:
+        docs["char/roster"] = {"chars": roster}
     for name in ("watch", "gear", "quests"):
         path = os.path.join(root, "config", name + ".json")
         if os.path.exists(path):

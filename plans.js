@@ -29,7 +29,7 @@
   /* The recipe that makes an item, if the guide knows one (Alchemy or First Aid). */
   var RXBY = {};
   Object.keys(M.RX).forEach(function (rid) { var o = M.RX[rid][2]; if (!RXBY[o] || M.RX[rid][5] < M.RX[RXBY[o]][5]) RXBY[o] = rid; });
-  function profOf(rid) { return M.RX[rid][1] === 'fa' ? 'First Aid' : 'Alchemy'; }
+  function profOf(rid) { return (M.RXP && M.RXP[M.RX[rid][1]]) || 'Alchemy'; }
   function saved(key, dflt) { var v = store.get(key, dflt); return v && typeof v === 'object' ? v : dflt; }
   function keepFocus(root, fn) {
     var a = document.activeElement, key = a && root.contains(a) ? a.getAttribute('data-k') : null;
@@ -50,10 +50,10 @@
     { id: 2454, slot: 'str', fx: '+4 Strength', min: 60, lv: 1, src: 'C', v: 4, u: 'Strength', note: 'Classic’s Elixir of Lion’s Strength, renamed.' },
     { id: 6662, slot: 'str', fx: '+8 Strength, and you grow 30% bigger', min: 20, lv: 8, src: 'C', v: 8, u: 'Strength', note: 'The recipe drops from mobs in the Barrens.' },
     { id: 3391, slot: 'str', fx: '+8 Strength', min: 60, lv: 20, src: 'C', v: 8, u: 'Strength', note: 'Lasts three times as long as Giant Growth.' },
-    { id: 250349, slot: 'str', fx: '+10 Strength', min: 30, lv: null, src: 'F', v: 10, u: 'Strength', note: 'New in Forever (Alchemy 150). Its level isn’t published yet.' },
+    { id: 250349, slot: 'str', fx: '+10 Strength', min: 60, lv: null, src: 'F', v: 10, u: 'Strength', note: 'New in Forever (Alchemy 150). Its level isn’t published yet.' },
     { id: 9206, slot: 'str', fx: '+25 Strength', min: 60, lv: 48, src: 'F', v: 25, u: 'Strength', note: 'Classic’s Elixir of Giants, renamed, and needing level 48 instead of 38.' },
-    { id: 250351, slot: 'str', fx: '+25 Strength and 2% crit chance', min: 30, lv: 55, src: 'F', v: 25, u: 'Strength', note: 'Recipe for 240 Merchant’s Favor at Honored.' },
-    { id: 250350, slot: 'str', fx: '+18 Strength and +18 Agility', min: 30, lv: 55, src: 'F', v: 18, u: 'Strength and Agility', note: 'Recipe for 180 Merchant’s Favor at Honored.' },
+    { id: 250351, slot: 'str', fx: '+25 Strength and 2% crit chance', min: 60, lv: 55, src: 'F', v: 25, u: 'Strength', note: 'Recipe for 240 Merchant’s Favor at Honored.' },
+    { id: 250350, slot: 'str', fx: '+18 Strength and +18 Agility', min: 60, lv: 55, src: 'F', v: 18, u: 'Strength and Agility', note: 'Recipe for 180 Merchant’s Favor at Honored.' },
     { id: 2457, slot: 'agi', fx: '+4 Agility', min: 60, lv: 2, src: 'C', v: 4, u: 'Agility', note: 'Unchanged from Classic.' },
     { id: 3390, slot: 'agi', fx: '+8 Agility', min: 60, lv: 18, src: 'C', v: 8, u: 'Agility', note: 'Unchanged from Classic.' },
     { id: 8949, slot: 'agi', fx: '+15 Agility', min: 60, lv: 27, src: 'C', v: 15, u: 'Agility', note: '' },
@@ -76,6 +76,58 @@
     ['heal', 'Healing potion', ''],
     ['mana', 'Mana potion', 'For shocks and emergency heals.']
   ];
+  /* A caster's kit, for a Warlock. From Blizzard's Forever item data (their tooltips), with the 11 Dec hotfix: every stat
+     elixir that lasted 30 minutes now lasts an hour. src F = Forever's own data. */
+  var KIT_CASTER = [
+    { id: 247754, slot: 'sp', fx: '+5 spell damage', min: 60, lv: 1, src: 'F', v: 5, u: 'spell damage', note: 'New in Forever.' },
+    { id: 250342, slot: 'sp', fx: '+15 spell damage', min: 60, lv: 25, src: 'F', v: 15, u: 'spell damage', note: 'New in Forever.' },
+    { id: 9155, slot: 'sp', fx: '+20 spell damage', min: 60, lv: 37, src: 'F', v: 20, u: 'spell damage', note: '' },
+    { id: 9264, slot: 'sp', fx: '+40 Shadow damage', min: 60, lv: 40, src: 'F', v: 40, u: 'Shadow damage', note: 'Affliction’s spells are all Shadow, so this beats the Arcane elixirs for you.' },
+    { id: 3383, slot: 'int', fx: '+3 Intellect', min: 60, lv: 10, src: 'F', v: 3, u: 'Intellect', note: '' },
+    { id: 250353, slot: 'int', fx: '+6 Intellect', min: 60, lv: 25, src: 'F', v: 6, u: 'Intellect', note: 'New in Forever.' },
+    { id: 9179, slot: 'int', fx: '+25 Intellect', min: 60, lv: 37, src: 'F', v: 25, u: 'Intellect', note: '' },
+    { id: 250337, slot: 'int', fx: '+25 Intellect and 2% crit chance', min: 60, lv: 55, src: 'F', v: 26, u: 'Intellect', note: 'New in Forever.' },
+    { id: 250344, slot: 'spi', fx: '+3 Spirit', min: 60, lv: 5, src: 'F', v: 3, u: 'Spirit', note: 'New in Forever.' },
+    { id: 250345, slot: 'spi', fx: '+6 Spirit', min: 60, lv: 25, src: 'F', v: 6, u: 'Spirit', note: 'New in Forever.' },
+    { id: 250346, slot: 'spi', fx: '+10 Spirit', min: 60, lv: 45, src: 'F', v: 10, u: 'Spirit', note: 'New in Forever.' },
+    { id: 250347, slot: 'spi', fx: '+18 Spirit', min: 60, lv: 55, src: 'F', v: 18, u: 'Spirit', note: 'New in Forever.' },
+    { id: 2458, slot: 'hp', fx: '+27 maximum health', min: 60, lv: 2, src: 'F', v: 27, u: 'maximum health', note: '' },
+    { id: 3825, slot: 'hp', fx: '+120 maximum health', min: 60, lv: 25, src: 'F', v: 120, u: 'maximum health', note: '' },
+    { id: 250334, slot: 'hp', fx: '+200 maximum health', min: 60, lv: 45, src: 'F', v: 200, u: 'maximum health', note: 'New in Forever.' },
+    { id: 250335, slot: 'hp', fx: '+400 maximum health', min: 60, lv: 55, src: 'F', v: 400, u: 'maximum health', note: 'New in Forever.' },
+    { id: 20744, slot: 'oil', fx: '+8 spell damage, on your weapon', min: 30, lv: 5, src: 'F', v: 8, u: 'spell damage', note: '' },
+    { id: 20746, slot: 'oil', fx: '+16 spell damage, on your weapon', min: 30, lv: 30, src: 'F', v: 16, u: 'spell damage', note: '' },
+    { id: 20750, slot: 'oil', fx: '+24 spell damage, on your weapon', min: 30, lv: 40, src: 'F', v: 24, u: 'spell damage', note: '' },
+    { id: 20749, slot: 'oil', fx: '+36 spell damage and more spell crit, on your weapon', min: 30, lv: 45, src: 'F', v: 36, u: 'spell damage', note: '' },
+    { id: 250932, slot: 'burst', fx: '+7 spell damage for 30 seconds', min: 0.5, lv: 5, src: 'F', v: 7, note: 'A potion, so it shares the potion cooldown.' },
+    { id: 250933, slot: 'burst', fx: '+11 spell damage for 30 seconds', min: 0.5, lv: 15, src: 'F', v: 11, note: 'A potion, so it shares the potion cooldown.' },
+    { id: 250934, slot: 'burst', fx: '+16 spell damage for 30 seconds', min: 0.5, lv: 25, src: 'F', v: 16, note: 'A potion, so it shares the potion cooldown.' },
+    { id: 250935, slot: 'burst', fx: '+23 spell damage for 30 seconds', min: 0.5, lv: 35, src: 'F', v: 23, note: 'A potion, so it shares the potion cooldown.' },
+    { id: 250936, slot: 'burst', fx: '+33 spell damage for 30 seconds', min: 0.5, lv: 45, src: 'F', v: 33, note: 'A potion, so it shares the potion cooldown.' },
+    { id: 250937, slot: 'burst', fx: '+47 spell damage for 30 seconds', min: 0.5, lv: 55, src: 'F', v: 47, note: 'A potion, so it shares the potion cooldown.' },
+    { id: 858, slot: 'heal', fx: '140 to 180 health, at once', min: 0, lv: 3, src: 'C', v: 2, note: 'First Aid makes it.' },
+    { id: 929, slot: 'heal', fx: '280 to 360 health, at once', min: 0, lv: 12, src: 'C', v: 3, note: 'First Aid makes healing potions in Forever, not Alchemy.' },
+    { id: 2455, slot: 'mana', fx: '140 to 180 mana, at once', min: 0, lv: 5, src: 'F', v: 1, note: '' },
+    { id: 3385, slot: 'mana', fx: '280 to 360 mana, at once', min: 0, lv: 14, src: 'F', v: 2, note: '' },
+    { id: 3827, slot: 'mana', fx: '455 to 585 mana, at once', min: 0, lv: 22, src: 'F', v: 3, note: '' },
+    { id: 6149, slot: 'mana', fx: '700 to 900 mana, at once', min: 0, lv: 31, src: 'F', v: 4, note: '' },
+    { id: 13443, slot: 'mana', fx: '900 to 1,500 mana, at once', min: 0, lv: 41, src: 'F', v: 5, note: '' },
+    { id: 13444, slot: 'mana', fx: '1,350 to 2,250 mana, at once', min: 0, lv: 49, src: 'F', v: 6, note: '' }
+  ];
+  var SLOTS_CASTER = [
+    ['sp', 'Spell damage elixir', 'Your DoTs and drains all grow with spell damage, so this is the one to keep up.'],
+    ['int', 'Intellect elixir', 'A bigger mana pool, so fewer Life Taps.'],
+    ['spi', 'Spirit elixir', 'Faster health and mana between pulls.'],
+    ['hp', 'Health elixir', 'More health to Life Tap and drain-tank with.'],
+    ['oil', 'Wizard oil', 'Goes on your weapon or staff.'],
+    ['burst', 'Spell damage potion', 'For a pull that might go wrong.'],
+    ['heal', 'Healing potion', 'Your Healthstone comes first: you make it for free, and it doesn’t use the potion cooldown.'],
+    ['mana', 'Mana potion', 'Life Tap usually covers mana; this is for a long fight.']
+  ];
+  /* Which kit a class gets: casters below; everyone else keeps the melee kit above. */
+  var KITS = { Warlock: [KIT_CASTER, SLOTS_CASTER] }, KIT_MELEE = KIT, SLOTS_MELEE = SLOTS;
+  function myClass() { var sel = document.getElementById('char-class'), ch = M.ch(); return (sel && sel.value) || (ch && ch.cls) || 'Shaman'; }
+  function useKit() { var k = KITS[myClass()]; KIT = k ? k[0] : KIT_MELEE; SLOTS = k ? k[1] : SLOTS_MELEE; return !!k; }
   /* The highest Cooking recipes, by skill, from wow.gg's Forever list (the stat each gives isn't published). */
   var FOOD = [['Crocolisk Steak', 80], ['Dry Pork Ribs', 80], ['Murloc Fin Soup', 90], ['Clam Chowder', 90], ['Redridge Goulash', 100], ['Seasoned Wolf Kabob', 100],
     ['Big Bear Steak', 110], ['Succulent Pork Ribs', 110], ['Lean Venison', 110], ['Gooey Spider Cake', 110], ['Crocolisk Gumbo', 120], ['Hot Lion Chops', 125],
@@ -85,11 +137,12 @@
     ['WoWWiki potions (Classic values)', 'https://wowwiki.fandom.com/el/wiki/Potion'], ['Icy Veins: First Aid healing potions', 'https://www.icy-veins.com/wow-forever/news/healing-potions-now-crafted-by-first-aid-in-wow-forever/'],
     ['Icy Veins cooking', 'https://www.icy-veins.com/wow-forever/cooking'], ['Icy Veins alchemy (Mixology)', 'https://www.icy-veins.com/wow-forever/alchemy'],
     ['wow-professions camping', 'https://www.wow-professions.com/forever/camping-guide'], ['wow.gg cooking', 'https://wow.gg/guides/wow-forever-new-recipes-cooking'],
-    ['Blizzard: raids', 'https://news.blizzard.com/en-gb/article/24303009']];
+    ['Blizzard: raids', 'https://news.blizzard.com/en-gb/article/24303009'], ['Blizzard’s Forever item data (the caster kit)', 'https://develop.battle.net/documentation/world-of-warcraft-classic/game-data-apis']];
 
   function isElixir(k) { return /Elixir/.test(nm(k.id)); }
   function alchemist() { return skill('Alchemy') > 0; }
   function kitPicks() {
+    useKit();
     var L = lvl(), out = {};
     SLOTS.forEach(function (s) {
       var c = KIT.filter(function (k) { return k.slot === s[0] && (k.lv == null ? k.any : k.lv <= L); })
@@ -128,7 +181,7 @@
   function foodCard() {
     var ck = skill('Cooking'), top = FOOD.filter(function (f) { return f[1] <= ck; }).slice(-4).reverse().map(function (f) { return f[0]; });
     return '<li class="pl-card"><p class="label">Food</p><p class="pl-pick">Anything you cook<span class="pl-fx">Eat for 10 seconds: Well Fed gives 5% more experience from kills for 15 minutes, plus the food’s own stat.</span></p>' +
-      (ck ? '<p class="pl-get">' + esc('The highest recipes in reach at your Cooking (' + ck + '): ' + andList(top) + '. Pick one with Strength or Stamina; the tooltip shows which.') + '</p>' : '') +
+      (ck ? '<p class="pl-get">' + esc('The highest recipes in reach at your Cooking (' + ck + '): ' + andList(top) + '. Pick one with ' + (KITS[myClass()] ? 'Stamina or Spirit' : 'Strength or Stamina') + '; the tooltip shows which.') + '</p>' : '') +
       '<p class="note">The experience bonus counts kills, not quest rewards. The Gourmand Legacy perk makes food buffs last up to a third longer.</p></li>';
   }
   function campCard() {
@@ -137,11 +190,13 @@
     if (skill('First Aid') >= 20) can.push('First Aid Kit (Stamina)');
     if (skill('Alchemy') >= 20) can.push('Mana Well (mana regeneration)');
     if (skill('Herbalism') >= 20) can.push('Incense Candle (Intellect)');
-    var fish = skill('Fishing') >= 20;
+    if (skill('Tailoring') >= 20) can.push('Faction Banner (Spirit)');
+    if (skill('Enchanting') >= 20) can.push('Enchanted Lute (armour, stats and resistances)');
+    var fish = skill('Fishing') >= 20, shaman = myClass() === 'Shaman';
     return '<li class="pl-card"><p class="label">Camp buff</p><p class="pl-pick">' + (fish ? 'Fish Bowl, from your Fishing' : 'Fish Bowl (Fishing 20)') +
       '<span class="pl-fx">+8% to all stats for an hour once you’ve sat by the fire for a minute. Made from a Raw Brilliant Smallfish and an Empty Vial.</span></p>' +
       (can.length > 1 ? '<p class="pl-get">' + esc('You can also place ' + andList(can.filter(function (c) { return c !== 'Fish Bowl'; })) + ', but each player adds one camp item an hour.') + '</p>' : '') +
-      '<p class="note">It doesn’t stack with Blessing of Kings. Skip the Sharpening Wheel: it doesn’t stack with your Strength of Earth Totem.</p></li>';
+      '<p class="note">It doesn’t stack with Blessing of Kings.' + (shaman ? ' Skip the Sharpening Wheel: it doesn’t stack with your Strength of Earth Totem.' : '') + '</p></li>';
   }
   var kitNow = $('#kit-now'), kitBuy = $('#kit-buy'), kitSum = $('#kit-buy-sum'), kitNext = $('#kit-next');
   var TARGET = saved('wowf-kit-target', {});
@@ -153,7 +208,8 @@
       if (!k) return;
       add(k.id, s[1]);
       var rid = RXBY[k.id];
-      if (rid && M.rxState(rid) === 'known') M.RX[rid][4].forEach(function (x) { if (M.HERB[x[0]] != null) add(x[0], 'for ' + nm(k.id)); });
+      var own = M.myMats ? M.myMats() : {};
+      if (rid && M.rxState(rid) === 'known') M.RX[rid][4].forEach(function (x) { if (own[x[0]] || M.HERB[x[0]] != null) add(x[0], 'for ' + nm(k.id)); });
     });
     return ids;
   }
@@ -176,9 +232,9 @@
   }
   function renderKit() {
     if (!kitNow) return;
-    var L = lvl(), picks = kitPicks();
+    var L = lvl(), picks = kitPicks(), caster = !!KITS[myClass()], who = M.ch() ? myName() + ' is ' : 'For ';
     $('#kit-h').textContent = 'Your kit at level ' + L;
-    $('#kit-who').textContent = (M.ch() ? myName() + ' is an Enhancement Shaman: Strength first, then Agility and health.' : 'For an Enhancement Shaman: Strength first, then Agility and health.') +
+    $('#kit-who').textContent = (caster ? who + 'an Affliction Warlock: spell damage first, then Stamina and Intellect.' : who + 'an Enhancement Shaman: Strength first, then Agility and health.') +
       (alchemist() ? ' You’re an alchemist, so Mixology makes elixirs you drink 25% stronger and last twice as long.' : '') +
       ' Tap a name for its price chart.';
     var h = '';
@@ -191,14 +247,19 @@
     }).join('');
     var unk = KIT.filter(function (k) { return k.lv == null && !k.any; });
     if (unk.length) nh += '<li><b>Level not published</b>: ' + unk.map(function (k) { return item(k.id) + esc(' (' + k.fx + ')'); }).join('; ') + '</li>';
-    nh += '<li><b>Level 60</b>: the first raids, Barrow Deeps, Hyjal Summit and Onyxia’s Lair, open on Wednesday 9 December.</li>';
+    nh += '<li><b>Level 60</b>: the first raids, Barrow Deeps, Hyjal Summit and Onyxia’s Lair, opened on Wednesday 9 December.</li>';
     kitNext.innerHTML = nh;
-    $('#kit-know').innerHTML = [
+    $('#kit-know').innerHTML = (caster ? [
+      'Two elixirs of different kinds, like spell damage and Intellect, usually stack; two of the same kind don’t. Check the buff bar if you’re unsure.',
+      'Life Tap turns health into mana, so health elixirs and Stamina food feed your mana too.',
+      'Potions share one cooldown, so a spell damage potion and a healing potion compete. Your Healthstone doesn’t.',
+      'A wizard oil uses your weapon’s temporary enchant slot, and it works on a staff. Your Enchanting makes them.'
+    ] : [
       'Two elixirs of different kinds, like Strength and Agility, usually stack; two Strength elixirs don’t. Check the buff bar if you’re unsure.',
       'Potions share one cooldown, so an attack power potion and a healing potion compete.',
       'Your weapon imbues (Rockbiter, Flametongue, Windfury) use the temporary enchant slot, so sharpening stones won’t help you.',
       'Strength of Earth Totem is your Strength buff, so the Sharpening Wheel camp buff adds nothing on top.'
-    ].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    ]).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
     renderKitBuy();
   }
   if (kitBuy) kitBuy.addEventListener('change', function (e) {
@@ -468,13 +529,17 @@
   function renderLegacyStatus() {
     var el = $('#lg-status');
     if (!el) return;
-    var L = lvl(), al = skill('Alchemy'), fa = skill('First Aid'), ck = skill('Cooking'), near = [];
+    var L = lvl(), fa = skill('First Aid'), ck = skill('Cooking'), near = [], top = 0;
+    var r = store.get('wowf-roster', null), other = (r && Array.isArray(r.chars) ? r.chars : []).filter(function (c) { return c && c.slug !== M.who && +c.level >= 25; })[0];
     if (L < 25) near.push('level 25 (you’re ' + L + ')');
-    if (al && al < 150) near.push('Alchemy 150 (you’re ' + al + ')');
-    var done = L >= 25 || al >= 150, sec = [];
+    ['Alchemy', 'Tailoring', 'Enchanting', 'Blacksmithing', 'Leatherworking', 'Engineering'].forEach(function (n) {
+      var v = skill(n); top = Math.max(top, v);
+      if (v && v < 150) near.push(n + ' 150 (you’re ' + v + ')');
+    });
+    var done = L >= 25 || top >= 150 || !!other, sec = [];
     if (fa && fa < 150) sec.push('First Aid 150 (you’re ' + fa + ')');
     if (ck && ck < 150) sec.push('Cooking 150 (you’re ' + ck + ')');
-    el.innerHTML = '<p>' + esc(done ? 'You’ve likely earned your first Legacy Point. Open Legacy with Y, or the Legacy button in the menu.' :
+    el.innerHTML = '<p>' + esc(done ? (L < 25 && top < 150 && other ? 'Legacy Points count across your account, and ' + other.name + ' is level ' + other.level + ', so Legacy should already be open. ' : 'You’ve likely earned your first Legacy Point. ') + 'Open Legacy with Y, or the Legacy button in the menu.' :
       'Legacy opens with your first Legacy Point, from level 25 on any character or 150 in a non-gathering tradeskill. Nearest for you: ' + andList(near) + '.') + '</p>' +
       (sec.length ? '<p class="note">' + esc('Guides also list First Aid and Cooking at 150, 225 and 300: ' + andList(sec) + '.') + '</p>' : '') +
       '<p class="note">Points are earned across your account (65 so far) and spent per character, up to 16 each at launch. A respec happens at your class trainer.</p>';

@@ -1,6 +1,55 @@
 {
-  "checked": "2026-12-11T05:00:00Z",
+  "checked": "2026-12-12T05:09:00Z",
   "notes": [
+    {
+      "ids": [248822],
+      "date": "2026-12-12",
+      "text": "Blizzard’s 11 Dec hotfixes added it to Damaged Undermine Supply Crates, which players buy with Tarnished Undermine Reals earned in endgame dungeons.",
+      "source": "Blizzard",
+      "url": "https://us.forums.blizzard.com/en/wow/t/adjustments-to-consumables-are-now-live-december-11/2447585"
+    },
+    {
+      "ids": [8846, 13463, 13467, 13465, 8838, 8839, 8836, 13464, 8845, 13466],
+      "date": "2026-12-12",
+      "text": "Since Blizzard’s 11 Dec hotfixes, many raid flasks, elixirs and potions take fewer of this herb. Damaged Undermine Supply Crates from endgame dungeons also give far more raid herbs.",
+      "source": "Blizzard",
+      "url": "https://us.forums.blizzard.com/en/wow/t/adjustments-to-consumables-are-now-live-december-11/2447585"
+    },
+    {
+      "ids": [13510, 13511, 13512, 13513, 13444, 13443, 250943, 13442, 9264, 13454, 246948, 250338, 250337, 250341, 250329, 250350, 250328, 250351, 250348, 250343, 250336, 250347, 250333, 250335, 250949, 250937],
+      "date": "2026-12-12",
+      "text": "Blizzard’s 11 Dec hotfixes made it cheaper to craft: its recipe now takes fewer herbs or a cheaper vial.",
+      "source": "Blizzard",
+      "url": "https://us.forums.blizzard.com/en/wow/t/adjustments-to-consumables-are-now-live-december-11/2447585"
+    },
+    {
+      "ids": [13468],
+      "date": "2026-12-12",
+      "text": "Blizzard’s 11 Dec hotfixes made rare materials more likely in Damaged Undermine Supply Crates, bought with Tarnished Undermine Reals earned in endgame dungeons. Wowhead found 3 Black Lotus in 21 crates.",
+      "source": "Wowhead",
+      "url": "https://www.wowhead.com/forever/news/undermine-supply-crates-now-drop-more-valuable-rewards-384201"
+    },
+    {
+      "ids": [18256],
+      "date": "2026-12-12",
+      "text": "Blizzard’s 11 Dec hotfixes swapped it for a Crystal Vial in five recipes: Elixir of Sages, Elixir of the Owl, Major Mender’s Potion, Major Frenzy Potion and Major Spellblasting Potion.",
+      "source": "Blizzard",
+      "url": "https://us.forums.blizzard.com/en/wow/t/adjustments-to-consumables-are-now-live-december-11/2447585"
+    },
+    {
+      "ids": [13423, 13422],
+      "date": "2026-12-12",
+      "text": "Blizzard’s 11 Dec hotfixes cut Flask of the Titans from 10 Stonescale Oil to 6, and took Stonescale Eel out of Damaged Undermine Supply Crates.",
+      "source": "Blizzard",
+      "url": "https://us.forums.blizzard.com/en/wow/t/adjustments-to-consumables-are-now-live-december-11/2447585"
+    },
+    {
+      "ids": [250354, 250353, 250349, 250346, 250345, 250344, 250342, 250340, 250339, 250334, 250332, 250331, 250330, 247755, 247754, 21546, 9155, 9088, 6373, 17708, 3383],
+      "date": "2026-12-12",
+      "text": "Since Blizzard’s 11 Dec hotfixes it lasts 1 hour instead of 30 minutes. Blizzard doesn’t name the elixirs, but Icy Veins lists this one.",
+      "source": "Icy Veins",
+      "url": "https://www.icy-veins.com/wow-forever/news/consumable-economy-changing-in-future-forever-hotfix/"
+    },
     {
       "ids": [13479, 3466, 9061, 4233],
       "date": "2026-12-11",

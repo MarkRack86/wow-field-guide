@@ -1,0 +1,44 @@
+name: Look up game data
+
+# Claude runs this by hand to read professions, recipes, items or a character's public summary from Blizzard's API
+# while building the app's tables. It only prints to the run's log: it changes nothing in the repo.
+on:
+  workflow_dispatch:
+    inputs:
+      profs:
+        description: "Professions, by name or id, separated by commas (every recipe, its reagents and what it makes)"
+        type: string
+        default: ""
+      items:
+        description: "Item ids, separated by spaces or commas"
+        type: string
+        default: ""
+      chars:
+        description: "Characters as name-surname, separated by commas"
+        type: string
+        default: ""
+      paths:
+        description: "Raw API paths as namespace:path, separated by spaces (static, profile or dynamic)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Look it up
+        env:
+          BNET_ID: ${{ secrets.BNET_ID }}
+          BNET_SECRET: ${{ secrets.BNET_SECRET }}
+          PROFS: ${{ inputs.profs }}
+          ITEMS: ${{ inputs.items }}
+          CHARS: ${{ inputs.chars }}
+          PATHS: ${{ inputs.paths }}
+          PYTHONUNBUFFERED: "1"
+        run: python3 tools/game_data.py

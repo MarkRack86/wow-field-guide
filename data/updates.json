@@ -1,11 +1,63 @@
 {
-  "checked": "2026-12-11T04:57:00Z",
+  "checked": "2026-12-12T05:05:00Z",
   "entries": [
+    {
+      "date": "2026-12-11",
+      "label": "Fri 11 Dec",
+      "chips": ["Hotfixes"],
+      "state": "new",
+      "title": "Elixirs last an hour, raid potions need fewer herbs, and low-rank shields get stronger",
+      "blocks": [
+        {
+          "heading": "Classes",
+          "items": [
+            "Mage: Fire Ward and Frost Ward ranks 1 to 3 absorb 30% more damage, and rank 4 absorbs 15% more.",
+            "Mage: Mana Shield ranks 1 to 4 absorb 20% more, and rank 5 absorbs 8% more. Ice Barrier ranks 1 and 2 absorb 20% more, and rank 3 absorbs 10% more.",
+            "Priest: Power Word: Shield ranks 1 to 6 absorb 30% more. Rank 7 absorbs 20% more, rank 8 15% more and rank 9 7% more.",
+            "Warlock: Drain Life ranks 1 to 4 drain 20% more, and rank 5 drains 9% more.",
+            "The top rank of each spell is unchanged. Blizzard says the low ranks hadn't kept up with players' bigger health pools. It wants levelling to feel better without making level 60 characters stronger."
+          ]
+        },
+        {
+          "heading": "Professions",
+          "items": [
+            "Alchemy: every stat elixir that lasted 30 minutes now lasts 1 hour. Elixirs that already lasted an hour, and short utility potions, are unchanged.",
+            "Alchemy: Blizzard doesn't name the elixirs. Icy Veins lists 38, including Elixir of Strength, Elixir of Fortitude, Elixir of Minor Force, Minor Arcane Elixir, Elixir of Wisdom and the Spirit, Intellect, Mageblood and Cleric's elixirs. Check the tooltip.",
+            "Alchemy: Winterfall Firewater and Distilled Firewater now last 30 minutes, up from 20.",
+            "Alchemy: the four raid flasks now take 20 of their main herb instead of 30, and 6 of the second reagent instead of 10.",
+            "Alchemy: about 20 high-level elixirs and potions need fewer herbs. Superior Mana Potion now takes 1 Sungrass and 1 Blindweed instead of 2 of each. Major Mana Potion takes 2 Dreamfoil and 1 Icecap instead of 3 and 2.",
+            "Alchemy: Elixir of Sages, Elixir of the Owl, Major Mender's Potion, Major Frenzy Potion and Major Spellblasting Potion now use a Crystal Vial instead of an Imbued Vial.",
+            "Enchanting: disenchanting crafted raid items no longer gives a Malleable Essence of Nature."
+          ]
+        },
+        {
+          "heading": "Gold",
+          "items": [
+            "Endgame dungeons: Damaged Undermine Supply Crates, bought with Tarnished Undermine Reals from Pix Xizzix in Booty Bay, now give far more raid herbs and a better chance of a rare material.",
+            "The crates can now hold Dark Rune and Death Lotus. They no longer hold Raw Winter Squid, Stonescale Eel, Devilsaur Leather or Huge Emerald.",
+            "Blizzard says it wants the biggest raid consumables to cost less to make, and more raid materials to come from endgame dungeons. It will keep watching consumable prices in the days ahead.",
+            "Blizzard's Josh Greenfield said on X that more changes to raid difficulty, loot and crafting materials are likely very soon."
+          ]
+        },
+        {
+          "heading": "Also",
+          "items": [
+            "Blizzard posted the Alchemy and crate changes at about 10pm UK time on Fri 11 Dec and said they were live.",
+            "Raids: Anara Chillwind in Hyjal Summit does less damage, and two enemies by the Barrow Deeps entrance in Winterspring are gone.",
+            "Hyjal Summit: \"The Wild King Must Die\" still gives no rewards. Blizzard said on Thu 10 Dec that it would fix this next week.",
+            "Legacy: Blizzard's notes still don't mention the Reagent Economy problem Wowhead reported on Tue 1 Dec, where the talent switches off when you die.",
+            "Rogue: Blizzard's notes still don't say when poisons and Blinding Powder will stop binding to you.",
+            "The list still doesn't mention the 1 copper Auction House deposit or the two mail fixes.",
+            "Still no word in the notes on the proper fix for boats and zeppelins, on other progress lost in the 9 Nov outage, on when Item Restoration will be switched back on, or on when you can look inside lockboxes again."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-10",
       "label": "Thu 10 Dec",
       "chips": ["Hotfixes"],
-      "state": "new",
+      "state": "",
       "title": "The first raids get easier, plus Hunter trap and quest fixes",
       "blocks": [
         {
@@ -1627,9 +1679,54 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "label": "Tue 15 Dec",
+      "chips": ["Event"],
+      "state": "new",
+      "title": "Feast of Winter Veil, expected from Tue 15 Dec to Sat 2 Jan",
+      "blocks": [
+        {
+          "note": "Blizzard hasn't announced it yet. Kami Labs reports that the game's calendar data has it from early on Tue 15 Dec until early on Sat 2 Jan. Gfinity and ConquestCapped give the same dates."
+        },
+        {
+          "items": [
+            "Greatfather Winter stands in Orgrimmar, by the Smokywood Pastures stalls.",
+            "Level 10: \"Treats for Greatfather Winter\" needs 5 Gingerbread Cookies and an Ice Cold Milk. The holiday vendors sell the Gingerbread Cookie recipe (Cooking 1).",
+            "Level 30: \"Stolen Winter Veil Treats\" and \"You're a Mean One...\" take you to the Alterac Mountains. The Abominable Greench is a level 36 elite, so bring help.",
+            "Guides say presents appear under the tree in Orgrimmar from Fri 25 Dec.",
+            "Kami Labs warns that the quests and vendors in the game files may be Classic leftovers until they're seen in Forever."
+          ]
+        }
+      ]
     }
   ],
   "sources": [
+    {
+      "title": "Blizzard: WoW: Forever Hotfixes, 11 Dec 2026",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-11-2026"
+    },
+    {
+      "title": "Blizzard forums: Adjustments to Consumables are Now Live, 11 Dec",
+      "url": "https://us.forums.blizzard.com/en/wow/t/adjustments-to-consumables-are-now-live-december-11/2447585"
+    },
+    {
+      "title": "Wowhead: Undermine Supply Crates now give more valuable rewards (11 Dec)",
+      "url": "https://www.wowhead.com/forever/news/undermine-supply-crates-now-drop-more-valuable-rewards-384201"
+    },
+    {
+      "title": "Warcraft Tavern: Alchemy and supply crate changes (11 Dec)",
+      "url": "https://www.warcrafttavern.com/forever/news/alchemy-supply-crate-changes-wow-forever-hotfixes-for-december-11"
+    },
+    {
+      "title": "Icy Veins: cheaper consumables, and the elixirs that now last an hour (11 Dec)",
+      "url": "https://www.icy-veins.com/wow-forever/news/consumable-economy-changing-in-future-forever-hotfix/"
+    },
+    {
+      "title": "Kami Labs: Winter Veil from 15 Dec, going by the game's calendar",
+      "url": "https://kami-labs.fr/en/wow-forever/voile-d-hiver-wow-forever/"
+    },
     {
       "title": "Blizzard forums: WoW: Forever Hotfixes, 10 Dec 2026",
       "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-10-2026/2403040/23"

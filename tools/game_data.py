@@ -7,6 +7,7 @@ Its inputs arrive as environment variables:
   PROFS  profession names or ids, separated by commas (e.g. "Tailoring,Enchanting"): every recipe with its
          reagents and what it makes. Prints PROF, TIER and RECIPE lines.
   ITEMS  item ids, separated by spaces or commas. Prints ITEM lines.
+  SPELLS, CREATURES  spell or creature ids: their names (SPELL and CREATURE lines).
   CHARS  characters as name-surname, separated by commas (e.g. "Dexxis-Keltorra"). Prints a CHAR line with the
          public summary (level, race, class, faction, professions and skill, talent points per tree), or CHAR-MISSING.
   PATHS  raw API paths for exploring, separated by spaces, each as namespace:path
@@ -138,6 +139,15 @@ def main():
                 out("ITEM", item_row(d))
             else:
                 out("ITEM-MISSING", {"id": i, "code": code})
+
+    for env, path, tag in (("SPELLS", "/data/wow/spell/%d", "SPELL"), ("CREATURES", "/data/wow/creature/%d", "CREATURE")):
+        ids = [int(x) for x in re.split(r"[\s,]+", os.environ.get(env, "")) if x.isdigit()]
+        for i, (code, d) in zip(ids, pool.map(lambda i: fetch(tok, path % i, STATIC), ids)):
+            if d:
+                out(tag, {"id": i, "name": text(d.get("name")), "desc": text(d.get("description"))[:200],
+                          "type": text(d.get("type")), "family": text(d.get("family"))})
+            else:
+                out(tag + "-MISSING", {"id": i, "code": code})
 
     for c in [x.strip() for x in os.environ.get("CHARS", "").split(",") if x.strip()]:
         slug = "/profile/wow/character/" + c.lower()

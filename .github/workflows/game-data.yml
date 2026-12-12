@@ -13,6 +13,14 @@ on:
         description: "Item ids, separated by spaces or commas"
         type: string
         default: ""
+      spells:
+        description: "Spell ids, separated by spaces or commas (their names)"
+        type: string
+        default: ""
+      creatures:
+        description: "Creature (NPC) ids, separated by spaces or commas (their names)"
+        type: string
+        default: ""
       chars:
         description: "Characters as name-surname, separated by commas"
         type: string
@@ -38,6 +46,8 @@ jobs:
           BNET_SECRET: ${{ secrets.BNET_SECRET }}
           PROFS: ${{ inputs.profs }}
           ITEMS: ${{ inputs.items }}
+          SPELLS: ${{ inputs.spells }}
+          CREATURES: ${{ inputs.creatures }}
           CHARS: ${{ inputs.chars }}
           PATHS: ${{ inputs.paths }}
           PYTHONUNBUFFERED: "1"

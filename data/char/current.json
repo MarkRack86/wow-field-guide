@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-12T05:55:04Z",
+  "at": "2026-12-12T06:55:04Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
@@ -10,14 +10,14 @@
         "cur": [],
         "up": [
           [8746,"Interlaced Cowl","P",28,680,0.7,"33 armor"],
-          [7048,"Azure Silk Hood","U",24,1383,3.5,"+8 Sta, +10 frost damage, 34 armor"],
-          [7050,"Silk Headband","U",27,1488,4.9,"+8 Sta, +9 spell power, 36 armor"]
+          [7048,"Azure Silk Hood","U",24,1350,3.5,"+8 Sta, +10 frost damage, 34 armor"],
+          [7050,"Silk Headband","U",27,1555,4.9,"+8 Sta, +9 spell power, 36 armor"]
         ]
       },
       "SHOULDER": {
         "cur": [[6664,"Voodoo Mantle","U",null,2.5]],
         "up": [
-          [4251,"Hillman's Shoulders","U",21,1350,0.9,"+5 Sta, +3 Spi, 65 armor"],
+          [4251,"Hillman's Shoulders","U",21,1399,0.9,"+5 Sta, +3 Spi, 65 armor"],
           [4252,"Dark Leather Shoulders","U",23,5499,2.4,"+7 Agi, 68 armor"]
         ]
       },
@@ -61,7 +61,7 @@
         "cur": [[5322,"Demolition Hammer","U",null,97.0]],
         "up": [
           [7958,"Bronze Battle Axe","U",22,6600,4.5,"18.3 DPS, +10 Str"],
-          [3852,"Golden Iron Destroyer","U",29,17028,29.1,"22.9 DPS, +11 Str, +4 spell power"]
+          [3852,"Golden Iron Destroyer","U",29,17027,29.1,"22.9 DPS, +11 Str, +4 spell power"]
         ]
       },
       "RANGED": {"cur":[[263412,"Totem of Charged Flames","U",null,0]],"up":[]}

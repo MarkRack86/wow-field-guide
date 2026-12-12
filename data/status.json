@@ -1,22 +1,23 @@
 {
  "refresh": {
-  "at": "2026-12-12T13:55:07Z",
+  "at": "2026-12-12T14:31:27Z",
   "ok": true,
   "date": "2026-12-12",
   "snapshot": "2026-12-12T13:37:30Z",
-  "new": true,
-  "items": 447,
-  "of": 463,
+  "new": false,
+  "items": 826,
+  "of": 888,
   "alerts": 11,
   "character": "synced",
   "level": 27,
+  "alts": {
+   "dexxis": "not found on Blizzard"
+  },
   "notes": []
  },
  "speed": {
-  "at": "2026-12-12T13:55:07Z",
-  "ok": true,
-  "id": "2026-12-12T13",
-  "units": 85018,
-  "minutes": 60
+  "at": "2026-12-12T14:31:27Z",
+  "ok": false,
+  "reason": "no new snapshot since the last run"
  }
 }

@@ -1,6 +1,27 @@
 {
-  "checked": "2026-12-12T05:09:00Z",
+  "checked": "2026-12-13T05:06:00Z",
   "notes": [
+    {
+      "ids": [9301],
+      "date": "2026-12-13",
+      "text": "It teaches Elixir of Shadow Power, which Blizzard’s 11 Dec hotfixes made cheaper to craft: it now takes 2 Ghost Mushrooms instead of 3.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-11-2026"
+    },
+    {
+      "ids": [250366, 9296, 250382],
+      "date": "2026-12-13",
+      "text": "It teaches an elixir that has lasted 1 hour instead of 30 minutes since Blizzard’s 11 Dec hotfixes. Blizzard doesn’t name the elixirs, but Icy Veins lists this one.",
+      "source": "Icy Veins",
+      "url": "https://www.icy-veins.com/wow-forever/news/consumable-economy-changing-in-future-forever-hotfix/"
+    },
+    {
+      "ids": [4234],
+      "date": "2026-12-13",
+      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 11 Dec notes, doesn’t mention it.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-11-2026"
+    },
     {
       "ids": [248822],
       "date": "2026-12-12",
@@ -282,7 +303,7 @@
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-23-2026"
     },
     {
-      "ids": [13495, 250341, 7971, 13458, 250953, 10560, 4624, 12190, 3819, 13445, 6338, 11138, 250339, 9144, 2880, 10978, 1288, 6662, 250382, 4231, 6522, 783, 247755, 3384, 6358, 2453],
+      "ids": [13495, 250341, 7971, 13458, 250953, 10560, 4624, 12190, 3819, 13445, 6338, 11138, 250339, 9144, 2880, 10978, 1288, 6662, 4231, 6522, 783, 247755, 3384, 6358, 2453],
       "date": "2026-11-24",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 23 Nov notes, doesn’t mention it, and nor do the unlisted changes players have reported.",
       "source": "Blizzard",
@@ -303,7 +324,7 @@
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-20-2026"
     },
     {
-      "ids": [13521, 13520, 250980, 9297, 13459, 250375, 9301, 10644, 9172, 250977, 13467, 3387, 3858, 3356, 3358, 3389, 3821, 6372, 250935, 250934],
+      "ids": [13521, 13520, 250980, 9297, 13459, 250375, 10644, 9172, 250977, 13467, 3387, 3858, 3356, 3358, 3389, 3821, 6372, 250935, 250934],
       "date": "2026-11-21",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 20 Nov notes, doesn’t mention it.",
       "source": "Blizzard",
@@ -334,13 +355,6 @@
       "ids": [250982],
       "date": "2026-11-20",
       "text": "A rare drop from Windfury Wind Witches in Mulgore (0.07%) and Bloodfeather Harpies in Teldrassil (0.03%). It teaches Minor Frenzy Potion at Alchemy 40, from Earthroot, Silverleaf and an Empty Vial. No hotfix has changed it.",
-      "source": "wow.gg",
-      "url": "https://wow.gg/guides/wow-forever-new-recipes-alchemy"
-    },
-    {
-      "ids": [250366],
-      "date": "2026-11-20",
-      "text": "A rare drop from Vile Fin Attackers in Tirisfal Glades (0.62%) and Murloc Foragers in Elwynn Forest (0.03%). It teaches Minor Cleric’s Elixir at Alchemy 45, from 2 Mageroyal, a Bruiseweed and an Empty Vial. No hotfix has changed it.",
       "source": "wow.gg",
       "url": "https://wow.gg/guides/wow-forever-new-recipes-alchemy"
     },
@@ -478,7 +492,7 @@
       "url": "https://warcraft.wiki.gg/wiki/Blueprint:_Fermenter"
     },
     {
-      "ids": [255729, 13491, 13456, 9296, 249431, 3823, 250941],
+      "ids": [255729, 13491, 13456, 249431, 3823, 250941],
       "date": "2026-11-15",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 13 Nov notes, doesn’t mention it, and nor does any Blizzard post since.",
       "source": "Blizzard",

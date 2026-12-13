@@ -462,7 +462,8 @@
       charBox.innerHTML = '<div class="tool-head"><p class="label">Your character</p><h2 class="mk-char-h">' + esc([c.name, c.surname].filter(Boolean).join(' ')) + '</h2>' +
         '<p class="note">' + esc(['Level ' + charLevel(), c.cls].filter(Boolean).join(' ') + (c.profs.length ? ' · ' + listAnd(c.profs.map(function (p) { return p[0] + ' ' + p[1]; })) : '')) + '</p></div>' +
         '<p class="note">' + esc('Blizzard hasn’t found ' + [c.name, c.surname].filter(Boolean).join(' ') + ' yet, so every tab uses the level and skills set at the top of the page. ' +
-          'Check the surname on the character screen, and log out once: Blizzard lists a character after a logout. The gear check, synced talents and quest ticks fill in once it does.') + '</p>';
+          'Blizzard lists a character from level 10, after a logout. The gear check, synced talents and quest ticks fill in then. ' +
+          'If this note stays after that, check the surname on the character screen.') + '</p>';
       charBox.hidden = false;
       return;
     }

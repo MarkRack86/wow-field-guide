@@ -1,11 +1,54 @@
 {
-  "checked": "2026-12-12T05:05:00Z",
+  "checked": "2026-12-13T05:03:00Z",
   "entries": [
+    {
+      "date": "2026-12-12",
+      "label": "Sat 12 Dec",
+      "chips": ["Blue posts"],
+      "state": "new",
+      "title": "Healer and Warrior buffs are due on Wed 16 Dec, and raid loot changes on Mon 14 Dec",
+      "blocks": [
+        {
+          "note": "Blizzard posted these class changes on Sat 12 Dec. They aren't live yet. They come with next week's maintenance: Wed 16 Dec on European realms and Tue 15 Dec in the US. Blizzard will confirm them in its hotfix list when they're live."
+        },
+        {
+          "heading": "Healers",
+          "items": [
+            "Blizzard says it wants to improve healing for three classes: Shamans, Paladins and Priests.",
+            "Shaman: Riptide's cooldown falls to 8 seconds, from 12. It now heals once as soon as you cast it, and each tick adds 20% of your spell power, up from 10%. Its bonus to Chain Heal rises to 50%, from 25%.",
+            "Shaman: Purification also cuts the cast time of Healing Wave and Chain Heal, by 0.1 to 0.5 seconds by rank.",
+            "Shaman: Tidal Focus now cuts the mana cost of healing spells by 2/4/6/8/10% by rank, up from 1/2/3/4/5%. Mana Tide Totem gives 25% more mana.",
+            "Paladin: Holy Shock's base healing doubles. Oath of Light's bonus to Holy Shock rises to 600 at level 60, from 345, and its bonus to Flash of Light to 350, from 175. Oath of Light no longer costs mana.",
+            "Paladin: Infusion of Light no longer has charges. It now cuts Holy Light's cast time by 1 second for its full 15 seconds.",
+            "Paladin: Illumination now refunds 70% of the base mana cost of Flash of Light, Holy Light, Light's Vigil and Holy Shock, up from 50%. Light's Vigil costs 20% less mana.",
+            "Priest: Soul Warding now cuts the mana cost of Power Word: Shield by 60%, up from 15%. Penance's base healing doubles.",
+            "Priest: Power Infusion now always works on you as well as your target, and Power Word: Shield now benefits from it."
+          ]
+        },
+        {
+          "heading": "Warriors",
+          "items": [
+            "Warrior: for Arms, Spearing Strike now gives 15 Rage instead of costing 15. Its extra damage now also works on targets with a shield that absorbs physical damage, such as Power Word: Shield or Ice Barrier.",
+            "Warrior: for Arms, Mortal Strike now deals 150% weapon damage, up from 100%.",
+            "Warrior: for Fury, Enrage now has a 30% chance to trigger when any attack hits you, for 2/4/6/8/10% more physical damage by rank. A critical hit on you always triggers it, for 5/10/15/20/25%. It lasts 12 seconds.",
+            "Warrior: for Fury, a weaker Enrage only replaces the one from a critical hit when that one has less than 3 seconds left.",
+            "Warrior: for Protection, Iron Will is now a 3-point talent. It shortens Fear and Stun effects by 5/10/15% by rank. Before, it had 5 points for 3/6/9/12/15%."
+          ]
+        },
+        {
+          "heading": "Also",
+          "items": [
+            "Raids: Blizzard expects to change most raid drops with a hotfix on Mon 14 Dec. Items from the first half of each raid get more useful stats, and items from the second half also get a small item level rise. It suggests raiders keep their drops until then.",
+            "Blizzard hasn't posted any new hotfixes since Fri 11 Dec. The open problems listed in that entry are unchanged."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-11",
       "label": "Fri 11 Dec",
       "chips": ["Hotfixes"],
-      "state": "new",
+      "state": "",
       "title": "Elixirs last an hour, raid potions need fewer herbs, and low-rank shields get stronger",
       "blocks": [
         {
@@ -1684,7 +1727,7 @@
       "date": "2026-12-15",
       "label": "Tue 15 Dec",
       "chips": ["Event"],
-      "state": "new",
+      "state": "",
       "title": "Feast of Winter Veil, expected from Tue 15 Dec to Sat 2 Jan",
       "blocks": [
         {
@@ -1703,6 +1746,22 @@
     }
   ],
   "sources": [
+    {
+      "title": "Blizzard forums: WoW Forever Class Tuning Incoming, for 15 Dec (16 Dec in Europe)",
+      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-class-tuning-incoming-december-15/2447984"
+    },
+    {
+      "title": "MMO-Champion: the class tuning posts, with the Warrior changes (12 Dec)",
+      "url": "https://www.mmo-champion.com/content/14782-WoW-Forever-Class-Tuning-and-Hotfixes"
+    },
+    {
+      "title": "wow.gg: the class changes, due 15 Dec in the US and 16 Dec in Europe",
+      "url": "https://wow.gg/guides/wow-forever-class-tuning-15-16-12-26"
+    },
+    {
+      "title": "Blizzard forums: WoW Forever Raid Items Update Incoming, 12 Dec",
+      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-items-update-incoming/2447823"
+    },
     {
       "title": "Blizzard: WoW: Forever Hotfixes, 11 Dec 2026",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-11-2026"

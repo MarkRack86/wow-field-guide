@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-13T05:55:04Z",
+  "at": "2026-12-13T06:55:03Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
@@ -10,15 +10,15 @@
         "cur": [],
         "up": [
           [8746,"Interlaced Cowl","P",28,685,0.7,"33 armor"],
-          [7048,"Azure Silk Hood","U",24,1385,3.5,"+8 Sta, +10 frost damage, 34 armor"],
+          [7048,"Azure Silk Hood","U",24,1399,3.5,"+8 Sta, +10 frost damage, 34 armor"],
           [7050,"Silk Headband","U",27,1699,4.9,"+8 Sta, +9 spell power, 36 armor"]
         ]
       },
       "SHOULDER": {
         "cur": [[6664,"Voodoo Mantle","U",null,2.5]],
         "up": [
-          [4251,"Hillman's Shoulders","U",21,1364,0.9,"+5 Sta, +3 Spi, 65 armor"],
-          [4252,"Dark Leather Shoulders","U",23,4890,2.4,"+7 Agi, 68 armor"]
+          [4251,"Hillman's Shoulders","U",21,1000,0.9,"+5 Sta, +3 Spi, 65 armor"],
+          [4252,"Dark Leather Shoulders","U",23,4889,2.4,"+7 Agi, 68 armor"]
         ]
       },
       "BACK": {

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-14T05:55:03Z",
+  "at": "2026-12-14T06:55:03Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
@@ -16,22 +16,22 @@
       "SHOULDER": {
         "cur": [[6664,"Voodoo Mantle","U",null,2.5]],
         "up": [
-          [4251,"Hillman's Shoulders","U",21,1559,0.9,"+5 Sta, +3 Spi, 65 armor"],
+          [4251,"Hillman's Shoulders","U",21,1522,0.9,"+5 Sta, +3 Spi, 65 armor"],
           [4252,"Dark Leather Shoulders","U",23,4199,2.4,"+7 Agi, 68 armor"]
         ]
       },
       "BACK": {
         "cur": [[15501,"Outrunner's Cloak of Power","U",null,3.0]],
-        "up": [[2316,"Dark Leather Cloak","U",17,989,0.9,"+2 Str, +3 Agi, 18 armor"]]
+        "up": [[2316,"Dark Leather Cloak","U",17,988,0.9,"+2 Str, +3 Agi, 18 armor"]]
       },
       "CHEST": {
         "cur": [[17005,"Boorguard Tunic","U",null,7.4]],
-        "up": [[5781,"Murloc Scale Breastplate","U",14,4448,0.6,"+5 Str, +3 Agi, 76 armor"]]
+        "up": [[5781,"Murloc Scale Breastplate","U",14,4449,0.6,"+5 Str, +3 Agi, 76 armor"]]
       },
       "WRIST": {
         "cur": [[15453,"Savannah Bracers","U",null,1.7]],
         "up": [
-          [4794,"Wolf Bracers","U",20,6400,1.7,"+4 Agi, +2 Sta, 37 armor"],
+          [4794,"Wolf Bracers","U",20,6399,1.7,"+4 Agi, +2 Sta, 37 armor"],
           [18948,"Barbaric Bracers","R",27,12020,7.3,"+4 Str, +4 Agi, +6 Sta, 47 armor"]
         ]
       },
@@ -43,7 +43,7 @@
         "cur": [[13011,"Silver-lined Belt","R",null,2.9]],
         "up": [
           [4249,"Dark Leather Belt","U",20,703,1.5,"+4 Agi, +4 Sta, 48 armor"],
-          [4257,"Green Leather Belt","U",27,1615,2.1,"+6 Agi, +6 Int, 54 armor"],
+          [4257,"Green Leather Belt","U",27,1600,2.1,"+6 Agi, +6 Int, 54 armor"],
           [4456,"Raptor Hide Belt","U",28,1675,6.3,"+6 Str, +6 Sta, 55 armor"]
         ]
       },
@@ -51,7 +51,7 @@
         "cur": [[5327,"Greasy Tinker's Pants","U",null,5.8]],
         "up": [
           [7373,"Dusky Leather Leggings","U",28,3140,2.4,"+13 Agi, 86 armor"],
-          [5963,"Barbaric Leggings","U",29,3154,8.9,"+7 Str, +7 Agi, +7 Sta, 87 armor"]
+          [5963,"Barbaric Leggings","U",29,3155,8.9,"+7 Str, +7 Agi, +7 Sta, 87 armor"]
         ]
       },
       "FEET": {"cur":[[6668,"Draftsman Boots","U",null,8.0]],"up":[]},
@@ -62,7 +62,7 @@
       "MAIN_HAND": {
         "cur": [[5322,"Demolition Hammer","U",null,97.0]],
         "up": [
-          [7958,"Bronze Battle Axe","U",22,5909,4.5,"18.3 DPS, +10 Str"],
+          [7958,"Bronze Battle Axe","U",22,5499,4.5,"18.3 DPS, +10 Str"],
           [3852,"Golden Iron Destroyer","U",29,11700,29.1,"22.9 DPS, +11 Str, +4 spell power"]
         ]
       },

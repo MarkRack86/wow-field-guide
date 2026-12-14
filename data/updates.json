@@ -1,15 +1,15 @@
 {
-  "checked": "2026-12-13T05:03:00Z",
+  "checked": "2026-12-14T05:04:00Z",
   "entries": [
     {
       "date": "2026-12-12",
       "label": "Sat 12 Dec",
-      "chips": ["Blue posts"],
-      "state": "new",
+      "chips": ["Blue posts", "Due today"],
+      "state": "due",
       "title": "Healer and Warrior buffs are due on Wed 16 Dec, and raid loot changes on Mon 14 Dec",
       "blocks": [
         {
-          "note": "Blizzard posted these class changes on Sat 12 Dec. They aren't live yet. They come with next week's maintenance: Wed 16 Dec on European realms and Tue 15 Dec in the US. Blizzard will confirm them in its hotfix list when they're live."
+          "note": "Blizzard posted these class changes on Sat 12 Dec. They aren't live yet. They come with this week's maintenance: Wed 16 Dec on European realms and Tue 15 Dec in the US. Blizzard will confirm them in its hotfix list when they're live."
         },
         {
           "heading": "Healers",
@@ -38,8 +38,8 @@
         {
           "heading": "Also",
           "items": [
-            "Raids: Blizzard expects to change most raid drops with a hotfix on Mon 14 Dec. Items from the first half of each raid get more useful stats, and items from the second half also get a small item level rise. It suggests raiders keep their drops until then.",
-            "Blizzard hasn't posted any new hotfixes since Fri 11 Dec. The open problems listed in that entry are unchanged."
+            "Raids: Blizzard expects to change most raid drops with a hotfix on Mon 14 Dec. Items from the first half of each raid get more useful stats, and items from the second half also get a small item level rise. It suggests raiders keep their drops until then. By early on Mon 14 Dec, UK time, it hadn't posted the change as live.",
+            "By early on Mon 14 Dec, UK time, Blizzard still hadn't posted any new hotfixes since Fri 11 Dec. The open problems listed in that entry are unchanged."
           ]
         }
       ]
@@ -1731,7 +1731,7 @@
       "title": "Feast of Winter Veil, expected from Tue 15 Dec to Sat 2 Jan",
       "blocks": [
         {
-          "note": "Blizzard hasn't announced it yet. Kami Labs reports that the game's calendar data has it from early on Tue 15 Dec until early on Sat 2 Jan. Gfinity and ConquestCapped give the same dates."
+          "note": "Blizzard still hadn't announced it by early on Mon 14 Dec. Kami Labs reports that the game's calendar data has it from early on Tue 15 Dec until early on Sat 2 Jan. Gfinity and ConquestCapped give the same dates. ForeverDB read the game's calendar on Sun 13 Dec and found the same dates."
         },
         {
           "items": [
@@ -1739,6 +1739,7 @@
             "Level 10: \"Treats for Greatfather Winter\" needs 5 Gingerbread Cookies and an Ice Cold Milk. The holiday vendors sell the Gingerbread Cookie recipe (Cooking 1).",
             "Level 30: \"Stolen Winter Veil Treats\" and \"You're a Mean One...\" take you to the Alterac Mountains. The Abominable Greench is a level 36 elite, so bring help.",
             "Guides say presents appear under the tree in Orgrimmar from Fri 25 Dec.",
+            "New in Forever's game files: a quest and a gift, both called A Winter Veil Gift. ForeverDB and Zockify list them, but what the gift holds is still unknown.",
             "Kami Labs warns that the quests and vendors in the game files may be Classic leftovers until they're seen in Forever."
           ]
         }
@@ -1746,6 +1747,14 @@
     }
   ],
   "sources": [
+    {
+      "title": "ForeverDB: Winter Veil dates and quests from the game files (13 Dec)",
+      "url": "https://foreverdb.net/events/feast-of-winter-veil"
+    },
+    {
+      "title": "Zockify: Winter Veil quests and presents, with the new Winter Veil Gift",
+      "url": "https://www.zockify.com/forever/events/winter-veil/"
+    },
     {
       "title": "Blizzard forums: WoW Forever Class Tuning Incoming, for 15 Dec (16 Dec in Europe)",
       "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-class-tuning-incoming-december-15/2447984"

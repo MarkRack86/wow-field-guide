@@ -1,0 +1,177 @@
+{
+  "name": "Dexxis",
+  "surname": "Zultano",
+  "level": 11,
+  "race": "Troll",
+  "cls": "Warlock",
+  "faction": "Horde",
+  "ruleset": "Normal",
+  "guild": null,
+  "xp": 2169,
+  "ilvl": null,
+  "login": 1797288616000,
+  "at": "2026-12-14T22:55:04Z",
+  "profs": [
+    [
+      "Tailoring",
+      65,
+      75,
+      [
+        6577,
+        6578,
+        55423,
+        6576,
+        2408,
+        2409,
+        4848,
+        2359,
+        2360,
+        2361,
+        2363,
+        2364,
+        2365,
+        2366,
+        2367,
+        2368,
+        2369,
+        2370,
+        2371,
+        2372,
+        2378,
+        2379,
+        2380,
+        2381,
+        2383,
+        4001,
+        4002,
+        4708,
+        4302,
+        4303,
+        4304,
+        52648,
+        55424,
+        55366
+      ]
+    ],
+    ["Enchanting",24,75,[7999,7316,4289,4290,4291,4293,4297,52649,54213,54214]],
+    ["Cooking",15,75,[8616,1535,1537,4353,4354,4786,52640]],
+    ["Fishing",1,75,[4344]],
+    ["First Aid",64,150,[1838,1839,52641,54191,54192]]
+  ],
+  "reps": [
+    ["Thunder Bluff","Friendly",181,6000],
+    ["Orgrimmar","Friendly",1291,6000],
+    ["Darkspear Trolls","Friendly",2241,6000],
+    ["Argent Dawn","Neutral",350,3000],
+    ["Undercity","Neutral",2585,3000]
+  ],
+  "talents": [["Affliction",1,[["Improved Corruption",1]]]],
+  "qdone": [
+    "A New Plague",
+    "A Peon's Burden",
+    "A Putrid Task",
+    "At War With The Scarlet Crusade",
+    "Burning Blade Medallion",
+    "Camping 101: Cooking",
+    "Cutting Teeth",
+    "Deaths in the Family",
+    "Discipline",
+    "Doom Weed",
+    "Fields of Grief",
+    "Forsaken Duties",
+    "Galgar's Cactus Apple Surprise",
+    "Gordo's Task",
+    "Graverobbers",
+    "Halgar's Summons",
+    "Lazy Peons",
+    "Patience",
+    "Prompt Potion Runner",
+    "Report to Sen'jin Village",
+    "Return to the Magistrate",
+    "Sarkoth",
+    "Seeking Refuge",
+    "Speak with Sevren",
+    "Sticks and Bones",
+    "Sting of the Scorpid",
+    "Tainted Tablet",
+    "That Shadowvale Green Elixir",
+    "The Adventurer",
+    "The Argent Emissary",
+    "The Chill of Death",
+    "The Great Outdoors",
+    "The Haunted Mills",
+    "The Last Element",
+    "The Lich's Identity",
+    "The Mills Overrun",
+    "The Prodigal Lich",
+    "Vile Familiars",
+    "WANTED: Maggot Eye",
+    "Wayward Weapons",
+    "Your Place in the World"
+  ],
+  "qnow": [
+    "A New Plague",
+    "At War With The Scarlet Crusade",
+    "Camping 101: Enchanting",
+    "Creature of the Void",
+    "Delivery to Silverpine Forest",
+    "Hides for the Forsaken",
+    "Proof of Demise",
+    "Rear Guard Patrol",
+    "Remnants of War",
+    "Return the Book",
+    "The Cult of the Damned",
+    "The Family Crypt",
+    "Tomb Weed"
+  ],
+  "gear": {
+    "spec": "int",
+    "lvl": 11,
+    "slots": {
+      "BACK": {"cur":[[2580,"Reinforced Linen Cape","U",null,1.1]],"up":[]},
+      "CHEST": {
+        "cur": [[2578,"Barbaric Linen Vest","U",null,2.8]],
+        "up": [[2582,"Green Woolen Vest","U",12,670,2.5,"+4 Spi, +4 spell power, 30 armor"]]
+      },
+      "WRIST": {"cur":[[3323,"Ghostly Bracers","U",null,1.0]],"up":[]},
+      "HANDS": {
+        "cur": [[4307,"Heavy Linen Gloves","U",null,1.1]],
+        "up": [[4310,"Heavy Woolen Gloves","U",12,1800,3.0,"+2 Int, +2 spell power, 19 armor"]]
+      },
+      "WAIST": {"cur":[[7026,"Linen Belt","C",null,0.0]],"up":[]},
+      "LEGS": {
+        "cur": [[4343,"Brown Linen Pants","U",null,1.1]],
+        "up": [
+          [10047,"Simple Kilt","U",10,195,2.1,"+3 Sta, +2 spell power, 24 armor"],
+          [4309,"Handstitched Linen Britches","U",9,275,3.0,"+2 Int, +2 spell power, 23 armor"]
+        ]
+      },
+      "FEET": {
+        "cur": [[2569,"Linen Boots","U",null,0.8]],
+        "up": [[4312,"Soft-soled Linen Boots","U",11,325,2.0,"+2 Sta, +2 spell power, 20 armor"]]
+      },
+      "MAIN_HAND": {
+        "cur": [[2092,"Worn Dagger","C",null,0.5]],
+        "up": [
+          [2138,"Sharpened Letter Opener","P",2,69,0.6,"2.1 DPS"],
+          [5516,"Threshadon Fang","P",11,330,2.0,"5.0 DPS"],
+          [4766,"Feral Blade","U",8,5098,3.0,"6.9 DPS, +1 Agi"]
+        ]
+      },
+      "OFF_HAND": {
+        "cur": [],
+        "up": [
+          [15944,"Ancestral Orb","U",7,795,1.0,"+1 Int"],
+          [15926,"Spellbinder Orb","U",12,1445,3.0,"+3 Int"]
+        ]
+      },
+      "RANGED": {
+        "cur": [[247789,"Novice's Practice Wand","C",null,2.0]],
+        "up": [
+          [11287,"Lesser Magic Wand","U",5,201,4.7,"11.3 DPS, +1 spell power"],
+          [11288,"Greater Magic Wand","U",13,238,8.8,"17.5 DPS, +2 spell power"]
+        ]
+      }
+    }
+  }
+}

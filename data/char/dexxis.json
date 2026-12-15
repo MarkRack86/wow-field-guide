@@ -10,7 +10,7 @@
   "xp": 2169,
   "ilvl": null,
   "login": 1797288616000,
-  "at": "2026-12-15T13:55:02Z",
+  "at": "2026-12-15T14:55:03Z",
   "profs": [
     [
       "Tailoring",
@@ -136,7 +136,7 @@
       "WRIST": {"cur":[[3323,"Ghostly Bracers","U",null,1.0]],"up":[]},
       "HANDS": {
         "cur": [[4307,"Heavy Linen Gloves","U",null,1.1]],
-        "up": [[4310,"Heavy Woolen Gloves","U",12,1399,3.0,"+2 Int, +2 spell power, 19 armor"]]
+        "up": [[4310,"Heavy Woolen Gloves","U",12,1390,3.0,"+2 Int, +2 spell power, 19 armor"]]
       },
       "WAIST": {"cur":[[7026,"Linen Belt","C",null,0.0]],"up":[]},
       "LEGS": {

@@ -1,6 +1,76 @@
 {
-  "checked": "2026-12-14T05:10:00Z",
+  "checked": "2026-12-15T05:21:00Z",
   "notes": [
+    {
+      "ids": [9262],
+      "date": "2026-12-15",
+      "text": "No hotfix has changed it: Blizzard’s hotfix list, up to its 14 Dec notes, doesn’t mention it. It jumps on other Auction Houses too. On one in the US it averaged 24s on Sat 12 Dec and 10s the next day. Alchemists use it for the Philosopher’s Stone and the Alchemist’s Stone, and engineers for the Soul Vessel.",
+      "source": "Booty Bay Broker",
+      "url": "https://bootybaybroker.com/forever/item/9262/black-vitriol"
+    },
+    {
+      "ids": [814],
+      "date": "2026-12-15",
+      "text": "Engineers need 2 for a Gnomish Universal Remote, which a Journeyman Craftsman’s Writ asks for. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 1 gold, up from 50 silver. No hotfix has changed the oil itself.",
+      "source": "Wowhead",
+      "url": "https://www.wowhead.com/forever/guide/professions/craftsmans-writs-overview-recipes-rewards"
+    },
+    {
+      "ids": [4350],
+      "date": "2026-12-15",
+      "text": "It teaches Spider Silk Slippers, which a Journeyman Craftsman’s Writ asks for. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 1 gold, up from 50 silver. No hotfix has changed the pattern itself.",
+      "source": "Wowhead",
+      "url": "https://www.wowhead.com/forever/guide/professions/craftsmans-writs-overview-recipes-rewards"
+    },
+    {
+      "ids": [7061, 3823],
+      "date": "2026-12-15",
+      "text": "An Expert Craftsman’s Writ asks for one. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 2 gold 50 silver, up from 1 gold. No hotfix has changed the item itself.",
+      "source": "Wowhead",
+      "url": "https://www.wowhead.com/forever/guide/professions/craftsmans-writs-overview-recipes-rewards"
+    },
+    {
+      "ids": [3395],
+      "date": "2026-12-15",
+      "text": "It teaches Limited Invulnerability Potion, which an Artisan Craftsman’s Writ asks for. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 6 gold, up from 2 gold. No hotfix has changed the recipe itself.",
+      "source": "Wowhead",
+      "url": "https://www.wowhead.com/forever/guide/professions/craftsmans-writs-overview-recipes-rewards"
+    },
+    {
+      "ids": [2570],
+      "date": "2026-12-15",
+      "text": "No hotfix explains the rise. Since Blizzard’s 1 Dec hotfixes, two Engineering recipes, SAF-T Tabs and the SAF-T Copper Bomb, take Linen Cloth instead of a Linen Cloak. Its notes since, up to 14 Dec, don’t mention the cloak.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-14-2026"
+    },
+    {
+      "ids": [20539],
+      "date": "2026-12-15",
+      "text": "No hotfix explains the rise. It takes 6 Dark Runes, which Blizzard’s 11 Dec hotfixes added to Damaged Undermine Supply Crates. Its notes since, up to 14 Dec, don’t mention the belt.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-14-2026"
+    },
+    {
+      "ids": [250370],
+      "date": "2026-12-15",
+      "text": "It teaches an elixir that has lasted 1 hour instead of 30 minutes since Blizzard’s 11 Dec hotfixes. Blizzard doesn’t name the elixirs, but Icy Veins lists this one.",
+      "source": "Icy Veins",
+      "url": "https://www.icy-veins.com/wow-forever/news/consumable-economy-changing-in-future-forever-hotfix/"
+    },
+    {
+      "ids": [14134, 13869, 14132, 254075, 7064, 14498, 254033, 254684, 254685, 254019, 254017, 215369, 254140, 7090, 2577, 2579, 10045],
+      "date": "2026-12-15",
+      "text": "No hotfix has changed it: Blizzard’s hotfix list, up to its 14 Dec notes, doesn’t mention it. This guide has tracked it only since Sat 12 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-14-2026"
+    },
+    {
+      "ids": [5631, 6372, 3830, 9295, 5640, 250986, 13499, 13496, 13497],
+      "date": "2026-12-15",
+      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 14 Dec notes, doesn’t mention it.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-14-2026"
+    },
     {
       "ids": [250389, 250380],
       "date": "2026-12-14",

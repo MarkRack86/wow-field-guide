@@ -1,12 +1,75 @@
 {
-  "checked": "2026-12-14T05:04:00Z",
+  "checked": "2026-12-15T05:19:00Z",
   "entries": [
+    {
+      "date": "2026-12-14",
+      "label": "Mon 14 Dec",
+      "chips": ["Hotfixes"],
+      "state": "new",
+      "title": "Raid loot gets better, plus a Mage change and more guards at the Summit of Eternity",
+      "blocks": [
+        {
+          "heading": "Classes",
+          "items": [
+            "Mage: for Frost, Frostbolt's chance to apply Winter's Chill now depends on its cast time. A 1-second Frostbolt has a 40% chance if you have Improved Frostbolt. A 1.5-second one has a 50% chance if you don't.",
+            "Mage: Blizzard wants 5 stacks to take the same time on average, whichever rank of Frostbolt you cast."
+          ]
+        },
+        {
+          "heading": "Raids",
+          "items": [
+            "The raid loot changes Blizzard announced on Sat 12 Dec are live. Most gear from the bosses in Barrow Deeps, Hyjal Summit and Onyxia's Lair is now modestly better.",
+            "Smaller fixes: the Underdusk Frenzies in Hyjal Summit hit much less hard. In Barrow Deeps, Power Overwhelming no longer stops you casting when you also have Clearcasting, and you can no longer take it out of the raid."
+          ]
+        },
+        {
+          "heading": "World and quests",
+          "items": [
+            "Mount Hyjal: there are more guards at the Summit of Eternity's flight point, to cut down on fighting there.",
+            "Argent Dawn: Quartermaster Miranda Breechlock no longer gives Horde players garbled text when they ask for a replacement commission.",
+            "Alliance: in Stormwind, Lady Katrana Prestor and Highlord Bolvar Fordragon are now available for longer for \"The True Masters\" while \"The Great Masquerade\" is going on."
+          ]
+        },
+        {
+          "heading": "Not in Blizzard's list",
+          "items": [
+            "Camping: MaxDPS, a fan site that reads the game files, says rocks and tree stumps no longer block your campfire or its Camp Benefits. It dates this to the Fri 11 Dec fixes.",
+            "Endgame dungeons: MaxDPS says the better loot comes only from new Damaged Undermine Supply Crates. Crates you already had before the Fri 11 Dec fixes keep the old loot."
+          ]
+        },
+        {
+          "heading": "Tip for levelling",
+          "items": [
+            "Wowhead calls the world buff Rallying Cry of the Dragonslayer fantastic for levelling. When a player hands in the Head of Onyxia, everyone in a capital city gets it for 2 hours. It gives 10% critical strike chance, 140 attack power and 80 spell power. It works in dungeons and out in the world, but not in raids."
+          ]
+        },
+        {
+          "heading": "Coming up",
+          "items": [
+            "Classes: the healer and Warrior buffs are still due with this week's maintenance, on Wed 16 Dec in Europe. The entry below has the details.",
+            "Feast of Winter Veil: the game's calendar starts it on Tue 15 Dec. The entry at the bottom has the details.",
+            "A big update: Blizzard says it will give a close look at a major update to WoW: Forever not long after Eclipse, the next patch for World of Warcraft: Midnight. Eclipse is now due in mid-February, probably on 17 Feb. Blizzard gave no date for the Forever update."
+          ]
+        },
+        {
+          "heading": "Also",
+          "items": [
+            "The fixes are dated Mon 14 Dec. Blizzard posted them at about 1am UK time on Tue 15 Dec. It said the raid loot changes were live at about 9pm UK time on Mon 14 Dec.",
+            "Hyjal Summit: the list doesn't mention \"The Wild King Must Die\", the quest that gives no rewards. Blizzard said on Thu 10 Dec that it planned to fix it this week.",
+            "Legacy: Blizzard's notes still don't mention the Reagent Economy problem Wowhead reported on Tue 1 Dec, where the talent switches off when you die.",
+            "Rogue: Blizzard's notes still don't say when poisons and Blinding Powder will stop binding to you.",
+            "The list still doesn't mention the 1 copper Auction House deposit or the two mail fixes.",
+            "Still no word in the notes on the proper fix for boats and zeppelins, on other progress lost in the 9 Nov outage, on when Item Restoration will be switched back on, or on when you can look inside lockboxes again."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-12",
       "label": "Sat 12 Dec",
-      "chips": ["Blue posts", "Due today"],
-      "state": "due",
-      "title": "Healer and Warrior buffs are due on Wed 16 Dec, and raid loot changes on Mon 14 Dec",
+      "chips": ["Blue posts"],
+      "state": "",
+      "title": "Healer and Warrior buffs are due on Wed 16 Dec",
       "blocks": [
         {
           "note": "Blizzard posted these class changes on Sat 12 Dec. They aren't live yet. They come with this week's maintenance: Wed 16 Dec on European realms and Tue 15 Dec in the US. Blizzard will confirm them in its hotfix list when they're live."
@@ -33,13 +96,6 @@
             "Warrior: for Fury, Enrage now has a 30% chance to trigger when any attack hits you, for 2/4/6/8/10% more physical damage by rank. A critical hit on you always triggers it, for 5/10/15/20/25%. It lasts 12 seconds.",
             "Warrior: for Fury, a weaker Enrage only replaces the one from a critical hit when that one has less than 3 seconds left.",
             "Warrior: for Protection, Iron Will is now a 3-point talent. It shortens Fear and Stun effects by 5/10/15% by rank. Before, it had 5 points for 3/6/9/12/15%."
-          ]
-        },
-        {
-          "heading": "Also",
-          "items": [
-            "Raids: Blizzard expects to change most raid drops with a hotfix on Mon 14 Dec. Items from the first half of each raid get more useful stats, and items from the second half also get a small item level rise. It suggests raiders keep their drops until then. By early on Mon 14 Dec, UK time, it hadn't posted the change as live.",
-            "By early on Mon 14 Dec, UK time, Blizzard still hadn't posted any new hotfixes since Fri 11 Dec. The open problems listed in that entry are unchanged."
           ]
         }
       ]
@@ -1726,27 +1782,60 @@
     {
       "date": "2026-12-15",
       "label": "Tue 15 Dec",
-      "chips": ["Event"],
-      "state": "",
+      "chips": ["Event", "Due today"],
+      "state": "due",
       "title": "Feast of Winter Veil, expected from Tue 15 Dec to Sat 2 Jan",
       "blocks": [
         {
-          "note": "Blizzard still hadn't announced it by early on Mon 14 Dec. Kami Labs reports that the game's calendar data has it from early on Tue 15 Dec until early on Sat 2 Jan. Gfinity and ConquestCapped give the same dates. ForeverDB read the game's calendar on Sun 13 Dec and found the same dates."
+          "note": "Blizzard still hadn't announced it by early on Tue 15 Dec. The game's calendar has it from early on Tue 15 Dec until early on Sat 2 Jan, say Kami Labs and ForeverDB. Wowhead's guide, updated on Sun 13 Dec, gives the same dates."
         },
         {
           "items": [
-            "Greatfather Winter stands in Orgrimmar, by the Smokywood Pastures stalls.",
-            "Level 10: \"Treats for Greatfather Winter\" needs 5 Gingerbread Cookies and an Ice Cold Milk. The holiday vendors sell the Gingerbread Cookie recipe (Cooking 1).",
+            "Greatfather Winter stands in Orgrimmar, by the Smokywood Pastures stalls. There are stalls in Undercity and Thunder Bluff too.",
+            "Level 10: \"Treats for Greatfather Winter\" needs 5 Gingerbread Cookies and an Ice Cold Milk. The holiday vendors sell the Gingerbread Cookie recipe (Cooking 1). Each cookie takes a Small Egg and Holiday Spices.",
+            "Level 10: \"The Reason for the Season\" starts near the bank in Orgrimmar. It leads to \"The Feast of Winter Veil\", which ends in Thunder Bluff and gives 200 reputation there.",
             "Level 30: \"Stolen Winter Veil Treats\" and \"You're a Mean One...\" take you to the Alterac Mountains. The Abominable Greench is a level 36 elite, so bring help.",
-            "Guides say presents appear under the tree in Orgrimmar from Fri 25 Dec.",
+            "Presents: Wowhead says you can open them from Fri 25 Dec, under the tree in Orgrimmar. From level 10 one holds a Wand of Holiday Cheer. From level 20 another holds a holiday pet.",
             "New in Forever's game files: a quest and a gift, both called A Winter Veil Gift. ForeverDB and Zockify list them, but what the gift holds is still unknown.",
-            "Kami Labs warns that the quests and vendors in the game files may be Classic leftovers until they're seen in Forever."
+            "Kami Labs warns that the quests and vendors in the game files may be Classic leftovers until they're seen in Forever. Wowhead will update its guide once the event is live."
           ]
         }
       ]
     }
   ],
   "sources": [
+    {
+      "title": "Blizzard: WoW: Forever Hotfixes, 14 Dec 2026",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-14-2026"
+    },
+    {
+      "title": "Blizzard EU forums: WoW: Forever Hotfixes, 14 Dec 2026",
+      "url": "https://eu.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-14-2026/639885"
+    },
+    {
+      "title": "Wowhead: the 14 Dec hotfixes, with the raid loot changes",
+      "url": "https://www.wowhead.com/forever/news/patch-wow-forever-hotfixes-december-14-2026-384230"
+    },
+    {
+      "title": "Classic WoW Forever: Blizzard's posts, with the raid loot changes live on 14 Dec",
+      "url": "https://classicwowforever.com/blue-tracker/"
+    },
+    {
+      "title": "MaxDPS: changes in the game files that Blizzard hasn't listed, with camping and the supply crates (11 Dec)",
+      "url": "https://maxdps.com/forever/patch-notes/unlisted"
+    },
+    {
+      "title": "Wowhead: Rallying Cry of the Dragonslayer for levelling (15 Dec)",
+      "url": "https://www.wowhead.com/forever/news/rallying-cry-of-the-dragonslayer-world-buff-is-fantastic-for-leveling-in-forever-384221"
+    },
+    {
+      "title": "Wowhead: Blizzard's post on Eclipse, with a major WoW: Forever update to come (14 Dec)",
+      "url": "https://www.wowhead.com/forever/news/midnight-patch-12-2-delayed-to-ensure-polished-experience-breaking-eight-week-384222"
+    },
+    {
+      "title": "Wowhead: Feast of Winter Veil guide, with the dates, quests and presents (13 Dec)",
+      "url": "https://www.wowhead.com/forever/guide/holidays/feast-of-winter-veil"
+    },
     {
       "title": "ForeverDB: Winter Veil dates and quests from the game files (13 Dec)",
       "url": "https://foreverdb.net/events/feast-of-winter-veil"

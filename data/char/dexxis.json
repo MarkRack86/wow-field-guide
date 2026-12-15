@@ -10,7 +10,7 @@
   "xp": 2169,
   "ilvl": null,
   "login": 1797288616000,
-  "at": "2026-12-15T04:55:03Z",
+  "at": "2026-12-15T05:55:03Z",
   "profs": [
     [
       "Tailoring",
@@ -168,8 +168,8 @@
       "RANGED": {
         "cur": [[247789,"Novice's Practice Wand","C",null,2.0]],
         "up": [
-          [11287,"Lesser Magic Wand","U",5,190,4.7,"11.3 DPS, +1 spell power"],
-          [11288,"Greater Magic Wand","U",13,228,8.8,"17.5 DPS, +2 spell power"]
+          [11287,"Lesser Magic Wand","U",5,189,4.7,"11.3 DPS, +1 spell power"],
+          [11288,"Greater Magic Wand","U",13,227,8.8,"17.5 DPS, +2 spell power"]
         ]
       }
     }

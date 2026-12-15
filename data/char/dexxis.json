@@ -10,7 +10,7 @@
   "xp": 2169,
   "ilvl": null,
   "login": 1797288616000,
-  "at": "2026-12-15T02:55:03Z",
+  "at": "2026-12-15T03:55:03Z",
   "profs": [
     [
       "Tailoring",
@@ -148,7 +148,7 @@
       },
       "FEET": {
         "cur": [[2569,"Linen Boots","U",null,0.8]],
-        "up": [[4312,"Soft-soled Linen Boots","U",11,305,2.0,"+2 Sta, +2 spell power, 20 armor"]]
+        "up": [[4312,"Soft-soled Linen Boots","U",11,310,2.0,"+2 Sta, +2 spell power, 20 armor"]]
       },
       "MAIN_HAND": {
         "cur": [[2092,"Worn Dagger","C",null,0.5]],
@@ -168,8 +168,8 @@
       "RANGED": {
         "cur": [[247789,"Novice's Practice Wand","C",null,2.0]],
         "up": [
-          [11287,"Lesser Magic Wand","U",5,199,4.7,"11.3 DPS, +1 spell power"],
-          [11288,"Greater Magic Wand","U",13,229,8.8,"17.5 DPS, +2 spell power"]
+          [11287,"Lesser Magic Wand","U",5,198,4.7,"11.3 DPS, +1 spell power"],
+          [11288,"Greater Magic Wand","U",13,228,8.8,"17.5 DPS, +2 spell power"]
         ]
       }
     }

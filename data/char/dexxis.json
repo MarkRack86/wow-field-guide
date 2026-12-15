@@ -10,7 +10,7 @@
   "xp": 2169,
   "ilvl": null,
   "login": 1797288616000,
-  "at": "2026-12-15T11:55:04Z",
+  "at": "2026-12-15T12:55:02Z",
   "profs": [
     [
       "Tailoring",
@@ -142,7 +142,7 @@
       "LEGS": {
         "cur": [[4343,"Brown Linen Pants","U",null,1.1]],
         "up": [
-          [10047,"Simple Kilt","U",10,209,2.1,"+3 Sta, +2 spell power, 24 armor"],
+          [10047,"Simple Kilt","U",10,208,2.1,"+3 Sta, +2 spell power, 24 armor"],
           [4309,"Handstitched Linen Britches","U",9,450,3.0,"+2 Int, +2 spell power, 23 armor"]
         ]
       },
@@ -155,21 +155,21 @@
         "up": [
           [2138,"Sharpened Letter Opener","P",2,69,0.6,"2.1 DPS"],
           [5516,"Threshadon Fang","P",11,330,2.0,"5.0 DPS"],
-          [4766,"Feral Blade","U",8,5399,3.0,"6.9 DPS, +1 Agi"]
+          [4766,"Feral Blade","U",8,5398,3.0,"6.9 DPS, +1 Agi"]
         ]
       },
       "OFF_HAND": {
         "cur": [],
         "up": [
           [15944,"Ancestral Orb","U",7,795,1.0,"+1 Int"],
-          [15926,"Spellbinder Orb","U",12,1499,3.0,"+3 Int"]
+          [15926,"Spellbinder Orb","U",12,1500,3.0,"+3 Int"]
         ]
       },
       "RANGED": {
         "cur": [[247789,"Novice's Practice Wand","C",null,2.0]],
         "up": [
-          [11287,"Lesser Magic Wand","U",5,150,4.7,"11.3 DPS, +1 spell power"],
-          [11288,"Greater Magic Wand","U",13,220,8.8,"17.5 DPS, +2 spell power"]
+          [11287,"Lesser Magic Wand","U",5,139,4.7,"11.3 DPS, +1 spell power"],
+          [11288,"Greater Magic Wand","U",13,199,8.8,"17.5 DPS, +2 spell power"]
         ]
       }
     }

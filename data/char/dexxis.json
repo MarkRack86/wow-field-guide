@@ -10,7 +10,7 @@
   "xp": 2169,
   "ilvl": null,
   "login": 1797288616000,
-  "at": "2026-12-15T09:55:04Z",
+  "at": "2026-12-15T10:55:04Z",
   "profs": [
     [
       "Tailoring",
@@ -136,13 +136,13 @@
       "WRIST": {"cur":[[3323,"Ghostly Bracers","U",null,1.0]],"up":[]},
       "HANDS": {
         "cur": [[4307,"Heavy Linen Gloves","U",null,1.1]],
-        "up": [[4310,"Heavy Woolen Gloves","U",12,1737,3.0,"+2 Int, +2 spell power, 19 armor"]]
+        "up": [[4310,"Heavy Woolen Gloves","U",12,1499,3.0,"+2 Int, +2 spell power, 19 armor"]]
       },
       "WAIST": {"cur":[[7026,"Linen Belt","C",null,0.0]],"up":[]},
       "LEGS": {
         "cur": [[4343,"Brown Linen Pants","U",null,1.1]],
         "up": [
-          [10047,"Simple Kilt","U",10,200,2.1,"+3 Sta, +2 spell power, 24 armor"],
+          [10047,"Simple Kilt","U",10,188,2.1,"+3 Sta, +2 spell power, 24 armor"],
           [4309,"Handstitched Linen Britches","U",9,420,3.0,"+2 Int, +2 spell power, 23 armor"]
         ]
       },
@@ -153,7 +153,7 @@
       "MAIN_HAND": {
         "cur": [[2092,"Worn Dagger","C",null,0.5]],
         "up": [
-          [2138,"Sharpened Letter Opener","P",2,50,0.6,"2.1 DPS"],
+          [2138,"Sharpened Letter Opener","P",2,69,0.6,"2.1 DPS"],
           [5516,"Threshadon Fang","P",11,330,2.0,"5.0 DPS"],
           [4766,"Feral Blade","U",8,6799,3.0,"6.9 DPS, +1 Agi"]
         ]
@@ -168,8 +168,8 @@
       "RANGED": {
         "cur": [[247789,"Novice's Practice Wand","C",null,2.0]],
         "up": [
-          [11287,"Lesser Magic Wand","U",5,175,4.7,"11.3 DPS, +1 spell power"],
-          [11288,"Greater Magic Wand","U",13,225,8.8,"17.5 DPS, +2 spell power"]
+          [11287,"Lesser Magic Wand","U",5,198,4.7,"11.3 DPS, +1 spell power"],
+          [11288,"Greater Magic Wand","U",13,220,8.8,"17.5 DPS, +2 spell power"]
         ]
       }
     }

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-16T08:55:03Z",
+  "at": "2026-12-16T09:55:03Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
@@ -9,8 +9,8 @@
       "HEAD": {
         "cur": [],
         "up": [
-          [8746,"Interlaced Cowl","P",28,684,0.7,"33 armor"],
-          [7048,"Azure Silk Hood","U",24,1292,3.5,"+8 Sta, +10 frost damage, 34 armor"],
+          [8746,"Interlaced Cowl","P",28,680,0.7,"33 armor"],
+          [7048,"Azure Silk Hood","U",24,1290,3.5,"+8 Sta, +10 frost damage, 34 armor"],
           [7050,"Silk Headband","U",27,1645,4.9,"+8 Sta, +9 spell power, 36 armor"]
         ]
       },
@@ -23,7 +23,7 @@
       },
       "BACK": {
         "cur": [[15501,"Outrunner's Cloak of Power","U",null,3.0]],
-        "up": [[2316,"Dark Leather Cloak","U",17,700,0.9,"+2 Str, +3 Agi, 18 armor"]]
+        "up": [[2316,"Dark Leather Cloak","U",17,640,0.9,"+2 Str, +3 Agi, 18 armor"]]
       },
       "CHEST": {
         "cur": [[17005,"Boorguard Tunic","U",null,7.4]],
@@ -40,14 +40,14 @@
       "HANDS": {
         "cur": [[5299,"Gloves of the Moon","U",null,3.5]],
         "up": [
-          [7285,"Nimble Leather Gloves","U",19,588,0.9,"+4 Agi, +4 Sta, 52 armor"],
+          [7285,"Nimble Leather Gloves","U",19,650,0.9,"+4 Agi, +4 Sta, 52 armor"],
           [7348,"Fletcher's Gloves","U",20,1099,14.4,"1.4% crit, 53 armor"]
         ]
       },
       "WAIST": {
         "cur": [[13011,"Silver-lined Belt","R",null,2.9]],
         "up": [
-          [4249,"Dark Leather Belt","U",20,708,1.5,"+4 Agi, +4 Sta, 48 armor"],
+          [4249,"Dark Leather Belt","U",20,707,1.5,"+4 Agi, +4 Sta, 48 armor"],
           [4257,"Green Leather Belt","U",27,1558,2.1,"+6 Agi, +6 Int, 54 armor"],
           [4456,"Raptor Hide Belt","U",28,1600,6.3,"+6 Str, +6 Sta, 55 armor"]
         ]
@@ -64,9 +64,9 @@
       "MAIN_HAND": {
         "cur": [[5322,"Demolition Hammer","U",null,97.0]],
         "up": [
-          [7958,"Bronze Battle Axe","U",22,7000,4.5,"18.3 DPS, +10 Str"],
-          [12250,"Midnight Axe","U",29,20202,18.0,"23.0 DPS"],
-          [3852,"Golden Iron Destroyer","U",29,26998,29.1,"22.9 DPS, +11 Str, +4 spell power"]
+          [7958,"Bronze Battle Axe","U",22,6997,4.5,"18.3 DPS, +10 Str"],
+          [12250,"Midnight Axe","U",29,25000,18.0,"23.0 DPS"],
+          [3852,"Golden Iron Destroyer","U",29,26996,29.1,"22.9 DPS, +11 Str, +4 spell power"]
         ]
       },
       "RANGED": {"cur":[[263412,"Totem of Charged Flames","U",null,0]],"up":[]}

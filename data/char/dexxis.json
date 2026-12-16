@@ -10,7 +10,7 @@
   "xp": 2169,
   "ilvl": null,
   "login": 1797288616000,
-  "at": "2026-12-16T06:55:04Z",
+  "at": "2026-12-16T07:55:04Z",
   "profs": [
     [
       "Tailoring",
@@ -131,7 +131,7 @@
       "BACK": {"cur":[[2580,"Reinforced Linen Cape","U",null,1.1]],"up":[]},
       "CHEST": {
         "cur": [[2578,"Barbaric Linen Vest","U",null,2.8]],
-        "up": [[2582,"Green Woolen Vest","U",12,1570,2.5,"+4 Spi, +4 spell power, 30 armor"]]
+        "up": [[2582,"Green Woolen Vest","U",12,1569,2.5,"+4 Spi, +4 spell power, 30 armor"]]
       },
       "WRIST": {"cur":[[3323,"Ghostly Bracers","U",null,1.0]],"up":[]},
       "HANDS": {
@@ -155,7 +155,7 @@
         "up": [
           [2138,"Sharpened Letter Opener","P",2,49,0.6,"2.1 DPS"],
           [5516,"Threshadon Fang","P",11,329,2.0,"5.0 DPS"],
-          [4766,"Feral Blade","U",8,6599,3.0,"6.9 DPS, +1 Agi"]
+          [4766,"Feral Blade","U",8,6500,3.0,"6.9 DPS, +1 Agi"]
         ]
       },
       "OFF_HAND": {
@@ -169,7 +169,7 @@
         "cur": [[247789,"Novice's Practice Wand","C",null,2.0]],
         "up": [
           [11287,"Lesser Magic Wand","U",5,135,4.7,"11.3 DPS, +1 spell power"],
-          [11288,"Greater Magic Wand","U",13,700,8.8,"17.5 DPS, +2 spell power"]
+          [11288,"Greater Magic Wand","U",13,550,8.8,"17.5 DPS, +2 spell power"]
         ]
       }
     }

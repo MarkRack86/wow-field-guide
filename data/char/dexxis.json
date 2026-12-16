@@ -10,7 +10,7 @@
   "xp": 2169,
   "ilvl": null,
   "login": 1797288616000,
-  "at": "2026-12-16T14:55:03Z",
+  "at": "2026-12-16T15:55:03Z",
   "profs": [
     [
       "Tailoring",
@@ -131,7 +131,7 @@
       "BACK": {"cur":[[2580,"Reinforced Linen Cape","U",null,1.1]],"up":[]},
       "CHEST": {
         "cur": [[2578,"Barbaric Linen Vest","U",null,2.8]],
-        "up": [[2582,"Green Woolen Vest","U",12,1495,2.5,"+4 Spi, +4 spell power, 30 armor"]]
+        "up": [[2582,"Green Woolen Vest","U",12,1569,2.5,"+4 Spi, +4 spell power, 30 armor"]]
       },
       "WRIST": {"cur":[[3323,"Ghostly Bracers","U",null,1.0]],"up":[]},
       "HANDS": {
@@ -155,22 +155,19 @@
         "up": [
           [1511,"Commoner's Sword","P",8,193,1.4,"3.9 DPS"],
           [5516,"Threshadon Fang","P",11,317,2.0,"5.0 DPS"],
-          [4766,"Feral Blade","U",8,5350,3.0,"6.9 DPS, +1 Agi"]
+          [4766,"Feral Blade","U",8,5399,3.0,"6.9 DPS, +1 Agi"]
         ]
       },
       "OFF_HAND": {
         "cur": [],
         "up": [
-          [15944,"Ancestral Orb","U",7,574,1.0,"+1 Int"],
-          [15926,"Spellbinder Orb","U",12,7500,3.0,"+3 Int"]
+          [15944,"Ancestral Orb","U",7,580,1.0,"+1 Int"],
+          [15926,"Spellbinder Orb","U",12,7000,3.0,"+3 Int"]
         ]
       },
       "RANGED": {
         "cur": [[247789,"Novice's Practice Wand","C",null,2.0]],
-        "up": [
-          [11287,"Lesser Magic Wand","U",5,149,4.7,"11.3 DPS, +1 spell power"],
-          [11288,"Greater Magic Wand","U",13,295,8.8,"17.5 DPS, +2 spell power"]
-        ]
+        "up": [[11288,"Greater Magic Wand","U",13,289,8.8,"17.5 DPS, +2 spell power"]]
       }
     }
   }

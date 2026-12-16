@@ -1,11 +1,138 @@
 {
-  "checked": "2026-12-15T05:19:00Z",
+  "checked": "2026-12-16T05:24:00Z",
   "entries": [
+    {
+      "date": "2026-12-16",
+      "label": "Wed 16 Dec",
+      "chips": ["Blue posts"],
+      "state": "new",
+      "title": "Patch 1.60.2 is on the test realm, and the new raids are due to get easier again",
+      "blocks": [
+        {
+          "heading": "Patch 1.60.2",
+          "items": [
+            "Blizzard opened a test realm (PTR) for patch 1.60.2 just after midnight UK time on Wed 16 Dec. It's for testing upcoming WoW: Forever content.",
+            "Blizzard hasn't said yet what the patch holds or when it goes live. It promises details \"very soon\".",
+            "Warcraft Tavern found one change so far: standard-definition (SD) models for the Skyborne race.",
+            "To try it, open the Battle.net app, choose WoW Forever and change the game version to PTR (WoW: Forever). It installs as a separate game."
+          ]
+        },
+        {
+          "heading": "Raids and raid potions",
+          "items": [
+            "Barrow Deeps and Hyjal Summit: Blizzard will cut the health and damage of almost every boss again. It says the raids are still too hard and cost groups too much in potions and elixirs.",
+            "Blizzard posted this at about 2am UK time on Wed 16 Dec and said the cuts start \"tomorrow\". It was still Tuesday evening in California, so expect them on Wed 16 or Thu 17 Dec.",
+            "Gold: Blizzard is also discussing changes to how easy raid potions and their materials are to get. That could move herb prices. It will talk about them on its podcast in January."
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "label": "Tue 15 Dec",
+      "chips": ["Hotfixes"],
+      "state": "new",
+      "title": "Healer and Warrior buffs are live, and enemies in Beren's Peril respawn more slowly",
+      "blocks": [
+        {
+          "heading": "Classes",
+          "items": [
+            "The class changes Blizzard announced on Sat 12 Dec are live. Blizzard says Paladin, Priest and Shaman healing had fallen behind in groups, and several Warrior abilities were too weak in PvP.",
+            "Shaman: Riptide's cooldown is now 8 seconds, down from 12. It heals once as soon as you cast it, and each tick adds 20% of your spell power, up from 10%. Its bonus to Chain Heal is now 50%, up from 25%.",
+            "Shaman: Purification now also cuts the cast time of Healing Wave and Chain Heal, by 0.1 to 0.5 seconds by rank.",
+            "Shaman: Tidal Focus now cuts the mana cost of healing spells by 2/4/6/8/10% by rank, up from 1/2/3/4/5%. Mana Tide Totem gives 25% more mana.",
+            "Paladin: Holy Shock's base healing is doubled. Oath of Light's bonus to Holy Shock is now 600 at level 60, up from 345, and its bonus to Flash of Light is 350, up from 175. Oath of Light no longer costs mana.",
+            "Paladin: Infusion of Light no longer has charges. It now cuts Holy Light's cast time by 1 second for its full 15 seconds.",
+            "Paladin: Illumination now refunds 70% of the base mana cost of Flash of Light, Holy Light, Light's Vigil and Holy Shock, up from 50%. Light's Vigil costs 20% less mana.",
+            "Priest: Soul Warding now cuts the mana cost of Power Word: Shield by 60%, up from 15%. Penance's base healing is doubled.",
+            "Priest: Power Infusion now always works on you as well as your target, and Power Word: Shield now benefits from it.",
+            "Warrior: for Arms, Spearing Strike now gives 15 Rage instead of costing 15, and its cooldown is 15 seconds, down from 20. Its extra damage now also works on targets with a shield that absorbs physical damage, such as Power Word: Shield or Ice Barrier.",
+            "Warrior: for Arms, Mortal Strike now deals 150% weapon damage, up from 100%.",
+            "Warrior: for Fury, Enrage now has a 30% chance to trigger when any attack hits you, for 2/4/6/8/10% more physical damage by rank. A critical hit on you always triggers it, for 5/10/15/20/25%. It lasts 12 seconds.",
+            "Warrior: for Fury, a weaker Enrage only replaces the one from a critical hit when that one has less than 3 seconds left.",
+            "Warrior: for Protection, Iron Will is now a 3-point talent. It shortens Fear and Stun effects by 5/10/15% by rank. Before, it had 5 points for 3/6/9/12/15%."
+          ]
+        },
+        {
+          "heading": "World",
+          "items": [
+            "Silverpine Forest: enemies in Beren's Peril now respawn more slowly."
+          ]
+        },
+        {
+          "heading": "Dungeons",
+          "items": [
+            "The Shaper's Terrace: Snowtalon, Cinder, Bolt and Vitrix now drop Tarnished Undermine Reals. Pix Xizzix in Booty Bay sells Damaged Undermine Supply Crates for them.",
+            "Weekly gold quest: Wowhead says this week's is for Blackmaw Hold, the Sunken Temple and The Shaper's Terrace. Its reward, the Undermine Satchel, has held 10 gold about half the time."
+          ]
+        },
+        {
+          "heading": "Raids",
+          "items": [
+            "\"The Wild King Must Die\", a Hyjal Summit quest, now gives its reward. If you've already finished it, collect yours from Rix Xizzix, the Lost and Found vendor in Booty Bay.",
+            "Barrow Deeps and Hyjal Summit: enemies other than bosses have 15% less health, and many boss attacks do 9 to 33% less damage."
+          ]
+        },
+        {
+          "heading": "Items",
+          "items": [
+            "A bug stopped the bonuses of Rock Sentinel Slicer, Matron's Call and the 4-piece Spirit of Eskhandar set from triggering. That is fixed."
+          ]
+        },
+        {
+          "heading": "Also",
+          "items": [
+            "The fixes are dated Tue 15 Dec. Blizzard posted them at about 9:50pm UK time that day. The class changes came with this week's maintenance: Tue 15 Dec in the US and early on Wed 16 Dec in Europe.",
+            "Legacy: Blizzard's notes still don't mention the Reagent Economy problem Wowhead reported on Tue 1 Dec, where the talent switches off when you die.",
+            "Rogue: Blizzard's notes still don't say when poisons and Blinding Powder will stop binding to you.",
+            "The list still doesn't mention the 1 copper Auction House deposit or the two mail fixes.",
+            "Still no word in the notes on the proper fix for boats and zeppelins, on other progress lost in the 9 Nov outage, on when Item Restoration will be switched back on, or on when you can look inside lockboxes again."
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "label": "Tue 15 Dec",
+      "chips": ["Event"],
+      "state": "new",
+      "title": "The Feast of Winter Veil has begun, and runs until Sat 2 Jan",
+      "blocks": [
+        {
+          "note": "Blizzard confirmed the event on Tue 15 Dec. The quests start in Orgrimmar and Ironforge. The notes below are for the Horde."
+        },
+        {
+          "heading": "Quests",
+          "items": [
+            "Where to go: Greatfather Winter is in Orgrimmar's Valley of Strength, next to Kaymard Copperpinch. There are Smokywood Pastures stalls in Undercity and Thunder Bluff too.",
+            "Level 10: \"Treats for Great-father Winter\" needs 5 Gingerbread Cookies and an Ice Cold Milk. The stalls sell the cookie recipe (Cooking 1) for 25 copper, and Holiday Spices. Each cookie also takes a Small Egg. Innkeepers sell the milk.",
+            "Level 10: \"The Reason for the Season\" starts with Furmund in Orgrimmar. It leads to \"The Feast of Winter Veil\", which ends in Thunder Bluff and gives 200 reputation there.",
+            "Level 30: \"Stolen Winter Veil Treats\" starts with Kaymard Copperpinch. It leads to \"You're a Mean One...\" in the Alterac Mountains. The Abominable Greench is a level 36 elite, so bring help. The last step gives you a Special Gift with one of six holiday recipes.",
+            "Level 40: \"Metzen the Reindeer\" and \"The Hero of the Day\" start with Kaymard too. Both give Preserved Holly."
+          ]
+        },
+        {
+          "heading": "Presents, recipes and gold",
+          "items": [
+            "Presents: Greatfather Winter leaves them under the tree on Fri 25 Dec. Wowhead says one from level 10 holds a Wand of Holiday Cheer, and one from level 20 holds a holiday pet.",
+            "Recipes: ForeverChanges, a fan site that reads the game files, says the Special Gift can teach Elixir of Frost Power (Alchemy 190), Enchant Weapon - Winter's Might (Enchanting 190) or Green Holiday Shirt (Tailoring 155). The other three are for Blacksmithing, Leatherworking and Engineering.",
+            "Tailoring: the Horde stalls sell Pattern: Green Winter Clothes for 50 silver. It needs Tailoring 250.",
+            "Gold: Small Eggs were about 7 silver each early on Wed 16 Dec on one European Auction House, the Horde side of the PvP realms. WoW Forever Exchange suggests selling them by about Sat 19 Dec, because each character does the cookie quest only once."
+          ]
+        },
+        {
+          "heading": "Still unknown",
+          "items": [
+            "The game files hold a level 1 quest called A Winter Veil Gift. ForeverChanges says it isn't known yet where it starts."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-14",
       "label": "Mon 14 Dec",
       "chips": ["Hotfixes"],
-      "state": "new",
+      "state": "",
       "title": "Raid loot gets better, plus a Mage change and more guards at the Summit of Eternity",
       "blocks": [
         {
@@ -46,8 +173,6 @@
         {
           "heading": "Coming up",
           "items": [
-            "Classes: the healer and Warrior buffs are still due with this week's maintenance, on Wed 16 Dec in Europe. The entry below has the details.",
-            "Feast of Winter Veil: the game's calendar starts it on Tue 15 Dec. The entry at the bottom has the details.",
             "A big update: Blizzard says it will give a close look at a major update to WoW: Forever not long after Eclipse, the next patch for World of Warcraft: Midnight. Eclipse is now due in mid-February, probably on 17 Feb. Blizzard gave no date for the Forever update."
           ]
         },
@@ -55,47 +180,10 @@
           "heading": "Also",
           "items": [
             "The fixes are dated Mon 14 Dec. Blizzard posted them at about 1am UK time on Tue 15 Dec. It said the raid loot changes were live at about 9pm UK time on Mon 14 Dec.",
-            "Hyjal Summit: the list doesn't mention \"The Wild King Must Die\", the quest that gives no rewards. Blizzard said on Thu 10 Dec that it planned to fix it this week.",
             "Legacy: Blizzard's notes still don't mention the Reagent Economy problem Wowhead reported on Tue 1 Dec, where the talent switches off when you die.",
             "Rogue: Blizzard's notes still don't say when poisons and Blinding Powder will stop binding to you.",
             "The list still doesn't mention the 1 copper Auction House deposit or the two mail fixes.",
             "Still no word in the notes on the proper fix for boats and zeppelins, on other progress lost in the 9 Nov outage, on when Item Restoration will be switched back on, or on when you can look inside lockboxes again."
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-12",
-      "label": "Sat 12 Dec",
-      "chips": ["Blue posts"],
-      "state": "",
-      "title": "Healer and Warrior buffs are due on Wed 16 Dec",
-      "blocks": [
-        {
-          "note": "Blizzard posted these class changes on Sat 12 Dec. They aren't live yet. They come with this week's maintenance: Wed 16 Dec on European realms and Tue 15 Dec in the US. Blizzard will confirm them in its hotfix list when they're live."
-        },
-        {
-          "heading": "Healers",
-          "items": [
-            "Blizzard says it wants to improve healing for three classes: Shamans, Paladins and Priests.",
-            "Shaman: Riptide's cooldown falls to 8 seconds, from 12. It now heals once as soon as you cast it, and each tick adds 20% of your spell power, up from 10%. Its bonus to Chain Heal rises to 50%, from 25%.",
-            "Shaman: Purification also cuts the cast time of Healing Wave and Chain Heal, by 0.1 to 0.5 seconds by rank.",
-            "Shaman: Tidal Focus now cuts the mana cost of healing spells by 2/4/6/8/10% by rank, up from 1/2/3/4/5%. Mana Tide Totem gives 25% more mana.",
-            "Paladin: Holy Shock's base healing doubles. Oath of Light's bonus to Holy Shock rises to 600 at level 60, from 345, and its bonus to Flash of Light to 350, from 175. Oath of Light no longer costs mana.",
-            "Paladin: Infusion of Light no longer has charges. It now cuts Holy Light's cast time by 1 second for its full 15 seconds.",
-            "Paladin: Illumination now refunds 70% of the base mana cost of Flash of Light, Holy Light, Light's Vigil and Holy Shock, up from 50%. Light's Vigil costs 20% less mana.",
-            "Priest: Soul Warding now cuts the mana cost of Power Word: Shield by 60%, up from 15%. Penance's base healing doubles.",
-            "Priest: Power Infusion now always works on you as well as your target, and Power Word: Shield now benefits from it."
-          ]
-        },
-        {
-          "heading": "Warriors",
-          "items": [
-            "Warrior: for Arms, Spearing Strike now gives 15 Rage instead of costing 15. Its extra damage now also works on targets with a shield that absorbs physical damage, such as Power Word: Shield or Ice Barrier.",
-            "Warrior: for Arms, Mortal Strike now deals 150% weapon damage, up from 100%.",
-            "Warrior: for Fury, Enrage now has a 30% chance to trigger when any attack hits you, for 2/4/6/8/10% more physical damage by rank. A critical hit on you always triggers it, for 5/10/15/20/25%. It lasts 12 seconds.",
-            "Warrior: for Fury, a weaker Enrage only replaces the one from a critical hit when that one has less than 3 seconds left.",
-            "Warrior: for Protection, Iron Will is now a 3-point talent. It shortens Fear and Stun effects by 5/10/15% by rank. Before, it had 5 points for 3/6/9/12/15%."
           ]
         }
       ]
@@ -143,7 +231,6 @@
           "items": [
             "Blizzard posted the Alchemy and crate changes at about 10pm UK time on Fri 11 Dec and said they were live.",
             "Raids: Anara Chillwind in Hyjal Summit does less damage, and two enemies by the Barrow Deeps entrance in Winterspring are gone.",
-            "Hyjal Summit: \"The Wild King Must Die\" still gives no rewards. Blizzard said on Thu 10 Dec that it would fix this next week.",
             "Legacy: Blizzard's notes still don't mention the Reagent Economy problem Wowhead reported on Tue 1 Dec, where the talent switches off when you die.",
             "Rogue: Blizzard's notes still don't say when poisons and Blinding Powder will stop binding to you.",
             "The list still doesn't mention the 1 copper Auction House deposit or the two mail fixes.",
@@ -179,7 +266,7 @@
           "items": [
             "Barrow Deeps and Hyjal Summit: every enemy deals 25% less melee damage. Many bosses have 10 to 20% less health, and many of their attacks deal 10 to 50% less damage.",
             "Blizzard says many early bosses hit too hard, had too much health and needed more healing than it wants. It wants groups who can clear Upper Blackrock Spire, Stratholme, Scholomance or Shaper's Terrace to make good progress on their first visit.",
-            "Known issue: the Hyjal Summit quest \"The Wild King Must Die\" gives no rewards. Blizzard plans to fix it next week. If you finish it before then, you'll get the rewards in a later hotfix."
+            "Known issue: the Hyjal Summit quest \"The Wild King Must Die\" gave no rewards. Blizzard fixed it on Tue 15 Dec: see above."
           ]
         },
         {
@@ -1778,32 +1865,57 @@
           ]
         }
       ]
-    },
-    {
-      "date": "2026-12-15",
-      "label": "Tue 15 Dec",
-      "chips": ["Event", "Due today"],
-      "state": "due",
-      "title": "Feast of Winter Veil, expected from Tue 15 Dec to Sat 2 Jan",
-      "blocks": [
-        {
-          "note": "Blizzard still hadn't announced it by early on Tue 15 Dec. The game's calendar has it from early on Tue 15 Dec until early on Sat 2 Jan, say Kami Labs and ForeverDB. Wowhead's guide, updated on Sun 13 Dec, gives the same dates."
-        },
-        {
-          "items": [
-            "Greatfather Winter stands in Orgrimmar, by the Smokywood Pastures stalls. There are stalls in Undercity and Thunder Bluff too.",
-            "Level 10: \"Treats for Greatfather Winter\" needs 5 Gingerbread Cookies and an Ice Cold Milk. The holiday vendors sell the Gingerbread Cookie recipe (Cooking 1). Each cookie takes a Small Egg and Holiday Spices.",
-            "Level 10: \"The Reason for the Season\" starts near the bank in Orgrimmar. It leads to \"The Feast of Winter Veil\", which ends in Thunder Bluff and gives 200 reputation there.",
-            "Level 30: \"Stolen Winter Veil Treats\" and \"You're a Mean One...\" take you to the Alterac Mountains. The Abominable Greench is a level 36 elite, so bring help.",
-            "Presents: Wowhead says you can open them from Fri 25 Dec, under the tree in Orgrimmar. From level 10 one holds a Wand of Holiday Cheer. From level 20 another holds a holiday pet.",
-            "New in Forever's game files: a quest and a gift, both called A Winter Veil Gift. ForeverDB and Zockify list them, but what the gift holds is still unknown.",
-            "Kami Labs warns that the quests and vendors in the game files may be Classic leftovers until they're seen in Forever. Wowhead will update its guide once the event is live."
-          ]
-        }
-      ]
     }
   ],
   "sources": [
+    {
+      "title": "Blizzard EU forums: The WoW Forever Patch 1.60.2 Public Test Realm, 16 Dec",
+      "url": "https://eu.forums.blizzard.com/en/wow/t/the-wow-forever-patch-1602-public-test-realm/651478"
+    },
+    {
+      "title": "Warcraft Tavern: patch 1.60.2 on the test realm, with the Skyborne SD models (16 Dec)",
+      "url": "https://www.warcrafttavern.com/forever/news/wow-forever-patch-1-60-2-is-on-the-ptr-includes-skyborne-sd-models"
+    },
+    {
+      "title": "Blizzard forums: WoW: Forever Additional Raid Adjustments, 16 Dec",
+      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-additional-raid-adjustments-december-16/2452302/1"
+    },
+    {
+      "title": "Blizzard forums: WoW: Forever Hotfixes, 15 Dec 2026",
+      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/26"
+    },
+    {
+      "title": "Wowhead Blue Tracker: Blizzard's 15 Dec hotfixes",
+      "url": "https://www.wowhead.com/forever/blue-tracker/news/us/wow-forever-hotfixes-december-15-2026-world-of-warcraft-blizzard-news-24315281"
+    },
+    {
+      "title": "Warcraft Tavern: the 15 Dec hotfixes, with the class changes now live",
+      "url": "https://www.warcrafttavern.com/forever/news/class-adjustments-raid-nerfs-wow-forever-hotfixes-for-december-15"
+    },
+    {
+      "title": "Wowhead: this week's gold quest, for Blackmaw Hold, Sunken Temple and Shaper's Terrace (15 Dec)",
+      "url": "https://www.wowhead.com/forever/news/weekly-gold-quest-returns-to-blackmaw-hold-sunken-temple-and-shapers-terrace-in-384237"
+    },
+    {
+      "title": "Blizzard: The Festive Feast of Winter Veil Fun Has Begun!, 15 Dec",
+      "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315750/the-festive-feast-of-winter-veil-fun-has-begun"
+    },
+    {
+      "title": "Wowhead Blue Tracker: Blizzard's Winter Veil post, with the Forever quests and stalls (15 Dec)",
+      "url": "https://www.wowhead.com/blue-tracker/news/eu/the-festive-feast-of-winter-veil-fun-has-begun-world-of-warcraft-blizzard-news-24315750"
+    },
+    {
+      "title": "Warcraft Tavern: Winter Veil has begun in WoW: Forever (15 Dec)",
+      "url": "https://www.warcrafttavern.com/forever/news/the-feast-of-winter-veil-holiday-event-has-begun-in-wow-forever"
+    },
+    {
+      "title": "ForeverChanges: Winter Veil's stalls, prices and recipes, and what's new in Forever (15 Dec)",
+      "url": "https://foreverchanges.pro/winter-veil"
+    },
+    {
+      "title": "WoW Forever Exchange: Winter Veil prices, with Small Eggs (16 Dec)",
+      "url": "https://wowforeverexchange.com/guides/winter-veil"
+    },
     {
       "title": "Blizzard: WoW: Forever Hotfixes, 14 Dec 2026",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-14-2026"

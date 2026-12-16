@@ -1,6 +1,111 @@
 {
-  "checked": "2026-12-15T05:21:00Z",
+  "checked": "2026-12-16T05:25:00Z",
   "notes": [
+    {
+      "ids": [14480],
+      "date": "2026-12-16",
+      "text": "It teaches Ghostweave Vest, which an Artisan Craftsman’s Writ asks for. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 6 gold, up from 2 gold. No hotfix has changed the pattern itself.",
+      "source": "Wowhead",
+      "url": "https://www.wowhead.com/forever/guide/professions/craftsmans-writs-overview-recipes-rewards"
+    },
+    {
+      "ids": [14492],
+      "date": "2026-12-16",
+      "text": "It teaches Felcloth Boots, which an Artisan Craftsman’s Writ asks for. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 6 gold, up from 2 gold. No hotfix has changed the pattern itself.",
+      "source": "Wowhead",
+      "url": "https://www.wowhead.com/forever/guide/professions/craftsmans-writs-overview-recipes-rewards"
+    },
+    {
+      "ids": [10302],
+      "date": "2026-12-16",
+      "text": "It teaches Red Mageweave Pants, which an Expert Craftsman’s Writ asks for. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 2 gold 50 silver, up from 1 gold. No hotfix has changed the pattern itself.",
+      "source": "Wowhead",
+      "url": "https://www.wowhead.com/forever/guide/professions/craftsmans-writs-overview-recipes-rewards"
+    },
+    {
+      "ids": [7086],
+      "date": "2026-12-16",
+      "text": "It teaches Earthen Silk Belt, which an Expert Craftsman’s Writ asks for. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 2 gold 50 silver, up from 1 gold. No hotfix has changed the pattern itself.",
+      "source": "Wowhead",
+      "url": "https://www.wowhead.com/forever/guide/professions/craftsmans-writs-overview-recipes-rewards"
+    },
+    {
+      "ids": [4624],
+      "date": "2026-12-16",
+      "text": "It teaches Lesser Stoneshield Potion, which an Expert Craftsman’s Writ asks for. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 2 gold 50 silver, up from 1 gold. No hotfix has changed the recipe itself.",
+      "source": "Wowhead",
+      "url": "https://www.wowhead.com/forever/guide/professions/craftsmans-writs-overview-recipes-rewards"
+    },
+    {
+      "ids": [10316],
+      "date": "2026-12-16",
+      "text": "It teaches Colorful Kilt, which a Journeyman Craftsman’s Writ asks for. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 1 gold, up from 50 silver. No hotfix has changed the pattern itself.",
+      "source": "Wowhead",
+      "url": "https://www.wowhead.com/forever/guide/professions/craftsmans-writs-overview-recipes-rewards"
+    },
+    {
+      "ids": [6211],
+      "date": "2026-12-16",
+      "text": "It teaches Elixir of Ogre’s Strength, which a Journeyman Craftsman’s Writ asks for. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 1 gold, up from 50 silver. No hotfix has changed the recipe itself.",
+      "source": "Wowhead",
+      "url": "https://www.wowhead.com/forever/guide/professions/craftsmans-writs-overview-recipes-rewards"
+    },
+    {
+      "ids": [9233],
+      "date": "2026-12-16",
+      "text": "An Artisan Craftsman’s Writ asks for one. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 6 gold, up from 2 gold. No hotfix has changed the draught itself.",
+      "source": "Wowhead",
+      "url": "https://www.wowhead.com/forever/guide/professions/craftsmans-writs-overview-recipes-rewards"
+    },
+    {
+      "ids": [10008],
+      "date": "2026-12-16",
+      "text": "An Expert Craftsman’s Writ asks for one. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 2 gold 50 silver, up from 1 gold. No hotfix has changed the item itself.",
+      "source": "Wowhead",
+      "url": "https://www.wowhead.com/forever/guide/professions/craftsmans-writs-overview-recipes-rewards"
+    },
+    {
+      "ids": [248821, 248823],
+      "date": "2026-12-16",
+      "text": "New raid flasks use it. Demonsage goes into the Flasks of Natural Accuracy and Natural Aggression, and Marefoil into Natural Precision and Natural Swiftness. Booty Bay Broker found none of them on any Auction House until the raids opened on Wed 9 Dec. No hotfix has changed the herb.",
+      "source": "Booty Bay Broker",
+      "url": "https://bootybaybroker.com/news/wow-forever-raid-consumable-prices"
+    },
+    {
+      "ids": [17708, 17709, 17723, 17724],
+      "date": "2026-12-16",
+      "text": "From Winter Veil, which runs from Tue 15 Dec to Sat 2 Jan. The recipe is one of six that the Smokywood Pastures Special Gift can hold, the reward for the event’s level 30 quests. The Ticking Present, a level 40 gift from Fri 25 Dec, has a small chance of one too.",
+      "source": "ForeverChanges",
+      "url": "https://foreverchanges.pro/winter-veil"
+    },
+    {
+      "ids": [34085, 34087],
+      "date": "2026-12-16",
+      "text": "From Winter Veil. Until the event ends on Sat 2 Jan, the Horde’s holiday stalls sell Pattern: Green Winter Clothes for 50 silver, and the Alliance’s sell Pattern: Red Winter Clothes. Both need Tailoring 250.",
+      "source": "ForeverChanges",
+      "url": "https://foreverchanges.pro/winter-veil"
+    },
+    {
+      "ids": [255729],
+      "date": "2026-12-16",
+      "text": "No hotfix has changed it. Blizzard’s 1 Dec hotfixes made healing potions heal 25% more, but its notes up to 15 Dec don’t mention the manuals that teach them.",
+      "source": "Blizzard",
+      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040"
+    },
+    {
+      "ids": [14500, 4332, 22248, 10055, 10290, 10030, 4327, 14478, 14479, 14467, 7047, 6795, 10312, 7055, 4352, 4348, 6270, 6271, 6239, 6242, 11291, 10053, 277038, 277034, 277035, 277011, 4344, 2575],
+      "date": "2026-12-16",
+      "text": "No hotfix has changed it: Blizzard’s hotfix list, up to its 15 Dec notes, doesn’t mention it. This guide has tracked it only since Sat 12 Dec.",
+      "source": "Blizzard",
+      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040"
+    },
+    {
+      "ids": [249431, 10978, 3355, 3358, 2458, 3828],
+      "date": "2026-12-16",
+      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 15 Dec notes, doesn’t mention it.",
+      "source": "Blizzard",
+      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040"
+    },
     {
       "ids": [9262],
       "date": "2026-12-15",
@@ -564,34 +669,6 @@
     {
       "ids": [2934, 4603, 13476, 13457, 250370, 13447, 14344, 14343, 12804, 7078, 13452, 13422, 7070],
       "date": "2026-11-16",
-      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 13 Nov notes, doesn’t mention it, and nor does any Blizzard post since.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-13-2026"
-    },
-    {
-      "ids": [249726],
-      "date": "2026-11-15",
-      "text": "Forever’s new bar, smelted at Mining 275 from 2 Pitchblende and 1 Coal. Pitchblende is a scarce extra from ore nodes. Blacksmiths, Engineers and Enchanters use it. No hotfix has changed it.",
-      "source": "warcraft.wiki.gg",
-      "url": "https://warcraft.wiki.gg/wiki/Azerothium_Bar"
-    },
-    {
-      "ids": [248821],
-      "date": "2026-11-15",
-      "text": "Forever’s new herb. The wiki lists just two uses, both endgame Alchemy flasks: Natural Accuracy and Natural Aggression. No hotfix has changed it.",
-      "source": "warcraft.wiki.gg",
-      "url": "https://warcraft.wiki.gg/wiki/Demonsage"
-    },
-    {
-      "ids": [273085],
-      "date": "2026-11-15",
-      "text": "A camp blueprint that drops from Rath’mael in the Ruins of Lordaeron. It lets Alchemists with 140 skill make a Fermenter: placed at camp, it makes some reagents and works as a Mana Well. No hotfix has changed it.",
-      "source": "warcraft.wiki.gg",
-      "url": "https://warcraft.wiki.gg/wiki/Blueprint:_Fermenter"
-    },
-    {
-      "ids": [255729, 13491, 13456, 249431, 3823, 250941],
-      "date": "2026-11-15",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 13 Nov notes, doesn’t mention it, and nor does any Blizzard post since.",
       "source": "Blizzard",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-13-2026"

@@ -10,7 +10,7 @@
   "xp": 2169,
   "ilvl": null,
   "login": 1797288616000,
-  "at": "2026-12-16T15:55:03Z",
+  "at": "2026-12-16T16:55:03Z",
   "profs": [
     [
       "Tailoring",
@@ -148,26 +148,26 @@
       },
       "FEET": {
         "cur": [[2569,"Linen Boots","U",null,0.8]],
-        "up": [[4312,"Soft-soled Linen Boots","U",11,399,2.0,"+2 Sta, +2 spell power, 20 armor"]]
+        "up": [[4312,"Soft-soled Linen Boots","U",11,398,2.0,"+2 Sta, +2 spell power, 20 armor"]]
       },
       "MAIN_HAND": {
         "cur": [[2092,"Worn Dagger","C",null,0.5]],
         "up": [
           [1511,"Commoner's Sword","P",8,193,1.4,"3.9 DPS"],
           [5516,"Threshadon Fang","P",11,317,2.0,"5.0 DPS"],
-          [4766,"Feral Blade","U",8,5399,3.0,"6.9 DPS, +1 Agi"]
+          [4766,"Feral Blade","U",8,4999,3.0,"6.9 DPS, +1 Agi"]
         ]
       },
       "OFF_HAND": {
         "cur": [],
         "up": [
-          [15944,"Ancestral Orb","U",7,580,1.0,"+1 Int"],
-          [15926,"Spellbinder Orb","U",12,7000,3.0,"+3 Int"]
+          [15944,"Ancestral Orb","U",7,578,1.0,"+1 Int"],
+          [15926,"Spellbinder Orb","U",12,6899,3.0,"+3 Int"]
         ]
       },
       "RANGED": {
         "cur": [[247789,"Novice's Practice Wand","C",null,2.0]],
-        "up": [[11288,"Greater Magic Wand","U",13,289,8.8,"17.5 DPS, +2 spell power"]]
+        "up": [[11288,"Greater Magic Wand","U",13,244,8.8,"17.5 DPS, +2 spell power"]]
       }
     }
   }

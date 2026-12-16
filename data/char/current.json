@@ -1,33 +1,36 @@
 {
-  "at": "2026-12-16T21:55:03Z",
+  "at": "2026-12-16T22:55:03Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
     "spec": "str",
-    "lvl": 27,
+    "lvl": 28,
     "slots": {
       "HEAD": {
         "cur": [],
         "up": [
           [8746,"Interlaced Cowl","P",28,681,0.7,"33 armor"],
-          [7048,"Azure Silk Hood","U",24,1100,3.5,"+8 Sta, +10 frost damage, 34 armor"],
-          [7050,"Silk Headband","U",27,1350,4.9,"+8 Sta, +9 spell power, 36 armor"]
+          [7048,"Azure Silk Hood","U",24,1070,3.5,"+8 Sta, +10 frost damage, 34 armor"],
+          [7050,"Silk Headband","U",27,1400,4.9,"+8 Sta, +9 spell power, 36 armor"]
         ]
       },
       "SHOULDER": {
         "cur": [[6664,"Voodoo Mantle","U",null,2.5]],
         "up": [
-          [4251,"Hillman's Shoulders","U",21,1099,0.9,"+5 Sta, +3 Spi, 65 armor"],
-          [4252,"Dark Leather Shoulders","U",23,3598,2.4,"+7 Agi, 68 armor"]
+          [4251,"Hillman's Shoulders","U",21,849,0.9,"+5 Sta, +3 Spi, 65 armor"],
+          [5964,"Barbaric Shoulders","U",30,2605,8.6,"+5 Str, +5 Agi, +6 Sta, 76 armor"]
         ]
       },
       "BACK": {
         "cur": [[15501,"Outrunner's Cloak of Power","U",null,3.0]],
-        "up": [[2316,"Dark Leather Cloak","U",17,545,0.9,"+2 Str, +3 Agi, 18 armor"]]
+        "up": [[2316,"Dark Leather Cloak","U",17,519,0.9,"+2 Str, +3 Agi, 18 armor"]]
       },
       "CHEST": {
         "cur": [[17005,"Boorguard Tunic","U",null,7.4]],
-        "up": [[5781,"Murloc Scale Breastplate","U",14,3500,0.6,"+5 Str, +3 Agi, 76 armor"]]
+        "up": [
+          [5781,"Murloc Scale Breastplate","U",14,3500,0.6,"+5 Str, +3 Agi, 76 armor"],
+          [7374,"Dusky Leather Armor","U",30,5025,1.6,"+14 Agi, 102 armor"]
+        ]
       },
       "WRIST": {
         "cur": [[15453,"Savannah Bracers","U",null,1.7]],
@@ -40,32 +43,32 @@
       "HANDS": {
         "cur": [[5299,"Gloves of the Moon","U",null,3.5]],
         "up": [
-          [7285,"Nimble Leather Gloves","U",19,590,0.9,"+4 Agi, +4 Sta, 52 armor"],
+          [7285,"Nimble Leather Gloves","U",19,598,0.9,"+4 Agi, +4 Sta, 52 armor"],
           [7348,"Fletcher's Gloves","U",20,729,14.4,"1.4% crit, 53 armor"]
         ]
       },
       "WAIST": {
         "cur": [[13011,"Silver-lined Belt","R",null,2.9]],
         "up": [
-          [4249,"Dark Leather Belt","U",20,700,1.5,"+4 Agi, +4 Sta, 48 armor"],
-          [4257,"Green Leather Belt","U",27,1500,2.1,"+6 Agi, +6 Int, 54 armor"],
-          [6468,"Deviate Scale Belt","R",18,26000,5.7,"+3 Str, +5 Agi, +6 Sta, 51 armor"]
+          [4249,"Dark Leather Belt","U",20,699,1.5,"+4 Agi, +4 Sta, 48 armor"],
+          [4257,"Green Leather Belt","U",27,1488,2.1,"+6 Agi, +6 Int, 54 armor"],
+          [4456,"Raptor Hide Belt","U",28,1899,6.3,"+6 Str, +6 Sta, 55 armor"]
         ]
       },
       "LEGS": {
         "cur": [[5327,"Greasy Tinker's Pants","U",null,5.8]],
-        "up": [[5963,"Barbaric Leggings","U",29,3767,8.9,"+7 Str, +7 Agi, +7 Sta, 87 armor"]]
+        "up": [[5963,"Barbaric Leggings","U",29,3660,8.9,"+7 Str, +7 Agi, +7 Sta, 87 armor"]]
       },
       "FEET": {"cur":[[6668,"Draftsman Boots","U",null,8.0]],"up":[]},
       "FINGER": {
-        "cur": [[281268,"Depleted Ritual Band","C",null,0.0],[281252,"Harpy Claw Ring","U",null,0.5]],
+        "cur": [[12007,"Prairie Ring of the Tiger","U",null,4.5],[281252,"Harpy Claw Ring","U",null,0.5]],
         "up": []
       },
       "MAIN_HAND": {
         "cur": [[5322,"Demolition Hammer","U",null,97.0]],
         "up": [
-          [7958,"Bronze Battle Axe","U",22,7547,4.5,"18.3 DPS, +10 Str"],
-          [3852,"Golden Iron Destroyer","U",29,17996,29.1,"22.9 DPS, +11 Str, +4 spell power"]
+          [7958,"Bronze Battle Axe","U",22,7471,4.5,"18.3 DPS, +10 Str"],
+          [3852,"Golden Iron Destroyer","U",29,17900,29.1,"22.9 DPS, +11 Str, +4 spell power"]
         ]
       },
       "RANGED": {"cur":[[263412,"Totem of Charged Flames","U",null,0]],"up":[]}
@@ -73,8 +76,8 @@
   },
   "guild": null,
   "ilvl": null,
-  "level": 27,
-  "login": 1797155988000,
+  "level": 28,
+  "login": 1797459499000,
   "name": "Brakka",
   "profs": [
     [
@@ -169,6 +172,7 @@
     "Call of Earth",
     "Call of Fire",
     "Call of Water",
+    "Calling in the Reserves",
     "Camping 101: Alchemy",
     "Camping 101: Cooking",
     "Camping 101: First Aid",
@@ -201,6 +205,7 @@
     "Fungal Spores",
     "Further Instructions",
     "Galgar's Cactus Apple Surprise",
+    "Gann's Reclamation",
     "Gerenzo Wrenchwhistle",
     "Goblin Invaders",
     "Hamuul Runetotem",
@@ -225,6 +230,7 @@
     "Meal Appeal",
     "Meats to Orgrimmar",
     "Melor Sends Word",
+    "Message to Freewind Post",
     "Minshina's Skull",
     "Mura Runetotem",
     "Naga at the Zoram Strand",
@@ -296,6 +302,7 @@
     "Thwarting Kolkar Aggression",
     "Time To Strike",
     "Tribes at War",
+    "Troll Charm",
     "Vanquish the Betrayers",
     "Vile Familiars",
     "Vrang's Game",
@@ -312,31 +319,32 @@
     "Ziz Fizziks"
   ],
   "qnow": [
+    "Alien Egg",
     "Amongst the Ruins",
-    "Calling in the Reserves",
-    "Leaders of the Fang",
     "Ordanus",
-    "Serpentbloom",
-    "Smart Drinks",
+    "Pacify the Centaur",
+    "Revenge of Gann",
     "Steelsnap",
+    "Stolen Freewind Supplies",
+    "Stop the Screeching",
     "The Book of Ur",
     "The Essence of Aku'Mai",
     "The Sacred Flame",
-    "Troll Charm",
-    "Trouble at the Docks"
+    "WANTED: Arnak Grimtotem",
+    "Wind Rider"
   ],
   "race": "Orc",
   "reps": [
     ["Everlook","Neutral",2116,3000],
-    ["Thunder Bluff","Friendly",3580,6000],
+    ["Thunder Bluff","Friendly",3805,6000],
     ["Ratchet","Friendly",1133,6000],
-    ["Orgrimmar","Honored",4222,12000],
-    ["Darkspear Trolls","Honored",658,12000],
+    ["Orgrimmar","Honored",4285,12000],
+    ["Darkspear Trolls","Honored",796,12000],
     ["Booty Bay","Neutral",2116,3000],
     ["Warsong Outriders","Neutral",285,3000],
     ["Durotar Supply and Logistics","Neutral",2000,3000],
     ["Gadgetzan","Neutral",2116,3000],
-    ["Undercity","Neutral",2645,3000],
+    ["Undercity","Neutral",2707,3000],
     ["Powderfuse","Neutral",2116,3000]
   ],
   "ruleset": "Normal",
@@ -344,17 +352,18 @@
   "talents": [
     [
       "Enhancement",
-      18,
+      19,
       [
         ["Thundering Strikes",5],
         ["Mental Dexterity",3],
         ["Improved Lightning Shield",3],
         ["Elemental Weapons",3],
         ["Shamanistic Focus",1],
+        ["Flurry",1],
         ["Stormstrike",1],
         ["Improved Ghost Wolf",2]
       ]
     ]
   ],
-  "xp": 33288
+  "xp": 8160
 }

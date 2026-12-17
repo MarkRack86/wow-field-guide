@@ -1,28 +1,87 @@
 {
-  "checked": "2026-12-16T05:24:00Z",
+  "checked": "2026-12-17T05:19:00Z",
   "entries": [
+    {
+      "date": "2026-12-16",
+      "label": "Wed 16 Dec",
+      "chips": ["Hotfixes"],
+      "state": "new",
+      "title": "Big cuts to the new raids, and fixes for the \"In Dreams\" quest",
+      "blocks": [
+        {
+          "heading": "Classes",
+          "items": [
+            "Warrior: for Fury, Enrage now gives the right damage increase after a critical hit on you. A bug had given the wrong amount."
+          ]
+        },
+        {
+          "heading": "Quests",
+          "items": [
+            "Western Plaguelands: Blizzard has fixed a range of problems with \"In Dreams\", the quest with Taelan and Tirion Fordring. Its event, story and difficulty are unchanged.",
+            "\"In Dreams\": Taelan now disappears as soon as the quest is finished, so other players can start it sooner. Tirion disappears about a minute later.",
+            "\"In Dreams\": Tirion's map marker now reliably shows where he ends the event. If he isn't in the Western Plaguelands, you can hand the quest in to him in the Eastern Plaguelands."
+          ]
+        },
+        {
+          "heading": "Items",
+          "items": [
+            "Snowballs no longer set off other effects, except holiday cheer.",
+            "Mount Hyjal: Hyjal Berries can now drop from Hyjal Bears and the local Deadwood Furbolgs."
+          ]
+        },
+        {
+          "heading": "Raids",
+          "items": [
+            "The cuts Blizzard announced early on Wed 16 Dec are live in Barrow Deeps and Hyjal Summit. Most bosses have 10 to 60% less health, and most of their attacks are 10 to 60% weaker.",
+            "Onyxia has 33% less health. In the two new raids, enemies other than bosses have 15% less health again and do 10% less melee damage."
+          ]
+        },
+        {
+          "heading": "Known issues",
+          "items": [
+            "Login trouble: an attack on Blizzard's servers (DDoS) hit WoW: Forever for about an hour on the evening of Wed 16 Dec. It was the second day running. Blizzard says the attack has ended, but Wowhead warns that lag and disconnections may go on for a while.",
+            "Winter Veil: Zockify, a fan site, says Fresh Holly and Preserved Holly can take away your mount's speed bonus."
+          ]
+        },
+        {
+          "heading": "Also",
+          "items": [
+            "The fixes are dated Wed 16 Dec. Blizzard posted them at about 1:50am UK time on Thu 17 Dec.",
+            "Legacy: Blizzard's notes still don't mention the Reagent Economy problem Wowhead reported on Tue 1 Dec, where the talent switches off when you die.",
+            "Rogue: Blizzard's notes still don't say when poisons and Blinding Powder will stop binding to you.",
+            "The list still doesn't mention the 1 copper Auction House deposit or the two mail fixes.",
+            "Still no word in the notes on the proper fix for boats and zeppelins, on other progress lost in the 9 Nov outage, on when Item Restoration will be switched back on, or on when you can look inside lockboxes again."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-16",
       "label": "Wed 16 Dec",
       "chips": ["Blue posts"],
       "state": "new",
-      "title": "Patch 1.60.2 is on the test realm, and the new raids are due to get easier again",
+      "title": "Hardcore opens on Thu 4 Feb, and you can try it now on the patch 1.60.2 test realm",
       "blocks": [
+        {
+          "heading": "Hardcore",
+          "items": [
+            "Blizzard has announced Hardcore for WoW: Forever. It opens at 11pm UK time on Thu 4 Feb 2027. If your character dies there, its Hardcore run is over. The entry at the bottom has the rules."
+          ]
+        },
         {
           "heading": "Patch 1.60.2",
           "items": [
-            "Blizzard opened a test realm (PTR) for patch 1.60.2 just after midnight UK time on Wed 16 Dec. It's for testing upcoming WoW: Forever content.",
-            "Blizzard hasn't said yet what the patch holds or when it goes live. It promises details \"very soon\".",
-            "Warcraft Tavern found one change so far: standard-definition (SD) models for the Skyborne race.",
+            "Blizzard opened a test realm (PTR) for patch 1.60.2 just after midnight UK time on Wed 16 Dec. It switched Hardcore on there at about 9:20pm the same day, for a first round of testing.",
+            "The build is at an early stage, and Blizzard may take the test realm down without notice. It hasn't said what else the patch holds or when it goes live.",
+            "Two fan sites, ForeverDB and ForeverChanges, have read the patch's game files. They found titles for 300 skill in Mining, Herbalism, Skinning, First Aid, Fishing and Cooking, such as the Herbalist and Medic.",
+            "Between them they also found a 40-slot reagent bag, three mounts, and level 28 gear for the Horde from the Darkspear Raiders reputation. ForeverDB warns that any of it can change or never ship.",
             "To try it, open the Battle.net app, choose WoW Forever and change the game version to PTR (WoW: Forever). It installs as a separate game."
           ]
         },
         {
-          "heading": "Raids and raid potions",
+          "heading": "Raid potions",
           "items": [
-            "Barrow Deeps and Hyjal Summit: Blizzard will cut the health and damage of almost every boss again. It says the raids are still too hard and cost groups too much in potions and elixirs.",
-            "Blizzard posted this at about 2am UK time on Wed 16 Dec and said the cuts start \"tomorrow\". It was still Tuesday evening in California, so expect them on Wed 16 or Thu 17 Dec.",
-            "Gold: Blizzard is also discussing changes to how easy raid potions and their materials are to get. That could move herb prices. It will talk about them on its podcast in January."
+            "Gold: Blizzard is discussing changes to how easy raid potions and their materials are to get. That could move herb prices. It will talk about them on its podcast in January."
           ]
         }
       ]
@@ -31,7 +90,7 @@
       "date": "2026-12-15",
       "label": "Tue 15 Dec",
       "chips": ["Hotfixes"],
-      "state": "new",
+      "state": "",
       "title": "Healer and Warrior buffs are live, and enemies in Beren's Peril respawn more slowly",
       "blocks": [
         {
@@ -95,7 +154,7 @@
       "date": "2026-12-15",
       "label": "Tue 15 Dec",
       "chips": ["Event"],
-      "state": "new",
+      "state": "",
       "title": "The Feast of Winter Veil has begun, and runs until Sat 2 Jan",
       "blocks": [
         {
@@ -1865,9 +1924,67 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2027-02-04",
+      "label": "Thu 4 Feb 2027",
+      "chips": ["Coming"],
+      "state": "new",
+      "title": "Hardcore opens at 11pm UK time",
+      "blocks": [
+        {
+          "note": "Blizzard announced this on Wed 16 Dec. Hardcore is a ruleset you pick when you make a new character, so it doesn't touch the characters you have. It comes with a WoW subscription, at no extra cost."
+        },
+        {
+          "items": [
+            "Death ends the run: nothing can bring you back to life in Hardcore. Your ghost stays in the world, so you can still talk to friends. You can then move the character to another ruleset and play on there, but it can't return.",
+            "Shaman and Warlock: Reincarnation and Soulstones do nothing in Hardcore.",
+            "Dungeons: below level 60, each dungeon locks you out for at least 24 hours after a run.",
+            "Self-Found is an option when you make the character. It rules out the Auction House, trading and mail from other players. You can turn it off later, but not back on.",
+            "Legacy Points from your other characters don't count in Hardcore. Points you earn in Hardcore count elsewhere too, except for 12 points from achievements that only Hardcore has.",
+            "Reaching level 60 earns a title that your characters outside Hardcore can use too: the Undying, or the Lone Survivor for Self-Found."
+          ]
+        }
+      ]
     }
   ],
   "sources": [
+    {
+      "title": "Blizzard: WoW: Forever Hotfixes, 16 Dec 2026",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-16-2026"
+    },
+    {
+      "title": "Blizzard EU forums: WoW: Forever Hotfixes, 16 Dec 2026",
+      "url": "https://eu.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-16-2026/639885/26"
+    },
+    {
+      "title": "Wowhead: the 16 Dec hotfixes, with the big raid cuts",
+      "url": "https://www.wowhead.com/forever/news/wild-king-nerfed-by-60-health-absolutely-massive-nerfs-to-barrow-deeps-and-hyjal-384273"
+    },
+    {
+      "title": "Blizzard: The World of Warcraft: Forever Hardcore Ruleset Goes Live 4 February, 16 Dec",
+      "url": "https://news.blizzard.com/en-gb/article/24319210/the-world-of-warcraft-forever-hardcore-ruleset-goes-live-4-february"
+    },
+    {
+      "title": "Wowhead: Hardcore opens on 4 Feb, with its rules (16 Dec)",
+      "url": "https://www.wowhead.com/forever/news/world-of-warcraft-forever-hardcore-ruleset-goes-live-february-4th-384264"
+    },
+    {
+      "title": "Blizzard EU forums: PTR Patch 1.60.2 Development Notes, with Hardcore on the test realm (16 Dec)",
+      "url": "https://eu.forums.blizzard.com/en/wow/t/ptr-patch-1602-development-notes/651768"
+    },
+    {
+      "title": "ForeverDB: what's in the game files of the 1.60.2 test realm (16 Dec)",
+      "url": "https://foreverdb.net/article/wow-forever-ptr-1-60-2-datamine"
+    },
+    {
+      "title": "ForeverChanges: the 1.60.2 test realm's new items, titles and mounts (15 Dec)",
+      "url": "https://foreverchanges.pro/patch-notes"
+    },
+    {
+      "title": "Wowhead: the attack on Blizzard's servers (16 Dec)",
+      "url": "https://www.wowhead.com/news/blizzard-under-ddos-attack-december-16th-384266"
+    },
     {
       "title": "Blizzard EU forums: The WoW Forever Patch 1.60.2 Public Test Realm, 16 Dec",
       "url": "https://eu.forums.blizzard.com/en/wow/t/the-wow-forever-patch-1602-public-test-realm/651478"

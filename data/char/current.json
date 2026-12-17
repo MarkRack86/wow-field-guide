@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-17T03:55:03Z",
+  "at": "2026-12-17T04:55:02Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
@@ -17,7 +17,7 @@
       "SHOULDER": {
         "cur": [[6664,"Voodoo Mantle","U",null,2.5]],
         "up": [
-          [4251,"Hillman's Shoulders","U",21,1199,0.9,"+5 Sta, +3 Spi, 65 armor"],
+          [4251,"Hillman's Shoulders","U",21,1147,0.9,"+5 Sta, +3 Spi, 65 armor"],
           [5964,"Barbaric Shoulders","U",30,2605,8.6,"+5 Str, +5 Agi, +6 Sta, 76 armor"]
         ]
       },
@@ -44,7 +44,7 @@
         "cur": [[5299,"Gloves of the Moon","U",null,3.5]],
         "up": [
           [7285,"Nimble Leather Gloves","U",19,590,0.9,"+4 Agi, +4 Sta, 52 armor"],
-          [7348,"Fletcher's Gloves","U",20,690,14.4,"1.4% crit, 53 armor"]
+          [7348,"Fletcher's Gloves","U",20,688,14.4,"1.4% crit, 53 armor"]
         ]
       },
       "WAIST": {

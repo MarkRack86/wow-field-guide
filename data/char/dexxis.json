@@ -10,7 +10,7 @@
   "xp": 2169,
   "ilvl": null,
   "login": 1797288616000,
-  "at": "2026-12-17T09:55:03Z",
+  "at": "2026-12-17T10:55:03Z",
   "profs": [
     [
       "Tailoring",
@@ -136,7 +136,7 @@
       "WRIST": {"cur":[[3323,"Ghostly Bracers","U",null,1.0]],"up":[]},
       "HANDS": {
         "cur": [[4307,"Heavy Linen Gloves","U",null,1.1]],
-        "up": [[4310,"Heavy Woolen Gloves","U",12,988,3.0,"+2 Int, +2 spell power, 19 armor"]]
+        "up": [[4310,"Heavy Woolen Gloves","U",12,888,3.0,"+2 Int, +2 spell power, 19 armor"]]
       },
       "WAIST": {"cur":[[7026,"Linen Belt","C",null,0.0]],"up":[]},
       "LEGS": {
@@ -148,12 +148,12 @@
       },
       "FEET": {
         "cur": [[2569,"Linen Boots","U",null,0.8]],
-        "up": [[4312,"Soft-soled Linen Boots","U",11,378,2.0,"+2 Sta, +2 spell power, 20 armor"]]
+        "up": [[4312,"Soft-soled Linen Boots","U",11,375,2.0,"+2 Sta, +2 spell power, 20 armor"]]
       },
       "MAIN_HAND": {
         "cur": [[2092,"Worn Dagger","C",null,0.5]],
         "up": [
-          [1413,"Feeble Sword","P",3,150,0.8,"2.5 DPS"],
+          [1413,"Feeble Sword","P",3,144,0.8,"2.5 DPS"],
           [5516,"Threshadon Fang","P",11,425,2.0,"5.0 DPS"],
           [2207,"Jambiya","C",11,3000,3.0,"7.1 DPS"]
         ]
@@ -161,15 +161,15 @@
       "OFF_HAND": {
         "cur": [],
         "up": [
-          [15944,"Ancestral Orb","U",7,580,1.0,"+1 Int"],
-          [15926,"Spellbinder Orb","U",12,1290,3.0,"+3 Int"]
+          [15944,"Ancestral Orb","U",7,555,1.0,"+1 Int"],
+          [15926,"Spellbinder Orb","U",12,1299,3.0,"+3 Int"]
         ]
       },
       "RANGED": {
         "cur": [[247789,"Novice's Practice Wand","C",null,2.0]],
         "up": [
           [11287,"Lesser Magic Wand","U",5,137,4.7,"11.3 DPS, +1 spell power"],
-          [11288,"Greater Magic Wand","U",13,190,8.8,"17.5 DPS, +2 spell power"]
+          [11288,"Greater Magic Wand","U",13,200,8.8,"17.5 DPS, +2 spell power"]
         ]
       }
     }

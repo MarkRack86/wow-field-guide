@@ -1,6 +1,76 @@
 {
-  "checked": "2026-12-16T05:25:00Z",
+  "checked": "2026-12-17T06:08:00Z",
   "notes": [
+    {
+      "ids": [14141],
+      "date": "2026-12-17",
+      "text": "An Artisan Craftsman’s Writ asks for it. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 6 gold, up from 2 gold. No hotfix has changed the vest itself.",
+      "source": "Wowhead",
+      "url": "https://www.wowhead.com/forever/guide/professions/craftsmans-writs-overview-recipes-rewards"
+    },
+    {
+      "ids": [10301],
+      "date": "2026-12-17",
+      "text": "It teaches White Bandit Mask, which an Expert Craftsman’s Writ asks for. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 2 gold 50 silver, up from 1 gold. No hotfix has changed the pattern itself.",
+      "source": "Wowhead",
+      "url": "https://www.wowhead.com/forever/guide/professions/craftsmans-writs-overview-recipes-rewards"
+    },
+    {
+      "ids": [22307],
+      "date": "2026-12-17",
+      "text": "It teaches Enchanted Mageweave Pouch, which an Expert Craftsman’s Writ asks for. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 2 gold 50 silver, up from 1 gold. No hotfix has changed the pattern itself.",
+      "source": "Wowhead",
+      "url": "https://www.wowhead.com/forever/guide/professions/craftsmans-writs-overview-recipes-rewards"
+    },
+    {
+      "ids": [7082],
+      "date": "2026-12-17",
+      "text": "Engineers need less of it. Blizzard’s 8 Dec hotfixes made many recipes cheaper to craft, and one of them, Stealthman 52, no longer takes 6 Essence of Air. Blizzard doesn’t name the recipes: this comes from Booty Bay Broker.",
+      "source": "Booty Bay Broker",
+      "url": "https://bootybaybroker.com/news/wow-forever-crafting-cost-nerfs"
+    },
+    {
+      "ids": [249409, 249430],
+      "date": "2026-12-17",
+      "text": "Blizzard’s 8 Dec hotfixes made many recipes cheaper to craft, and a lot of them now take fewer Cerulean and Magenta Dyes. Booty Bay Broker says both dyes were more than 15% cheaper in Europe and the US by 12 Dec.",
+      "source": "Booty Bay Broker",
+      "url": "https://bootybaybroker.com/news/wow-forever-crafting-cost-nerfs"
+    },
+    {
+      "ids": [249431],
+      "date": "2026-12-17",
+      "text": "No hotfix explains the rise. Blizzard’s 8 Dec hotfixes made many recipes cheaper to craft, and MaxDPS, which reads the game files, says three Enchanting recipes now take 4 of this dye instead of 8. Blizzard’s notes up to 16 Dec don’t mention the dye.",
+      "source": "MaxDPS",
+      "url": "https://maxdps.com/forever/patch-notes/1-60-1-71346"
+    },
+    {
+      "ids": [14342],
+      "date": "2026-12-17",
+      "text": "Tailors need less of it. Blizzard’s 8 Dec hotfixes made many recipes cheaper to craft, and one of them, the Bottomless Reagent Bag, now takes 4 Mooncloth instead of 12. Blizzard doesn’t name the recipes: this comes from Booty Bay Broker.",
+      "source": "Booty Bay Broker",
+      "url": "https://bootybaybroker.com/news/wow-forever-crafting-cost-nerfs"
+    },
+    {
+      "ids": [13479],
+      "date": "2026-12-17",
+      "text": "It teaches Elixir of the Sages, which Blizzard’s 11 Dec hotfixes made cheaper to craft: it now takes 3 Dreamfoil instead of 4, and a Crystal Vial instead of an Imbued Vial.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-11-2026"
+    },
+    {
+      "ids": [14497, 4354, 254121, 210781, 14111, 14142, 14477, 10038, 14045, 11289, 7085, 217287, 254020, 4322, 20752, 4333, 7049, 7091, 6238, 6385, 4316, 4341, 6391, 2578, 4307, 4343, 253668, 247789],
+      "date": "2026-12-17",
+      "text": "No hotfix has changed it: Blizzard’s hotfix list, up to its 16 Dec notes, doesn’t mention it. This guide has tracked it only since Sat 12 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-16-2026"
+    },
+    {
+      "ids": [3358, 765, 2449, 3355, 3357, 3369, 8153, 2454, 3382, 3385, 3389, 5634, 6372, 250945, 12804, 10505, 3470, 2862, 2835, 2325, 818, 4361, 5642, 10592, 12190, 3384, 3827, 6663, 18255, 12644, 12365, 250950, 250976, 13496],
+      "date": "2026-12-17",
+      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 16 Dec notes, doesn’t mention it.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-16-2026"
+    },
     {
       "ids": [14480],
       "date": "2026-12-16",
@@ -100,7 +170,7 @@
       "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040"
     },
     {
-      "ids": [249431, 10978, 3355, 3358, 2458, 3828],
+      "ids": [10978, 3355, 3358, 2458, 3828],
       "date": "2026-12-16",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 15 Dec notes, doesn’t mention it.",
       "source": "Blizzard",
@@ -275,7 +345,7 @@
       "url": "https://www.icy-veins.com/wow-forever/news/consumable-economy-changing-in-future-forever-hotfix/"
     },
     {
-      "ids": [13479, 3466, 9061, 4233],
+      "ids": [3466, 9061, 4233],
       "date": "2026-12-11",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 10 Dec notes, doesn’t mention it.",
       "source": "Blizzard",
@@ -513,7 +583,7 @@
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-23-2026"
     },
     {
-      "ids": [13519, 13442, 9295, 14256, 13760, 9262, 5635, 4387, 6663, 5633, 4382, 5631, 3357, 3818, 249430, 250345, 4375, 4371, 250380, 730, 4361, 6149, 3391, 250344, 818, 250933, 6217],
+      "ids": [13519, 13442, 9295, 14256, 13760, 9262, 5635, 4387, 6663, 5633, 4382, 5631, 3357, 3818, 250345, 4375, 4371, 250380, 730, 4361, 6149, 3391, 250344, 818, 250933, 6217],
       "date": "2026-11-23",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 20 Nov notes, doesn’t mention it, and nor do the unlisted fixes reported since.",
       "source": "Blizzard",
@@ -576,7 +646,7 @@
       "url": "https://www.wowhead.com/forever/news/auction-house-minimum-deposit-reduced-to-1-copper-in-wow-forever-383917"
     },
     {
-      "ids": [13512, 13511, 9210, 250336, 246948, 250986, 16203, 250950, 250951, 10559, 3395, 7069, 9298, 249409, 765, 2447, 2449, 2452, 2455, 3369, 3382, 3388, 5634, 250954, 7910, 8827, 9036, 9187, 11084, 9293, 4623, 3830, 2450, 249399, 8839, 3577, 9155, 8925],
+      "ids": [13512, 13511, 9210, 250336, 246948, 250986, 16203, 250950, 250951, 10559, 3395, 7069, 9298, 765, 2447, 2449, 2452, 2455, 3369, 3382, 3388, 5634, 250954, 7910, 8827, 9036, 9187, 11084, 9293, 4623, 3830, 2450, 249399, 8839, 3577, 9155, 8925],
       "date": "2026-11-19",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 17 Nov notes, doesn’t mention it.",
       "source": "Blizzard",
@@ -590,18 +660,11 @@
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-17-2026"
     },
     {
-      "ids": [14342, 250992, 250949, 250338, 250350, 250937, 250348, 250329, 13453, 248823, 250983, 250989, 250947, 2555, 250389, 5637, 2458, 279970, 250939, 2454, 279956],
+      "ids": [250992, 250949, 250338, 250350, 250937, 250348, 250329, 13453, 248823, 250983, 250989, 250947, 2555, 250389, 5637, 2458, 279970, 250939, 2454, 279956],
       "date": "2026-11-18",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 17 Nov notes, doesn’t mention it.",
       "source": "Blizzard",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-17-2026"
-    },
-    {
-      "ids": [7082],
-      "date": "2026-11-18",
-      "text": "Dust Stormers and Cyclone Warriors in Silithus, levels 55 to 59, drop it about 4 to 5% of the time, and Alchemists can transmute it from Essence of Water. Forever added recipes that use it, such as Champion’s Legplates, which take 10. No hotfix has changed it.",
-      "source": "Timesaver",
-      "url": "https://timesaver.gg/blog/wow-forever-essence-of-air-and-earth-farm"
     },
     {
       "ids": [21547],
@@ -644,34 +707,6 @@
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 16 Nov notes, doesn’t mention it.",
       "source": "Blizzard",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-16-2026"
-    },
-    {
-      "ids": [7076],
-      "date": "2026-11-16",
-      "text": "It drops at about 2 to 3% from earth elementals of level 55 to 59, in Silithus and the Burning Steppes. Forever added 20 new recipes that use it, such as Tailoring’s Earthenweave set, which takes 13 in all. No hotfix has changed it.",
-      "source": "Timesaver",
-      "url": "https://timesaver.gg/blog/wow-forever-essence-of-air-and-earth-farm"
-    },
-    {
-      "ids": [250943],
-      "date": "2026-11-16",
-      "text": "New in Forever. Its recipe needs Alchemy 290 and costs 240 Merchant’s Favor. No hotfix has changed it.",
-      "source": "wow.gg",
-      "url": "https://wow.gg/professions/forever/alchemy"
-    },
-    {
-      "ids": [255723],
-      "date": "2026-11-16",
-      "text": "In Forever, First Aid makes healing potions instead of Alchemy, so any player can learn this recipe. Greater Healing Potion needed First Aid 155 in the beta. No hotfix has changed it.",
-      "source": "Blizzard Watch",
-      "url": "https://blizzardwatch.com/2026/10/16/first-aid-getting-new-recipes-updates-world-warcraft-forever/"
-    },
-    {
-      "ids": [2934, 4603, 13476, 13457, 250370, 13447, 14344, 14343, 12804, 7078, 13452, 13422, 7070],
-      "date": "2026-11-16",
-      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 13 Nov notes, doesn’t mention it, and nor does any Blizzard post since.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-13-2026"
     }
   ]
 }

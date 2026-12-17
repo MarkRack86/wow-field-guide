@@ -10,7 +10,7 @@
   "xp": 2169,
   "ilvl": null,
   "login": 1797288616000,
-  "at": "2026-12-17T00:55:03Z",
+  "at": "2026-12-17T01:55:03Z",
   "profs": [
     [
       "Tailoring",
@@ -154,7 +154,7 @@
         "cur": [[2092,"Worn Dagger","C",null,0.5]],
         "up": [
           [1413,"Feeble Sword","P",3,98,0.8,"2.5 DPS"],
-          [2764,"Small Dagger","P",13,433,2.2,"5.4 DPS"],
+          [2764,"Small Dagger","P",13,440,2.2,"5.4 DPS"],
           [2207,"Jambiya","C",11,3000,3.0,"7.1 DPS"]
         ]
       },
@@ -162,13 +162,13 @@
         "cur": [],
         "up": [
           [15944,"Ancestral Orb","U",7,535,1.0,"+1 Int"],
-          [15926,"Spellbinder Orb","U",12,1500,3.0,"+3 Int"]
+          [15926,"Spellbinder Orb","U",12,1000,3.0,"+3 Int"]
         ]
       },
       "RANGED": {
         "cur": [[247789,"Novice's Practice Wand","C",null,2.0]],
         "up": [
-          [11287,"Lesser Magic Wand","U",5,139,4.7,"11.3 DPS, +1 spell power"],
+          [11287,"Lesser Magic Wand","U",5,138,4.7,"11.3 DPS, +1 spell power"],
           [11288,"Greater Magic Wand","U",13,200,8.8,"17.5 DPS, +2 spell power"]
         ]
       }

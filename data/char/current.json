@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-17T22:55:03Z",
+  "at": "2026-12-17T23:55:03Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
@@ -10,20 +10,20 @@
         "cur": [],
         "up": [
           [8746,"Interlaced Cowl","P",28,682,0.7,"33 armor"],
-          [7048,"Azure Silk Hood","U",24,1365,3.5,"+8 Sta, +10 frost damage, 34 armor"],
+          [7048,"Azure Silk Hood","U",24,1375,3.5,"+8 Sta, +10 frost damage, 34 armor"],
           [7050,"Silk Headband","U",27,1900,4.9,"+8 Sta, +9 spell power, 36 armor"]
         ]
       },
       "SHOULDER": {
         "cur": [[6664,"Voodoo Mantle","U",null,2.5]],
         "up": [
-          [4251,"Hillman's Shoulders","U",21,1255,0.9,"+5 Sta, +3 Spi, 65 armor"],
-          [5964,"Barbaric Shoulders","U",30,2610,8.6,"+5 Str, +5 Agi, +6 Sta, 76 armor"]
+          [4251,"Hillman's Shoulders","U",21,1400,0.9,"+5 Sta, +3 Spi, 65 armor"],
+          [5964,"Barbaric Shoulders","U",30,2600,8.6,"+5 Str, +5 Agi, +6 Sta, 76 armor"]
         ]
       },
       "BACK": {
         "cur": [[15501,"Outrunner's Cloak of Power","U",null,3.0]],
-        "up": [[2316,"Dark Leather Cloak","U",17,535,0.9,"+2 Str, +3 Agi, 18 armor"]]
+        "up": [[2316,"Dark Leather Cloak","U",17,539,0.9,"+2 Str, +3 Agi, 18 armor"]]
       },
       "CHEST": {
         "cur": [[17005,"Boorguard Tunic","U",null,7.4]],
@@ -33,7 +33,7 @@
         "cur": [[15453,"Savannah Bracers","U",null,1.7]],
         "up": [
           [4795,"Bear Bracers","U",20,3500,0.8,"+5 Sta, 37 armor"],
-          [4794,"Wolf Bracers","U",20,9899,1.7,"+4 Agi, +2 Sta, 37 armor"],
+          [4794,"Wolf Bracers","U",20,9800,1.7,"+4 Agi, +2 Sta, 37 armor"],
           [18948,"Barbaric Bracers","R",27,12000,7.3,"+4 Str, +4 Agi, +6 Sta, 47 armor"]
         ]
       },
@@ -41,15 +41,15 @@
         "cur": [[5299,"Gloves of the Moon","U",null,3.5]],
         "up": [
           [7285,"Nimble Leather Gloves","U",19,588,0.9,"+4 Agi, +4 Sta, 52 armor"],
-          [7348,"Fletcher's Gloves","U",20,729,14.4,"1.4% crit, 53 armor"]
+          [7348,"Fletcher's Gloves","U",20,728,14.4,"1.4% crit, 53 armor"]
         ]
       },
       "WAIST": {
         "cur": [[13011,"Silver-lined Belt","R",null,2.9]],
         "up": [
-          [4249,"Dark Leather Belt","U",20,700,1.5,"+4 Agi, +4 Sta, 48 armor"],
-          [4257,"Green Leather Belt","U",27,1400,2.1,"+6 Agi, +6 Int, 54 armor"],
-          [4456,"Raptor Hide Belt","U",28,1899,6.3,"+6 Str, +6 Sta, 55 armor"]
+          [4249,"Dark Leather Belt","U",20,705,1.5,"+4 Agi, +4 Sta, 48 armor"],
+          [4257,"Green Leather Belt","U",27,1500,2.1,"+6 Agi, +6 Int, 54 armor"],
+          [6468,"Deviate Scale Belt","R",18,21790,5.7,"+3 Str, +5 Agi, +6 Sta, 51 armor"]
         ]
       },
       "LEGS": {
@@ -58,14 +58,15 @@
       },
       "FEET": {"cur":[[6668,"Draftsman Boots","U",null,8.0]],"up":[]},
       "FINGER": {
-        "cur": [[12007,"Prairie Ring of the Tiger","U",null,4.5],[281252,"Harpy Claw Ring","U",null,0.5]],
+        "cur": [[12007,"Prairie Ring of the Tiger","U",null,4.5],[5313,"Totemic Clan Ring","U",null,0.8]],
         "up": []
       },
       "MAIN_HAND": {
         "cur": [[5322,"Demolition Hammer","U",null,97.0]],
         "up": [
           [7958,"Bronze Battle Axe","U",22,6630,4.5,"18.3 DPS, +10 Str"],
-          [3852,"Golden Iron Destroyer","U",29,9999,29.1,"22.9 DPS, +11 Str, +4 spell power"]
+          [12249,"Merciless Axe","U",26,9100,20.5,"21.1 DPS, +12 Str"],
+          [3852,"Golden Iron Destroyer","U",29,12350,29.1,"22.9 DPS, +11 Str, +4 spell power"]
         ]
       },
       "RANGED": {"cur":[[263412,"Totem of Charged Flames","U",null,0]],"up":[]}
@@ -74,7 +75,7 @@
   "guild": null,
   "ilvl": null,
   "level": 28,
-  "login": 1797459499000,
+  "login": 1797549380000,
   "name": "Brakka",
   "profs": [
     [
@@ -82,68 +83,68 @@
       200,
       225,
       [
-        4570,
-        1814,
-        1816,
-        1819,
-        1820,
-        1832,
-        1833,
         1931,
-        1933,
-        1935,
-        1378,
-        1379,
-        1380,
-        1382,
-        5997,
-        4393,
-        4394,
-        4395,
-        4396,
-        4004,
-        4176,
-        4178,
+        1814,
         52646,
-        54453,
+        4176,
+        1380,
         54454,
-        54456,
         54552,
-        54655,
-        54662,
-        54668,
         54210,
-        54211
+        4570,
+        54662,
+        1933,
+        4004,
+        4178,
+        1820,
+        1378,
+        1833,
+        4395,
+        54211,
+        1379,
+        1816,
+        54453,
+        54668,
+        4393,
+        5997,
+        54655,
+        1935,
+        1819,
+        4396,
+        1832,
+        4394,
+        1382,
+        54456
       ]
     ],
-    ["Herbalism",202,225,[1419,2041,54116,52642]],
+    ["Herbalism",202,225,[2041,54116,52642,1419]],
     [
       "Cooking",
       152,
       225,
       [
-        13344,
-        1535,
-        1536,
-        1537,
-        1538,
-        1543,
+        4391,
         1545,
         3927,
-        3930,
-        3932,
         4354,
-        4355,
-        4359,
-        4391,
-        3963,
-        3964,
         4786,
-        52640
+        52640,
+        1536,
+        3932,
+        3964,
+        1535,
+        1543,
+        13344,
+        1538,
+        4359,
+        3963,
+        4355,
+        3930,
+        1537
       ]
     ],
-    ["Fishing",160,225,[4346,52639]],
-    ["First Aid",151,225,[4417,1838,1839,1840,1841,52641,54191,54192,54193,55743,55747]]
+    ["Fishing",160,225,[52639,4346]],
+    ["First Aid",151,225,[54192,1841,1839,54193,4417,55743,1840,52641,1838,54191,55747]]
   ],
   "qdone": [
     "A Missing Hand",
@@ -248,6 +249,7 @@
     "Report to Sen'jin Village",
     "Return to the Crossroads",
     "Returning the Lost Satchel",
+    "Revenge of Gann",
     "Ride to Orgrimmar",
     "Rilli Greasygob",
     "Rocks to Rests",
@@ -292,6 +294,7 @@
     "The Sacred Flame",
     "The Spirits of Stonetalon",
     "The Stagnant Oasis",
+    "The Tear of the Moons",
     "The Warsong Reports",
     "The Zhevra",
     "This Fruit Could Bite Back",
@@ -320,7 +323,6 @@
     "Amongst the Ruins",
     "Ordanus",
     "Pacify the Centaur",
-    "Revenge of Gann",
     "Steelsnap",
     "Stolen Freewind Supplies",
     "Stop the Screeching",
@@ -328,20 +330,21 @@
     "The Essence of Aku'Mai",
     "The Sacred Flame",
     "WANTED: Arnak Grimtotem",
-    "Wind Rider"
+    "Wind Rider",
+    "You're Hired!"
   ],
   "race": "Orc",
   "reps": [
     ["Everlook","Neutral",2116,3000],
-    ["Thunder Bluff","Friendly",3805,6000],
+    ["Thunder Bluff","Friendly",4005,6000],
     ["Ratchet","Friendly",1133,6000],
-    ["Orgrimmar","Honored",4285,12000],
-    ["Darkspear Trolls","Honored",796,12000],
+    ["Orgrimmar","Honored",4335,12000],
+    ["Darkspear Trolls","Honored",846,12000],
     ["Booty Bay","Neutral",2116,3000],
     ["Warsong Outriders","Neutral",285,3000],
     ["Durotar Supply and Logistics","Neutral",2000,3000],
     ["Gadgetzan","Neutral",2116,3000],
-    ["Undercity","Neutral",2707,3000],
+    ["Undercity","Neutral",2757,3000],
     ["Powderfuse","Neutral",2116,3000]
   ],
   "ruleset": "Normal",
@@ -362,5 +365,5 @@
       ]
     ]
   ],
-  "xp": 8160
+  "xp": 26556
 }

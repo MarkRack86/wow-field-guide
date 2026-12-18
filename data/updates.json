@@ -1,11 +1,92 @@
 {
-  "checked": "2026-12-17T05:19:00Z",
+  "checked": "2026-12-18T05:00:00Z",
   "entries": [
+    {
+      "date": "2026-12-17",
+      "label": "Thu 17 Dec",
+      "chips": ["Hotfixes"],
+      "state": "new",
+      "title": "Herb nodes give twice as many herbs, and enemies drop more mana potions",
+      "blocks": [
+        {
+          "heading": "Professions",
+          "items": [
+            "Herbalism: herb nodes now give twice as many herbs on average. This doesn't apply to scarce herbs, or to special herbs that belong to one zone or quest.",
+            "Herbalism: high-level herbs now have a 1 to 3% chance to hold a bonus Black Lotus. They are Gromsblood, Golden Sansam, Dreamfoil, Mountain Silversage, Plaguebloom, Icecap, Black Lotus, Demonsage and Marefoil.",
+            "Cooking: eight recipes are no longer bind on pickup, so you can trade them. They now sell for 5 silver. They are Soaring Pamplona, Bat Hachee, Savory Turtle Stew, Flank au Poivre, Bear Bruscitti, Swiftstrike Steak, Prehistoric Pulled Raptor and Clam Linguine.",
+            "Enchanting: Formula: Enchant Bracer - Agility is no longer bind on pickup, so you can trade it.",
+            "Tailoring: to buy Pattern: Pants of Conviction with a Seal of Armorsmithing, you now need to have done the quest \"Friendly Advice\"."
+          ]
+        },
+        {
+          "heading": "Monsters",
+          "items": [
+            "Enemies that drop food and potions now drop mana potions twice as often, and food a little less often."
+          ]
+        },
+        {
+          "heading": "Gold",
+          "items": [
+            "Blizzard says the herb and potion changes are meant to make consumables for high-level content cheaper and easier to get. Herb and potion prices on the Auction House may fall.",
+            "On Wed 16 Dec Blizzard said it was looking at this. It still plans to say more on its podcast in January."
+          ]
+        },
+        {
+          "heading": "Classes",
+          "items": [
+            "Warlock: Haste no longer speeds up Rain of Fire's channel. That was a bug.",
+            "Mage: for Arcane, the Arcane Subtlety talent now works on Arcane Wrath and Counterspell. The Gnome racial Eureka! now works on Arcane Wrath too."
+          ]
+        },
+        {
+          "heading": "Camping",
+          "items": [
+            "Leader of the Pack and Moonkin Aura no longer stack with the Camp Chair's camping buff."
+          ]
+        },
+        {
+          "heading": "Riding",
+          "items": [
+            "Venomhide Ravasaur no longer needs Raptor Riding, like the Winterspring Frostsaber. It now takes 3 seconds to summon."
+          ]
+        },
+        {
+          "heading": "Quests",
+          "items": [
+            "Archmage Xylem no longer offers the Craftsman's Writ quest for Potion of Demonslaying. You get that quest from the writ itself."
+          ]
+        },
+        {
+          "heading": "Raids",
+          "items": [
+            "Hyjal Summit: the Wild King lost 40% of its health on Wed 16 Dec, not 60%. Blizzard says the 60% in its notes was a typo.",
+            "Barrow Deeps: a bug stopped some players getting Legacy credit for the last bosses. They have the credit now, but get the Legacy Point only after they next clear the raid."
+          ]
+        },
+        {
+          "heading": "Winter Veil",
+          "items": [
+            "The Red Winter Hat and Green Winter Hat are now cosmetic items, not cloth armour."
+          ]
+        },
+        {
+          "heading": "Also",
+          "items": [
+            "The fixes are dated Thu 17 Dec. Blizzard posted them at about 1:05am UK time on Fri 18 Dec.",
+            "Wowhead, quoting the streamer Kesslive, says nodes now give 4 to 6 herbs, up from 1 to 3. Blizzard's notes say twice as many on average.",
+            "Legacy: Blizzard's notes still don't mention the Reagent Economy problem Wowhead reported on Tue 1 Dec, where the talent switches off when you die.",
+            "Rogue: Blizzard's notes still don't say when poisons and Blinding Powder will stop binding to you.",
+            "The list still doesn't mention the 1 copper Auction House deposit or the two mail fixes.",
+            "Still no word in the notes on the proper fix for boats and zeppelins, on other progress lost in the 9 Nov outage, on when Item Restoration will be switched back on, or on when you can look inside lockboxes again."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-16",
       "label": "Wed 16 Dec",
       "chips": ["Hotfixes"],
-      "state": "new",
+      "state": "",
       "title": "Big cuts to the new raids, and fixes for the \"In Dreams\" quest",
       "blocks": [
         {
@@ -59,7 +140,7 @@
       "date": "2026-12-16",
       "label": "Wed 16 Dec",
       "chips": ["Blue posts"],
-      "state": "new",
+      "state": "",
       "title": "Hardcore opens on Thu 4 Feb, and you can try it now on the patch 1.60.2 test realm",
       "blocks": [
         {
@@ -76,12 +157,6 @@
             "Two fan sites, ForeverDB and ForeverChanges, have read the patch's game files. They found titles for 300 skill in Mining, Herbalism, Skinning, First Aid, Fishing and Cooking, such as the Herbalist and Medic.",
             "Between them they also found a 40-slot reagent bag, three mounts, and level 28 gear for the Horde from the Darkspear Raiders reputation. ForeverDB warns that any of it can change or never ship.",
             "To try it, open the Battle.net app, choose WoW Forever and change the game version to PTR (WoW: Forever). It installs as a separate game."
-          ]
-        },
-        {
-          "heading": "Raid potions",
-          "items": [
-            "Gold: Blizzard is discussing changes to how easy raid potions and their materials are to get. That could move herb prices. It will talk about them on its podcast in January."
           ]
         }
       ]
@@ -1929,7 +2004,7 @@
       "date": "2027-02-04",
       "label": "Thu 4 Feb 2027",
       "chips": ["Coming"],
-      "state": "new",
+      "state": "",
       "title": "Hardcore opens at 11pm UK time",
       "blocks": [
         {
@@ -1949,6 +2024,30 @@
     }
   ],
   "sources": [
+    {
+      "title": "Blizzard: WoW: Forever Hotfixes, 17 Dec 2026",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
+    {
+      "title": "Blizzard forums: WoW: Forever Hotfixes, 17 Dec 2026",
+      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-17-2026/2403040/28"
+    },
+    {
+      "title": "Wowhead: the 17 Dec hotfixes, with more mana potions and herbs",
+      "url": "https://www.wowhead.com/forever/news/more-mana-potions-and-herbalism-changes-wow-forever-hotfixes-for-december-17th-384290"
+    },
+    {
+      "title": "Wowhead: Kesslive's report of the herb change, 4 to 6 herbs per node",
+      "url": "https://www.wowhead.com/forever/news/massive-buffs-to-herbalism-in-wow-forever-black-lotus-from-random-flowers-384289"
+    },
+    {
+      "title": "Icy Veins: herb drops doubled and more Black Lotus (18 Dec)",
+      "url": "https://www.icy-veins.com/wow-forever/news/basic-herb-drops-doubled-lotus-buffed-wow-forever-hotfixes-december-17th/"
+    },
+    {
+      "title": "Warcraft Tavern: more herbs per node and more Black Lotus (18 Dec)",
+      "url": "https://www.warcrafttavern.com/forever/news/more-herbs-per-node-more-black-lotus-wow-forever-hotfixes-for-december-17"
+    },
     {
       "title": "Blizzard: WoW: Forever Hotfixes, 16 Dec 2026",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-16-2026"

@@ -1,6 +1,48 @@
 {
-  "checked": "2026-12-17T06:08:00Z",
+  "checked": "2026-12-18T05:12:00Z",
   "notes": [
+    {
+      "ids": [8839, 8836, 13464, 13467, 13465, 13466, 13463, 8846, 8845, 8838],
+      "date": "2026-12-18",
+      "text": "Blizzard’s 17 Dec hotfixes doubled the herbs you get from each node, to make raid consumables cheaper. The notes went up at 1am UK time on Fri 18 Dec. Since 11 Dec, many raid flasks, elixirs and potions also take fewer of this herb, and Damaged Undermine Supply Crates give more raid herbs.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
+    {
+      "ids": [13468],
+      "date": "2026-12-18",
+      "text": "Blizzard’s 17 Dec hotfixes give high-level herbs a 1 to 3% chance to hold a bonus Black Lotus, and doubled the herbs you get from each node, to make raid consumables cheaper. The notes went up at 1am UK time on Fri 18 Dec. Since 11 Dec, Damaged Undermine Supply Crates also give more rare materials.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
+    {
+      "ids": [250329],
+      "date": "2026-12-18",
+      "text": "Blizzard’s 17 Dec hotfixes doubled the herbs you get from each node, to make raid consumables cheaper. The notes went up at 1am UK time on Fri 18 Dec. Since its 11 Dec hotfixes, this elixir also takes 2 Sungrass instead of 4.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
+    {
+      "ids": [13476],
+      "date": "2026-12-18",
+      "text": "No hotfix has changed the recipe itself. It teaches Mighty Rage Potion, which Blizzard’s 11 Dec hotfixes made cheaper to craft: it now takes 2 Gromsblood instead of 3. Its 17 Dec hotfixes also doubled the herbs you get from each node.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
+    {
+      "ids": [20538],
+      "date": "2026-12-18",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 9 to 17 Dec don’t mention it. It takes 8 Dark Runes, which its 11 Dec hotfixes added to Damaged Undermine Supply Crates. This guide has tracked it only since Sat 12 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
+    {
+      "ids": [14136, 14112, 12809, 254073, 14043, 10026, 254076, 254078, 14468, 254094, 3182, 20758, 10321, 14470, 12808, 10034, 22248, 217287],
+      "date": "2026-12-18",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 9 to 17 Dec don’t mention it. This guide has tracked it only since Sat 12 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
     {
       "ids": [14141],
       "date": "2026-12-17",
@@ -303,25 +345,11 @@
       "url": "https://us.forums.blizzard.com/en/wow/t/adjustments-to-consumables-are-now-live-december-11/2447585"
     },
     {
-      "ids": [8846, 13463, 13467, 13465, 8838, 8839, 8836, 13464, 8845, 13466],
-      "date": "2026-12-12",
-      "text": "Since Blizzard’s 11 Dec hotfixes, many raid flasks, elixirs and potions take fewer of this herb. Damaged Undermine Supply Crates from endgame dungeons also give far more raid herbs.",
-      "source": "Blizzard",
-      "url": "https://us.forums.blizzard.com/en/wow/t/adjustments-to-consumables-are-now-live-december-11/2447585"
-    },
-    {
       "ids": [13510, 13511, 13512, 13513, 13444, 13443, 250943, 13442, 9264, 13454, 246948, 250338, 250337, 250341, 250329, 250350, 250328, 250351, 250348, 250343, 250336, 250347, 250333, 250335, 250949, 250937],
       "date": "2026-12-12",
       "text": "Blizzard’s 11 Dec hotfixes made it cheaper to craft: its recipe now takes fewer herbs or a cheaper vial.",
       "source": "Blizzard",
       "url": "https://us.forums.blizzard.com/en/wow/t/adjustments-to-consumables-are-now-live-december-11/2447585"
-    },
-    {
-      "ids": [13468],
-      "date": "2026-12-12",
-      "text": "Blizzard’s 11 Dec hotfixes made rare materials more likely in Damaged Undermine Supply Crates, bought with Tarnished Undermine Reals earned in endgame dungeons. Wowhead found 3 Black Lotus in 21 crates.",
-      "source": "Wowhead",
-      "url": "https://www.wowhead.com/forever/news/undermine-supply-crates-now-drop-more-valuable-rewards-384201"
     },
     {
       "ids": [18256],
@@ -665,48 +693,6 @@
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 17 Nov notes, doesn’t mention it.",
       "source": "Blizzard",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-17-2026"
-    },
-    {
-      "ids": [21547],
-      "date": "2026-11-17",
-      "text": "Blizzard renamed it Recipe: Elixir of Holy Power on 10 Nov, to match the elixir it teaches, whose buff is now called Holy Power. No hotfix since has changed its drop or use.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-16-2026"
-    },
-    {
-      "ids": [250328],
-      "date": "2026-11-17",
-      "text": "New in Forever: 25 Agility and Intellect for 30 minutes, from level 55. Its recipe needs Alchemy 275 and costs 180 Merchant’s Favor at Honored, from Apothecary Durelle in the Barrens or Nina Surefire in Redridge. No hotfix has changed it.",
-      "source": "warcraft.wiki.gg",
-      "url": "https://warcraft.wiki.gg/wiki/Elixir_of_Cunning"
-    },
-    {
-      "ids": [251291],
-      "date": "2026-11-17",
-      "text": "New in Forever. It is smelted from Heavy Thorium Ore at skill 300, at a camp or at special forges in dungeons. The wiki lists 37 Blacksmithing recipes that use it, and 3 Engineering ones. No hotfix has changed it.",
-      "source": "warcraft.wiki.gg",
-      "url": "https://warcraft.wiki.gg/wiki/Heavy_Thorium_Bar"
-    },
-    {
-      "ids": [248822],
-      "date": "2026-11-17",
-      "text": "New in Forever. A guide based on the beta says it can come from any herb in Mount Hyjal, but only if your gloves have the Lotus Claw enchant. No hotfix has changed it.",
-      "source": "wow-professions.com",
-      "url": "https://www.wow-professions.com/forever/herbalism-changes"
-    },
-    {
-      "ids": [250988],
-      "date": "2026-11-17",
-      "text": "It drops from Gnarlpine Mystics in Teldrassil. It teaches Minor Mender’s Potion at Alchemy 30, made from 2 Mageroyal, 1 Bruiseweed and an Empty Vial. No hotfix has changed it.",
-      "source": "wow.gg",
-      "url": "https://wow.gg/professions/forever/alchemy"
-    },
-    {
-      "ids": [13494, 250942, 250368, 10561, 3831, 16204, 6371],
-      "date": "2026-11-17",
-      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 16 Nov notes, doesn’t mention it.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-16-2026"
     }
   ]
 }

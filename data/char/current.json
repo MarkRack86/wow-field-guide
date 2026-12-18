@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-18T07:55:03Z",
+  "at": "2026-12-18T08:55:02Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
@@ -8,12 +8,12 @@
     "slots": {
       "HEAD": {
         "cur": [],
-        "up": [[7050,"Silk Headband","U",27,1550,4.9,"+8 Sta, +9 spell power, 36 armor"]]
+        "up": [[7050,"Silk Headband","U",27,1500,4.9,"+8 Sta, +9 spell power, 36 armor"]]
       },
       "SHOULDER": {
         "cur": [[6664,"Voodoo Mantle","U",null,2.5]],
         "up": [
-          [4251,"Hillman's Shoulders","U",21,1659,0.9,"+5 Sta, +3 Spi, 65 armor"],
+          [4251,"Hillman's Shoulders","U",21,1643,0.9,"+5 Sta, +3 Spi, 65 armor"],
           [5964,"Barbaric Shoulders","U",30,2600,8.6,"+5 Str, +5 Agi, +6 Sta, 76 armor"]
         ]
       },
@@ -23,7 +23,7 @@
       },
       "CHEST": {
         "cur": [[17005,"Boorguard Tunic","U",null,7.4]],
-        "up": [[7374,"Dusky Leather Armor","U",30,3800,1.6,"+14 Agi, 102 armor"]]
+        "up": [[7374,"Dusky Leather Armor","U",30,3790,1.6,"+14 Agi, 102 armor"]]
       },
       "WRIST": {
         "cur": [[15453,"Savannah Bracers","U",null,1.7]],
@@ -50,7 +50,7 @@
       },
       "LEGS": {
         "cur": [[5327,"Greasy Tinker's Pants","U",null,5.8]],
-        "up": [[5963,"Barbaric Leggings","U",29,3272,8.9,"+7 Str, +7 Agi, +7 Sta, 87 armor"]]
+        "up": [[5963,"Barbaric Leggings","U",29,3250,8.9,"+7 Str, +7 Agi, +7 Sta, 87 armor"]]
       },
       "FEET": {"cur":[[6668,"Draftsman Boots","U",null,8.0]],"up":[]},
       "FINGER": {

@@ -10,7 +10,7 @@
   "xp": 2169,
   "ilvl": null,
   "login": 1797288616000,
-  "at": "2026-12-17T23:55:03Z",
+  "at": "2026-12-18T00:55:04Z",
   "profs": [
     [
       "Tailoring",
@@ -131,12 +131,12 @@
       "BACK": {"cur":[[2580,"Reinforced Linen Cape","U",null,1.1]],"up":[]},
       "CHEST": {
         "cur": [[2578,"Barbaric Linen Vest","U",null,2.8]],
-        "up": [[2582,"Green Woolen Vest","U",12,799,2.5,"+4 Spi, +4 spell power, 30 armor"]]
+        "up": [[2582,"Green Woolen Vest","U",12,798,2.5,"+4 Spi, +4 spell power, 30 armor"]]
       },
       "WRIST": {"cur":[[3323,"Ghostly Bracers","U",null,1.0]],"up":[]},
       "HANDS": {
         "cur": [[4307,"Heavy Linen Gloves","U",null,1.1]],
-        "up": [[4310,"Heavy Woolen Gloves","U",12,1090,3.0,"+2 Int, +2 spell power, 19 armor"]]
+        "up": [[4310,"Heavy Woolen Gloves","U",12,1079,3.0,"+2 Int, +2 spell power, 19 armor"]]
       },
       "WAIST": {"cur":[[7026,"Linen Belt","C",null,0.0]],"up":[]},
       "LEGS": {
@@ -148,7 +148,7 @@
       },
       "FEET": {
         "cur": [[2569,"Linen Boots","U",null,0.8]],
-        "up": [[4312,"Soft-soled Linen Boots","U",11,309,2.0,"+2 Sta, +2 spell power, 20 armor"]]
+        "up": [[4312,"Soft-soled Linen Boots","U",11,307,2.0,"+2 Sta, +2 spell power, 20 armor"]]
       },
       "MAIN_HAND": {
         "cur": [[2092,"Worn Dagger","C",null,0.5]],
@@ -162,14 +162,14 @@
         "cur": [],
         "up": [
           [15944,"Ancestral Orb","U",7,550,1.0,"+1 Int"],
-          [15926,"Spellbinder Orb","U",12,1280,3.0,"+3 Int"]
+          [15926,"Spellbinder Orb","U",12,1100,3.0,"+3 Int"]
         ]
       },
       "RANGED": {
         "cur": [[247789,"Novice's Practice Wand","C",null,2.0]],
         "up": [
-          [11287,"Lesser Magic Wand","U",5,119,4.7,"11.3 DPS, +1 spell power"],
-          [11288,"Greater Magic Wand","U",13,288,8.8,"17.5 DPS, +2 spell power"]
+          [11287,"Lesser Magic Wand","U",5,125,4.7,"11.3 DPS, +1 spell power"],
+          [11288,"Greater Magic Wand","U",13,287,8.8,"17.5 DPS, +2 spell power"]
         ]
       }
     }

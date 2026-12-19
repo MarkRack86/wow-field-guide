@@ -10,7 +10,7 @@
   "xp": 2169,
   "ilvl": null,
   "login": 1797288616000,
-  "at": "2026-12-19T02:55:03Z",
+  "at": "2026-12-19T03:55:04Z",
   "profs": [
     [
       "Tailoring",
@@ -131,7 +131,7 @@
       "BACK": {"cur":[[2580,"Reinforced Linen Cape","U",null,1.1]],"up":[]},
       "CHEST": {
         "cur": [[2578,"Barbaric Linen Vest","U",null,2.8]],
-        "up": [[2582,"Green Woolen Vest","U",12,475,2.5,"+4 Spi, +4 spell power, 30 armor"]]
+        "up": [[2582,"Green Woolen Vest","U",12,500,2.5,"+4 Spi, +4 spell power, 30 armor"]]
       },
       "WRIST": {"cur":[[3323,"Ghostly Bracers","U",null,1.0]],"up":[]},
       "HANDS": {
@@ -162,7 +162,7 @@
         "cur": [],
         "up": [
           [15945,"Runic Stave","U",13,837,1.3,"+2 Sta, +2 Spi"],
-          [15926,"Spellbinder Orb","U",12,1150,3.0,"+3 Int"]
+          [15926,"Spellbinder Orb","U",12,1160,3.0,"+3 Int"]
         ]
       },
       "RANGED": {

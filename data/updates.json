@@ -1,11 +1,92 @@
 {
-  "checked": "2026-12-18T05:00:00Z",
+  "checked": "2026-12-19T05:02:00Z",
   "entries": [
+    {
+      "date": "2026-12-19",
+      "label": "Sat 19 Dec",
+      "chips": ["Blue post"],
+      "state": "new",
+      "title": "Blizzard says the big, frequent changes of the past month won't be the norm",
+      "blocks": [
+        {
+          "items": [
+            "In a letter from the WoW: Forever team, Blizzard says the size and number of changes over the past month won't be the norm from now on.",
+            "Blizzard says the changes came as players took on new content for the first time and gave it a lot of new data. It wanted to fix problems firmly in these early days, while most players are still levelling and gearing up.",
+            "It will say more in the new year about its plans for future content and systems. It gave no date.",
+            "The letter says nothing about herbs, potions or the Auction House."
+          ]
+        },
+        {
+          "note": "Blizzard posted the letter at about 1:25am UK time on Sat 19 Dec, just after the Fri 18 Dec hotfixes below."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "label": "Fri 18 Dec",
+      "chips": ["Hotfixes"],
+      "state": "new",
+      "title": "Camp buffs now pause instead of vanishing, and Paladins and Warlocks can get missing riding for free",
+      "blocks": [
+        {
+          "heading": "Camping",
+          "items": [
+            "Camping buffs no longer vanish when you get a similar buff from somewhere else. The camping buff stays, but does nothing while the other buff lasts. It works again when that buff ends or is cancelled.",
+            "Example: a Paladin's Blessing of Wisdom turns your Mana Well buff down to 0 mana every 5 seconds until the Blessing goes. Any rank of the Blessing does this, even one weaker than your Mana Well."
+          ]
+        },
+        {
+          "heading": "Riding",
+          "items": [
+            "Paladin and Warlock: if you finished your level 40 class quest but are missing Apprentice Riding, you can now get the training for free.",
+            "Horde Warlocks get it from Zevrost in the Cleft of Shadow in Orgrimmar. Forsaken Paladins get it from Danitha Morr in Bandarion Keep.",
+            "For the Alliance, Blizzard names Lord Grayson Shadowbreaker in Stormwind Cathedral and Ursula Deline in the Slaughtered Lamb in Stormwind."
+          ]
+        },
+        {
+          "heading": "Classes",
+          "items": [
+            "Warrior: Iron Will now shortens Fear and Stun effects as it should. A bug had stopped it working."
+          ]
+        },
+        {
+          "heading": "Dungeons and world",
+          "items": [
+            "Blackmaw Hold: more than one person in the group can now loot the quest item for \"The Reliquary of Tyr\".",
+            "Maraudon: Shadowshard Fragments now drop for everyone in the group.",
+            "Gadgetzan: players' spells should no longer act strangely there."
+          ]
+        },
+        {
+          "heading": "Items",
+          "items": [
+            "Some set bonuses that add attack power against one kind of creature now add ranged attack power too."
+          ]
+        },
+        {
+          "heading": "Winter Veil",
+          "items": [
+            "Blizzard has fixed the Winter Wonderform transformation from the goblins in Powderfuse Port."
+          ]
+        },
+        {
+          "heading": "Also",
+          "items": [
+            "The fixes are dated Fri 18 Dec. Blizzard posted them at about 1:15am UK time on Sat 19 Dec.",
+            "Barrow Deeps: at Sonya Darkhallow, players no longer get stuck in combat in the Seat of the Raven, and everyone in the fight can loot the Cache of the Wardens.",
+            "Legacy: Blizzard's notes still don't mention the Reagent Economy problem Wowhead reported on Tue 1 Dec, where the talent switches off when you die.",
+            "Rogue: Blizzard's notes still don't say when poisons and Blinding Powder will stop binding to you.",
+            "The list still doesn't mention the 1 copper Auction House deposit or the two mail fixes.",
+            "Still no word in the notes on the proper fix for boats and zeppelins, on other progress lost in the 9 Nov outage, on when Item Restoration will be switched back on, or on when you can look inside lockboxes again."
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-17",
       "label": "Thu 17 Dec",
       "chips": ["Hotfixes"],
-      "state": "new",
+      "state": "",
       "title": "Herb nodes give twice as many herbs, and enemies drop more mana potions",
       "blocks": [
         {
@@ -2024,6 +2105,26 @@
     }
   ],
   "sources": [
+    {
+      "title": "Blizzard forums: A Letter From the WoW Forever Team (19 Dec)",
+      "url": "https://us.forums.blizzard.com/en/wow/t/a-letter-from-the-wow-forever-team/2455660"
+    },
+    {
+      "title": "Wowhead: the Forever team's message on recent changes (19 Dec)",
+      "url": "https://www.wowhead.com/forever/news/magnitude-and-frequency-of-recent-changes-will-not-be-the-norm-a-message-from-384306"
+    },
+    {
+      "title": "Icy Veins: the Forever team's letter, fewer changes ahead (19 Dec)",
+      "url": "https://www.icy-veins.com/wow-forever/news/a-letter-from-the-wow-forever-team-fewer-changes-will-be-the-norm/"
+    },
+    {
+      "title": "Blizzard: WoW: Forever Hotfixes, 18 Dec 2026",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "title": "Blizzard forums: WoW: Forever Hotfixes, 18 Dec 2026",
+      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-18-2026/2403040/29"
+    },
     {
       "title": "Blizzard: WoW: Forever Hotfixes, 17 Dec 2026",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"

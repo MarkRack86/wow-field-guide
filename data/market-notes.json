@@ -1,6 +1,27 @@
 {
-  "checked": "2026-12-18T05:12:00Z",
+  "checked": "2026-12-19T05:10:00Z",
   "notes": [
+    {
+      "ids": [13453, 13452, 13457, 250942, 250941, 250939],
+      "date": "2026-12-19",
+      "text": "It’s made from herbs. Blizzard’s 17 Dec hotfixes doubled the herbs you get from each node, and herb prices have fallen since. Blizzard says the change is meant to make consumables for high-level content cheaper. No hotfix from 9 to 18 Dec changed this recipe.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
+    {
+      "ids": [13491, 250983, 21547, 3831, 2555],
+      "date": "2026-12-19",
+      "text": "No hotfix has changed the recipe itself: Blizzard’s hotfix notes from 9 to 18 Dec don’t mention it. Its 17 Dec hotfixes did double the herbs you get from each node, and herb prices have fallen since.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [254021, 10040, 254013, 13865, 254077, 254120, 10325, 253999, 10318, 10326, 4355, 6272, 7056, 4310],
+      "date": "2026-12-19",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 9 to 18 Dec don’t mention it. This guide has tracked it only since Sat 12 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
     {
       "ids": [8839, 8836, 13464, 13467, 13465, 13466, 13463, 8846, 8845, 8838],
       "date": "2026-12-18",
@@ -684,13 +705,6 @@
       "ids": [247754],
       "date": "2026-11-19",
       "text": "Blizzard cut what vendors pay for it to 5 copper, from 25, on 10 Nov. No hotfix since has changed it.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-17-2026"
-    },
-    {
-      "ids": [250992, 250949, 250338, 250350, 250937, 250348, 250329, 13453, 248823, 250983, 250989, 250947, 2555, 250389, 5637, 2458, 279970, 250939, 2454, 279956],
-      "date": "2026-11-18",
-      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 17 Nov notes, doesn’t mention it.",
       "source": "Blizzard",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-17-2026"
     }

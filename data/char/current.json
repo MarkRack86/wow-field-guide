@@ -1,24 +1,24 @@
 {
-  "at": "2026-12-19T22:55:03Z",
+  "at": "2026-12-19T23:55:03Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
     "spec": "str",
-    "lvl": 28,
+    "lvl": 29,
     "slots": {
       "HEAD": {
         "cur": [],
         "up": [
           [8746,"Interlaced Cowl","P",28,688,0.7,"33 armor"],
-          [7048,"Azure Silk Hood","U",24,1224,3.5,"+8 Sta, +10 frost damage, 34 armor"],
-          [7050,"Silk Headband","U",27,1700,4.9,"+8 Sta, +9 spell power, 36 armor"]
+          [7048,"Azure Silk Hood","U",24,1225,3.5,"+8 Sta, +10 frost damage, 34 armor"],
+          [7050,"Silk Headband","U",27,1500,4.9,"+8 Sta, +9 spell power, 36 armor"]
         ]
       },
       "SHOULDER": {
         "cur": [[6664,"Voodoo Mantle","U",null,2.5]],
         "up": [
-          [4251,"Hillman's Shoulders","U",21,1329,0.9,"+5 Sta, +3 Spi, 65 armor"],
-          [5964,"Barbaric Shoulders","U",30,2602,8.6,"+5 Str, +5 Agi, +6 Sta, 76 armor"]
+          [4251,"Hillman's Shoulders","U",21,1060,0.9,"+5 Sta, +3 Spi, 65 armor"],
+          [5964,"Barbaric Shoulders","U",30,2603,8.6,"+5 Str, +5 Agi, +6 Sta, 76 armor"]
         ]
       },
       "BACK": {
@@ -26,15 +26,14 @@
         "up": [[2316,"Dark Leather Cloak","U",17,500,0.9,"+2 Str, +3 Agi, 18 armor"]]
       },
       "CHEST": {
-        "cur": [[17005,"Boorguard Tunic","U",null,7.4]],
-        "up": [[7374,"Dusky Leather Armor","U",30,4050,1.6,"+14 Agi, 102 armor"]]
+        "cur": [[15471,"Brawnhide Armor","U",null,7.3]],
+        "up": [[7374,"Dusky Leather Armor","U",30,4050,1.7,"+14 Agi, 102 armor"]]
       },
       "WRIST": {
         "cur": [[15453,"Savannah Bracers","U",null,1.7]],
         "up": [
-          [4795,"Bear Bracers","U",20,2497,0.8,"+5 Sta, 37 armor"],
-          [4794,"Wolf Bracers","U",20,7122,1.7,"+4 Agi, +2 Sta, 37 armor"],
-          [18948,"Barbaric Bracers","R",27,10499,7.3,"+4 Str, +4 Agi, +6 Sta, 47 armor"]
+          [4259,"Green Leather Bracers","U",31,1999,3.0,"+6 Agi, +5 Int, 45 armor"],
+          [18948,"Barbaric Bracers","R",27,10399,7.3,"+4 Str, +4 Agi, +6 Sta, 47 armor"]
         ]
       },
       "HANDS": {
@@ -47,22 +46,19 @@
       "WAIST": {
         "cur": [[13011,"Silver-lined Belt","R",null,2.9]],
         "up": [
-          [4249,"Dark Leather Belt","U",20,699,1.5,"+4 Agi, +4 Sta, 48 armor"],
-          [4257,"Green Leather Belt","U",27,1699,2.1,"+6 Agi, +6 Int, 54 armor"],
+          [4249,"Dark Leather Belt","U",20,695,1.5,"+4 Agi, +4 Sta, 48 armor"],
+          [4257,"Green Leather Belt","U",27,1555,2.1,"+6 Agi, +6 Int, 54 armor"],
           [4456,"Raptor Hide Belt","U",28,1999,6.3,"+6 Str, +6 Sta, 55 armor"]
         ]
       },
       "LEGS": {
-        "cur": [[5327,"Greasy Tinker's Pants","U",null,5.8]],
-        "up": [
-          [7373,"Dusky Leather Leggings","U",28,3100,2.4,"+13 Agi, 86 armor"],
-          [5963,"Barbaric Leggings","U",29,3177,8.9,"+7 Str, +7 Agi, +7 Sta, 87 armor"]
-        ]
+        "cur": [[15336,"Wrangler's Leggings of the Gorilla","U",null,9.6]],
+        "up": [[5963,"Barbaric Leggings","U",29,3170,5.1,"+7 Str, +7 Agi, +7 Sta, 87 armor"]]
       },
       "FEET": {"cur":[[6668,"Draftsman Boots","U",null,8.0]],"up":[]},
       "FINGER": {
         "cur": [[12007,"Prairie Ring of the Tiger","U",null,4.5],[5313,"Totemic Clan Ring","U",null,0.8]],
-        "up": []
+        "up": [[1993,"Ogremind Ring","U",31,4300,0.6,"+7 Int, +3 Spi"]]
       },
       "MAIN_HAND": {
         "cur": [[5322,"Demolition Hammer","U",null,97.0]],
@@ -76,8 +72,8 @@
   },
   "guild": null,
   "ilvl": null,
-  "level": 28,
-  "login": 1797549380000,
+  "level": 29,
+  "login": 1797721000000,
   "name": "Brakka",
   "profs": [
     [
@@ -119,7 +115,7 @@
         54456
       ]
     ],
-    ["Herbalism",202,225,[2041,54116,52642,1419]],
+    ["Herbalism",203,225,[2041,54116,52642,1419]],
     [
       "Cooking",
       152,
@@ -158,6 +154,7 @@
     "Apothecary Zamah",
     "Arachnophobia",
     "Ashenvale Outrunners",
+    "Assassination Plot",
     "Avenge My Village",
     "Battle of Warsong Gulch",
     "Betrayal from Within",
@@ -239,10 +236,12 @@
     "Neeru Fireblade",
     "New Life",
     "Nugget Slugs",
+    "Pacify the Centaur",
     "Parts and Pieces",
     "Pigments for Paints",
     "Plainstrider Menace",
     "Practical Prey",
+    "Protect Kanati Greycloud",
     "Prowlers of the Barrens",
     "Raptor Horns",
     "Raptor Thieves",
@@ -308,6 +307,7 @@
     "Vanquish the Betrayers",
     "Vile Familiars",
     "Vrang's Game",
+    "WANTED: Arnak Grimtotem",
     "WANTED: Baron Longshore",
     "Wayward Weapons",
     "Weapons of Choice",
@@ -323,30 +323,29 @@
   "qnow": [
     "Alien Egg",
     "Amongst the Ruins",
+    "Grimtotem Spying",
+    "Hypercapacitor Gizmo",
     "Ordanus",
-    "Pacify the Centaur",
     "Steelsnap",
     "Stolen Freewind Supplies",
     "Stop the Screeching",
     "The Book of Ur",
     "The Essence of Aku'Mai",
-    "The Sacred Flame",
-    "WANTED: Arnak Grimtotem",
     "Wind Rider",
     "You're Hired!"
   ],
   "race": "Orc",
   "reps": [
     ["Everlook","Neutral",2116,3000],
-    ["Thunder Bluff","Friendly",4005,6000],
+    ["Thunder Bluff","Friendly",4505,6000],
     ["Ratchet","Friendly",1133,6000],
-    ["Orgrimmar","Honored",4335,12000],
-    ["Darkspear Trolls","Honored",846,12000],
+    ["Orgrimmar","Honored",4460,12000],
+    ["Darkspear Trolls","Honored",971,12000],
     ["Booty Bay","Neutral",2116,3000],
     ["Warsong Outriders","Neutral",285,3000],
     ["Durotar Supply and Logistics","Neutral",2000,3000],
     ["Gadgetzan","Neutral",2116,3000],
-    ["Undercity","Neutral",2757,3000],
+    ["Undercity","Neutral",2882,3000],
     ["Powderfuse","Neutral",2116,3000]
   ],
   "ruleset": "Normal",
@@ -354,18 +353,18 @@
   "talents": [
     [
       "Enhancement",
-      19,
+      20,
       [
         ["Thundering Strikes",5],
         ["Mental Dexterity",3],
         ["Improved Lightning Shield",3],
         ["Elemental Weapons",3],
         ["Shamanistic Focus",1],
-        ["Flurry",1],
+        ["Flurry",2],
         ["Stormstrike",1],
         ["Improved Ghost Wolf",2]
       ]
     ]
   ],
-  "xp": 26556
+  "xp": 14135
 }

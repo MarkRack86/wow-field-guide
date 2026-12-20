@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-20T01:55:03Z",
+  "at": "2026-12-20T02:55:03Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
@@ -10,15 +10,15 @@
         "cur": [],
         "up": [
           [8746,"Interlaced Cowl","P",28,687,0.7,"33 armor"],
-          [7048,"Azure Silk Hood","U",24,1190,3.5,"+8 Sta, +10 frost damage, 34 armor"],
+          [7048,"Azure Silk Hood","U",24,1201,3.5,"+8 Sta, +10 frost damage, 34 armor"],
           [7050,"Silk Headband","U",27,1500,4.9,"+8 Sta, +9 spell power, 36 armor"]
         ]
       },
       "SHOULDER": {
         "cur": [[6664,"Voodoo Mantle","U",null,2.5]],
         "up": [
-          [4251,"Hillman's Shoulders","U",21,1099,0.9,"+5 Sta, +3 Spi, 65 armor"],
-          [5964,"Barbaric Shoulders","U",30,2599,8.6,"+5 Str, +5 Agi, +6 Sta, 76 armor"]
+          [4251,"Hillman's Shoulders","U",21,1200,0.9,"+5 Sta, +3 Spi, 65 armor"],
+          [5964,"Barbaric Shoulders","U",30,2595,8.6,"+5 Str, +5 Agi, +6 Sta, 76 armor"]
         ]
       },
       "BACK": {
@@ -39,7 +39,7 @@
       "HANDS": {
         "cur": [[5299,"Gloves of the Moon","U",null,3.5]],
         "up": [
-          [7285,"Nimble Leather Gloves","U",19,589,0.9,"+4 Agi, +4 Sta, 52 armor"],
+          [7285,"Nimble Leather Gloves","U",19,584,0.9,"+4 Agi, +4 Sta, 52 armor"],
           [7348,"Fletcher's Gloves","U",20,1100,14.4,"1.4% crit, 53 armor"]
         ]
       },
@@ -53,7 +53,7 @@
       },
       "LEGS": {
         "cur": [[15336,"Wrangler's Leggings of the Gorilla","U",null,9.6]],
-        "up": [[5963,"Barbaric Leggings","U",29,3165,5.1,"+7 Str, +7 Agi, +7 Sta, 87 armor"]]
+        "up": [[5963,"Barbaric Leggings","U",29,3177,5.1,"+7 Str, +7 Agi, +7 Sta, 87 armor"]]
       },
       "FEET": {"cur":[[6668,"Draftsman Boots","U",null,8.0]],"up":[]},
       "FINGER": {
@@ -63,7 +63,7 @@
       "MAIN_HAND": {
         "cur": [[5322,"Demolition Hammer","U",null,97.0]],
         "up": [
-          [7958,"Bronze Battle Axe","U",22,5900,4.5,"18.3 DPS, +10 Str"],
+          [7958,"Bronze Battle Axe","U",22,5899,4.5,"18.3 DPS, +10 Str"],
           [3852,"Golden Iron Destroyer","U",29,12399,29.1,"22.9 DPS, +11 Str, +4 spell power"]
         ]
       },

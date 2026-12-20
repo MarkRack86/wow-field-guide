@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-20T21:55:03Z",
+  "at": "2026-12-20T22:55:04Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
@@ -10,15 +10,15 @@
         "cur": [],
         "up": [
           [8746,"Interlaced Cowl","P",28,684,0.7,"33 armor"],
-          [7048,"Azure Silk Hood","U",24,1296,3.5,"+8 Sta, +10 frost damage, 34 armor"],
+          [7048,"Azure Silk Hood","U",24,1250,3.5,"+8 Sta, +10 frost damage, 34 armor"],
           [7050,"Silk Headband","U",27,1400,4.9,"+8 Sta, +9 spell power, 36 armor"]
         ]
       },
       "SHOULDER": {
         "cur": [[6664,"Voodoo Mantle","U",null,2.5]],
         "up": [
-          [4251,"Hillman's Shoulders","U",21,1343,0.9,"+5 Sta, +3 Spi, 65 armor"],
-          [5964,"Barbaric Shoulders","U",30,2599,8.6,"+5 Str, +5 Agi, +6 Sta, 76 armor"]
+          [4251,"Hillman's Shoulders","U",21,1200,0.9,"+5 Sta, +3 Spi, 65 armor"],
+          [5964,"Barbaric Shoulders","U",30,2600,8.6,"+5 Str, +5 Agi, +6 Sta, 76 armor"]
         ]
       },
       "BACK": {
@@ -27,10 +27,7 @@
       },
       "CHEST": {
         "cur": [[15471,"Brawnhide Armor","U",null,7.3]],
-        "up": [
-          [5781,"Murloc Scale Breastplate","U",14,3499,0.7,"+5 Str, +3 Agi, 76 armor"],
-          [7374,"Dusky Leather Armor","U",30,3898,1.7,"+14 Agi, 102 armor"]
-        ]
+        "up": [[7374,"Dusky Leather Armor","U",30,3898,1.7,"+14 Agi, 102 armor"]]
       },
       "WRIST": {
         "cur": [[15453,"Savannah Bracers","U",null,1.7]],
@@ -49,7 +46,7 @@
       "WAIST": {
         "cur": [[13011,"Silver-lined Belt","R",null,2.9]],
         "up": [
-          [4249,"Dark Leather Belt","U",20,698,1.5,"+4 Agi, +4 Sta, 48 armor"],
+          [4249,"Dark Leather Belt","U",20,700,1.5,"+4 Agi, +4 Sta, 48 armor"],
           [4257,"Green Leather Belt","U",27,1450,2.1,"+6 Agi, +6 Int, 54 armor"],
           [4456,"Raptor Hide Belt","U",28,1997,6.3,"+6 Str, +6 Sta, 55 armor"]
         ]
@@ -61,13 +58,13 @@
       "FEET": {"cur":[[6668,"Draftsman Boots","U",null,8.0]],"up":[]},
       "FINGER": {
         "cur": [[12007,"Prairie Ring of the Tiger","U",null,4.5],[5313,"Totemic Clan Ring","U",null,0.8]],
-        "up": [[1993,"Ogremind Ring","U",31,3897,0.6,"+7 Int, +3 Spi"]]
+        "up": [[1993,"Ogremind Ring","U",31,3895,0.6,"+7 Int, +3 Spi"]]
       },
       "MAIN_HAND": {
         "cur": [[5322,"Demolition Hammer","U",null,97.0]],
         "up": [
-          [7958,"Bronze Battle Axe","U",22,6390,4.5,"18.3 DPS, +10 Str"],
-          [3852,"Golden Iron Destroyer","U",29,10000,29.1,"22.9 DPS, +11 Str, +4 spell power"]
+          [7958,"Bronze Battle Axe","U",22,6090,4.5,"18.3 DPS, +10 Str"],
+          [3852,"Golden Iron Destroyer","U",29,9999,29.1,"22.9 DPS, +11 Str, +4 spell power"]
         ]
       },
       "RANGED": {"cur":[[263412,"Totem of Charged Flames","U",null,0]],"up":[]}

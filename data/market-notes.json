@@ -1,6 +1,48 @@
 {
-  "checked": "2026-12-19T05:10:00Z",
+  "checked": "2026-12-20T05:06:00Z",
   "notes": [
+    {
+      "ids": [18407, 22249, 14107, 14108, 13864, 4336, 4329, 277047, 10002, 10028],
+      "date": "2026-12-20",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 9 to 18 Dec don’t mention it. This guide has tracked it only since Sat 12 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [13522],
+      "date": "2026-12-20",
+      "text": "No hotfix from 9 to 18 Dec has changed the recipe itself. It teaches Flask of Chromatic Resistance, which Blizzard’s 11 Dec hotfixes made cheaper to craft: it now takes 20 Icecap instead of 30 and 6 Mountain Silversage instead of 10. Its 17 Dec hotfixes also doubled the herbs you get from each node.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [250992, 9298],
+      "date": "2026-12-20",
+      "text": "No hotfix from 9 to 18 Dec has changed the recipe or what it teaches. What it teaches is made from herbs, and Blizzard’s 17 Dec hotfixes doubled the herbs you get from each node. Herb prices have fallen since.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [273085],
+      "date": "2026-12-20",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 9 to 18 Dec don’t mention it.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [13506, 3387, 9172, 9206, 250953, 250948, 250936, 3829, 6050, 8956, 250935, 250940, 9144, 3391, 2457, 6149, 5633, 250933, 3828, 250951],
+      "date": "2026-12-20",
+      "text": "It takes herbs, and Blizzard’s 17 Dec hotfixes doubled the herbs you get from each node. Herb prices have fallen since. No hotfix from 9 to 18 Dec changed this recipe.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
+    {
+      "ids": [4625, 8831, 3818, 3821, 3358, 3356, 3357, 2449],
+      "date": "2026-12-20",
+      "text": "Blizzard’s 17 Dec hotfixes doubled the average number of herbs you get from each node. That covers ordinary herbs of every level: only scarce resources and special ones tied to a zone or quest are left out. The notes went up at 1am UK time on Fri 18 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
     {
       "ids": [13453, 13452, 13457, 250942, 250941, 250939],
       "date": "2026-12-19",
@@ -686,27 +728,6 @@
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 19 Nov notes, doesn’t mention it.",
       "source": "Blizzard",
       "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-november-19-2026/2403040"
-    },
-    {
-      "ids": [6359],
-      "date": "2026-11-19",
-      "text": "The smallest Auction House deposit fell from 1 silver to 1 copper with the maintenance on Wed 18 Nov, Wowhead reports. This fish sells to vendors for 5 copper, so every listing of it used to pay the 1 silver minimum, and now costs less. No hotfix has changed the fish itself.",
-      "source": "Wowhead",
-      "url": "https://www.wowhead.com/forever/news/auction-house-minimum-deposit-reduced-to-1-copper-in-wow-forever-383917"
-    },
-    {
-      "ids": [13512, 13511, 9210, 250336, 246948, 250986, 16203, 250950, 250951, 10559, 3395, 7069, 9298, 765, 2447, 2449, 2452, 2455, 3369, 3382, 3388, 5634, 250954, 7910, 8827, 9036, 9187, 11084, 9293, 4623, 3830, 2450, 249399, 8839, 3577, 9155, 8925],
-      "date": "2026-11-19",
-      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 17 Nov notes, doesn’t mention it.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-17-2026"
-    },
-    {
-      "ids": [247754],
-      "date": "2026-11-19",
-      "text": "Blizzard cut what vendors pay for it to 5 copper, from 25, on 10 Nov. No hotfix since has changed it.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-17-2026"
     }
   ]
 }

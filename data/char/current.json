@@ -1,29 +1,38 @@
 {
-  "at": "2026-12-20T22:55:04Z",
+  "at": "2026-12-20T23:55:04Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
     "spec": "str",
-    "lvl": 29,
+    "lvl": 30,
     "slots": {
       "HEAD": {
         "cur": [],
         "up": [
           [8746,"Interlaced Cowl","P",28,684,0.7,"33 armor"],
-          [7048,"Azure Silk Hood","U",24,1250,3.5,"+8 Sta, +10 frost damage, 34 armor"],
-          [7050,"Silk Headband","U",27,1400,4.9,"+8 Sta, +9 spell power, 36 armor"]
+          [7048,"Azure Silk Hood","U",24,1373,3.5,"+8 Sta, +10 frost damage, 34 armor"],
+          [7050,"Silk Headband","U",27,1580,4.9,"+8 Sta, +9 spell power, 36 armor"]
         ]
       },
       "SHOULDER": {
-        "cur": [[6664,"Voodoo Mantle","U",null,2.5]],
+        "cur": [[15457,"Desert Shoulders","U",null,1.9]],
         "up": [
-          [4251,"Hillman's Shoulders","U",21,1200,0.9,"+5 Sta, +3 Spi, 65 armor"],
-          [5964,"Barbaric Shoulders","U",30,2600,8.6,"+5 Str, +5 Agi, +6 Sta, 76 armor"]
+          [
+            4314,
+            "Double-Stitched Woolen Shoulders",
+            "U",
+            17,
+            553,
+            0.6,
+            "+4 Sta, +4 spell power, 27 armor"
+          ],
+          [4251,"Hillman's Shoulders","U",21,1091,1.5,"+5 Sta, +3 Spi, 65 armor"],
+          [5964,"Barbaric Shoulders","U",30,2600,9.2,"+5 Str, +5 Agi, +6 Sta, 76 armor"]
         ]
       },
       "BACK": {
         "cur": [[15501,"Outrunner's Cloak of Power","U",null,3.0]],
-        "up": [[2316,"Dark Leather Cloak","U",17,554,0.9,"+2 Str, +3 Agi, 18 armor"]]
+        "up": [[2316,"Dark Leather Cloak","U",17,549,0.9,"+2 Str, +3 Agi, 18 armor"]]
       },
       "CHEST": {
         "cur": [[15471,"Brawnhide Armor","U",null,7.3]],
@@ -33,7 +42,7 @@
         "cur": [[15453,"Savannah Bracers","U",null,1.7]],
         "up": [
           [4259,"Green Leather Bracers","U",31,1944,3.0,"+6 Agi, +5 Int, 45 armor"],
-          [18948,"Barbaric Bracers","R",27,9999,7.3,"+4 Str, +4 Agi, +6 Sta, 47 armor"]
+          [18948,"Barbaric Bracers","R",27,10000,7.3,"+4 Str, +4 Agi, +6 Sta, 47 armor"]
         ]
       },
       "HANDS": {
@@ -46,7 +55,7 @@
       "WAIST": {
         "cur": [[13011,"Silver-lined Belt","R",null,2.9]],
         "up": [
-          [4249,"Dark Leather Belt","U",20,700,1.5,"+4 Agi, +4 Sta, 48 armor"],
+          [4249,"Dark Leather Belt","U",20,740,1.5,"+4 Agi, +4 Sta, 48 armor"],
           [4257,"Green Leather Belt","U",27,1450,2.1,"+6 Agi, +6 Int, 54 armor"],
           [4456,"Raptor Hide Belt","U",28,1997,6.3,"+6 Str, +6 Sta, 55 armor"]
         ]
@@ -58,13 +67,14 @@
       "FEET": {"cur":[[6668,"Draftsman Boots","U",null,8.0]],"up":[]},
       "FINGER": {
         "cur": [[12007,"Prairie Ring of the Tiger","U",null,4.5],[5313,"Totemic Clan Ring","U",null,0.8]],
-        "up": [[1993,"Ogremind Ring","U",31,3895,0.6,"+7 Int, +3 Spi"]]
+        "up": [[1996,"Voodoo Band","U",32,2100,0.6,"+7 Int, +3 Spi"]]
       },
       "MAIN_HAND": {
         "cur": [[5322,"Demolition Hammer","U",null,97.0]],
         "up": [
-          [7958,"Bronze Battle Axe","U",22,6090,4.5,"18.3 DPS, +10 Str"],
-          [3852,"Golden Iron Destroyer","U",29,9999,29.1,"22.9 DPS, +11 Str, +4 spell power"]
+          [7958,"Bronze Battle Axe","U",22,6190,4.5,"18.3 DPS, +10 Str"],
+          [3852,"Golden Iron Destroyer","U",29,10000,29.1,"22.9 DPS, +11 Str, +4 spell power"],
+          [3855,"Massive Iron Axe","U",32,21800,44.4,"25.6 DPS, +11 Str, +7 Sta"]
         ]
       },
       "RANGED": {"cur":[[263412,"Totem of Charged Flames","U",null,0]],"up":[]}
@@ -72,8 +82,8 @@
   },
   "guild": null,
   "ilvl": null,
-  "level": 29,
-  "login": 1797721000000,
+  "level": 30,
+  "login": 1797809574000,
   "name": "Brakka",
   "profs": [
     [
@@ -84,12 +94,14 @@
         1931,
         1814,
         52646,
+        4212,
         4176,
         1380,
         54454,
         54552,
         54210,
         4570,
+        54560,
         54662,
         1933,
         4004,
@@ -115,7 +127,7 @@
         54456
       ]
     ],
-    ["Herbalism",203,225,[2041,54116,52642,1419]],
+    ["Herbalism",203,300,[52642,6216,1419,54117]],
     [
       "Cooking",
       152,
@@ -150,6 +162,7 @@
     "A Simmering Storm",
     "A Solvent Spirit",
     "Ak'Zeloth",
+    "Alien Egg",
     "Altered Beings",
     "Apothecary Zamah",
     "Arachnophobia",
@@ -205,12 +218,15 @@
     "Gann's Reclamation",
     "Gerenzo Wrenchwhistle",
     "Goblin Invaders",
+    "Grimtotem Spying",
     "Hamuul Runetotem",
     "Harpies Threaten",
     "Harpy Lieutenants",
     "Harpy Raiders",
     "Her Name Is Olgra",
     "Hidden Enemies",
+    "Homeward Bound",
+    "Hypercapacitor Gizmo",
     "Ignition",
     "Isha Awak",
     "Ishamuhale",
@@ -262,6 +278,7 @@
     "Searching for the Lost Satchel",
     "Securing the Lines",
     "Serena Bloodfeather",
+    "Serpent Wild",
     "Shadumbra's Head",
     "Shipping Label",
     "Shredding Machines",
@@ -270,8 +287,10 @@
     "Southsea Freebooters",
     "Sting of the Scorpid",
     "Stolen Booty",
+    "Stolen Freewind Supplies",
     "Stolen Silver",
     "Stonetalon Standstill",
+    "Stop the Screeching",
     "Stormy Potential",
     "Super Reaper 6000",
     "Supplies for the Crossroads",
@@ -314,6 +333,7 @@
     "Wenikee Boltbucket",
     "Wharfmaster Dizzywig",
     "Whuut's the Rush",
+    "Wind Rider",
     "Winds in the Desert",
     "Yelmak's Medley",
     "Your Place in the World",
@@ -321,31 +341,34 @@
     "Ziz Fizziks"
   ],
   "qnow": [
-    "Alien Egg",
+    "A Bump in the Road",
     "Amongst the Ruins",
-    "Grimtotem Spying",
-    "Hypercapacitor Gizmo",
+    "Call of Air",
+    "Hardened Shells",
+    "Hemet Nesingwary",
+    "Load Lightening",
     "Ordanus",
+    "Regthar Deathgate",
+    "Rocket Car Parts",
+    "Sacred Fire",
+    "Salt Flat Venom",
     "Steelsnap",
-    "Stolen Freewind Supplies",
-    "Stop the Screeching",
     "The Book of Ur",
     "The Essence of Aku'Mai",
-    "Wind Rider",
     "You're Hired!"
   ],
   "race": "Orc",
   "reps": [
     ["Everlook","Neutral",2116,3000],
-    ["Thunder Bluff","Friendly",4505,6000],
+    ["Thunder Bluff","Friendly",5130,6000],
     ["Ratchet","Friendly",1133,6000],
-    ["Orgrimmar","Honored",4460,12000],
-    ["Darkspear Trolls","Honored",971,12000],
+    ["Orgrimmar","Honored",4616,12000],
+    ["Darkspear Trolls","Honored",1127,12000],
     ["Booty Bay","Neutral",2116,3000],
     ["Warsong Outriders","Neutral",285,3000],
     ["Durotar Supply and Logistics","Neutral",2000,3000],
     ["Gadgetzan","Neutral",2116,3000],
-    ["Undercity","Neutral",2882,3000],
+    ["Undercity","Friendly",38,6000],
     ["Powderfuse","Neutral",2116,3000]
   ],
   "ruleset": "Normal",
@@ -353,7 +376,7 @@
   "talents": [
     [
       "Enhancement",
-      20,
+      21,
       [
         ["Thundering Strikes",5],
         ["Mental Dexterity",3],
@@ -362,9 +385,10 @@
         ["Shamanistic Focus",1],
         ["Flurry",2],
         ["Stormstrike",1],
-        ["Improved Ghost Wolf",2]
+        ["Improved Ghost Wolf",2],
+        ["Improved Stormstrike",1]
       ]
     ]
   ],
-  "xp": 14135
+  "xp": 9324
 }

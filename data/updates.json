@@ -1,11 +1,11 @@
 {
-  "checked": "2026-12-19T05:02:00Z",
+  "checked": "2026-12-20T04:58:00Z",
   "entries": [
     {
       "date": "2026-12-19",
       "label": "Sat 19 Dec",
       "chips": ["Blue post"],
-      "state": "new",
+      "state": "",
       "title": "Blizzard says the big, frequent changes of the past month won't be the norm",
       "blocks": [
         {
@@ -25,7 +25,7 @@
       "date": "2026-12-18",
       "label": "Fri 18 Dec",
       "chips": ["Hotfixes"],
-      "state": "new",
+      "state": "",
       "title": "Camp buffs now pause instead of vanishing, and Paladins and Warlocks can get missing riding for free",
       "blocks": [
         {

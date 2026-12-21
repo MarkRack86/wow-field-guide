@@ -1,6 +1,174 @@
 {
-  "checked": "2026-12-20T05:06:00Z",
+  "checked": "2026-12-21T05:21:00Z",
   "notes": [
+    {
+      "ids": [279956],
+      "date": "2026-12-21",
+      "text": "Since Blizzard’s 18 Dec hotfixes, a Paladin’s Blessing of Wisdom only pauses the Mana Well camp buff. Before, it removed it. Blizzard’s notes from 9 to 18 Dec list no other change to it.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [13444, 13443],
+      "date": "2026-12-21",
+      "text": "Blizzard’s 17 Dec hotfixes make enemies drop mana potions twice as often, and doubled the herbs you get from each node. Since its 11 Dec hotfixes, this potion also takes fewer herbs to make.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
+    {
+      "ids": [6149, 3385, 2455],
+      "date": "2026-12-21",
+      "text": "Blizzard’s 17 Dec hotfixes make enemies drop mana potions twice as often, and doubled the herbs you get from each node. No hotfix from 9 to 18 Dec changed this recipe.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
+    {
+      "ids": [3827],
+      "date": "2026-12-21",
+      "text": "No hotfix explains the rise. Blizzard’s 17 Dec hotfixes make enemies drop mana potions twice as often, and doubled the herbs you get from each node. Both should make this potion cheaper.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
+    {
+      "ids": [248690],
+      "date": "2026-12-21",
+      "text": "It takes 20 Liferoot, 10 Fadeleaf, 10 Goldthorn or 10 Khadgar’s Whisker to fill. Those herbs have got cheaper since Blizzard’s 17 Dec hotfixes doubled the herbs you get from each node. A filled crate earns Merchant’s Favor, the currency for Forever’s new recipes.",
+      "source": "ForeverChanges",
+      "url": "https://foreverchanges.pro/merchants-favor"
+    },
+    {
+      "ids": [2452, 2450, 3820, 2453, 765, 785, 3355, 3369, 3819],
+      "date": "2026-12-21",
+      "text": "Blizzard’s 17 Dec hotfixes doubled the average number of herbs you get from each node. That covers ordinary herbs of every level: only scarce resources and special ones tied to a zone or quest are left out.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
+    {
+      "ids": [13510, 13511, 13512, 13513, 250943, 13442, 9264, 13454, 246948, 250338, 250337, 250341, 250350, 250328, 250351, 250348, 250343, 250336, 250347, 250333, 250335, 250949, 250937],
+      "date": "2026-12-21",
+      "text": "Blizzard’s 17 Dec hotfixes doubled the herbs you get from each node, and herb prices have fallen since. Its 11 Dec hotfixes had already made this cheaper to craft: the recipe takes fewer herbs or a cheaper vial.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
+    {
+      "ids": [250354, 250353, 250349, 250346, 250345, 250344, 250342, 250340, 250339, 250334, 250332, 250331, 250330, 247755, 247754, 21546, 9155, 9088, 6373, 3383],
+      "date": "2026-12-21",
+      "text": "It takes herbs. Blizzard’s 17 Dec hotfixes doubled the herbs you get from each node, and herb prices have fallen since. Since its 11 Dec hotfixes it also lasts 1 hour instead of 30 minutes: Blizzard doesn’t name the elixirs, but Icy Veins lists this one.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
+    {
+      "ids": [13445, 8949, 3825, 10592, 6048, 3382, 9210, 9187, 3388, 20750],
+      "date": "2026-12-21",
+      "text": "It takes herbs, and Blizzard’s 17 Dec hotfixes doubled the herbs you get from each node. Herb prices have fallen since. No hotfix from 9 to 18 Dec changed this recipe.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
+    {
+      "ids": [3823],
+      "date": "2026-12-21",
+      "text": "It takes herbs, which have got cheaper since Blizzard’s 17 Dec hotfixes doubled the herbs you get from each node. An Expert Craftsman’s Writ asks for one too: since the 8 Dec hotfixes, that is a one-time quest that pays up to 2 gold 50 silver.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
+    {
+      "ids": [9233],
+      "date": "2026-12-21",
+      "text": "It takes herbs, which have got cheaper since Blizzard’s 17 Dec hotfixes doubled the herbs you get from each node. An Artisan Craftsman’s Writ asks for one too: since the 8 Dec hotfixes, that is a one-time quest that pays up to 6 gold.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
+    {
+      "ids": [250935, 250945, 5996, 6372, 6662],
+      "date": "2026-12-21",
+      "text": "No hotfix explains the rise: Blizzard’s notes from 9 to 18 Dec don’t mention it. It takes herbs, and those have got cheaper since the 17 Dec hotfixes doubled the herbs you get from each node.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
+    {
+      "ids": [2553, 13481, 250986],
+      "date": "2026-12-21",
+      "text": "No hotfix has changed the recipe itself: Blizzard’s hotfix notes from 9 to 18 Dec don’t mention it. Its 17 Dec hotfixes did double the herbs you get from each node, and herb prices have fallen since.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [21358],
+      "date": "2026-12-21",
+      "text": "It teaches Soul Pouch, which an Artisan Craftsman’s Writ asks for. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 6 gold, up from 2 gold. No hotfix has changed the pattern itself.",
+      "source": "ForeverChanges",
+      "url": "https://foreverchanges.pro/merchants-favor"
+    },
+    {
+      "ids": [4349],
+      "date": "2026-12-21",
+      "text": "It teaches Phoenix Pants, which a Journeyman Craftsman’s Writ asks for. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 1 gold, up from 50 silver. No hotfix has changed the pattern itself.",
+      "source": "ForeverChanges",
+      "url": "https://foreverchanges.pro/merchants-favor"
+    },
+    {
+      "ids": [10311],
+      "date": "2026-12-21",
+      "text": "It teaches Orange Martial Shirt, which an Expert Craftsman’s Writ asks for. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 2 gold 50 silver, up from 1 gold. No hotfix has changed the pattern itself.",
+      "source": "ForeverChanges",
+      "url": "https://foreverchanges.pro/merchants-favor"
+    },
+    {
+      "ids": [4623],
+      "date": "2026-12-21",
+      "text": "An Expert Craftsman’s Writ asks for one. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 2 gold 50 silver, up from 1 gold. No hotfix has changed the potion itself.",
+      "source": "ForeverChanges",
+      "url": "https://foreverchanges.pro/merchants-favor"
+    },
+    {
+      "ids": [13499],
+      "date": "2026-12-21",
+      "text": "A rare drop: Metaforge lists two enemies, the Shadowmages and Dark Adepts of the Plaguelands, at 1% each. It teaches Greater Shadow Protection Potion at Alchemy 290. No hotfix has changed it: Blizzard’s notes from 9 to 18 Dec don’t mention it.",
+      "source": "Metaforge",
+      "url": "https://metaforge.app/wow-forever/database/recipes/recipe-greater-shadow-protection-potion"
+    },
+    {
+      "ids": [2447],
+      "date": "2026-12-21",
+      "text": "No hotfix explains the rise. Blizzard’s 17 Dec hotfixes doubled the herbs you get from each node, which should make it cheaper. Booty Bay Broker had its cheapest listings at 10 to 14 copper on a US Auction House on 20 and 21 Dec.",
+      "source": "Booty Bay Broker",
+      "url": "https://bootybaybroker.com/forever/item/2447/peacebloom"
+    },
+    {
+      "ids": [268418],
+      "date": "2026-12-21",
+      "text": "No hotfix explains the rise: Blizzard’s notes from 9 to 18 Dec don’t mention Herb Seeds. Booty Bay Broker had the cheapest at 1 to 2 silver on a US Auction House on 20 and 21 Dec. They grow herbs in a Greenhouse at a camp.",
+      "source": "Booty Bay Broker",
+      "url": "https://bootybaybroker.com/forever/item/268418/scarce-herb-seeds"
+    },
+    {
+      "ids": [268417, 268416, 268415],
+      "date": "2026-12-21",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 9 to 18 Dec don’t mention Herb Seeds. They are a bonus from picking herbs, and grow herbs in a Greenhouse at a camp.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [249409],
+      "date": "2026-12-21",
+      "text": "No hotfix explains the rise: Blizzard’s notes from 9 to 18 Dec don’t mention it. Since its 8 Dec hotfixes many recipes take fewer Cerulean Dyes, Booty Bay Broker says, which should make the dye cheaper.",
+      "source": "Booty Bay Broker",
+      "url": "https://bootybaybroker.com/news/wow-forever-crafting-cost-nerfs"
+    },
+    {
+      "ids": [7910, 2771, 10940, 6371, 1288, 13760],
+      "date": "2026-12-21",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 9 to 18 Dec don’t mention it.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [14501, 14499, 14496, 13857, 254034, 254000, 10029, 10323, 5775, 4325, 10046, 277037, 6787, 2582, 5542, 2587],
+      "date": "2026-12-21",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 9 to 18 Dec don’t mention it. This guide has tracked it only since Sat 12 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
     {
       "ids": [18407, 22249, 14107, 14108, 13864, 4336, 4329, 277047, 10002, 10028],
       "date": "2026-12-20",
@@ -408,13 +576,6 @@
       "url": "https://us.forums.blizzard.com/en/wow/t/adjustments-to-consumables-are-now-live-december-11/2447585"
     },
     {
-      "ids": [13510, 13511, 13512, 13513, 13444, 13443, 250943, 13442, 9264, 13454, 246948, 250338, 250337, 250341, 250329, 250350, 250328, 250351, 250348, 250343, 250336, 250347, 250333, 250335, 250949, 250937],
-      "date": "2026-12-12",
-      "text": "Blizzard’s 11 Dec hotfixes made it cheaper to craft: its recipe now takes fewer herbs or a cheaper vial.",
-      "source": "Blizzard",
-      "url": "https://us.forums.blizzard.com/en/wow/t/adjustments-to-consumables-are-now-live-december-11/2447585"
-    },
-    {
       "ids": [18256],
       "date": "2026-12-12",
       "text": "Blizzard’s 11 Dec hotfixes swapped it for a Crystal Vial in five recipes: Elixir of Sages, Elixir of the Owl, Major Mender’s Potion, Major Frenzy Potion and Major Spellblasting Potion.",
@@ -427,13 +588,6 @@
       "text": "Blizzard’s 11 Dec hotfixes cut Flask of the Titans from 10 Stonescale Oil to 6, and took Stonescale Eel out of Damaged Undermine Supply Crates.",
       "source": "Blizzard",
       "url": "https://us.forums.blizzard.com/en/wow/t/adjustments-to-consumables-are-now-live-december-11/2447585"
-    },
-    {
-      "ids": [250354, 250353, 250349, 250346, 250345, 250344, 250342, 250340, 250339, 250334, 250332, 250331, 250330, 247755, 247754, 21546, 9155, 9088, 6373, 17708, 3383],
-      "date": "2026-12-12",
-      "text": "Since Blizzard’s 11 Dec hotfixes it lasts 1 hour instead of 30 minutes. Blizzard doesn’t name the elixirs, but Icy Veins lists this one.",
-      "source": "Icy Veins",
-      "url": "https://www.icy-veins.com/wow-forever/news/consumable-economy-changing-in-future-forever-hotfix/"
     },
     {
       "ids": [3466, 9061, 4233],
@@ -693,41 +847,6 @@
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 20 Nov notes, doesn’t mention it.",
       "source": "Blizzard",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-20-2026"
-    },
-    {
-      "ids": [268415, 268416, 268417, 268418],
-      "date": "2026-11-20",
-      "text": "Herb Seeds are a bonus from picking herbs, and grow herbs in a Greenhouse at a camp. Blizzard’s 19 Nov hotfixes switched the Seed Hybridizer, which combines seeds, back on: combining now has adjusted values and can fail, and Scarce Herb Seeds can no longer go in.",
-      "source": "Blizzard",
-      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-november-19-2026/2403040"
-    },
-    {
-      "ids": [11128],
-      "date": "2026-11-20",
-      "text": "Since Blizzard’s 10 Nov hotfixes, enchanters need a Runed Golden Rod, made from a Golden Rod, as the tool for crafting the Arcane Salvager camp object. Before, it took a Runed Truesilver Rod. On 19 Nov Blizzard also stopped the Shade of the Archmage vanishing as soon as you fight him; the Camp tab lists him as the source of the Salvager’s blueprint.",
-      "source": "Blizzard",
-      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-november-19-2026/2403040"
-    },
-    {
-      "ids": [785],
-      "date": "2026-11-20",
-      "text": "Blizzard’s 17 Nov hotfixes made Cultivation, the Tauren racial, work properly on Mageroyal, and its 19 Nov hotfixes made Cultivation more reliable on herbs you have the Herbalism skill for. No hotfix has changed the herb itself.",
-      "source": "Blizzard",
-      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-november-19-2026/2403040"
-    },
-    {
-      "ids": [250982],
-      "date": "2026-11-20",
-      "text": "A rare drop from Windfury Wind Witches in Mulgore (0.07%) and Bloodfeather Harpies in Teldrassil (0.03%). It teaches Minor Frenzy Potion at Alchemy 40, from Earthroot, Silverleaf and an Empty Vial. No hotfix has changed it.",
-      "source": "wow.gg",
-      "url": "https://wow.gg/guides/wow-forever-new-recipes-alchemy"
-    },
-    {
-      "ids": [13497, 13454, 5642, 10286, 2553, 12803, 5640, 250948, 18255, 250338, 3396, 9233, 9260, 8956, 7067, 2325],
-      "date": "2026-11-20",
-      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 19 Nov notes, doesn’t mention it.",
-      "source": "Blizzard",
-      "url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-november-19-2026/2403040"
     }
   ]
 }

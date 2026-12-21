@@ -10,7 +10,7 @@
   "xp": 2169,
   "ilvl": null,
   "login": 1797721081000,
-  "at": "2026-12-21T07:56:51Z",
+  "at": "2026-12-21T08:55:03Z",
   "profs": [
     [
       "Tailoring",
@@ -142,7 +142,7 @@
       "LEGS": {
         "cur": [[4343,"Brown Linen Pants","U",null,1.1]],
         "up": [
-          [10047,"Simple Kilt","U",10,210,2.1,"+3 Sta, +2 spell power, 24 armor"],
+          [10047,"Simple Kilt","U",10,215,2.1,"+3 Sta, +2 spell power, 24 armor"],
           [4309,"Handstitched Linen Britches","U",9,344,3.0,"+2 Int, +2 spell power, 23 armor"]
         ]
       },
@@ -155,7 +155,7 @@
         "up": [
           [2138,"Sharpened Letter Opener","P",2,55,0.6,"2.1 DPS"],
           [5516,"Threshadon Fang","P",11,340,2.0,"5.0 DPS"],
-          [4766,"Feral Blade","U",8,3824,3.0,"6.9 DPS, +1 Agi"]
+          [2207,"Jambiya","C",11,4149,3.0,"7.1 DPS"]
         ]
       },
       "OFF_HAND": {"cur":[],"up":[[15944,"Ancestral Orb","U",7,615,1.0,"+1 Int"]]},

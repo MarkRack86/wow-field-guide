@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-21T07:56:51Z",
+  "at": "2026-12-21T08:55:03Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
@@ -10,8 +10,8 @@
         "cur": [],
         "up": [
           [8746,"Interlaced Cowl","P",28,684,0.7,"33 armor"],
-          [7048,"Azure Silk Hood","U",24,1400,3.5,"+8 Sta, +10 frost damage, 34 armor"],
-          [7050,"Silk Headband","U",27,1550,4.9,"+8 Sta, +9 spell power, 36 armor"]
+          [7048,"Azure Silk Hood","U",24,1495,3.5,"+8 Sta, +10 frost damage, 34 armor"],
+          [7050,"Silk Headband","U",27,1499,4.9,"+8 Sta, +9 spell power, 36 armor"]
         ]
       },
       "SHOULDER": {
@@ -22,11 +22,11 @@
             "Double-Stitched Woolen Shoulders",
             "U",
             17,
-            800,
+            649,
             0.6,
             "+4 Sta, +4 spell power, 27 armor"
           ],
-          [4251,"Hillman's Shoulders","U",21,1379,1.5,"+5 Sta, +3 Spi, 65 armor"],
+          [4251,"Hillman's Shoulders","U",21,1549,1.5,"+5 Sta, +3 Spi, 65 armor"],
           [5964,"Barbaric Shoulders","U",30,2605,9.2,"+5 Str, +5 Agi, +6 Sta, 76 armor"]
         ]
       },
@@ -41,7 +41,7 @@
       "WRIST": {
         "cur": [[15453,"Savannah Bracers","U",null,1.7]],
         "up": [
-          [4259,"Green Leather Bracers","U",31,1944,3.0,"+6 Agi, +5 Int, 45 armor"],
+          [4259,"Green Leather Bracers","U",31,1905,3.0,"+6 Agi, +5 Int, 45 armor"],
           [18948,"Barbaric Bracers","R",27,10000,7.3,"+4 Str, +4 Agi, +6 Sta, 47 armor"]
         ]
       },
@@ -58,17 +58,17 @@
       },
       "LEGS": {
         "cur": [[15336,"Wrangler's Leggings of the Gorilla","U",null,9.6]],
-        "up": [[5963,"Barbaric Leggings","U",29,3165,5.1,"+7 Str, +7 Agi, +7 Sta, 87 armor"]]
+        "up": [[5963,"Barbaric Leggings","U",29,3164,5.1,"+7 Str, +7 Agi, +7 Sta, 87 armor"]]
       },
       "FEET": {"cur":[[6668,"Draftsman Boots","U",null,8.0]],"up":[]},
       "FINGER": {
         "cur": [[12007,"Prairie Ring of the Tiger","U",null,4.5],[5313,"Totemic Clan Ring","U",null,0.8]],
-        "up": [[1996,"Voodoo Band","U",32,2199,0.6,"+7 Int, +3 Spi"]]
+        "up": [[1993,"Ogremind Ring","U",31,3300,0.6,"+7 Int, +3 Spi"]]
       },
       "MAIN_HAND": {
         "cur": [[5322,"Demolition Hammer","U",null,97.0]],
         "up": [
-          [7958,"Bronze Battle Axe","U",22,6080,4.5,"18.3 DPS, +10 Str"],
+          [7958,"Bronze Battle Axe","U",22,6070,4.5,"18.3 DPS, +10 Str"],
           [3852,"Golden Iron Destroyer","U",29,12000,29.1,"22.9 DPS, +11 Str, +4 spell power"],
           [3855,"Massive Iron Axe","U",32,21895,44.4,"25.6 DPS, +11 Str, +7 Sta"]
         ]

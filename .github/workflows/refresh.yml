@@ -32,7 +32,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 355          # one run reads hourly for about 5 hours, then starts the next (GitHub's limit is 6 hours)
     steps:
+      # The newest commit on main, not the one this run was queued with: a run can wait hours in the queue, and one that
+      # started from an old copy could never push its reads (11, 18 and 21 Dec 2026).
       - uses: actions/checkout@v5
+        with:
+          ref: main
 
       - name: Bring back the previous run's listings (for sell speed)
         uses: actions/cache/restore@v5

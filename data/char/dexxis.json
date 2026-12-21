@@ -10,7 +10,7 @@
   "xp": 2169,
   "ilvl": null,
   "login": 1797721081000,
-  "at": "2026-12-21T10:55:03Z",
+  "at": "2026-12-21T11:55:03Z",
   "profs": [
     [
       "Tailoring",
@@ -131,7 +131,7 @@
       "BACK": {"cur":[[2580,"Reinforced Linen Cape","U",null,1.1]],"up":[]},
       "CHEST": {
         "cur": [[2578,"Barbaric Linen Vest","U",null,2.8]],
-        "up": [[2582,"Green Woolen Vest","U",12,1440,2.5,"+4 Spi, +4 spell power, 30 armor"]]
+        "up": [[2582,"Green Woolen Vest","U",12,1425,2.5,"+4 Spi, +4 spell power, 30 armor"]]
       },
       "WRIST": {"cur":[[3323,"Ghostly Bracers","U",null,1.0]],"up":[]},
       "HANDS": {
@@ -142,8 +142,8 @@
       "LEGS": {
         "cur": [[4343,"Brown Linen Pants","U",null,1.1]],
         "up": [
-          [10047,"Simple Kilt","U",10,200,2.1,"+3 Sta, +2 spell power, 24 armor"],
-          [4309,"Handstitched Linen Britches","U",9,340,3.0,"+2 Int, +2 spell power, 23 armor"]
+          [10047,"Simple Kilt","U",10,190,2.1,"+3 Sta, +2 spell power, 24 armor"],
+          [4309,"Handstitched Linen Britches","U",9,344,3.0,"+2 Int, +2 spell power, 23 armor"]
         ]
       },
       "FEET": {
@@ -153,7 +153,7 @@
       "MAIN_HAND": {
         "cur": [[2092,"Worn Dagger","C",null,0.5]],
         "up": [
-          [2138,"Sharpened Letter Opener","P",2,55,0.6,"2.1 DPS"],
+          [1413,"Feeble Sword","P",3,69,0.8,"2.5 DPS"],
           [5516,"Threshadon Fang","P",11,340,2.0,"5.0 DPS"],
           [2207,"Jambiya","C",11,3949,3.0,"7.1 DPS"]
         ]
@@ -162,14 +162,14 @@
         "cur": [],
         "up": [
           [15944,"Ancestral Orb","U",7,620,1.0,"+1 Int"],
-          [15926,"Spellbinder Orb","U",12,6000,3.0,"+3 Int"]
+          [15926,"Spellbinder Orb","U",12,5900,3.0,"+3 Int"]
         ]
       },
       "RANGED": {
         "cur": [[247789,"Novice's Practice Wand","C",null,2.0]],
         "up": [
           [11287,"Lesser Magic Wand","U",5,132,4.7,"11.3 DPS, +1 spell power"],
-          [11288,"Greater Magic Wand","U",13,217,8.8,"17.5 DPS, +2 spell power"]
+          [11288,"Greater Magic Wand","U",13,200,8.8,"17.5 DPS, +2 spell power"]
         ]
       }
     }

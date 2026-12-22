@@ -1,6 +1,34 @@
 {
-  "checked": "2026-12-21T05:21:00Z",
+  "checked": "2026-12-22T05:12:00Z",
   "notes": [
+    {
+      "ids": [12190, 20002],
+      "date": "2026-12-22",
+      "text": "Since a small update on Mon 21 Dec, Dreamless Sleep Potion heals 1500 health while you sleep, up from 1200, and Greater Dreamless Sleep Potion 2624, up from 2100. The mana is unchanged. Blizzard hasn’t posted notes for it: ForeverChanges found it in the game files.",
+      "source": "ForeverChanges",
+      "url": "https://foreverchanges.pro/patch-notes"
+    },
+    {
+      "ids": [279970],
+      "date": "2026-12-22",
+      "text": "It takes Kingsblood and Swiftthistle. Those herbs have got cheaper since Blizzard’s 17 Dec hotfixes doubled the herbs you get from each node. No hotfix from 9 to 18 Dec names the Fermenter itself.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
+    {
+      "ids": [20537, 14106, 13871, 254125, 14471, 14484, 10010, 254074, 1529, 13868, 14466, 7065, 10320, 277010, 3864, 215366, 277014, 20744, 20746],
+      "date": "2026-12-22",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 9 to 18 Dec don’t mention it. This guide has tracked it only since Sat 12 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [7076, 10561, 9293, 5637],
+      "date": "2026-12-22",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 9 to 18 Dec don’t mention it.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
     {
       "ids": [279956],
       "date": "2026-12-21",
@@ -837,13 +865,6 @@
     {
       "ids": [13506, 3824, 13477, 13461, 250349, 9206, 5643, 250327, 6261, 250940, 3829, 5500, 13466, 8153, 765],
       "date": "2026-11-22",
-      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 20 Nov notes, doesn’t mention it.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-20-2026"
-    },
-    {
-      "ids": [13521, 13520, 250980, 9297, 13459, 250375, 10644, 9172, 250977, 13467, 3387, 3858, 3356, 3358, 3389, 3821, 6372, 250935, 250934],
-      "date": "2026-11-21",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 20 Nov notes, doesn’t mention it.",
       "source": "Blizzard",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-20-2026"

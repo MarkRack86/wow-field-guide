@@ -10,7 +10,7 @@
   "xp": 2169,
   "ilvl": null,
   "login": 1797721081000,
-  "at": "2026-12-22T01:55:03Z",
+  "at": "2026-12-22T02:55:03Z",
   "profs": [
     [
       "Tailoring",
@@ -162,14 +162,14 @@
         "cur": [],
         "up": [
           [15944,"Ancestral Orb","U",7,615,1.0,"+1 Int"],
-          [15926,"Spellbinder Orb","U",12,1488,3.0,"+3 Int"]
+          [15926,"Spellbinder Orb","U",12,1500,3.0,"+3 Int"]
         ]
       },
       "RANGED": {
         "cur": [[247789,"Novice's Practice Wand","C",null,2.0]],
         "up": [
           [11287,"Lesser Magic Wand","U",5,130,4.7,"11.3 DPS, +1 spell power"],
-          [11288,"Greater Magic Wand","U",13,799,8.8,"17.5 DPS, +2 spell power"]
+          [11288,"Greater Magic Wand","U",13,699,8.8,"17.5 DPS, +2 spell power"]
         ]
       }
     }

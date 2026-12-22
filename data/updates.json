@@ -1,6 +1,66 @@
 {
-  "checked": "2026-12-21T05:20:00Z",
+  "checked": "2026-12-22T05:07:00Z",
   "entries": [
+    {
+      "date": "2026-12-21",
+      "label": "Mon 21 Dec",
+      "chips": ["Blue post", "Expected"],
+      "state": "new",
+      "title": "Fire and Arcane Mages get more damage with this week's maintenance",
+      "blocks": [
+        {
+          "heading": "Classes",
+          "items": [
+            "Mage: Blizzard is raising the damage of several Fire and Arcane spells. Frost doesn't change.",
+            "Mage: for Fire, the base damage of Fireball goes up 13%, Scorch 12%, Pyroblast 11% and Fire Blast 9%. For Fireball and Pyroblast this is the first hit only, not the burn afterwards.",
+            "Mage: for Arcane, the base damage of Arcane Wrath goes up 19%, Arcane Blast 14% and Arcane Missiles 13%.",
+            "Blizzard says the changes come with this week's maintenance in each region. In Europe that is usually early on Wednesday, so Wed 23 Dec.",
+            "Blizzard says the changes are based on early data. It will keep watching how the classes do, and expects more class changes in January."
+          ]
+        },
+        {
+          "note": "Kaivax posted this on Blizzard's forums at about 6:55pm UK time on Mon 21 Dec."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "label": "Mon 21 Dec",
+      "chips": ["Blue post"],
+      "state": "new",
+      "title": "Blizzard says there are still no plans for a WoW Token or boosts",
+      "blocks": [
+        {
+          "heading": "Gold",
+          "items": [
+            "Players spotted two WoW Token items in WoW: Forever's game data at the weekend. One says it can be sold on the Auction House for gold and turned into 30 days of game time.",
+            "On Mon 21 Dec Johnny Cash, a Blizzard game designer, said on X that a WoW Token and boosts are still not planned. Blizzard said the same at BlizzCon in September.",
+            "Wowhead says the token has been in Forever's data since the first public build. Versions of WoW share game files, so an item there may never reach the game.",
+            "Nothing changes for gold or the Auction House."
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "label": "Mon 21 Dec",
+      "chips": ["Unlisted hotfix"],
+      "state": "new",
+      "title": "Dreamless Sleep Potions and Lily Root now heal more",
+      "blocks": [
+        {
+          "heading": "Food and potions",
+          "items": [
+            "Alchemy: Dreamless Sleep Potion now heals 1500 health while you sleep, up from 1200. Greater Dreamless Sleep Potion heals 2624, up from 2100. The mana they give doesn't change.",
+            "Lily Root now restores 1000 health, up from 800. Blessed Sunfruit heals 25% more over its duration.",
+            "The 1 Dec hotfixes gave more health to food and healing potions. ForeverChanges says these items had been missed."
+          ]
+        },
+        {
+          "note": "ForeverChanges, a fan site that reads the game files, found these in a small update on Mon 21 Dec. Blizzard hasn't posted notes for it."
+        }
+      ]
+    },
     {
       "date": "2026-12-19",
       "label": "Sat 19 Dec",
@@ -2105,6 +2165,22 @@
     }
   ],
   "sources": [
+    {
+      "title": "Blizzard forums: Mage Tuning Incoming - December 22 (21 Dec)",
+      "url": "https://us.forums.blizzard.com/en/wow/t/mage-tuning-incoming-december-22/2457893/1"
+    },
+    {
+      "title": "Game Rant: Blizzard on the WoW Token found in Forever's data (21 Dec)",
+      "url": "https://gamerant.com/world-of-warcraft-forever-wow-token-datamine-p2w-no-plans-confirmed/"
+    },
+    {
+      "title": "Wowhead: Blizzard again says no WoW Token or boosts are planned (21 Dec)",
+      "url": "https://www.wowhead.com/forever/news/blizzard-once-again-confirms-no-plans-for-wow-token-or-boost-in-forever-384316"
+    },
+    {
+      "title": "ForeverChanges: Dreamless Sleep Potions, Lily Root and Blessed Sunfruit heal more (21 Dec)",
+      "url": "https://foreverchanges.pro/patch-notes"
+    },
     {
       "title": "Blizzard forums: A Letter From the WoW Forever Team (19 Dec)",
       "url": "https://us.forums.blizzard.com/en/wow/t/a-letter-from-the-wow-forever-team/2455660"

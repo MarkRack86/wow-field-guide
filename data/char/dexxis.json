@@ -10,7 +10,7 @@
   "xp": 2169,
   "ilvl": null,
   "login": 1797721081000,
-  "at": "2026-12-22T05:55:03Z",
+  "at": "2026-12-22T06:55:03Z",
   "profs": [
     [
       "Tailoring",
@@ -148,7 +148,7 @@
       },
       "FEET": {
         "cur": [[2569,"Linen Boots","U",null,0.8]],
-        "up": [[4312,"Soft-soled Linen Boots","U",11,299,2.0,"+2 Sta, +2 spell power, 20 armor"]]
+        "up": [[4312,"Soft-soled Linen Boots","U",11,289,2.0,"+2 Sta, +2 spell power, 20 armor"]]
       },
       "MAIN_HAND": {
         "cur": [[2092,"Worn Dagger","C",null,0.5]],
@@ -162,7 +162,7 @@
         "cur": [],
         "up": [
           [15944,"Ancestral Orb","U",7,614,1.0,"+1 Int"],
-          [15926,"Spellbinder Orb","U",12,1950,3.0,"+3 Int"]
+          [15926,"Spellbinder Orb","U",12,2244,3.0,"+3 Int"]
         ]
       },
       "RANGED": {

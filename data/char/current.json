@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-22T03:55:03Z",
+  "at": "2026-12-22T04:55:03Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
@@ -10,8 +10,8 @@
         "cur": [],
         "up": [
           [8746,"Interlaced Cowl","P",28,683,0.7,"33 armor"],
-          [7048,"Azure Silk Hood","U",24,1468,3.5,"+8 Sta, +10 frost damage, 34 armor"],
-          [7050,"Silk Headband","U",27,1637,4.9,"+8 Sta, +9 spell power, 36 armor"]
+          [7048,"Azure Silk Hood","U",24,1450,3.5,"+8 Sta, +10 frost damage, 34 armor"],
+          [7050,"Silk Headband","U",27,2200,4.9,"+8 Sta, +9 spell power, 36 armor"]
         ]
       },
       "SHOULDER": {
@@ -26,7 +26,7 @@
             0.6,
             "+4 Sta, +4 spell power, 27 armor"
           ],
-          [4251,"Hillman's Shoulders","U",21,1337,1.5,"+5 Sta, +3 Spi, 65 armor"],
+          [4251,"Hillman's Shoulders","U",21,1355,1.5,"+5 Sta, +3 Spi, 65 armor"],
           [5964,"Barbaric Shoulders","U",30,2600,9.2,"+5 Str, +5 Agi, +6 Sta, 76 armor"]
         ]
       },
@@ -36,10 +36,7 @@
       },
       "CHEST": {
         "cur": [[15471,"Brawnhide Armor","U",null,7.3]],
-        "up": [
-          [5781,"Murloc Scale Breastplate","U",14,4596,0.7,"+5 Str, +3 Agi, 76 armor"],
-          [7374,"Dusky Leather Armor","U",30,5500,1.7,"+14 Agi, 102 armor"]
-        ]
+        "up": [[5781,"Murloc Scale Breastplate","U",14,4596,0.7,"+5 Str, +3 Agi, 76 armor"]]
       },
       "WRIST": {
         "cur": [[15453,"Savannah Bracers","U",null,1.7]],
@@ -51,15 +48,15 @@
       "HANDS": {
         "cur": [[5299,"Gloves of the Moon","U",null,3.5]],
         "up": [
-          [7285,"Nimble Leather Gloves","U",19,590,0.9,"+4 Agi, +4 Sta, 52 armor"],
+          [7285,"Nimble Leather Gloves","U",19,600,0.9,"+4 Agi, +4 Sta, 52 armor"],
           [7348,"Fletcher's Gloves","U",20,700,14.4,"1.4% crit, 53 armor"]
         ]
       },
       "WAIST": {
         "cur": [[13011,"Silver-lined Belt","R",null,2.9]],
         "up": [
-          [4249,"Dark Leather Belt","U",20,695,1.5,"+4 Agi, +4 Sta, 48 armor"],
-          [4257,"Green Leather Belt","U",27,1745,2.1,"+6 Agi, +6 Int, 54 armor"],
+          [4249,"Dark Leather Belt","U",20,710,1.5,"+4 Agi, +4 Sta, 48 armor"],
+          [4257,"Green Leather Belt","U",27,1700,2.1,"+6 Agi, +6 Int, 54 armor"],
           [4456,"Raptor Hide Belt","U",28,2700,6.3,"+6 Str, +6 Sta, 55 armor"]
         ]
       },

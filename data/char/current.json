@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-22T07:55:03Z",
+  "at": "2026-12-22T08:55:08Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
@@ -22,12 +22,12 @@
             "Double-Stitched Woolen Shoulders",
             "U",
             17,
-            555,
+            625,
             0.6,
             "+4 Sta, +4 spell power, 27 armor"
           ],
-          [4251,"Hillman's Shoulders","U",21,1290,1.5,"+5 Sta, +3 Spi, 65 armor"],
-          [5964,"Barbaric Shoulders","U",30,2609,9.2,"+5 Str, +5 Agi, +6 Sta, 76 armor"]
+          [4251,"Hillman's Shoulders","U",21,1279,1.5,"+5 Sta, +3 Spi, 65 armor"],
+          [5964,"Barbaric Shoulders","U",30,2608,9.2,"+5 Str, +5 Agi, +6 Sta, 76 armor"]
         ]
       },
       "BACK": {
@@ -59,8 +59,8 @@
         "cur": [[13011,"Silver-lined Belt","R",null,2.9]],
         "up": [
           [4249,"Dark Leather Belt","U",20,709,1.5,"+4 Agi, +4 Sta, 48 armor"],
-          [4257,"Green Leather Belt","U",27,1700,2.1,"+6 Agi, +6 Int, 54 armor"],
-          [4456,"Raptor Hide Belt","U",28,2700,6.3,"+6 Str, +6 Sta, 55 armor"]
+          [4257,"Green Leather Belt","U",27,1699,2.1,"+6 Agi, +6 Int, 54 armor"],
+          [4456,"Raptor Hide Belt","U",28,2499,6.3,"+6 Str, +6 Sta, 55 armor"]
         ]
       },
       "LEGS": {
@@ -77,7 +77,7 @@
         "up": [
           [7958,"Bronze Battle Axe","U",22,8040,4.5,"18.3 DPS, +10 Str"],
           [12250,"Midnight Axe","U",29,19900,18.0,"23.0 DPS"],
-          [3855,"Massive Iron Axe","U",32,21889,44.4,"25.6 DPS, +11 Str, +7 Sta"]
+          [3855,"Massive Iron Axe","U",32,21800,44.4,"25.6 DPS, +11 Str, +7 Sta"]
         ]
       },
       "RANGED": {"cur":[[263412,"Totem of Charged Flames","U",null,0]],"up":[]}

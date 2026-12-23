@@ -10,7 +10,7 @@
   "xp": 2169,
   "ilvl": null,
   "login": 1797721081000,
-  "at": "2026-12-23T02:55:03Z",
+  "at": "2026-12-23T03:55:03Z",
   "profs": [
     [
       "Tailoring",
@@ -136,7 +136,7 @@
       "WRIST": {"cur":[[3323,"Ghostly Bracers","U",null,1.0]],"up":[]},
       "HANDS": {
         "cur": [[4307,"Heavy Linen Gloves","U",null,1.1]],
-        "up": [[4310,"Heavy Woolen Gloves","U",12,3000,3.0,"+2 Int, +2 spell power, 19 armor"]]
+        "up": [[4310,"Heavy Woolen Gloves","U",12,2999,3.0,"+2 Int, +2 spell power, 19 armor"]]
       },
       "WAIST": {"cur":[[7026,"Linen Belt","C",null,0.0]],"up":[]},
       "LEGS": {
@@ -146,20 +146,23 @@
           [4309,"Handstitched Linen Britches","U",9,499,3.0,"+2 Int, +2 spell power, 23 armor"]
         ]
       },
-      "FEET": {"cur":[[2569,"Linen Boots","U",null,0.8]],"up":[]},
+      "FEET": {
+        "cur": [[2569,"Linen Boots","U",null,0.8]],
+        "up": [[4312,"Soft-soled Linen Boots","U",11,320,2.0,"+2 Sta, +2 spell power, 20 armor"]]
+      },
       "MAIN_HAND": {
         "cur": [[2092,"Worn Dagger","C",null,0.5]],
         "up": [
           [1413,"Feeble Sword","P",3,59,0.8,"2.5 DPS"],
           [2764,"Small Dagger","P",13,440,2.2,"5.4 DPS"],
-          [2207,"Jambiya","C",11,6999,3.0,"7.1 DPS"]
+          [4766,"Feral Blade","U",8,6987,3.0,"6.9 DPS, +1 Agi"]
         ]
       },
       "OFF_HAND": {
         "cur": [],
         "up": [
-          [15944,"Ancestral Orb","U",7,700,1.0,"+1 Int"],
-          [15926,"Spellbinder Orb","U",12,1022,3.0,"+3 Int"]
+          [15944,"Ancestral Orb","U",7,718,1.0,"+1 Int"],
+          [15926,"Spellbinder Orb","U",12,1000,3.0,"+3 Int"]
         ]
       },
       "RANGED": {

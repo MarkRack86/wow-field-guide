@@ -73,6 +73,7 @@
     var h = '<li><div class="tv-head"><span class="bb-item">' + btn(x.id) + '</span>' + chip(x.act) + '</div><dl class="tvs">' +
       cell('sell', 'Sell', x.sell, x.act === 'sell') + cell('craft', 'Craft', x.craft ? x.craft.per : null, x.act === 'craft') + cell('vendor', 'Vendor', x.vendor, x.act === 'vendor') + '</dl>', t = [];
     if (x.act === 'craft') t.push('Make ' + rxBtn(x.craft.rid) + (x.craft.vend ? esc(' and sell it to a vendor') : '') + '.');
+    else if (x.act === 'sell' && x.craft && x.craft.per > x.sell) t.push(esc('Making ') + rxBtn(x.craft.rid) + esc(' gains only ' + money(Math.max(1, Math.round(x.craft.per - x.sell))) + ' each, so just sell them.'));
     else if (x.craft && x.craft.per > 0) t.push(esc('Best craft: ') + rxBtn(x.craft.rid) + '.');
     if (x.act === 'vendor') t.push(esc('A vendor beats the Auction House today.'));
     if (x.hot) t.push('<b>' + esc('High today, so sell now.') + '</b>');

@@ -368,6 +368,24 @@
     return o ? ' Or make ' + G.items[o.id][0] + ' yourself: nearly as good.' : '';
   }
 
+  /* The two best upgrades listed right now, for no more than the money on the Trader tab. In each slot, the cheapest one
+     that gives at least 80% of the best gain on sale. `not` holds the items already named above it. */
+  function buyNow(sp, rows, L, not) {
+    var w = weights(sp.k, L), cap = M.store.get('wowf-gold', 50000), out = [];
+    rows.forEach(function (x) {
+      if (x.gain == null) return;
+      var two = x.slot === 'FINGER' || x.slot === 'TRINKET', it = x.worn.items, own = it.map(function (c) { return c.id; });
+      var base = two ? (it.length < 2 ? 0 : Math.min(it[0].v, it[1].v)) : x.worn.v;
+      var l = best(sp.k, x.slot, L, w).map(function (i) { return { id: i.id, slot: x.name, g: i.v - base, p: G.items[i.id][5] ? priceOf(i.id) : null }; })
+        .filter(function (i) { return i.p && i.p <= cap && i.g * perPoint(sp.k, L) >= 0.5 && own.indexOf(i.id) < 0; });
+      if (!l.length || not[x.slot]) return;
+      var top = l[0].g;
+      out.push(l.filter(function (i) { return i.g >= top * 0.8; }).sort(function (a, b) { return a.p - b.p; })[0]);
+    });
+    return out.sort(function (a, b) { return b.g - a.g; }).slice(0, 2);
+  }
+  function pct(sp, L, g) { var c = perPoint(sp.k, L) * g; return '+' + (c >= 1 ? Math.round(c) : c.toFixed(1)) + '%'; }
+
   /* ---------- The tab ---------- */
   function topHtml(sp, S, rows, L) {
     var h = '<div class="now-box bb-do"><p class="label">Do this next</p><ul class="plain">', n = S && S.first && S.synced && S.next[0], free = S ? S.points - S.total : 0;
@@ -377,6 +395,11 @@
       var i = x.p.set[0].id, r = G.items[i], p = r[5] ? priceOf(i) : null, c = perPoint(sp.k, L) * x.gain;
       h += '<li><b>' + esc(x.worn.items.length ? 'Replace your ' + (x.slot === 'TWO' ? 'weapon' : x.name.toLowerCase()) + ':' : 'Fill your empty ' + x.name.toLowerCase() + ' slot:') + '</b> ' + esc(r[0] + ', about +' + (c >= 1 ? Math.round(c) : c.toFixed(1)) + '% ' + (sp.k === 'resto' ? 'healing' : 'damage') + '. ' + (p ? money(p) + ' on the Auction House now' : r[4][0]) + '.' + ownMake(x)) + '</li>';
     });
+    var shown = {}; gaps.slice(0, 2).forEach(function (x) { if (G.items[x.p.set[0].id][5] && priceOf(x.p.set[0].id)) shown[x.slot] = 1; });
+    var buy = buyNow(sp, rows, L, shown);
+    if (buy.length) h += '<li><b>Buy today:</b> ' + buy.map(function (b, i) {
+      return esc(G.items[b.id][0] + ' (' + b.slot.toLowerCase() + ')') + ' for <b class="bb-ah">' + money(b.p) + '</b>, about ' + pct(sp, L, b.g) + (i ? '' : ' ' + (sp.k === 'resto' ? 'healing' : 'damage'));
+    }).join('; ') + '.</li>';
     if (!n && !gaps.length) h += '<li>' + esc(sp.sum) + '</li>';
     return h + '</ul></div>';
   }

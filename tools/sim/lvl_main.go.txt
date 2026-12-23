@@ -1,0 +1,249 @@
+// Runs many solo setups for one character level (SIM_LEVEL) and prints one JSON line each. For working out levelling builds.
+package main
+
+import (
+	"bufio"
+	"encoding/json"
+	"fmt"
+	"os"
+	"runtime"
+	"sort"
+	"sync"
+
+	"github.com/wowsims/forever/sim/common"
+	"github.com/wowsims/forever/sim/core"
+	"github.com/wowsims/forever/sim/core/proto"
+	"github.com/wowsims/forever/sim/core/stats"
+	"github.com/wowsims/forever/sim/shaman/elemental"
+	"github.com/wowsims/forever/sim/shaman/enhancement"
+	"github.com/wowsims/forever/sim/siml"
+	"github.com/wowsims/forever/sim/warlock"
+	"google.golang.org/protobuf/encoding/protojson"
+	googleProto "google.golang.org/protobuf/proto"
+)
+
+type job struct {
+	Name    string             `json:"name"`
+	File    string             `json:"file"`
+	Rot     string             `json:"rot"`
+	Talents string             `json:"talents"`
+	Stats   map[string]float64 `json:"stats"`
+	Weapon  int32              `json:"weapon"`
+	Gear    map[string]int32   `json:"gear"`
+	Imbue   string             `json:"imbue"`
+	Dur     float64            `json:"dur"`
+	Iters   int32              `json:"iters"`
+	MobLvl  int32              `json:"moblvl"`
+	Targets int                `json:"targets"`
+	Detail  bool               `json:"detail"`
+	Hits    bool               `json:"hits"`
+	HP      float64            `json:"hp"`
+	Race    string             `json:"race"`
+	Sheet   bool               `json:"sheet"`
+}
+
+var statIdx = map[string]stats.Stat{"str": stats.Strength, "agi": stats.Agility, "sta": stats.Stamina, "int": stats.Intellect, "spi": stats.Spirit,
+	"ap": stats.AttackPower, "sp": stats.SpellDamage, "shadow": stats.ShadowDamage, "fire": stats.FireDamage, "nature": stats.NatureDamage, "crit": stats.CritRating, "hit": stats.HitRating, "haste": stats.HasteRating, "heal": stats.HealingPower, "mp5": stats.MP5}
+
+func main() {
+	elemental.RegisterElementalShaman()
+	enhancement.RegisterEnhancementShaman()
+	warlock.RegisterWarlock()
+	common.RegisterAllEffects()
+	cache := map[string]*siml.File{}
+	load := func(p string) *siml.File {
+		if f, ok := cache[p]; ok {
+			return f
+		}
+		if len(p) > 5 && p[len(p)-5:] == ".json" {
+			b, err := os.ReadFile(p)
+			f := &siml.File{Settings: &proto.IndividualSimSettings{}}
+			if err == nil {
+				err = protojson.UnmarshalOptions{DiscardUnknown: true}.Unmarshal(b, f.Settings)
+			}
+			if err != nil {
+				fmt.Fprintln(os.Stderr, p, err)
+				os.Exit(1)
+			}
+			cache[p] = f
+			return f
+		}
+		f, err := siml.ReadFile(p)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, p, err)
+			os.Exit(1)
+		}
+		cache[p] = f
+		return f
+	}
+	var jobs []job
+	sc := bufio.NewScanner(os.Stdin)
+	sc.Buffer(make([]byte, 1<<20), 1<<20)
+	for sc.Scan() {
+		if len(sc.Bytes()) == 0 {
+			continue
+		}
+		var j job
+		if err := json.Unmarshal(sc.Bytes(), &j); err != nil {
+			fmt.Fprintln(os.Stderr, "bad job", err)
+			os.Exit(1)
+		}
+		load(j.File)
+		if j.Rot != "" {
+			load(j.Rot)
+		}
+		jobs = append(jobs, j)
+	}
+	out := make([]string, len(jobs))
+	sem := make(chan struct{}, runtime.NumCPU())
+	var wg sync.WaitGroup
+	for i := range jobs {
+		wg.Add(1)
+		sem <- struct{}{}
+		go func(i int) {
+			defer wg.Done()
+			defer func() { <-sem }()
+			out[i] = run(jobs[i], cache)
+		}(i)
+	}
+	wg.Wait()
+	for _, o := range out {
+		fmt.Println(o)
+	}
+}
+
+func run(j job, cache map[string]*siml.File) string {
+	set := googleProto.Clone(cache[j.File].Settings).(*proto.IndividualSimSettings)
+	p := set.Player
+	if j.Talents != "" {
+		p.TalentsString = j.Talents
+	}
+	if j.Rot != "" {
+		p.Rotation = googleProto.Clone(cache[j.Rot].Rotation()).(*proto.APLRotation)
+	}
+	if j.Race != "" {
+		p.Race = proto.Race(proto.Race_value["Race"+j.Race])
+	}
+	if p.Equipment == nil {
+		p.Equipment = &proto.EquipmentSpec{}
+	}
+	for len(p.Equipment.Items) < 17 {
+		p.Equipment.Items = append(p.Equipment.Items, &proto.ItemSpec{})
+	}
+	if j.Weapon != 0 {
+		p.Equipment.Items[proto.ItemSlot_ItemSlotMainHand] = &proto.ItemSpec{Id: j.Weapon}
+	}
+	for k, id := range j.Gear {
+		p.Equipment.Items[proto.ItemSlot(proto.ItemSlot_value["ItemSlot"+k])] = &proto.ItemSpec{Id: id}
+	}
+	bs := stats.Stats{}
+	for k, v := range j.Stats {
+		st, ok := statIdx[k]
+		if !ok {
+			fmt.Fprintln(os.Stderr, "stat?", k)
+			os.Exit(1)
+		}
+		bs[st] += v
+	}
+	p.BonusStats = &proto.UnitStats{Stats: bs.ToProtoArray()}
+	if j.Imbue != "" {
+		if sh := p.GetEnhancementShaman(); sh != nil {
+			sh.Options.ClassOptions.ImbueMh = proto.ShamanImbue(proto.ShamanImbue_value[j.Imbue])
+		}
+	}
+	lvl := core.CharacterLevel + j.MobLvl
+	cs := core.CreatureStatsByLevel[lvl]
+	n := j.Targets
+	if n < 1 {
+		n = 1
+	}
+	enc := &proto.Encounter{Duration: j.Dur, DurationVariation: j.Dur * 0.1, ExecuteProportion_20: 0.2, ExecuteProportion_35: 0.35}
+	for k := 0; k < n; k++ {
+		t := &proto.Target{Level: lvl, Stats: stats.Stats{stats.Armor: cs.Armor, stats.Health: cs.Health}.ToProtoArray(), SwingSpeed: 2,
+			MinBaseDamage: cs.AutoAttackDps * 2 * 0.8, DamageSpread: 0.4, TankIndex: -1}
+		if j.Hits {
+			t.TankIndex = 0
+		}
+		enc.Targets = append(enc.Targets, t)
+	}
+	raid := core.SinglePlayerRaidProto(p, set.PartyBuffs, set.RaidBuffs, set.Debuffs)
+	if j.Hits {
+		raid.Tanks = []*proto.UnitReference{{Type: proto.UnitReference_Player, Index: 0}}
+	}
+	it := j.Iters
+	if it == 0 {
+		it = 1000
+	}
+	res := core.RunRaidSim(&proto.RaidSimRequest{Raid: raid, Encounter: enc, SimOptions: &proto.SimOptions{Iterations: it, RandomSeed: 101}})
+	o := map[string]any{"name": j.Name}
+	if j.Sheet {
+		cr := core.ComputeStats(&proto.ComputeStatsRequest{Raid: raid, Encounter: enc})
+		f := cr.RaidStats.Parties[0].Players[0].FinalStats
+		v := stats.FromUnitStatsProto(f)
+		o["sheet"] = map[string]float64{"ap": v[stats.AttackPower], "crit": v[stats.PhysicalCritPercent], "scrit": v[stats.SpellCritPercent], "mana": v[stats.Mana],
+			"hp": v[stats.Health], "str": v[stats.Strength], "agi": v[stats.Agility], "int": v[stats.Intellect], "sta": v[stats.Stamina], "spi": v[stats.Spirit], "sp": v[stats.SpellDamage]}
+	}
+	if res.Error != nil {
+		o["error"] = res.Error.Message[:min(len(res.Error.Message), 600)]
+		b, _ := json.Marshal(o)
+		return string(b)
+	}
+	pm := res.RaidMetrics.Parties[0].Players[0]
+	o["dps"] = res.RaidMetrics.Dps.Avg
+	o["se"] = res.RaidMetrics.Dps.Stdev / sqrt(float64(it))
+	o["oom"] = pm.SecondsOomAvg
+	o["dtps"] = pm.Dtps.GetAvg()
+	o["hps"] = pm.Hps.GetAvg()
+	gain, spent := 0.0, 0.0
+	for _, r := range pm.Resources {
+		if r.Type == proto.ResourceType_ResourceTypeMana {
+			if r.ActualGain > 0 {
+				gain += r.ActualGain
+			} else {
+				spent -= r.ActualGain
+			}
+		}
+	}
+	o["mana_spent"] = spent / float64(it)
+	o["mana_gain"] = gain / float64(it)
+	if j.Detail {
+		type row struct {
+			n string
+			d float64
+			c int32
+		}
+		var rows []row
+		add := func(who string, acts []*proto.ActionMetrics) {
+			for _, a := range acts {
+				d, c := 0.0, int32(0)
+				for _, t := range a.Targets {
+					d += t.Damage
+					c += t.Casts
+				}
+				if d > 0 || c > 0 {
+					rows = append(rows, row{fmt.Sprintf("%s%d/%d", who, a.Id.GetSpellId()+a.Id.GetItemId()+int32(a.Id.GetOtherId())*1000000, a.Id.Tag), d / float64(it) / j.Dur, c})
+				}
+			}
+		}
+		add("", pm.Actions)
+		for _, pet := range pm.Pets {
+			add(pet.Name+":", pet.Actions)
+		}
+		sort.Slice(rows, func(a, b int) bool { return rows[a].d > rows[b].d })
+		var s []string
+		for _, r := range rows {
+			s = append(s, fmt.Sprintf("%s %.1fdps %.1fc", r.n, r.d, float64(r.c)/float64(it)))
+		}
+		o["rows"] = s
+	}
+	b, _ := json.Marshal(o)
+	return string(b)
+}
+
+func sqrt(x float64) float64 {
+	z := x / 2
+	for i := 0; i < 40; i++ {
+		z -= (z*z - x) / (2 * z)
+	}
+	return z
+}

@@ -5,7 +5,9 @@ Each run:
 1. Runs refresh.py with the Blizzard keys from the repository's encrypted secrets (BNET_ID and BNET_SECRET): the
    latest hourly Auction House snapshot, the character and its gear check.
 2. Files the output under data/: that day's prices (each run replaces the day's file), this snapshot's prices under
-   data/hourly/ (two days kept, for the watchlist's 24-hour line), the price history and the character.
+   data/hourly/ (two days kept, for the watchlist's 24-hour line), each day's low and high under data/range/ (two weeks
+   kept, for the Trader tab), what the cheapest 100 and 500 cost (data/book/now.json), today's prices for wearable
+   items (data/gear/now.json), the price history and the character.
 3. Works out how fast things sell by comparing this snapshot with the previous read's, when that was 30 minutes to
    3 hours earlier. The workflow keeps the previous run's listings in the Actions cache (.cache/auctions.json).
 4. Rebuilds data/latest.json (what the page reads) and data/status.json, and commits it all to main in one commit.
@@ -44,7 +46,7 @@ IF_STALE = "--if-stale" in sys.argv
 HOURLY = "--hourly" in sys.argv
 PARTIAL = ("Character", "Quest log", "Gear check", "Non-commodity")
 UK = ZoneInfo("Europe/London")
-KEEP_HOURS, STALE_MINUTES = 48, 40
+KEEP_HOURS, STALE_MINUTES, KEEP_RANGE = 48, 40, 14
 # With --hourly, the next read is at this minute past the hour, and at least GAP_MINUTES after the last read.
 READ_MINUTE, GAP_MINUTES = 55, 30
 # One run reads for about this long, then hands over to the next run. Its last read starts at least FINISH_MINUTES
@@ -169,6 +171,22 @@ def save_hourly(prices):
     return new
 
 
+def save_range(prices):
+    """Each item's lowest and highest cheapest-listing price of the UTC day so far, under data/range/. The Trader tab
+    sells at a price an item reached on most recent days, so it needs each day's high. Kept for KEEP_RANGE days."""
+    t = parse(prices.get("snap") or prices.get("at"))
+    folder = path("data", "range")
+    target = os.path.join(folder, t.strftime("%Y-%m-%d") + ".json")
+    doc = load(target) or {"d": t.strftime("%Y-%m-%d"), "n": 0, "m": {}}
+    doc["n"] += 1
+    for k, v in prices["m"].items():
+        lo, hi = doc["m"].get(k) or (v[0], v[0])
+        doc["m"][k] = [min(lo, v[0]), max(hi, v[0])]
+    build_latest.save_pretty(target, doc)
+    for p in sorted(glob.glob(os.path.join(folder, "*.json")))[:-KEEP_RANGE]:
+        os.remove(p)
+
+
 def github_output(name, value):
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
@@ -252,6 +270,12 @@ def refresh(tmp, env):
 
     rf = refresh_module()
     new = save_hourly(prices)
+    if new:
+        save_range(prices)
+    for name, folder in (("book", "book"), ("gear", "gear")):  # only the newest of these is kept
+        doc = load(os.path.join(out, name + ".json"))
+        if doc:
+            build_latest.save_pretty(path("data", folder, "now.json"), doc)
     spd, spd_info = speed_pair(rf, out)
     build_latest.build(ROOT)
     snap = parse(prices.get("snap") or prices.get("at"))

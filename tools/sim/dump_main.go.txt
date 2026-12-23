@@ -1,0 +1,50 @@
+package main
+
+import (
+	"fmt"
+	"os"
+	"regexp"
+	"strconv"
+	"strings"
+
+	"github.com/wowsims/forever/sim/core/spelldata"
+)
+
+func main() {
+	for _, f := range os.Args[1:] {
+		b, _ := os.ReadFile(f)
+		fmt.Println("==", f)
+		for _, ln := range strings.Split(string(b), "\n") {
+			m := regexp.MustCompile(`^\s+(\w+):\s+spelldata\.(Ranked|Talent)\((.*)\),`).FindStringSubmatch(ln)
+			if m == nil {
+				continue
+			}
+			if m[2] == "Talent" {
+				a := strings.Split(m[3], ", ")
+				id, _ := strconv.Atoi(a[0])
+				n, _ := strconv.Atoi(a[1])
+				l := spelldata.Talent(int32(id), int32(n))
+				s := ""
+				for r := 1; r <= n; r++ {
+					for i := range l.Rank(int32(r)).Effects {
+						s += fmt.Sprintf(" %g", l.Rank(int32(r)).Effects[i].BasePoints)
+					}
+					s += " /"
+				}
+				fmt.Printf("T %s %d x%d:%s\n", m[1], id, n, s)
+				continue
+			}
+			for _, x := range strings.Split(m[3], ", ") {
+				id, _ := strconv.Atoi(x)
+				s := spelldata.Find(int32(id))
+				p := s.Power(0)
+				e := ""
+				for i := range s.Effects {
+					ef := &s.Effects[i]
+					e += fmt.Sprintf(" [t%d a%d m%d bp%g ppl%g sp%g ap%g per%d trig%d]", ef.Type, ef.Aura, ef.Misc, ef.BasePoints, ef.PPL, ef.SPCoef, ef.APCoef, ef.PeriodMs, 0)
+				}
+				fmt.Printf("R %s %d %q lv%d base%d max%d cast%d cd%d/%d dur%d cost%+v%s\n", m[1], id, s.Rank, s.SpellLevel, s.BaseLevel, s.MaxLevel, s.CastTimeMs, s.CooldownMs, s.CategoryCooldownMs, s.DurationMs, *p, e)
+			}
+		}
+	}
+}

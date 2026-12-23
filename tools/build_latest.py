@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Build data/latest.json, the one file the page loads.
 
-It holds the last 120 days of prices, the last day of hourly reads, the character, the last 24 sell-speed samples (a
-day of hourly reads) and the settings files, as {"v": 1, "built": "<UTC time>", "docs": {"prices/2026-11-09": {...}, "char/current": {...}, ...}}.
+It holds the last 60 days of prices, the last day of hourly reads, the character, the last 24 sell-speed samples (a
+day of hourly reads), each item's usual daily range and the settings files, as {"v": 1, "built": "<UTC time>", "docs": {"prices/2026-11-09": {...}, "char/current": {...}, ...}}.
 Each key is the document's old path in the Claude artifact's database, except "hourly/recent", which is new:
 {"at": newest snapshot, "t": [snapshot times, oldest first], "b": {"<item id>": [price at each, or null]}},
-the price being what the cheapest 20 cost each.
+the price being what the cheapest 20 cost each. "range/recent" is {"days": n, "m": {"<item id>": [target, high, low]}}: the
+price the cheapest listing reached on nine of the last ten days or so (the 10th percentile of the last seven full days'
+highs), and the usual day's high and low. The Trader tab sells at the target: see "The Trader's rules" in CLAUDE.md.
 
 Usage: python3 tools/build_latest.py [repo folder]
 """
@@ -15,7 +17,7 @@ import json
 import os
 import sys
 
-PRICE_DAYS, SPEED_SAMPLES, HOURLY_SPAN = 120, 24, datetime.timedelta(hours=24, minutes=30)
+PRICE_DAYS, SPEED_SAMPLES, HOURLY_SPAN = 60, 24, datetime.timedelta(hours=24, minutes=30)
 
 
 def load(path):
@@ -77,6 +79,26 @@ def hourly(root):
     return {"at": stamp[-1], "t": stamp, "b": {k: v for k, v in b.items() if any(x is not None for x in v)}}
 
 
+def quantile(v, q):
+    v = sorted(v)
+    k = (len(v) - 1) * q
+    i = int(k)
+    return v[i] + (v[min(i + 1, len(v) - 1)] - v[i]) * (k - i)
+
+
+def ranges(root):
+    """The price each item's cheapest listing reached on most of the last seven full days, and its usual high and low."""
+    files = [load(p) for p in sorted(glob.glob(os.path.join(root, "data", "range", "*.json")))]
+    today = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+    files = [f for f in files if f.get("d", "") < today and f.get("n", 0) >= 12][-7:]
+    out = {}
+    for k in {k for f in files for k in f["m"]}:
+        v = [f["m"][k] for f in files if k in f["m"]]
+        if len(v) >= 5:
+            out[k] = [int(quantile([x[1] for x in v], .1)), int(quantile([x[1] for x in v], .5)), int(quantile([x[0] for x in v], .5))]
+    return {"days": len(files), "m": {k: out[k] for k in sorted(out, key=int)}} if out else None
+
+
 def build(root):
     docs = {}
     for path in sorted(glob.glob(os.path.join(root, "data", "prices", "*.json")))[-PRICE_DAYS:]:
@@ -86,6 +108,13 @@ def build(root):
         docs["hourly/recent"] = recent
     for path in sorted(glob.glob(os.path.join(root, "data", "speed", "*.json")))[-SPEED_SAMPLES:]:
         docs["speed/" + os.path.basename(path)[:-5]] = load(path)
+    recent = ranges(root)
+    if recent:
+        docs["range/recent"] = recent
+    for name in ("book", "gear"):
+        path = os.path.join(root, "data", name, "now.json")
+        if os.path.exists(path):
+            docs[name + "/now"] = load(path)
     path = os.path.join(root, "data", "char", "current.json")
     if os.path.exists(path):
         docs["char/current"] = load(path)

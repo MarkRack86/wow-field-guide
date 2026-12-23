@@ -1,4 +1,4 @@
-/* WoW Forever Field Guide: data-driven tabs. The Gold tab's prices, your synced character on the Build tab,
+/* WoW Forever Field Guide: data-driven tabs. The Gold tab's prices, your synced character on the Class guide,
    the Skill-up and Herb zones tabs, all fed by data/latest.json (hourly Auction House prices and your character). */
 (function () {
   'use strict';
@@ -237,6 +237,15 @@
     if (v != null) return f != null ? Math.min(v, f) : v;
     return f;
   }
+  /* What the refresh worked out from the hourly reads: for each item, a price its cheapest listing reached on most of the
+     last seven days (target), and a usual day's high and low; what the cheapest 100 and 500 cost; and today's prices for
+     wearable items. Empty until the page's data has them. */
+  var RANGE = {}, BOOK = {}, GEARP = null;
+  function range(id) { var v = RANGE[id]; return Array.isArray(v) && num(v[0]) != null ? { target: num(v[0]), high: num(v[1]), low: num(v[2]) } : null; }
+  /* What you can count on getting for something you make: today's price, or the price it reaches on most days if that's
+     lower. A price that has just jumped has usually come back down by the time a craft sells. */
+  function safeNet(id) { var s = sellNet(id), r = range(id); return s == null ? null : r && r.target * 0.95 < s ? r.target * 0.95 : s; }
+  function safeOut(id) { var s = safeNet(id), v = SELL[id] || 0; return s == null ? (v || null) : Math.max(s, v); }
   /* The better of the Auction House (after its 5% cut) and a vendor, for something you made. */
   function bestOut(id) { var s = sellNet(id), v = SELL[id] || 0; return s == null ? (v || null) : Math.max(s, v); }
   function craftCost(id, depth) {
@@ -426,7 +435,7 @@
     return c && Math.abs(c.pct) >= 0.4 && Math.abs(c.diff) >= 25 && (n.qty || 0) >= 10 ? { kind: 'move', c: c, n: n } : null;
   }
 
-  /* ---------- Your character (top of the Build tab) ---------- */
+  /* ---------- Your character (top of the Class guide) ---------- */
   /* The level and faction at the top of the page lead every tab; your synced character fills in if they can't be read. */
   function charLevel() {
     var el = document.getElementById('char-lvl'), v = el ? Math.round(+el.value) : 0;
@@ -601,13 +610,21 @@
     }).then(null, function () {});
   }
   /* Listed now against the usual count (the middle of the previous seven days), and when it first showed up. */
+  var FIRSTDAY = null;
+  function firstDays() {  /* each item's first day in the prices, and how many items share it */
+    if (FIRSTDAY && FIRSTDAY.k === days.length) return FIRSTDAY;
+    var at = {}, n = {};
+    days.forEach(function (d) { Object.keys(d.m).forEach(function (k) { if (!at[k]) { at[k] = d.d; n[d.d] = (n[d.d] || 0) + 1; } }); });
+    FIRSTDAY = { k: days.length, at: at, n: n };
+    return FIRSTDAY;
+  }
   function supplyOf(id) {
     var n = now(id);
     if (!n || n.qty == null || !latest()) return null;
-    var prev = prevDays().map(function (d) { var p = point(d, id); return p ? p.qty : null; }).filter(function (v) { return v != null; }), first = null;
-    for (var i = 0; i < days.length; i++) if (point(days[i], id)) { first = days[i].d; break; }
+    var prev = prevDays().map(function (d) { var p = point(d, id); return p ? p.qty : null; }).filter(function (v) { return v != null; });
+    var F = firstDays(), first = F.at[id] || null, batch = first && F.n[first] > 25;  /* a batch means the page began tracking them that day */
     var age = first ? Math.round((Date.parse(latest().d) - Date.parse(first)) / 864e5) : 99;
-    return { q: n.qty, uq: prev.length >= 3 ? median(prev) : null, fresh: !!first && first !== days[0].d && age <= 3, first: first, at1: n.nmin };
+    return { q: n.qty, uq: prev.length >= 3 ? median(prev) : null, fresh: !!first && !batch && first !== days[0].d && age <= 3, first: first, at1: n.nmin };
   }
   function supplyText(id, dir, deal) {
     var s = supplyOf(id), q = function (v) { return Math.round(v).toLocaleString('en-GB'); };
@@ -615,7 +632,7 @@
     var more = s.uq && s.q >= s.uq * 2.5, fewer = s.uq && s.q <= s.uq * 0.4;
     if (s.fresh) return 'New to the Auction House since ' + dayLabel(s.first) + ', so its usual price is still settling' + (more ? ': ' + q(s.q) + ' listed now, against ' + q(s.uq) + ' before.' : '.');
     if (more) return 'Far more listed than usual: ' + q(s.q) + ', against about ' + q(s.uq) + '.' +
-      (dir < 0 ? (latest().d < '2026-12-16' ? ' Supply is catching up, as it often does in the first weeks after launch.' : ' More for sale pushes the price down.') : '') +
+      (dir < 0 ? ' More for sale pushes the price down.' : '') +
       (deal ? ' Its usual price may be out of date.' : '');
     if (fewer) return 'Far fewer listed than usual: ' + q(s.q) + ', against about ' + q(s.uq) + '.' + (dir > 0 ? ' With less for sale, the price goes up.' : '');
     if (s.q < 15) return 'Only ' + q(s.q) + ' listed, so one listing moves the price.';
@@ -1277,14 +1294,15 @@
   function rxEval(rid) {
     var r = RX[rid], n = now(r[2]);
     if (!n) return null;
-    var value = Math.round(bestOut(r[2]) * r[3]), herbs = 0, other = 0, miss = false, parts = [];
+    var value = Math.round(safeOut(r[2]) * r[3]), herbs = 0, other = 0, miss = false, parts = [];
     r[4].forEach(function (x) {
       var id = x[0], c = x[1], herb = !!GATHER[id], v = herb ? (now(id) ? bestOut(id) : null) : unitCost(id, 1);
       if (v != null) v = Math.round(v * c) / c;
       if (v == null) miss = true; else if (herb) herbs += v * c; else other += v * c;
       parts.push({ id: id, c: c, v: v, herb: herb });
     });
-    return { n: n, value: value, herbs: herbs, other: other, miss: miss, profit: miss ? null : value - herbs - other, parts: parts };
+    var top = bestOut(r[2]) * r[3];
+    return { n: n, value: value, herbs: herbs, other: other, miss: miss, profit: miss ? null : value - herbs - other, parts: parts, spike: top > value * 1.1 + 1 ? Math.round(top) : 0 };
   }
   function costHow(p) {
     if (p.v == null) return 'no price today';
@@ -1345,6 +1363,7 @@
       say.push('Crafting turns ' + money(e.herbs) + ' of ' + matWord() + ' into ' + money(e.value - e.other) +
         (x >= 1.1 ? ', ' + (x >= 10 ? Math.round(x) : x.toFixed(1)) + ' times what they’d sell for.' : x <= 0.9 ? ', less than they’d sell for: sell the ' + matWord() + ' instead.' : ', about what they’d sell for.'));
     }
+    if (e.spike) say.push('Counted at a price it has reached on most of the last seven days, not today’s: today it would fetch ' + money(e.spike) + ', and high prices rarely last.');
     if (e.miss) say.push('Some materials have no price in the latest snapshot, so there’s no total.');
     if (e.n.qty != null && e.n.qty < 10) say.push('Only ' + e.n.qty + ' listed, so the price is rough and it may sell slowly.');
     else if (e.n.qty != null) say.push(e.n.qty.toLocaleString('en-GB') + ' listed.');
@@ -1652,7 +1671,7 @@
     }
     if (!loaded) parts.push('<span class="fr">Prices <span class="fr-t">loading</span></span>');
     else parts.push(part('Prices', d ? Date.parse(d.at || (d.d + 'T04:00:00Z')) : null, 3, 'market', d && d.src !== 'blizzard' ? ' <span class="fr-l">from the backup source</span>' : ''));
-    if (CH || loaded) parts.push(part('Character', CH && CH.at ? Date.parse(CH.at) : null, 3, 'build'));
+    if (CH || loaded) parts.push(part(CH && CH.name ? esc(CH.name) : 'Character', CH && CH.at && !CH.stub ? Date.parse(CH.at) : null, 3, 'build'));
     parts.push(part('Hotfixes', hotfixAt(), 30, 'updates'));
     var h = parts.join('<span class="fr-sep" aria-hidden="true">·</span>');
     if (h !== lastFresh) { lastFresh = h; freshEl.innerHTML = h; }
@@ -1660,15 +1679,18 @@
   var lastFresh = '';
   setInterval(renderFresh, 60000);
 
-  /* ---------- Gear check (Build tab): cheap Auction House upgrades for what your character has on ---------- */
+  /* ---------- Gear check (Class guide): cheap Auction House upgrades for what your character has on ---------- */
   var gearEl = $('#bd-gear'), GEARCFG = null;
   var SLOTN = { HEAD: 'Head', NECK: 'Neck', SHOULDER: 'Shoulders', BACK: 'Back', CHEST: 'Chest', WRIST: 'Wrists', HANDS: 'Hands', WAIST: 'Waist',
     LEGS: 'Legs', FEET: 'Feet', FINGER: 'Rings', TRINKET: 'Trinkets', MAIN_HAND: 'Main hand', OFF_HAND: 'Off hand', RANGED: 'Ranged or relic' };
-  var WTS = [['str', 'Strength', 'Enhancement Shaman, Warrior, Retribution Paladin'], ['agi', 'Agility', 'Hunter, Rogue, Feral Druid'],
+  var WTS = [['enh', 'Enhancement', 'Shaman, measured in a simulator'], ['resto', 'Restoration', 'Shaman healing'], ['aff', 'Affliction', 'Warlock, measured in a simulator'], ['demo', 'Demonology', 'Warlock, measured in a simulator'],
+    ['str', 'Strength', 'Warrior, Retribution Paladin'], ['agi', 'Agility', 'Hunter, Rogue, Feral Druid'],
     ['int', 'Spell damage', 'Elemental Shaman, Mage, Warlock, Shadow Priest'], ['heal', 'Healing', 'Restoration Shaman and Druid, Holy Priest and Paladin']];
   var QUAL = { P: 'Poor', C: 'Common', U: 'Uncommon', R: 'Rare', E: 'Epic', L: 'Legendary' };
   function wName(k) { for (var i = 0; i < WTS.length; i++) if (WTS[i][0] === k) return WTS[i][1]; return 'Strength'; }
-  function wUnit(k) { return k === 'agi' ? 'Agility' : k === 'int' || k === 'heal' ? 'Intellect' : 'Strength'; }
+  function wUnit(k) { return { agi: 'Agility', int: 'Intellect', heal: 'Intellect', resto: 'healing', aff: 'spell power', demo: 'spell power' }[k] || 'Strength'; }
+  /* What earlier settings called the specs that have weights of their own now. */
+  function specNow(k, cls) { return { 'Shaman str': 'enh', 'Shaman heal': 'resto', 'Warlock int': 'aff' }[cls + ' ' + k] || k; }
   function gearPicks() {
     var g = CH && CH.gear, out = [];
     if (!g || !g.slots || typeof g.slots !== 'object') return out;
@@ -1681,7 +1703,7 @@
     if (!gearEl) return;
     var g = CH && CH.gear;
     if (!g || !g.slots || typeof g.slots !== 'object') { gearEl.hidden = true; return; }
-    var want = GEARCFG && GEARCFG.spec ? GEARCFG.spec : g.spec, who = CH.name || 'your character', ups = [], none = [];
+    var want = GEARCFG && GEARCFG.spec ? specNow(GEARCFG.spec, CH.cls) : g.spec, who = CH.name || 'your character', ups = [], none = [];
     var h = '<div class="tool-head"><p class="label">Gear check · level ' + (+g.lvl || charLevel()) + '</p><h3>Cheap upgrades on the Auction House</h3>' +
       '<p class="note">The cheapest listings in each slot that beat what ' + esc(who) + ' has on, scored for ' + esc(wName(g.spec).toLowerCase()) + '. A gain of +5 is worth about 5 ' + wUnit(g.spec) +
       '. Items with random stats, such as “of the Bear”, are left out: Blizzard’s data doesn’t say which stats they rolled.</p></div>';
@@ -1861,7 +1883,12 @@
     NAMES: NAMES, RX: RX, HERB: HERB, now: now, nm: nm, money: money, parseMoney: parseMoney, esc: esc, plural: plural, store: store,
     sellNet: sellNet, buyCost: buyCost, rxState: rxState, rxEval: rxEval, profSkill: profSkill, herbSkill: herbSkill, charLevel: charLevel,
     choose: choose, latest: latest, ch: function () { return CH; },
-    RXP: RXP, myProfs: myProfs, hasProf: hasProf, myMats: myMats, matWord: matWord, who: WHO, me: function () { return ME; }
+    RXP: RXP, myProfs: myProfs, hasProf: hasProf, myMats: myMats, matWord: matWord, who: WHO, me: function () { return ME; },
+    SELL: SELL, VBUY: VBUY, CLOTH: CLOTH, DE: DE, usual: usual, change: change, rate: rate, rateText: rateText, deals: deals, tracked: tracked,
+    range: range, safeNet: safeNet, safeOut: safeOut, bestOut: bestOut, unitCost: unitCost, curFor: curFor, learnText: learnText, thin: thin,
+    book: function (id) { var b = BOOK[id]; return Array.isArray(b) ? b : null; }, gearPrices: function () { return GEARP; },
+    supplyText: supplyText, spark: spark, when: when, isLoaded: function () { return loaded; }, listAnd: listAnd, makeWord: makeWord, rxCap: rxCap,
+    note: function (id) { var a = NOTES[id]; return a && a[0] || null; }, openRecipe: function (rid) { openRecipe(rid); }, median: median
   };
   window.WOWF_SEARCH = window.WOWF_SEARCH || [];
   window.WOWF_SEARCH.push(function () {
@@ -1927,6 +1954,8 @@
       }).join('');
     }
     skBox.hidden = false;
+    var set = document.getElementById('mast-set');
+    if (set) set.open = true;
     var hint = document.getElementById('cb-hint');
     if (hint) hint.textContent = 'Blizzard hasn’t found ' + [CH.name, CH.surname].filter(Boolean).join(' ') + ' yet, so set the level and skills here. They fill in by themselves once it does.';
   }
@@ -1953,11 +1982,21 @@
       if (Array.isArray(d.qdone)) document.dispatchEvent(new CustomEvent('wowf:questlog', { detail: { done: d.qdone, now: Array.isArray(d.qnow) ? d.qnow : [], at: d.at } }));
     } catch (e) {}
     fillSkillProfs(); fillInputs(); renderAll();
+    try { document.dispatchEvent(new CustomEvent('wowf:char')); } catch (e) {}
   }
   function onSpeed(snap) {
     SPD = snap.docs.map(function (doc) { var v = doc.data() || {}; return { at: String(v.at || ''), w: num(v.w), u: v.u && typeof v.u === 'object' ? v.u : {} }; })
       .filter(function (x) { return x.w && x.w <= 180 && !isNaN(Date.parse(x.at)); });
     renderMats(); renderCrafts(); renderCraftList(); renderGold();
+    try { document.dispatchEvent(new CustomEvent('wowf:prices')); } catch (e) {}
+  }
+  function onExtra(snap, key) {
+    var d = snap && snap.exists ? snap.data() : null;
+    if (!d) return;
+    if (key === 'range') RANGE = d.m && typeof d.m === 'object' ? d.m : {};
+    if (key === 'book') BOOK = d.b && typeof d.b === 'object' ? d.b : {};
+    if (key === 'gear') GEARP = d.p && typeof d.p === 'object' ? d : null;
+    renderAll();
   }
   function onHourly(snap) {
     var d = snap && snap.exists ? snap.data() : null, t = [], b = {};
@@ -2088,11 +2127,34 @@
     if (window.WOWF_ROSTER) window.WOWF_ROSTER({ chars: list });
     return true;
   }
+  /* Prices are read every hour. When you come back to a page that has been open a while, fetch them again. */
+  var BUILT = '', FETCHED = 0;
+  function reload() {
+    if (!BUILT || LIVE || document.getElementById('wowf-data') || Date.now() - FETCHED < 10 * 6e4) return;
+    FETCHED = Date.now();
+    loadFiles().then(function (files) {
+      if (!files || !files.docs || String(files.built || '') === BUILT) return;
+      BUILT = String(files.built || ''); FIRSTDAY = null;
+      var db = fileDb(files, null), key = WHO ? 'char/' + WHO : 'char/current';
+      DBH = db;
+      ['range/recent', 'book/now', 'gear/now'].forEach(function (k) { db.doc(k).onSnapshot(function (x) { onExtra(x, k.split('/')[0]); }); });
+      db.collection('prices').orderBy('d', 'desc').limit(120).onSnapshot(onDays);
+      db.collection('speed').orderBy('at', 'desc').limit(24).onSnapshot(onSpeed);
+      db.doc('hourly/recent').onSnapshot(onHourly);
+      db.doc(key).onSnapshot(onChar);
+      loadNotes();
+    }, function () {});
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') reload(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) reload(); });
+  setInterval(function () { if (document.visibilityState === 'visible') reload(); }, 15 * 6e4);
   loadNotes();
   Promise.all([loadFiles().then(null, function () { return null; }), liveDb()]).then(function (r) {
     var files = r[0], db = fileDb(files, r[1]);
     DBH = db; LIVE = !!r[1];
     if (files) {
+      BUILT = String(files.built || ''); FETCHED = Date.now();
+      ['range/recent', 'book/now', 'gear/now'].forEach(function (k) { db.doc(k).onSnapshot(function (x) { onExtra(x, k.split('/')[0]); }, function () {}); });
       db.collection('prices').orderBy('d', 'desc').limit(120).onSnapshot(onDays, function () { fail('Prices couldn’t load. Try opening the page again later.'); });
       loadRoster(files).then(function (list) {
         if (!useRoster(list, files)) return;

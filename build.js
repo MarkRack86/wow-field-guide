@@ -431,15 +431,17 @@
     var w = kitW(sp.k, L), pp = perPoint(sp.k, L), all = G.kit.filter(function (r) { return r[2] <= L; }).map(dose), has = {}, out = { keep: [], food: [], use: [] };
     function worth(x, on) { var v = 0; Object.keys(x.st).forEach(function (s) { if (w[s]) v += (s === 'CR' ? (on.CR ? 0 : x.st.CR) : Math.max(0, x.st[s] - (on[s] || 0))) * w[s]; }); return v; }
     all.forEach(function (x) { x.c = costOf(x); });
-    /* Elixirs and scrolls: the best one, then the best to add to it, while each still adds half a percent. */
-    var pool = all.filter(function (x) { return (x.k === 'e' || x.k === 's') && x.c.ok; });
+    /* Elixirs and scrolls: the best one, then the best to add to it, while each still adds 1% (or half a percent for under
+       2s an hour). Of those nearly as good as the best (80%), the cheapest to keep up. */
+    var pool = all.filter(function (x) { return (x.k === 'e' || x.k === 's') && x.c.ok; }), hourly = function (x) { return x.c.min / x.min; };
     for (var i = 0; i < 5; i++) {
-      var top = null;
-      pool.forEach(function (x) { var g = worth(x, has); if (g * pp >= 0.5 && (!top || g > top.g || (g === top.g && x.c.min < top.x.c.min))) top = { x: x, g: g }; });
-      if (!top) break;
+      var l = pool.map(function (x) { return { x: x, g: worth(x, has) }; }).filter(function (o) { return o.g * pp >= (hourly(o.x) * 60 <= 200 ? 0.5 : 1); }).sort(function (a, b) { return b.g - a.g; });
+      if (!l.length) break;
+      var top = l.filter(function (o) { return o.g >= l[0].g * 0.8; }).sort(function (a, b) { return hourly(a.x) - hourly(b.x); })[0];
       Object.keys(top.x.st).forEach(function (s) { has[s] = Math.max(has[s] || 0, top.x.st[s]); });
       top.x.g = top.g; out.keep.push(top.x);
     }
+    out.keep.sort(function (a, b) { return b.g - a.g; });
     function best(kind, test) {
       return all.filter(function (x) { return x.k === kind && x.c.ok && (!test || test(x)); }).map(function (x) { x.g = worth(x, {}); return x; })
         .sort(function (a, b) { return b.g - a.g || (a.c.min || 0) - (b.c.min || 0); })[0];

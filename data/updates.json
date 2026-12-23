@@ -1,11 +1,67 @@
 {
-  "checked": "2026-12-22T05:07:00Z",
+  "checked": "2026-12-23T05:10:00Z",
   "entries": [
+    {
+      "date": "2026-12-23",
+      "label": "Wed 23 Dec",
+      "chips": ["Blue post", "Due today"],
+      "state": "due",
+      "title": "Mage buffs reach European realms with today's maintenance",
+      "blocks": [
+        {
+          "heading": "Classes",
+          "items": [
+            "Mage: the Fire and Arcane damage increases Blizzard announced on Mon 21 Dec come with today's weekly maintenance in Europe. The entry for Mon 21 Dec below has the numbers.",
+            "Blizzard's post on its European forums is titled \"Mage Tuning Incoming - 23 December\". Its American post named Tue 22 Dec, the day of the weekly maintenance there.",
+            "ForeverChanges, a fan site that reads the game files, already lists the new numbers among the hotfixes of Tue 22 Dec."
+          ]
+        },
+        {
+          "note": "Blizzard Watch says every version of WoW, Forever included, had a one-hour maintenance in the Americas on Tue 22 Dec, from 3pm to 4pm UK time. Nothing yet confirms the new numbers in game on European realms."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "label": "Tue 22 Dec",
+      "chips": ["Unlisted hotfixes"],
+      "state": "new",
+      "title": "Food and drink restore 25% more mana, and the Felblood Soul Bag holds more shards",
+      "blocks": [
+        {
+          "heading": "Food and drink",
+          "items": [
+            "24 foods and drinks now restore 25% more mana. The health they give doesn't change.",
+            "Morning Glory Dew now restores 611 mana, up from 489. Blessed Sunfruit Juice and Bottled Alterac Spring Water restore 919 over 30 seconds, up from 735.",
+            "Food that restores health and mana together gives more mana too. Enriched Manna Biscuit and Essence Mango restore 919, up from 735. Iron Rations restore 689, up from 551, and Field Rations 459, up from 367.",
+            "Fishing: Raw Sagefish now restores 94 mana, up from 75, and Raw Greater Sagefish 263, up from 210."
+          ]
+        },
+        {
+          "heading": "Professions",
+          "items": [
+            "Tailoring: the Felblood Soul Bag now holds 36 Soul Shards, up from 30. It is the Warlock's epic soul bag, made with Bolt of Runecloth and Felcloth.",
+            "Alchemy: Shadow Oil and Frost Oil no longer gain damage from spell power. Their base damage doesn't change.",
+            "Cooking: the same goes for Dragonbreath Chili."
+          ]
+        },
+        {
+          "heading": "Classes",
+          "items": [
+            "Mage: the spell Blizzard now hurts only enemies in line of sight of the centre of its area, as Consecration and Fire Nova already do.",
+            "Hunter: Volley now does the same."
+          ]
+        },
+        {
+          "note": "ForeverChanges, a fan site that reads the game files, found these in the game client of Tue 22 Dec. Blizzard hasn't posted notes for most of them. ForeverChanges says the line-of-sight changes come from Blizzard's notes, but Blizzard's European Mage post doesn't mention them. It saw the soul bag change on American realms from 10:10pm UK time on Tue 22 Dec."
+        }
+      ]
+    },
     {
       "date": "2026-12-21",
       "label": "Mon 21 Dec",
-      "chips": ["Blue post", "Expected"],
-      "state": "new",
+      "chips": ["Blue post"],
+      "state": "",
       "title": "Fire and Arcane Mages get more damage with this week's maintenance",
       "blocks": [
         {
@@ -27,7 +83,7 @@
       "date": "2026-12-21",
       "label": "Mon 21 Dec",
       "chips": ["Blue post"],
-      "state": "new",
+      "state": "",
       "title": "Blizzard says there are still no plans for a WoW Token or boosts",
       "blocks": [
         {
@@ -45,7 +101,7 @@
       "date": "2026-12-21",
       "label": "Mon 21 Dec",
       "chips": ["Unlisted hotfix"],
-      "state": "new",
+      "state": "",
       "title": "Dreamless Sleep Potions and Lily Root now heal more",
       "blocks": [
         {
@@ -2165,6 +2221,22 @@
     }
   ],
   "sources": [
+    {
+      "title": "ForeverChanges: more mana from food and drink, and other changes in the client of 22 Dec (22 Dec)",
+      "url": "https://foreverchanges.pro/patch-notes"
+    },
+    {
+      "title": "Blizzard Watch: a brief holiday maintenance day for World of Warcraft (22 Dec)",
+      "url": "https://blizzardwatch.com/2026/12/22/a-brief-holiday-maintenance-day-for-world-of-warcraft/"
+    },
+    {
+      "title": "Kami-labs: Fire and Arcane Mages buffed on European realms on 23 Dec (22 Dec)",
+      "url": "https://kami-labs.fr/en/wow-forever/patch-notes-23-decembre-mages/"
+    },
+    {
+      "title": "Blizzard EU forums: Mage Tuning Incoming - 23 December (21 Dec)",
+      "url": "https://eu.forums.blizzard.com/en/wow/t/mage-tuning-incoming-23-december/653109"
+    },
     {
       "title": "Blizzard forums: Mage Tuning Incoming - December 22 (21 Dec)",
       "url": "https://us.forums.blizzard.com/en/wow/t/mage-tuning-incoming-december-22/2457893/1"

@@ -1709,6 +1709,7 @@ ol.td-list{counter-reset:td}
   </div>
 
   <ol class="timeline" id="upd-list"></ol>
+  <p><button type="button" class="btn" id="upd-older" hidden></button></p>
 </section>
 
 <!-- END PANELS -->
@@ -3618,18 +3619,25 @@ ol.td-list{counter-reset:td}
     }
     function day(o, withYear) { return o.weekday + ' ' + o.day + ' ' + o.month + (withYear ? ' ' + o.year : ''); }
     function clock(o) { var hr = +o.hour, mi = +o.minute; return (hr % 12 || 12) + (mi ? ':' + o.minute : '') + (hr < 12 ? 'am' : 'pm'); }
+    var older = false, FIRST = 10, LINES = 5;  /* the newest notes and first lines show; the rest wait behind a button */
+    function lines(l, own, key) {
+      var li = function (s) { return '<li' + (own.indexOf(s) >= 0 ? ' class="own"' : '') + '>' + esc(s) + '</li>'; }, n = l.length > LINES + 1 ? Math.max(LINES, own.length) : l.length;
+      return '<ul>' + l.slice(0, n).map(li).join('') + '</ul>' + (l.length > n ? '<details class="more" data-keep="upd-' + esc(key) + '"><summary>' + (l.length - n) + ' more</summary><div class="more-body"><ul>' + l.slice(n).map(li).join('') + '</ul></div></details>' : '');
+    }
     function render() {
-      var mine = CHAR && CHAR.cls, h = '';
-      (U.entries || []).forEach(function (e) {
+      var mine = CHAR && CHAR.cls, h = '', today = new Date().toISOString().slice(0, 10), seen = 0, hid = 0;
+      (U.entries || []).forEach(function (e, ei) {
+        var coming = e.state === 'due' || (e.date || '') > today;
+        if (!coming && ++seen > FIRST && !older) { hid++; return; }
         h += '<li class="tl' + (e.state === 'new' ? ' is-new' : e.state === 'due' ? ' is-due' : '') + '"><span class="tl-dot" aria-hidden="true"></span><div class="tl-body"><div class="tl-meta">' +
           (/^\d{4}-\d{2}-\d{2}$/.test(e.date || '') ? '<time class="tl-date" datetime="' + e.date + '">' + esc(e.label || e.date) + '</time>' : '<span class="tl-date">' + esc(e.label || '') + '</span>') +
           (e.chips || []).map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('') +
           '</div><p class="tl-title">' + esc(e.title || '') + '</p>';
-        (e.blocks || []).forEach(function (b) {
+        (e.blocks || []).forEach(function (b, bi) {
           if (b.heading) h += '<p class="tl-sub">' + esc(b.heading) + '</p>';
           /* lines that start with a class, like "Shaman: ...": yours come first and stand out */
           var own = b.items ? b.items.filter(function (s) { return mine && s.indexOf(mine + ': ') === 0; }) : [];
-          if (b.items) h += '<ul>' + own.concat(b.items.filter(function (s) { return own.indexOf(s) < 0; })).map(function (s) { return '<li' + (own.indexOf(s) >= 0 ? ' class="own"' : '') + '>' + esc(s) + '</li>'; }).join('') + '</ul>';
+          if (b.items) h += lines(own.concat(b.items.filter(function (s) { return own.indexOf(s) < 0; })), own, (e.date || 'x') + '-' + (U.entries.length - ei) + '-' + bi);
           if (b.byClass) {
             var rows = b.byClass.filter(function (r) { return r[0] === mine; }).concat(b.byClass.filter(function (r) { return r[0] !== mine; }));
             h += '<ul class="clsch" id="cls-changes">' + rows.map(function (r) {
@@ -3642,6 +3650,8 @@ ol.td-list{counter-reset:td}
         h += '</div></li>';
       });
       list.innerHTML = h;
+      var bt = $('#upd-older'); bt.hidden = !hid; bt.textContent = 'Show the ' + hid + ' older notes';
+      if (window.wowfApplyOpen) window.wowfApplyOpen(list);
       var t = Date.parse(U.checked || ''), src = $('#upd-sources');
       if (!isNaN(t)) {
         var o = ukParts(t);
@@ -3662,6 +3672,10 @@ ol.td-list{counter-reset:td}
     load().then(function (u) { U = u && Array.isArray(u.entries) ? u : { entries: [] }; render(); }, function () {
       list.innerHTML = '<li class="tl"><span class="tl-dot" aria-hidden="true"></span><div class="tl-body"><p class="tl-title">The notes couldn’t load just now.</p>' +
         '<p class="note">Try again later, or see Blizzard’s news page.</p></div></li>';
+    });
+    $('#upd-older').addEventListener('click', function () {
+      var n = list.children.length; older = true; render();
+      var el = list.children[n - 1]; if (el) { el.tabIndex = -1; el.focus({ preventScroll: true }); }
     });
     onChar(function () { if (U) render(); });
   })();

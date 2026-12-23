@@ -70,6 +70,8 @@ Claude's daily hotfix check edits only this file and `data/market-notes.json` (b
   - `blocks`: a list of `{"heading": "...", "items": ["..."]}` (heading optional), `{"heading": "By class", "byClass": [["Shaman", "..."]]}` or `{"note": "..."}`
 - `sources`: the footer's "Updates and timers" links, newest first, as `{"title": "...", "url": "https://..."}`.
 
+The page shows the newest ten entries, plus anything due or still to come, and the first five lines of each list; the rest wait behind a button. So put the lines that matter most first.
+
 Each run:
 - Add new entries at the top with state `"new"`.
 - Clear `"new"` and `"due"` from older entries, along with any "Expected" or "Due today" chip.

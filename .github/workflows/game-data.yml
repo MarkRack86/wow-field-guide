@@ -13,6 +13,10 @@ on:
         description: "Item ids, separated by spaces or commas"
         type: string
         default: ""
+      quests:
+        description: "Quest ids, separated by spaces or commas (title, area and level)"
+        type: string
+        default: ""
       spells:
         description: "Spell ids, separated by spaces or commas (their names)"
         type: string
@@ -46,6 +50,7 @@ jobs:
           BNET_SECRET: ${{ secrets.BNET_SECRET }}
           PROFS: ${{ inputs.profs }}
           ITEMS: ${{ inputs.items }}
+          QUESTS: ${{ inputs.quests }}
           SPELLS: ${{ inputs.spells }}
           CREATURES: ${{ inputs.creatures }}
           CHARS: ${{ inputs.chars }}

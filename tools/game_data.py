@@ -7,6 +7,7 @@ Its inputs arrive as environment variables:
   PROFS  profession names or ids, separated by commas (e.g. "Tailoring,Enchanting"): every recipe with its
          reagents and what it makes. Prints PROF, TIER and RECIPE lines.
   ITEMS  item ids, separated by spaces or commas. Prints ITEM lines.
+  QUESTS  quest ids: their titles, areas and levels (QUEST lines).
   SPELLS, CREATURES  spell or creature ids: their names (SPELL and CREATURE lines).
   CHARS  characters as name-surname, separated by commas (e.g. "Dexxis-Keltorra"). Prints a CHAR line with the
          public summary (level, race, class, faction, professions and skill, talent points per tree), or CHAR-MISSING.
@@ -81,6 +82,7 @@ def item_row(d):
     pv = d.get("preview_item") or {}
     stats = [[(s.get("type") or {}).get("type"), s.get("value")] for s in pv.get("stats") or []]
     spells = [text((s.get("spell") or {})) + ": " + (s.get("description") or "")[:160] for s in pv.get("spells") or []]
+    need = pv.get("requirements") or {}
     return {
         "id": d.get("id"), "name": text(d.get("name")), "q": (d.get("quality") or {}).get("type"),
         "cls": text(d.get("item_class")), "sub": text(d.get("item_subclass")), "inv": (d.get("inventory_type") or {}).get("type"),
@@ -88,6 +90,10 @@ def item_row(d):
         "lvl": d.get("level"), "req": d.get("required_level"), "sell": d.get("sell_price"), "buy": d.get("purchase_price"),
         "armor": ((pv.get("armor") or {}).get("value")), "stats": stats, "spells": spells,
         "dps": ((pv.get("weapon") or {}).get("dps") or {}).get("value"),
+        "spd": ((pv.get("weapon") or {}).get("attack_speed") or {}).get("value"),
+        "for": [text(x) for x in ((need.get("playable_classes") or {}).get("links") or [])],
+        "need": sorted(k for k in need if k not in ("level", "playable_classes")),
+        "uniq": bool(pv.get("unique_equipped")), "set": text((pv.get("set") or {}).get("item_set") or {}) if pv.get("set") else "",
     }
 
 
@@ -139,6 +145,15 @@ def main():
                 out("ITEM", item_row(d))
             else:
                 out("ITEM-MISSING", {"id": i, "code": code})
+
+    ids = [int(x) for x in re.split(r"[\s,]+", os.environ.get("QUESTS", "")) if x.isdigit()]
+    for i, (code, d) in zip(ids, pool.map(lambda i: fetch(tok, "/data/wow/quest/%d" % i, STATIC), ids)):
+        if d:
+            rq = d.get("requirements") or {}
+            out("QUEST", {"id": i, "title": text(d.get("title")), "area": text(d.get("area")), "min": rq.get("min_character_level"),
+                          "faction": text(rq.get("faction"))})
+        else:
+            out("QUEST-MISSING", {"id": i, "code": code})
 
     for env, path, tag in (("SPELLS", "/data/wow/spell/%d", "SPELL"), ("CREATURES", "/data/wow/creature/%d", "CREATURE")):
         ids = [int(x) for x in re.split(r"[\s,]+", os.environ.get(env, "")) if x.isdigit()]

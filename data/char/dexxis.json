@@ -10,7 +10,7 @@
   "xp": 2169,
   "ilvl": null,
   "login": 1797721081000,
-  "at": "2026-12-23T14:55:03Z",
+  "at": "2026-12-23T15:02:04Z",
   "profs": [
     [
       "Tailoring",
@@ -125,13 +125,13 @@
     "Tomb Weed"
   ],
   "gear": {
-    "BACK": [[2580,"Reinforced Linen Cape",{"SP":1,"ARM":11}]],
     "CHEST": [[2578,"Barbaric Linen Vest",{"T":2,"SP":2,"ARM":26}]],
-    "WRIST": [[3323,"Ghostly Bracers",{"I":1,"ARM":8}]],
-    "HANDS": [[4307,"Heavy Linen Gloves",{"SP":1,"ARM":12}]],
     "WAIST": [[7026,"Linen Belt",{"ARM":9}]],
     "LEGS": [[4343,"Brown Linen Pants",{"SP":1,"ARM":17}]],
     "FEET": [[2569,"Linen Boots",{"T":2,"ARM":17}]],
+    "WRIST": [[3323,"Ghostly Bracers",{"I":1,"ARM":8}]],
+    "HANDS": [[4307,"Heavy Linen Gloves",{"SP":1,"ARM":12}]],
+    "BACK": [[2580,"Reinforced Linen Cape",{"SP":1,"ARM":11}]],
     "MAIN_HAND": [[2092,"Worn Dagger",{"DPS":0.9}]],
     "RANGED": [[247789,"Novice's Practice Wand",{"DPS":4.0}]]
   }

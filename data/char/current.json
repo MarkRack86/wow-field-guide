@@ -1,20 +1,20 @@
 {
-  "at": "2026-12-23T14:55:03Z",
+  "at": "2026-12-23T15:02:04Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
     "SHOULDER": [[15457,"Desert Shoulders",{"I":5,"P":5,"ARM":31}]],
-    "BACK": [[15501,"Outrunner's Cloak of Power",{"AP":6,"ARM":15}]],
     "CHEST": [[15471,"Brawnhide Armor",{"A":4,"T":9,"P":3,"ARM":92}]],
-    "WRIST": [[15453,"Savannah Bracers",{"T":3,"ARM":33}]],
-    "HANDS": [[5299,"Gloves of the Moon",{"A":3,"T":3,"ARM":48}]],
     "WAIST": [[13011,"Silver-lined Belt",{"I":9,"P":4,"ARM":55}]],
     "LEGS": [[15336,"Wrangler's Leggings of the Gorilla",{"I":7,"S":7,"ARM":78}]],
     "FEET": [[6668,"Draftsman Boots",{"S":5,"T":5,"ARM":61}]],
+    "WRIST": [[15453,"Savannah Bracers",{"T":3,"ARM":33}]],
+    "HANDS": [[5299,"Gloves of the Moon",{"A":3,"T":3,"ARM":48}]],
     "FINGER": [
       [12007,"Prairie Ring of the Tiger",{"A":3,"S":3}],
       [5313,"Totemic Clan Ring",{"I":3,"P":3}]
     ],
+    "BACK": [[15501,"Outrunner's Cloak of Power",{"AP":6,"ARM":15}]],
     "MAIN_HAND": [[5322,"Demolition Hammer",{"S":9,"DPS":17.6,"SPD":2.3}]],
     "RANGED": [[263412,"Totem of Charged Flames",{}]]
   },

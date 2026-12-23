@@ -125,50 +125,14 @@
     "Tomb Weed"
   ],
   "gear": {
-    "spec": "aff",
-    "lvl": 11,
-    "slots": {
-      "BACK": {"cur":[[2580,"Reinforced Linen Cape","U",null,1.0,{"SP":1,"ARM":11}]],"up":[]},
-      "CHEST": {
-        "cur": [[2578,"Barbaric Linen Vest","U",null,2.9,{"T":2,"SP":2,"ARM":26}]],
-        "up": [[2582,"Green Woolen Vest","U",12,2300,1.8,"+4 Spi, +4 spell power, 30 armor"]]
-      },
-      "WRIST": {
-        "cur": [[3323,"Ghostly Bracers","U",null,0.3,{"I":1,"ARM":8}]],
-        "up": [[14366,"Mystic's Bracelets","U",12,399,0.8,"+1 Sta, +2 Int, 13 armor"]]
-      },
-      "HANDS": {
-        "cur": [[4307,"Heavy Linen Gloves","U",null,1.0,{"SP":1,"ARM":12}]],
-        "up": [[4310,"Heavy Woolen Gloves","U",12,1800,1.7,"+2 Int, +2 spell power, 19 armor"]]
-      },
-      "WAIST": {
-        "cur": [[7026,"Linen Belt","C",null,0.0,{"ARM":9}]],
-        "up": [[4699,"Seer's Belt","U",13,398,1.3,"+4 Int, 18 armor"]]
-      },
-      "LEGS": {
-        "cur": [[4343,"Brown Linen Pants","U",null,1.1,{"SP":1,"ARM":17}]],
-        "up": [
-          [10047,"Simple Kilt","U",10,174,2.2,"+3 Sta, +2 spell power, 24 armor"],
-          [1929,"Silk-threaded Trousers","R",13,10000,6.0,"+5 Agi, +7 spell power, 31 armor"]
-        ]
-      },
-      "FEET": {
-        "cur": [[2569,"Linen Boots","U",null,0.9,{"T":2,"ARM":17}]],
-        "up": [
-          [14364,"Mystic's Slippers","U",13,400,0.6,"+2 Sta, +2 Int, 22 armor"],
-          [4312,"Soft-soled Linen Boots","U",11,550,2.0,"+2 Sta, +2 spell power, 20 armor"]
-        ]
-      },
-      "FINGER": {"cur":[],"up":[[286745,"Furlfeather Ring","U",9,44499,1.0,"+1 spell power, +1 healing"]]},
-      "MAIN_HAND": {"cur":[[2092,"Worn Dagger","C",null,0.0,{"DPS":0.9}]],"up":[]},
-      "OFF_HAND": {"cur":[],"up":[[15945,"Runic Stave","U",13,900,1.1,"+2 Sta, +2 Spi"]]},
-      "RANGED": {
-        "cur": [[247789,"Novice's Practice Wand","C",null,18.3,{"DPS":4.0}]],
-        "up": [
-          [11287,"Lesser Magic Wand","U",5,199,34.5,"11.3 DPS, +1 spell power"],
-          [11288,"Greater Magic Wand","U",13,214,63.8,"17.5 DPS, +2 spell power"]
-        ]
-      }
-    }
+    "BACK": [[2580,"Reinforced Linen Cape",{"SP":1,"ARM":11}]],
+    "CHEST": [[2578,"Barbaric Linen Vest",{"T":2,"SP":2,"ARM":26}]],
+    "WRIST": [[3323,"Ghostly Bracers",{"I":1,"ARM":8}]],
+    "HANDS": [[4307,"Heavy Linen Gloves",{"SP":1,"ARM":12}]],
+    "WAIST": [[7026,"Linen Belt",{"ARM":9}]],
+    "LEGS": [[4343,"Brown Linen Pants",{"SP":1,"ARM":17}]],
+    "FEET": [[2569,"Linen Boots",{"T":2,"ARM":17}]],
+    "MAIN_HAND": [[2092,"Worn Dagger",{"DPS":0.9}]],
+    "RANGED": [[247789,"Novice's Practice Wand",{"DPS":4.0}]]
   }
 }

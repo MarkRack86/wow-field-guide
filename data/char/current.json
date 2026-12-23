@@ -3,115 +3,20 @@
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
-    "spec": "enh",
-    "lvl": 30,
-    "slots": {
-      "HEAD": {
-        "cur": [],
-        "up": [
-          [7048,"Azure Silk Hood","U",24,1400,2.6,"+8 Sta, +10 frost damage, 34 armor"],
-          [4039,"Nightsky Cowl","U",30,2299,9.7,"+12 Int, +5 Spi, 38 armor"],
-          [14584,"Dokebi Hat","U",30,10000,13.2,"+4 Str, +11 Int, +5 Spi, 83 armor"]
-        ]
-      },
-      "NECK": {
-        "cur": [],
-        "up": [
-          [5002,"Glowing Green Talisman","U",25,10000,1.0,"+1 Sta, +6 Spi"],
-          [13087,"River Pride Choker","R",28,58999,6.7,"+4 Str, +9 Sta"],
-          [13084,"Kaleidoscope Chain","R",30,88000,10.3,"+4 Str, +4 Agi, +4 Sta, +4 Int, +4 Spi"]
-        ]
-      },
-      "SHOULDER": {
-        "cur": [[15457,"Desert Shoulders","U",null,4.5,{"I":5,"P":5,"ARM":31}]],
-        "up": [
-          [14378,"Sanguine Mantle","U",22,1498,1.0,"+3 Sta, +6 Int, 30 armor"],
-          [4718,"Nightsky Mantle","U",30,2248,2.2,"+8 Int, +5 Spi, 35 armor"],
-          [7057,"Green Silken Shoulders","U",31,2597,8.6,"+11 Int, +8 spell power, 36 armor"]
-        ]
-      },
-      "BACK": {
-        "cur": [[15501,"Outrunner's Cloak of Power","U",null,3.1,{"AP":6,"ARM":15}]],
-        "up": [
-          [4706,"Lambent Scale Cloak","U",19,750,1.2,"+4 Str, +2 Spi, 19 armor"],
-          [4326,"Long Silken Cloak","U",32,2494,4.3,"+5 Int, +6 spell power, 24 armor"],
-          [286994,"Tattered Kirin Tor Cloak","R",28,175000,6.1,"+8 Int, 0.5% hit, 25 armor"]
-        ]
-      },
-      "CHEST": {
-        "cur": [[15471,"Brawnhide Armor","U",null,5.2,{"A":4,"T":9,"P":3,"ARM":92}]],
-        "up": [
-          [14371,"Mystic's Robe","U",18,817,1.4,"+3 Agi, +7 Int, 37 armor"],
-          [7058,"Crimson Silk Vest","U",32,2045,9.6,"+10 Int, +12 spell power, 49 armor"],
-          [9406,"Spirewind Fetter","R",30,105072,14.5,"+7 Str, +11 Sta, +12 Int, 112 armor"]
-        ]
-      },
-      "WRIST": {
-        "cur": [[15453,"Savannah Bracers","U",null,1.1,{"T":3,"ARM":33}]],
-        "up": [
-          [14366,"Mystic's Bracelets","U",12,399,0.7,"+1 Sta, +2 Int, 13 armor"],
-          [4036,"Silver-thread Cuffs","U",22,1600,3.3,"+2 Sta, +5 Int, 18 armor"],
-          [13106,"Glowing Magical Bracelets","R",26,6500,7.9,"+3 Str, +8 Int, 21 armor"]
-        ]
-      },
-      "HANDS": {
-        "cur": [[5299,"Gloves of the Moon","U",null,2.4,{"A":3,"T":3,"ARM":48}]],
-        "up": [
-          [7285,"Nimble Leather Gloves","U",19,584,0.7,"+4 Agi, +4 Sta, 52 armor"],
-          [6408,"Insignia Gloves","U",29,2077,7.4,"+7 Str, +6 Agi, 62 armor"],
-          [286989,"Violet Sorcerer's Wraps","R",28,67598,10.7,"+9 Int, 1% hit, 31 armor"]
-        ]
-      },
-      "WAIST": {
-        "cur": [[13011,"Silver-lined Belt","R",null,7.4,{"I":9,"P":4,"ARM":55}]],
-        "up": [
-          [6418,"Aurora Sash","U",32,1990,0.7,"+2 Sta, +10 Int, 28 armor"],
-          [7055,"Crimson Silk Belt","U",30,2150,1.5,"+7 Int, +6 spell power, 26 armor"],
-          [13105,"Sutarn's Ring","R",32,7000,2.7,"+6 Sta, +10 Int, +6 Spi, 30 armor"]
-        ]
-      },
-      "LEGS": {
-        "cur": [[15336,"Wrangler's Leggings of the Gorilla","U",null,12.6,{"I":7,"S":7,"ARM":78}]],
-        "up": [
-          [
-            286988,
-            "Violet Sorcerer's Leggings",
-            "R",
-            29,
-            500000,
-            5.0,
-            "+13 Int, +5 Spi, +12 spell power, 44 armor"
-          ]
-        ]
-      },
-      "FEET": {
-        "cur": [[6668,"Draftsman Boots","U",null,6.8,{"S":5,"T":5,"ARM":61}]],
-        "up": [
-          [4320,"Spidersilk Boots","R",20,7472,1.7,"+4 Sta, +4 Int, +7 spell power, 29 armor"],
-          [254013,"Earthen Silk Slippers","U",31,14097,8.6,"+7 Spi, +24 spell power, 33 armor"]
-        ]
-      },
-      "FINGER": {
-        "cur": [
-          [12007,"Prairie Ring of the Tiger","U",null,4.2,{"A":3,"S":3}],
-          [5313,"Totemic Clan Ring","U",null,2.6,{"I":3,"P":3}]
-        ],
-        "up": [
-          [5009,"Mindbender Loop","U",31,1999,2.8,"+7 Int, +2 Spi"],
-          [13097,"Thunderbrow Ring","R",24,80053,6.6,"+8 Str, +3 Agi"],
-          [2262,"Mark of Kern","R",31,99900,8.6,"+4 Sta, +20 attack power"]
-        ]
-      },
-      "MAIN_HAND": {
-        "cur": [[5322,"Demolition Hammer","U",null,133.2,{"S":9,"DPS":17.6,"SPD":2.3}]],
-        "up": [
-          [7956,"Bronze Warhammer","U",20,1598,6.2,"16.9 DPS, +6 Str, +6 Sta"],
-          [1679,"Korg Bat","U",31,10000,58.1,"24.7 DPS, +12 Str, +5 Sta"],
-          [13045,"Viscous Hammer","R",30,89900,91.6,"30.2 DPS, +3 Str, +6 Sta, +34 attack power"]
-        ]
-      },
-      "RANGED": {"cur":[[263412,"Totem of Charged Flames","U",null,0,{}]],"up":[]}
-    }
+    "SHOULDER": [[15457,"Desert Shoulders",{"I":5,"P":5,"ARM":31}]],
+    "BACK": [[15501,"Outrunner's Cloak of Power",{"AP":6,"ARM":15}]],
+    "CHEST": [[15471,"Brawnhide Armor",{"A":4,"T":9,"P":3,"ARM":92}]],
+    "WRIST": [[15453,"Savannah Bracers",{"T":3,"ARM":33}]],
+    "HANDS": [[5299,"Gloves of the Moon",{"A":3,"T":3,"ARM":48}]],
+    "WAIST": [[13011,"Silver-lined Belt",{"I":9,"P":4,"ARM":55}]],
+    "LEGS": [[15336,"Wrangler's Leggings of the Gorilla",{"I":7,"S":7,"ARM":78}]],
+    "FEET": [[6668,"Draftsman Boots",{"S":5,"T":5,"ARM":61}]],
+    "FINGER": [
+      [12007,"Prairie Ring of the Tiger",{"A":3,"S":3}],
+      [5313,"Totemic Clan Ring",{"I":3,"P":3}]
+    ],
+    "MAIN_HAND": [[5322,"Demolition Hammer",{"S":9,"DPS":17.6,"SPD":2.3}]],
+    "RANGED": [[263412,"Totem of Charged Flames",{}]]
   },
   "guild": null,
   "ilvl": null,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check data/market-notes.json (the Gold tab's "Why" notes) before committing it.
+"""Check data/market-notes.json (the Trader tab's "Why" notes) before committing it.
 
 Usage: python3 tools/check_notes.py [path/to/market-notes.json]
 Prints "OK: ..." and exits 0, or lists the problems and exits 1. The format is described in CLAUDE.md.
@@ -14,7 +14,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "data", "market-notes.json")
 problems = []
 
-# Item names, from the page's own table, so every id is one the Gold tab can show.
+# Item names, from the page's own table, so every id is one the page can show.
 names = {}
 for line in open(os.path.join(ROOT, "market.js"), encoding="utf-8"):
     if line.lstrip().startswith("var NAMES = "):
@@ -51,7 +51,7 @@ for i, n in enumerate(notes):
     else:
         for x in ids:
             if names and str(x) not in names:
-                problems.append(f"{w}.ids: {x} isn't an item the Gold tab knows")
+                problems.append(f"{w}.ids: {x} isn't an item the page knows")
             if x in seen and seen[x][1] == n["date"]:
                 problems.append(f"{w}.ids: {x} already has a note dated {n['date']} (notes[{seen[x][0]}]); merge them")
             seen[x] = (i, n["date"])

@@ -19,7 +19,7 @@ import urllib.parse
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, ROOT)
-import refresh  # noqa: E402  (token(), curl(), API and the tracked NAMES)
+import refresh  # noqa: E402  (token(), curl(), API and the tracked ITEMS)
 
 NAMESPACES = ["static-forever-eu", "static-classic1x-eu", "static-classic-eu"]
 
@@ -56,7 +56,7 @@ def row(d):
         text(d.get("item_class")) + " / " + text(d.get("item_subclass")),
         bind or "-", "stack %s" % d.get("max_count", "?") if d.get("is_stackable") else "single",
         "sells %s buys %s" % (d.get("sell_price", "?"), d.get("purchase_price", "?")),
-        "tracked" if str(d.get("id")) in refresh.NAMES else "not tracked",
+        "tracked" if d.get("id") in refresh.ITEMS else "not tracked",
     ])
 
 

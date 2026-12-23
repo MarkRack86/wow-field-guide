@@ -2,9 +2,9 @@
 """Build data/latest.json, the one file the page loads.
 
 It holds the last 60 days of prices, the last day of hourly reads, the character, the last 24 sell-speed samples (a
-day of hourly reads), each item's usual daily range and the settings files, as {"v": 1, "built": "<UTC time>", "docs": {"prices/2026-11-09": {...}, "char/current": {...}, ...}}.
-Each key is the document's old path in the Claude artifact's database, except "hourly/recent", which is new:
-{"at": newest snapshot, "t": [snapshot times, oldest first], "b": {"<item id>": [price at each, or null]}},
+day of hourly reads) and each item's usual daily range, as {"v": 1, "built": "<UTC time>", "docs": {"prices/2026-11-09": {...}, "char/current": {...}, ...}}.
+Each key is the path of a file under data/, but for three made here. "char/roster" is the list the character switch shows.
+"hourly/recent" is {"at": newest snapshot, "t": [snapshot times, oldest first], "b": {"<item id>": [price at each, or null]}},
 the price being what the cheapest 20 cost each. "range/recent" is {"days": n, "m": {"<item id>": [target, high, low]}}: the
 price the cheapest listing reached on nine of the last ten days or so (the 10th percentile of the last seven full days'
 highs), and the usual day's high and low. The Trader tab sells at the target: see "The Trader's rules" in CLAUDE.md.
@@ -62,7 +62,7 @@ def when(text):
 
 
 def hourly(root):
-    """Each item's price at every hourly read in about the last day, for the watchlist's 24-hour line."""
+    """Each item's price at every hourly read in about the last day, for the hourly line in the herb look-up."""
     reads = []
     for path in glob.glob(os.path.join(root, "data", "hourly", "*.json")):
         d = load(path)
@@ -133,10 +133,6 @@ def build(root):
             docs["char/" + slug] = load(path)
     if roster[0]["name"]:
         docs["char/roster"] = {"chars": roster}
-    for name in ("watch", "gear", "quests"):
-        path = os.path.join(root, "config", name + ".json")
-        if os.path.exists(path):
-            docs["config/" + name] = load(path)
     out = {"v": 1, "built": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "docs": docs}
     write(os.path.join(root, "data", "latest.json"), compact(out) + "\n")
     return out

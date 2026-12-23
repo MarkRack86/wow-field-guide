@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Build tab's gear tables from WoWSims Forever's item database, which comes from Blizzard's game files.
+"""Build the Build tab's tables from WoWSims Forever's item database, which comes from Blizzard's game files.
 
   python3 tools/build_gear.py /path/to/wowsims-forever /path/to/quest-levels.json
 
@@ -7,11 +7,13 @@ It needs a checkout of https://github.com/wowsims/forever (MIT licence: the page
 level each quest opens at, {"quest id": level} (from AllTheThings' db/Camelot, https://github.com/ATTWoWAddon/AllTheThings).
 It writes:
   gear-data.js          for each spec, every item that is among the best for its slot at some level, with its stats and
-                        where a Horde character gets it, plus the stat weights from refresh.py. The page picks the best
-                        for your level from it.
-  tools/gear_items.json refresh.py's list of wearable items the Auction House can sell, for the "buy now" upgrades.
+                        where a Horde character gets it; every elixir, scroll, flask, oil, potion and cookable food, with
+                        its stats and level; and the stat weights from tools/weights.py. The page picks the best for your
+                        level from it.
+  tools/gear_items.json the items in it that can be sold: the refresh reads their prices, for the "buy now" upgrades.
 Trinkets and totems that work by an effect can't be scored from stats, and neither can a two-hander's speed, procs and
 uses, so tools/gear_sim.json holds what each added in WoWSims at the levels tested (see "How the builds were worked out" in CLAUDE.md).
+tools/cooking.json is {"food's item id": recipe id}, from Blizzard's API, so the page can say which foods you can cook.
 """
 import json
 import os
@@ -19,8 +21,8 @@ import re
 import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-sys.path.insert(0, ROOT)
-import refresh  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from weights import PER_POINT, WEIGHTS, score, weights  # noqa: E402
 
 SIM, QLV = sys.argv[1], {int(k): v for k, v in json.load(open(sys.argv[2])).items()}
 A = os.path.join(SIM, "assets/database/")
@@ -54,7 +56,7 @@ def opts(i):
 
 
 def stats(i):
-    """Stats in refresh.py's codes: SP counts for damage and healing, H is healing on top, ratings are percentages."""
+    """Stats in the page's codes: SP counts for damage and healing, H is healing on top, ratings are percentages."""
     s, out = opts(i).get("stats") or {}, {}
     for k, v in s.items():
         if k in STAT:
@@ -83,6 +85,10 @@ def req(i):
     return max(1, (opts(i).get("ilvl") or 6) - 5) if kinds & {"soldBy", "rep", "quest"} else 99
 
 
+# Ordinary creatures the database names for items that really drop anywhere in the world.
+ANYONE = {"Shore Crawler", "Cinderscale Warrior", "Jaedenar Hunter", "Redridge Basher", "Stormhide"}
+
+
 def sources(i, cls):
     """Where a Horde character gets it, as short text, best way first; None for places it can't use."""
     out = []
@@ -94,7 +100,7 @@ def sources(i, cls):
             who = NPCS.get(v.get("npcId")) or v.get("otherName") or ""
             if zone in RAIDS or zone in NOT_HORDE:
                 continue
-            if who == "World Drop" or not zone:
+            if who == "World Drop" or who in ANYONE or not zone:
                 out.append((2, "World drop: watch the Auction House"))
             elif who in ("Trash", "Multiple NPCs", ""):
                 out.append((1, zone + ": ordinary enemies"))
@@ -121,6 +127,59 @@ def sources(i, cls):
             seen.add(t)
             txt.append(t)
     return txt
+
+
+# ---------- What to eat and drink ----------
+KIT_STAT = {0: "S", 1: "A", 2: "T", 3: "I", 4: "H", 5: "SD", 7: "SF", 10: "SN", 11: "SS", 13: "P", 14: "AP", 29: "HP", 31: "MP", 37: "PD", 38: "ARM"}
+KIT_KIND = {11: "e", 4: "s", 2: "k", 3: "f", 6: "o", 1: "p"}  # elixir, scroll, flask, food, weapon oil, potion
+
+
+def tip_text(x):
+    """A tooltip's text, with the numbers at their base values."""
+    if isinstance(x, str):
+        return x
+    if isinstance(x, list):
+        return "".join(tip_text(y) for y in x)
+    n = x.get("n") if isinstance(x, dict) else None
+    if isinstance(n, dict):
+        n = (n.get("fx") or {}).get("b", "?")
+    return str(n if n is not None else "")
+
+
+def minutes(t):
+    """How long an effect lasts, from its tooltip: "for 1 hour", "Lasts 2 min", "for 15 min"."""
+    m = re.findall(r"(?:for|Lasts)(?: for)? (\d+(?:\.\d+)?) (hour|hr|min|sec)", t)
+    return round(float(m[-1][0]) * {"hour": 60, "hr": 60, "min": 1, "sec": 1 / 60}[m[-1][1]], 1) if m else 0
+
+
+def kit():
+    """[id, name, level, kind, stats, minutes, cooking recipe] for each thing worth eating, drinking or using.
+    Stats in the page's codes, plus SD (spell damage, not healing), PD (damage on every hit), HP, and for potions HEAL and
+    MANA (the average restored). Kinds are KIT_KIND's, with potions split into h (health), m (mana) and p (a short boost)."""
+    tips = json.load(open(A + "tooltips.json"))
+    cook = {int(k): v for k, v in json.load(open(os.path.join(ROOT, "tools/cooking.json"))).items()}
+    out = []
+    for c in DB["consumables"]:
+        k, name = KIT_KIND.get(c.get("type")), c["name"]
+        if not k or c.get("classAllowlist") or BAD.search(name) or re.search(r"Draught|Perishable|Restored|Expiring|Combat |Moonshine|Stout", name):
+            continue
+        effect = (c.get("itemEffects") or [{}])[0].get("buffId")
+        t = tip_text((tips["spells"].get(str(effect)) or {}).get("d", ""))
+        st = {KIT_STAT[i]: int(v) for i, v in enumerate(c["unitStats"]["stats"]) if v and i in KIT_STAT}
+        if k in "ef" and (m := re.search(r"crit\w*(?: \w+)* by (\d)%|(\d)% Critical Strike", t)):
+            st["CR"] = int(m.group(1) or m.group(2))
+        if k == "o" and (m := re.search(r"spell damage and healing by up to (\d+)", t)):
+            st["SP"] = int(m.group(1))
+        if k == "o" and (m := re.search(r"restores (\d+) mana to the caster every 5 seconds and increases healing(?: done)? by up to (\d+)", t)):
+            st.update(MP=int(m.group(1)), H=int(m.group(2)))
+        if k == "p" and (m := re.fullmatch(r"Restores (\d+) to (\d+) (health|mana)\.", t)):
+            k = "h" if m.group(3) == "health" else "m"
+            st["HEAL" if k == "h" else "MANA"] = (int(m.group(1)) + int(m.group(2)) + 1) // 2
+        if not set(st) - {"T", "ARM"} or (k == "p" and not set(st) & {"AP", "SD", "H"}) or (k == "f" and c["id"] not in cook):
+            continue  # only armour or Stamina, a potion for another class, or food you can't cook
+        lvl = (tips["items"].get(str(c["id"])) or {}).get("r") or 1
+        out.append([c["id"], name, lvl, k, st, minutes(t)] + ([cook[c["id"]]] if k == "f" else []))
+    return sorted(out, key=lambda r: (r[3], r[2], r[0]))
 
 
 BAD = re.compile(r"\b(Test|QA|Deprecated|Monster|OLD|Unused|zzOLD)\b")
@@ -155,11 +214,11 @@ def row_score(i, spec, lvl, slot):
         s["WD" if slot == "RANGED" else "DPS"] = dps(i)
         if slot == "TWO":
             s["SPD"] = i["weaponSpeed"]
-    w = refresh.weights(spec, lvl)
+    w = weights(spec, lvl)
     if x:  # tested in the simulator, stats and all: only Stamina is missing from that
         return x + s.get("T", 0) * w.get("T", 0)
     more = SIMX["enhWeapons"].get(str(i["id"]), 0) if spec == "enh" and slot == "TWO" else 0
-    return refresh.score(s, w, None) + more
+    return score(s, w) + more
 
 
 def main():
@@ -200,58 +259,19 @@ def main():
                     items[i["id"]] = row
     x = {sp: {k: v for k, v in SIMX.get(sp, {}).items() if int(k) in items} for sp in SPECS}
     out = {"v": 1, "made": SIMX.get("made"), "build": SIMX.get("build"),
-           "w": {sp: refresh.WEIGHTS[sp] for sp in SPECS}, "pct": refresh.PER_POINT, "x": x,
-           "xr": {k: v for k, v in SIMX["enhWeapons"].items()}, "items": items, "pool": pool}
-    txt = ("/* The best gear by slot and level for the Build tab. Made by tools/build_gear.py from WoWSims Forever's item database\n"
+           "w": WEIGHTS, "pct": PER_POINT, "x": x,
+           "xr": {k: v for k, v in SIMX["enhWeapons"].items()}, "items": items, "pool": pool, "kit": kit()}
+    txt = ("/* The best gear by slot and level, and what to eat and drink, for the Build tab. Made by tools/build_gear.py from WoWSims Forever's item database\n"
            "   (https://github.com/wowsims/forever, MIT), which is read from Blizzard's game files. Don't edit by hand. */\n"
            "window.WOWF_GEAR = " + json.dumps(out, separators=(",", ":"), ensure_ascii=False) + ";\n")
     open(os.path.join(ROOT, "gear-data.js"), "w", encoding="utf-8").write(txt)
-    print("gear-data.js: %d items, %d KB" % (len(items), len(txt) // 1024))
+    print("gear-data.js: %d items, %d to eat, drink or use, %d KB" % (len(items), len(out["kit"]), len(txt) // 1024))
     for sp in SPECS:
         print("  ", sp, {k: len(v) for k, v in pool[sp].items()})
 
-    # refresh.py's Auction House table: its first rows, plus everything wearable that can be sold and whose stats are fixed
-    table = {str(k): list(v) for k, v in refresh.GEAR.items()}
-    inv = {1: "HEAD", 2: "NECK", 3: "SHOULDER", 4: "CLOAK", 5: "CHEST", 6: "WRIST", 7: "HAND", 8: "WAIST", 9: "LEGS", 10: "FEET", 11: "FINGER", 12: "TRINKET"}
-    wsub = {(1, 0): 0, (1, 1): 1, (4, 0): 4, (4, 1): 5, (6, 1): 6, (9, 0): 7, (9, 1): 8, (8, 1): 10, (3, 0): 13, (2, 0): 15}
-    added = 0
-    for k, row in table.items():  # a two-hander's speed matters to Enhancement
-        i = ITEMS.get(int(k))
-        if row[0] == "TWOHWEAPON" and i and i.get("weaponSpeed"):
-            row[6]["SPD"] = i["weaponSpeed"]
-    for i in ITEMS.values():
-        t, k = i.get("type"), str(i["id"])
-        if k in table or i.get("bindType") == 1 or i.get("randomSuffixOptions") or BAD.search(i["name"]) or (i.get("phase") or 1) > 1:
-            continue
-        r = i.get("reqLvl") or 0
-        if not 5 <= r <= 60 or (i.get("quality") or 0) < 2 or not i.get("sources"):
-            continue
-        s, d = stats(i), dps(i)
-        if d:
-            s["DPS"] = d
-        if t in inv:
-            row = [inv[t], 4, i.get("armorType") or 0 if t not in (2, 4, 11, 12) else (1 if t == 4 else 0)]
-        elif t == 13 and i.get("handType") == 3:
-            row = ["SHIELD", 4, 6] if i.get("weaponType") == 7 else ["HOLDABLE", 4, 0]
-        elif t == 13 and (i.get("weaponType"), 1 if i.get("handType") == 4 else 0) in wsub:
-            two = i.get("handType") == 4
-            row = ["TWOHWEAPON" if two else "WEAPONMAINHAND" if i.get("handType") == 1 else "WEAPON", 2, wsub[(i["weaponType"], 1 if two else 0)]]
-            if two:
-                s["SPD"] = i["weaponSpeed"]
-        elif t == 14 and i.get("rangedWeaponType") == 5:
-            row = ["RANGEDRIGHT", 2, 19]
-        else:
-            continue
-        if not s:
-            continue
-        s = {a: (round(b, 1) if b % 1 else int(b)) for a, b in s.items()}
-        cls = [c for c, n in CLASS_ID.items() if n in (i.get("classAllowlist") or [])] if i.get("classAllowlist") else []
-        if i.get("classAllowlist") and not cls:
-            continue
-        table[k] = row + [r, QUAL.get(i.get("quality"), "U"), opts(i).get("ilvl") or 0, s, i["name"], cls, None]
-        added += 1
-    json.dump(table, open(os.path.join(ROOT, "tools/gear_items.json"), "w"), separators=(",", ":"), ensure_ascii=False)
-    print("tools/gear_items.json: %d items (%d added)" % (len(table), added))
+    sell = sorted(k for k, r in items.items() if r[5])
+    json.dump(sell, open(os.path.join(ROOT, "tools/gear_items.json"), "w"), separators=(",", ":"))
+    print("tools/gear_items.json: %d items" % len(sell))
 
 
 if __name__ == "__main__":

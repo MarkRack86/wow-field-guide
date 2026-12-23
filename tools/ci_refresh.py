@@ -3,11 +3,11 @@
 
 Each run:
 1. Runs refresh.py with the Blizzard keys from the repository's encrypted secrets (BNET_ID and BNET_SECRET): the
-   latest hourly Auction House snapshot, the character and its gear check.
+   latest hourly Auction House snapshot and the characters.
 2. Files the output under data/: that day's prices (each run replaces the day's file), this snapshot's prices under
-   data/hourly/ (two days kept, for the watchlist's 24-hour line), each day's low and high under data/range/ (two weeks
-   kept, for the Trader tab), what the cheapest 100 and 500 cost (data/book/now.json), today's prices for wearable
-   items (data/gear/now.json), the price history and the character.
+   data/hourly/ (two days kept, for the hourly line in the herb look-up), each day's low and high under data/range/
+   (two weeks kept, for the Trader tab), what the cheapest 100 and 500 cost (data/book/now.json), today's prices for
+   the Build tab's gear (data/gear/now.json) and the characters (data/char/).
 3. Works out how fast things sell by comparing this snapshot with the previous read's, when that was 30 minutes to
    3 hours earlier. The workflow keeps the previous run's listings in the Actions cache (.cache/auctions.json).
 4. Rebuilds data/latest.json (what the page reads) and data/status.json, and commits it all to main in one commit.
@@ -44,7 +44,7 @@ CACHE = os.environ.get("WOWF_CACHE", os.path.join(ROOT, ".cache", "auctions.json
 USE_GIT = "--no-git" not in sys.argv
 IF_STALE = "--if-stale" in sys.argv
 HOURLY = "--hourly" in sys.argv
-PARTIAL = ("Character", "Quest log", "Gear check", "Non-commodity")
+PARTIAL = ("Character", "Quest log", "Non-commodity")
 UK = ZoneInfo("Europe/London")
 KEEP_HOURS, STALE_MINUTES, KEEP_RANGE = 48, 40, 14
 # With --hourly, the next read is at this minute past the hour, and at least GAP_MINUTES after the last read.
@@ -223,8 +223,7 @@ def speed_pair(rf, out):
 def refresh(tmp, env):
     """The main refresh. Returns True if prices were saved."""
     out = os.path.join(tmp, "out")
-    inputs = [path("data", "stats", "recent.json"), path("config", "watch.json"), path("config", "char.json"), path("config", "gear.json")]
-    cmd = [sys.executable, SCRIPT, out] + [p if os.path.exists(p) else "" for p in inputs]
+    cmd = [sys.executable, SCRIPT, out, path("config", "char.json")]
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=25 * 60)
         stdout, stderr, code = r.stdout, r.stderr, r.returncode
@@ -242,9 +241,6 @@ def refresh(tmp, env):
 
     day = prices["d"]
     build_latest.save_pretty(path("data", "prices", day + ".json"), prices)
-    recent = load(os.path.join(out, "recent.json"))
-    if recent:
-        build_latest.save_pretty(path("data", "stats", "recent.json"), recent)
     char, level, char_state = load(os.path.join(out, "char.json")), None, "not set up"
     if char and char.get("missing"):
         char_state = "not found on Blizzard"
@@ -280,7 +276,7 @@ def refresh(tmp, env):
     build_latest.build(ROOT)
     snap = parse(prices.get("snap") or prices.get("at"))
     set_status("refresh", {"at": now(), "ok": True, "date": day, "snapshot": prices.get("snap"), "new": new,
-                           "items": summary.get("items"), "of": summary.get("of"), "alerts": summary.get("alerts"),
+                           "items": summary.get("items"), "of": summary.get("of"),
                            "character": char_state, "level": level, "alts": alts, "notes": notes})
     set_status("speed", spd)
     extra = ([", level %s" % level] if level else []) + ([", speed over %s min" % spd_info["minutes"]] if spd_info else []) + \

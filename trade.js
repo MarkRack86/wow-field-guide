@@ -1,11 +1,13 @@
 /* Two of the main tabs, both worked out from the live prices market.js shares as window.WOWF_M:
-   Herbs & potions ("Cloth & dust" for a tailor or enchanter): the best use of each material and of each thing you make.
-   Trader: what to buy now to sell for more.
+   Herbs & potions ("Cloth & dust" for a tailor or enchanter): the best use of each material and of each thing you make, and
+   a look-up for one herb or recipe.
+   Trader: what to buy now to sell for more. (market.js draws its price chart.)
    The Trader's rules, and how often they made money, come from a back-test on this page's own hourly prices from
    12 Nov to 23 Dec 2026: see "The Trader's rules" in CLAUDE.md. */
 (function () {
   'use strict';
-  var M = window.WOWF_M, sBox = document.getElementById('sk-root'), tBox = document.getElementById('tr-root');
+  var M = window.WOWF_M, $ = function (id) { return document.getElementById(id); };
+  var topBox = $('sk-top'), sBox = $('sk-root'), sPanel = $('panel-stock'), tBox = $('tr-root'), mBox = $('tr-more');
   if (!M || !sBox || !tBox) return;
   var esc = M.esc, money = M.money, nm = M.nm, now = M.now, store = M.store;
   var CUT = 0.95;
@@ -67,7 +69,7 @@
   }
   var ACT = { sell: ['Sell', 'ok'], craft: ['Craft', 'blue'], vendor: ['Vendor', 'gold'], none: ['No price', ''] };
   function chip(a) { return '<span class="chip mk-verdict ' + ACT[a][1] + '">' + ACT[a][0] + '</span>'; }
-  function rxBtn(rid) { return '<button type="button" class="linkish" data-rxopen="' + rid + '">' + esc(M.RX[rid][0]) + '</button>'; }
+  function rxBtn(rid) { return M.rxLink(rid); }
   function cell(k, label, v, on) { return '<div class="tv' + (on ? ' on' : '') + '"><dt>' + label + '</dt><dd>' + (v == null || v <= 0 ? '–' : money(Math.round(v))) + '</dd></div>'; }
   function matRow(x) {
     var h = '<li><div class="tv-head"><span class="bb-item">' + btn(x.id) + '</span>' + chip(x.act) + '</div><dl class="tvs">' +
@@ -92,47 +94,127 @@
   }
   function makeRow(x) {
     var r = M.RX[x.rid], what = x.make ? '<span class="chip blue mk-verdict">Make</span>' : x.state === 'known' ? '<span class="chip mk-verdict">Don’t make</span>' : '<span class="chip mk-verdict">Not worth learning today</span>';
-    if (x.make && x.state === 'learn') what = '<span class="chip blue mk-verdict">Learn, then make</span>';
-    var t = [];
+    if (x.make && x.state !== 'known') what = '<span class="chip blue mk-verdict">' + (x.state === 'learn' ? 'Learn, then make' : 'At ' + M.RXP[r[1]] + ' ' + r[5]) + '</span>';
+    var t = [], sell = M.sellNet(x.id);
     if (x.make) t.push(esc((x.vend ? 'Sell them to a vendor.' : 'About +' + money(Math.round(x.profit)) + ' a craft.') + (x.day != null && !x.vend && x.day / 2 / x.y < 60 ? ' Make no more than ' + n0(Math.max(1, Math.round(x.day / 2 / x.y))) + ' at a time: that’s half a day’s sales.' : '')));
     else if (x.cost != null) t.push(esc(x.day != null && x.day < 5 && !x.vend ? 'Hardly anyone buys it.' : 'The ' + (herbTab() ? 'herbs' : 'materials') + ' are worth more on their own.'));
     if (x.spike) t.push(esc('Its price has jumped today, so it’s counted at its usual level.'));
-    t.push(esc('Already have some? ' + (x.vend ? 'A vendor pays the most, ' + money(x.vendor) + ' each.' : 'Sell them: ' + money(Math.round(M.sellNet(x.id))) + ' each now, against ' + (x.vendor ? money(x.vendor) + ' from a vendor.' : 'nothing from a vendor.'))));
-    return '<li><div class="tv-head"><span class="bb-item">' + rxBtn(x.rid) + (x.y > 1 ? ' ×' + x.y : '') + '</span>' + what + '</div><dl class="tvs">' +
+    if (x.state === 'known') t.push(esc('Already have some? ' + (x.vend ? 'A vendor pays the most, ' + money(x.vendor) + ' each.' : 'Sell them: ' + money(Math.round(sell)) + ' each now, against ' + (x.vendor ? money(x.vendor) + ' from a vendor.' : 'nothing from a vendor.'))));
+    return '<li data-rx="' + x.rid + '"><div class="tv-head"><span class="bb-item">' + esc(r[0]) + (x.y > 1 ? ' ×' + x.y : '') + '</span>' + what + '</div><p class="mk-sub">' + esc('Needs ' + M.listAnd(r[4].map(function (p) { return (p[1] > 1 ? p[1] + ' ' : '') + nm(p[0]); }))) + '</p><dl class="tvs">' +
       cell('c', 'Costs', x.cost, false) + cell('s', 'Sells for', x.sell == null ? null : x.sell * x.y, x.make && !x.vend) + cell('v', 'Vendor', x.vendor * x.y, x.make && x.vend) + '</dl><p class="mk-sub">' + t.join(' ') + '</p>' +
-      (x.make && x.state === 'learn' ? '<p class="mk-sub"><b>How to learn it:</b> ' + esc(M.learnText(x.rid, null, Math.round(x.profit))) + '</p>' : '') + '</li>';
+      (x.make && x.state !== 'known' ? '<p class="mk-sub"><b>How to learn it:</b> ' + esc(M.learnText(x.rid, null, Math.round(x.profit))) + '</p>' : '') +
+      '<details class="more bb-alt" data-rxb="' + x.rid + '"><summary>The sums' + (x.state === 'known' || x.make ? '' : ', and how to learn it') + '</summary><div class="more-body gc-body"></div></details></li>';
   }
+  /* The sums are filled in when you open them. */
+  sPanel.addEventListener('toggle', function (e) {
+    var d = e.target, b = d && d.open && d.hasAttribute('data-rxb') ? d.querySelector('.gc-body') : null, rid, ev;
+    if (!b || b.firstChild) return;
+    rid = d.getAttribute('data-rxb'); ev = M.rxEval(rid);
+    b.innerHTML = (ev ? M.rxBody(rid, ev) : '<p>No price today.</p>') + (M.rxState(rid) === 'known' || (makeOf(rid) || {}).make ? '' : '<p><b>How to learn it:</b> ' + esc(M.learnText(rid, null, 0)) + '</p>');
+  }, true);
   var sAll = !!store.get('wowf-skall', false);
+  function plus(v) { return ' <span class="mk-up">+' + money(Math.round(v)) + '</span>'; }
+  function names(l) { return l.slice(0, 5).map(function (x) { return esc(nm(x.id)) + (x.hot ? ' <span class="mk-up">▲' + Math.round((x.n.price / M.usual(x.id) - 1) * 100) + '%</span>' : ''); }).join(', ') + (l.length > 5 ? esc(' and ' + (l.length - 5) + ' more') : ''); }
   function renderStock() {
-    var tab = document.getElementById('tab-stock');
-    if (tab && tab.textContent !== tabName()) tab.textContent = tabName();
-    if (!M.isLoaded() || !M.latest()) { sBox.innerHTML = '<div class="intro"><h2>' + esc(tabName()) + '</h2><p class="note">' + (M.isLoaded() ? 'No prices yet.' : 'Waiting for prices…') + '</p></div>'; return; }
-    var mats = Object.keys(M.myMats()).map(Number), word = herbTab() ? 'herb' : 'material', words = word + 's', at = M.latest().at;
-    var rows = mats.map(useOf).filter(function (x) { return x.act !== 'none'; }).sort(function (a, b) { return b.best - a.best; });
-    var made = Object.keys(M.RX).filter(function (rid) { return M.myProfs().indexOf(M.RX[rid][1]) >= 0 && M.rxState(rid) !== 'later'; }).map(makeOf).filter(Boolean);
-    made.sort(function (a, b) { return (b.make ? 1 : 0) - (a.make ? 1 : 0) || (b.profit == null ? -1e9 : b.profit) - (a.profit == null ? -1e9 : a.profit); });
-    var by = function (a) { return rows.filter(function (x) { return x.act === a; }); };
-    var h = '<div class="intro"><h2>' + esc(tabName()) + '</h2><p>' + esc('The best use of everything you ' + (herbTab() ? 'pick and brew' : 'gather and make') + ', at prices from ' + M.when(at) + '. Selling counts the Auction House’s 5% cut.') + '</p></div>';
-    var c = by('craft'), s = by('sell'), v = by('vendor'), go = made.filter(function (x) { return x.make; }), wait = s.filter(function (x) { return x.wait && !x.hot; }), sellNow = s.filter(function (x) { return !x.wait || x.hot; });
-    function known(x) { return x.state === 'known'; }
-    function toLearn(x) { return x.state === 'learn'; }
-    function names(l, k) { return l.slice(0, k || 5).map(function (x) { return esc(nm(x.id)); }).join(', ') + (l.length > (k || 5) ? esc(' and ' + (l.length - (k || 5)) + ' more') : ''); }
-    h += '<div class="now-box bb-do"><p class="label">At a glance</p><ul class="plain">' +
-      (go.filter(known).length ? '<li><b>Make:</b> ' + go.filter(known).slice(0, 3).map(function (x) { return rxBtn(x.rid) + ' <span class="mk-up">+' + money(Math.round(x.profit)) + '</span>'; }).join(', ') + '</li>' : '<li><b>Make:</b> ' + esc('nothing you know makes a worthwhile profit right now.') + '</li>') +
-      (go.filter(toLearn).length ? '<li><b>Worth learning:</b> ' + go.filter(toLearn).slice(0, 2).map(function (x) { return rxBtn(x.rid) + ' <span class="mk-up">+' + money(Math.round(x.profit)) + '</span>'; }).join(', ') + '</li>' : '') +
-      (sellNow.length ? '<li><b>Sell now:</b> ' + names(sellNow) + '</li>' : '') + (wait.length ? '<li><b>Hold, or list higher:</b> ' + names(wait) + '</li>' : '') +
-      (c.length ? '<li><b>Keep for crafting:</b> ' + names(c) + '</li>' : '') + (v.length ? '<li><b>Vendor:</b> ' + names(v) + '</li>' : '') + '</ul></div>';
-    h += '<div class="block"><h3>' + esc('Your ' + words) + '</h3><p class="note">' + esc('What one is worth, three ways. The best is marked. Dearest first' + (herbTab() ? ', up to your Herbalism skill.' : '.')) + '</p>';
+    var tab = $('tab-stock'), crumb = tabName();
+    if (tab && tab.textContent !== crumb) tab.textContent = crumb;
+    if (!M.isLoaded() || !M.latest()) { topBox.innerHTML = '<div class="intro"><h2>' + esc(crumb) + '</h2><p class="note">' + (M.isLoaded() ? 'Prices couldn’t load. Try opening the page again later.' : 'Waiting for prices…') + '</p></div>'; sBox.innerHTML = ''; return; }
+    var word = herbTab() ? 'herb' : 'material', words = word + 's', mp = M.myProfs();
+    var rows = Object.keys(M.myMats()).map(Number).map(useOf).filter(function (x) { return x.act !== 'none'; }).sort(function (a, b) { return b.best - a.best; });
+    var made = Object.keys(M.RX).filter(function (rid) { var r = M.RX[rid]; return mp.indexOf(r[1]) >= 0 && (M.rxState(rid) !== 'later' || r[5] <= M.curFor(r[1]) + 25); }).map(makeOf).filter(Boolean);
+    made.sort(function (a, b) { return (b.profit == null ? -1e9 : b.profit) - (a.profit == null ? -1e9 : a.profit); });
+    var of = function (st, yes) { return made.filter(function (x) { return x.state === st && x.make === yes; }); };
+    var go = of('known', true), learn = of('learn', true), soon = of('later', true), no = made.filter(function (x) { return !x.make && x.state !== 'later'; });
+
+    /* At a glance */
+    var by = function (a) { return rows.filter(function (x) { return x.act === a; }); }, s = by('sell'), wait = s.filter(function (x) { return x.wait && !x.hot; }), z = M.hasProf('Herbalism') ? M.bestZone() : null, ch = M.changes(), li = [];
+    var sell = s.filter(function (x) { return !x.wait || x.hot; }).sort(function (a, b) { return (b.hot ? 1 : 0) - (a.hot ? 1 : 0) || b.best - a.best; });
+    li.push('<b>Make:</b> ' + (go.length ? go.slice(0, 3).map(function (x) { return rxBtn(x.rid) + plus(x.profit); }).join(', ') : esc('nothing you know makes a worthwhile profit right now.')));
+    if (learn.length) li.push('<b>Worth learning:</b> ' + learn.slice(0, 2).map(function (x) { return rxBtn(x.rid) + plus(x.profit); }).join(', '));
+    if (sell.length) li.push('<b>Sell now:</b> ' + names(sell));
+    if (wait.length) li.push('<b>Hold, or list higher:</b> ' + names(wait));
+    if (by('craft').length) li.push('<b>Keep for crafting:</b> ' + names(by('craft')));
+    if (by('vendor').length) li.push('<b>Vendor:</b> ' + names(by('vendor')));
+    if (z) li.push('<b>Pick in:</b> ' + esc(z.z[1] + ' (level ' + z.z[2] + ' to ' + z.z[3] + ')' + (z.perNode == null ? '' : ', about ' + money(z.perNode) + ' a herb')) + '. <button type="button" class="linkish" data-goto="herbs">All zones</button>');
+    if (ch && ch.moves.length) li.push('<b>' + esc('Since ' + M.when(ch.at) + ':') + '</b> ' + ch.moves.slice(0, 3).map(function (m) { return esc(nm(m.id) + (m.c > 0 ? ' up ' : ' down ') + Math.round(Math.abs(m.c) * 100) + '%'); }).join(', '));
+    topBox.innerHTML = '<div class="intro"><h2>' + esc(crumb) + '</h2><p>' + esc('The best use of everything you ' + (herbTab() ? 'pick and brew' : 'gather and make') + ', at prices from ' + M.when(M.latest().at) + '. Selling counts the Auction House’s 5% cut.') + '</p></div>' +
+      '<div class="now-box bb-do"><p class="label">At a glance</p><ul class="plain">' + li.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
+
+    /* The lists */
+    function group(key, title, l) { return l.length ? '<details class="more" data-keep="' + key + '"><summary>' + esc(title + ' (' + l.length + ')') + '</summary><div class="more-body"><ul class="tv-list">' + l.map(makeRow).join('') + '</ul></div></details>' : ''; }
+    var h = '<div class="block"><h3>' + esc('Your ' + words) + '</h3><p class="note">' + esc('What one is worth, three ways. The best is marked. Dearest first' + (herbTab() ? ', up to your Herbalism skill.' : '.')) + '</p>';
     if (!rows.length) h += '<p>' + esc('None of your ' + words + ' has a price right now.') + '</p>';
     h += '<ul class="tv-list">' + (sAll ? rows : rows.slice(0, 8)).map(matRow).join('') + '</ul>' + (rows.length > 8 ? '<p><button type="button" class="btn ghost small" id="sk-all" aria-expanded="' + sAll + '">' + (sAll ? 'Show the top 8' : 'Show all ' + rows.length) + '</button></p>' : '') + '</div>';
-    var yes = made.filter(function (x) { return x.make; }), no = made.filter(function (x) { return !x.make; });
-    h += '<div class="block"><h3>' + esc(herbTab() ? 'Your potions and other crafts' : 'Your crafts') + '</h3><p class="note">' + esc('Costs count your own ' + words + ' at what they’d sell for. Recipes you know, or can learn now.') + '</p>' +
-      (yes.filter(known).length ? '<ul class="tv-list">' + yes.filter(known).map(makeRow).join('') + '</ul>' : '<p>' + esc('Nothing you know is worth making today: sell the ' + words + ' instead.') + '</p>') +
-      (yes.filter(toLearn).length ? '<details class="more" data-keep="sk-learn"><summary>' + esc('Worth learning (' + yes.filter(toLearn).length + ')') + '</summary><div class="more-body"><ul class="tv-list">' + yes.filter(toLearn).map(makeRow).join('') + '</ul></div></details>' : '') +
-      (no.length ? '<details class="more" data-keep="sk-no"><summary>' + esc('Not worth making today (' + no.length + ')') + '</summary><div class="more-body"><ul class="tv-list">' + no.map(makeRow).join('') + '</ul></div></details>' : '') + '</div>';
-    h += '<p class="note">' + (M.hasProf('Herbalism') ? '<button type="button" class="linkish" data-goto="herbs">Where to pick them</button> · ' : '') + '<button type="button" class="linkish" data-goto="skillup">Cheapest way to level the skill</button> · <button type="button" class="linkish" data-goto="gold">All the price detail</button></p>';
-    sBox.innerHTML = h;
+    h += '<div class="block"><h3>' + esc(herbTab() ? 'Your potions and other crafts' : 'Your crafts') + '</h3><p class="note">' + esc('Costs count your own ' + words + ' at what they’d sell for, so the profit is what crafting earns on top.') + '</p>' +
+      (go.length ? '<ul class="tv-list">' + go.slice(0, 5).map(makeRow).join('') + '</ul>' : '<p>' + esc('Nothing you know is worth making today: sell the ' + words + ' instead.') + '</p>') +
+      group('sk-go', 'More worth making', go.slice(5)) + group('sk-learn', 'Worth learning now', learn) + group('sk-soon', 'Coming up within 25 skill', soon) + group('sk-no', 'Not worth making today', no) + '</div>';
+    sBox.innerHTML = h + '<p class="note"><button type="button" class="linkish" data-goto="skillup">The cheapest way to level your professions</button></p>';
     if (window.wowfApplyOpen) window.wowfApplyOpen(sBox);
+    renderLookup();
+  }
+
+  /* ---------- Look something up: a material's price and best use, or a recipe's sums ---------- */
+  var luIn = $('lu-q'), luOut = $('lu-out'), LU = [];
+  function luFill() {
+    var ids = {}, w = herbTab() && !M.hasProf('Tailoring') && !M.hasProf('Enchanting'), out = [];
+    function add(id) { if (M.NAMES[id] && !ids[id]) { ids[id] = 1; out.push({ id: +id, n: nm(id) }); } }
+    if (M.hasProf('Herbalism')) Object.keys(M.HERB).sort(function (a, b) { return M.HERB[a] - M.HERB[b]; }).forEach(add);
+    if (M.hasProf('Tailoring')) M.CLOTH.forEach(function (c) { add(c[0]); });
+    if (M.hasProf('Enchanting')) M.DE.slice().sort(function (a, b) { return a[1] - b[1]; }).forEach(function (d) { add(d[0]); });
+    var first = out[0];
+    Object.keys(M.RX).forEach(function (rid) { if (M.myProfs().indexOf(M.RX[rid][1]) >= 0) out.push({ rid: rid, n: M.RX[rid][0] }); });
+    if (out.length === LU.length) return;
+    LU = out;
+    $('lu-list').innerHTML = LU.map(function (x) { return '<option value="' + esc(x.n) + '"></option>'; }).join('');
+    $('lu-label').textContent = w ? 'A herb or a recipe' : 'A material or a recipe';
+    if (first) luIn.placeholder = w ? 'Earthroot' : first.n;
+  }
+  /* An exact name; with loose, the shortest name that starts with (or holds) what was typed. */
+  function luFind(q, loose) {
+    q = String(q || '').trim().toLowerCase();
+    if (!q) return null;
+    var l = LU.map(function (x) { return { x: x, at: x.n.toLowerCase() === q ? -1 : x.n.toLowerCase().indexOf(q) }; }).filter(function (o) { return o.at === -1 && o.x.n.toLowerCase() === q || (loose && o.at >= 0); });
+    l.sort(function (a, b) { return Math.min(a.at, 1) - Math.min(b.at, 1) || a.x.n.length - b.x.n.length; });
+    return l.length ? l[0].x : null;
+  }
+  function luCraft(u, id, how) {
+    var r = M.RX[u.rid], rt = M.rateText(r[2]), use = ' It uses ' + u.n + ' ' + nm(id) + (r[3] > 1 ? ' and makes ' + r[3] : '') + '.';
+    return rxBtn(u.rid) + ': ' + M.netHtml(u.e.profit, 'its reagents') + '.' + esc(use + (rt ? ' It ' + rt + '.' : '')) + (how ? ' <span class="mk-learn">' + esc(M.learnText(u.rid, id, u.e.profit)) + '</span>' : '');
+  }
+  function renderLookup() {
+    luFill();
+    var q = luIn.value, x = luFind(q, true), h = '';
+    if (!q.trim()) { luOut.innerHTML = ''; return; }
+    if (!x) { luOut.innerHTML = '<p class="note">' + esc('Nothing of yours matches “' + q.trim() + '”. For any other item, use the price chart on Trader.') + '</p>'; return; }
+    if (x.rid) {
+      var m = makeOf(x.rid), st = M.rxState(x.rid);
+      luOut.innerHTML = m ? '<ul class="tv-list">' + makeRow(m) + '</ul>' : '<p><b>' + esc(x.n) + '</b>: ' + esc('nobody is selling it today, so there’s no price to go on.') + '</p>' + (st === 'known' ? '' : '<p class="note">' + esc(M.learnText(x.rid, null, 0)) + '</p>');
+      return;
+    }
+    var id = x.id, n = now(id), p = M.pos(id), one = M.makeWord(true), u = M.herbUses(id), k = u.known, l = u.learn, best = l && (!k || l.e.profit > k.e.profit) ? l : k;
+    h = '<ul class="tv-list">' + (n ? matRow(useOf(id)) : '<li><b>' + esc(x.n) + '</b><p class="mk-sub">None listed today.</p></li>') + '</ul>';
+    if (n) h += '<p class="mk-sub">' + esc('Costs ' + money(n.price) + ' to buy') + (p ? ' · ' + M.posHtml(p) : '') + ' · <button type="button" class="linkish" data-item="' + id + '">Price chart</button></p>' + M.dayLine(id);
+    h += '<dl class="mk-herb-dl"><dt>' + esc('Best ' + one + ' today') + '</dt><dd>' + (!best ? esc('None you know or can learn uses it.') : luCraft(best, id, best === l) + (best === k ? esc(' You know it.') : '')) + '</dd>';
+    if (best === l && k) h += '<dt>Best you know</dt><dd>' + luCraft(k, id) + '</dd>';
+    h += '<dt>Within 25 skill</dt><dd>' + (u.soon ? luCraft(u.soon, id, u.soon.e.profit > 0) : esc('Nothing new uses it.')) + '</dd></dl>';
+    luOut.innerHTML = h;
+  }
+  luIn.value = store.get('wowf-herbq', '') || '';
+  $('lu-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var x = luFind(luIn.value, true);
+    if (x) luIn.value = x.n;
+    store.set('wowf-herbq', luIn.value); renderLookup();
+  });
+  luIn.addEventListener('input', function () { if (!luIn.value.trim() || luFind(luIn.value, false)) { store.set('wowf-herbq', luIn.value); renderLookup(); } });
+  /* Open one recipe: its row in the lists, or the look-up when it isn't in them. */
+  function openRecipe(rid) {
+    if (!M.RX[rid]) return;
+    var row = sBox.querySelector('[data-rx="' + rid + '"]'), g = row && row.parentNode.closest('details'), sums;
+    if (!row) { luIn.value = M.RX[rid][0]; store.set('wowf-herbq', luIn.value); renderLookup(); window.wowfGo('stock', $('lu-h')); return; }
+    if (g) g.open = true;
+    if ((sums = row.querySelector('[data-rxb]'))) sums.open = true;
+    window.wowfGo('stock', row);
   }
 
   /* ================= Trader ================= */
@@ -147,7 +229,6 @@
   /* ...and how many reached the full selling price within two days, by the gain on offer. */
   function reach(gain) { return gain < 0.3 ? 0.75 : gain < 0.6 ? 0.68 : gain < 1 ? 0.55 : 0.48; }
   var PAIRS = [[10938, 10939, 'Magic Essence'], [10998, 11082, 'Astral Essence'], [11134, 11135, 'Mystic Essence'], [11174, 11175, 'Nether Essence'], [16202, 16203, 'Eternal Essence']];
-  function minNet(id) { var n = now(id); return n && n.min != null ? n.min : null; }
   function trades(all) {
     var out = [], gold = all ? all / 2 : 0;  /* no single trade takes more than half your money */
     M.tracked().forEach(function (id) {
@@ -254,7 +335,7 @@
   if (typeof gold !== 'number' || gold < 0) gold = 50000;
   function renderTrade() {
     var keep = document.activeElement && document.activeElement.id === 'tr-gold';
-    if (!M.isLoaded() || !M.latest()) { tBox.innerHTML = '<div class="intro"><h2>Trader</h2><p class="note">' + (M.isLoaded() ? 'No prices yet.' : 'Waiting for prices…') + '</p></div>'; return; }
+    if (!M.isLoaded() || !M.latest()) { tBox.innerHTML = '<div class="intro"><h2>Trader</h2><p class="note">' + (M.isLoaded() ? 'Prices couldn’t load. Try opening the page again later.' : 'Waiting for prices…') + '</p></div>'; return; }
     if (keep) return;  /* don't redraw under your fingers */
     var list = trades(gold), show = tAll ? list.slice(0, 30) : list.slice(0, 6), t = timeNow(), mk = markets(), at = M.latest().at, old = Date.now() - Date.parse(at) > 2.5 * 36e5;
     var h = '<div class="intro"><h2>Trader</h2><p>' + esc('What to buy now and sell for more, from ' + M.when(at) + '’s prices.') + (old ? ' <b>' + esc('That’s a while ago, so check each price in game first.') + '</b>' : '') + '</p></div>';
@@ -267,8 +348,25 @@
     if (mk.length) h += '<div class="block"><h3>The market today</h3><p class="note">Against each item’s usual price over the last seven days.</p><ul class="tr-mk">' + mk.map(function (m) {
       return '<li><span class="kv-name">' + esc(m.n) + '</span><b class="' + (m.med > 0.02 ? 'mk-up' : '') + '">' + pc(m.med) + '</b><span class="mk-sub">' + esc('Dearest: ') + btn(m.hi.id) + esc(' ' + pc(m.hi.c) + '. Cheapest: ') + btn(m.lo.id) + esc(' ' + pc(m.lo.c) + '.') + '</span></li>';
     }).join('') + '</ul></div>';
-    h += '<div class="block"><h3>When to trade</h3><dl class="rot"><div><dt>Buy</dt><dd>9pm to midnight, UK time, and at weekends (about 5% cheaper).</dd></div><div><dt>Sell</dt><dd>8am to 1pm, and on Wednesdays and Thursdays (3 to 4% dearer). Playing late? List for 24 hours before you log off, so it’s up through the morning.</dd></div>' +
+    var mv = M.bigMoves().slice(0, 12);
+    if (mv.length) h += '<details class="more" data-keep="tr-moves"><summary>' + esc('Big moves, and why (' + mv.length + ')') + '</summary><div class="more-body"><p class="note">Items 40% or more from their usual price today, with ten or more listed.</p><ul class="tr-mk">' + mv.map(function (x) {
+      return '<li><span class="kv-name">' + btn(x.id) + '</span><b class="' + (x.a.c.pct > 0 ? 'mk-up' : '') + '">' + pc(x.a.c.pct) + '</b><span class="mk-sub">' + esc(money(x.a.n.price) + ', usually ' + money(x.a.c.base) + '.') + ' ' + M.whyHtml(x.id, x.a.c.pct) + '</span></li>';
+    }).join('') + '</ul></div></details>';
+    tBox.innerHTML = h;
+    if (window.wowfApplyOpen) window.wowfApplyOpen(tBox);
+  }
+  function renderMore() {
+    var h = '<div class="block"><h3>When to trade</h3><dl class="rot"><div><dt>Buy</dt><dd>9pm to midnight, UK time, and at weekends (about 5% cheaper).</dd></div><div><dt>Sell</dt><dd>8am to 1pm, and on Wednesdays and Thursdays (3 to 4% dearer). Playing late? List for 24 hours before you log off, so it’s up through the morning.</dd></div>' +
       '<div><dt>Price</dt><dd>Match the cheapest rather than undercutting. The newest listing at a price sells first.</dd></div><div><dt>How many</dt><dd>No more than half a day’s sales of one item, or you push the price down yourself.</dd></div><div><dt>Sell into spikes</dt><dd>Something 30% or more over its usual price usually fell 14 to 40% within three days.</dd></div></dl></div>';
+    h += '<details class="more" data-keep="tr-ah"><summary>How the Auction House works</summary><div class="more-body"><ul>' + [
+      'There are no realms: your market is every Horde player on the Normal ruleset in Europe, so a fair price sells within hours.',
+      'Buyers take any amount from any seller, so splitting stacks doesn’t help.',
+      'Auctions run for 2, 8 or 24 hours. The deposit is a share of what a vendor pays, and you lose it if nothing sells: tiny for herbs and potions, but worth a short auction for gear.',
+      'The house keeps 5% of each sale. Use your own faction’s house: the neutral one took 15% in Classic.',
+      'Price green and blue items, Scarce herbs and Herb Seeds before you sell any to a vendor, and don’t wear an item you mean to sell: once worn it can’t be traded.',
+      'Mister Graphed in Riverglades sells rare materials, Black Lotus and Arcane Crystal included, at fixed prices, which caps what they can fetch.',
+      'The prices here are the average of the cheapest 20 listed. How fast things sell is worked out from what vanished between two hourly reads, so treat it as a rough guide.'
+    ].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div></details>';
     h += '<details class="more" data-keep="tr-how"><summary>How trades are picked, and how the rules have done</summary><div class="more-body"><p>' +
       esc('I tested the rules on this page’s own hourly prices from 12 November to 23 December: 843 items, 927 reads.') + '</p><ul>' +
       '<li>' + esc('Buy low, sell high: 3,681 trades with at least 15% to gain. 76% reached the selling price within two days and 81% made money, with a typical gain of 20%. The worst tenth lost 19% or more.') + '</li>' +
@@ -276,17 +374,15 @@
       '<li>' + esc('Bargains: 44% were still there an hour later. When they were, the price was back to usual within two days 78% of the time.') + '</li>' +
       '<li>' + esc('Crafts: 85% made money when the product was counted at a price it reaches on most days, against 77% at the price of the moment.') + '</li></ul>' +
       '<p class="note">' + esc('Those are past results on a young market, not a promise. A hotfix or a new patch can move a price overnight, which is why the notes on each trade matter. The last two weeks tested were weaker, with 73% making money, so the odds shown on each trade are marked down for it.') + '</p></div></details>';
-    tBox.innerHTML = h;
-    if (window.wowfApplyOpen) window.wowfApplyOpen(tBox);
+    mBox.innerHTML = h;
+    if (window.wowfApplyOpen) window.wowfApplyOpen(mBox);
   }
 
   document.addEventListener('click', function (e) {
-    var t = e.target && e.target.closest ? e.target.closest('[data-item],[data-rxopen],#sk-all,#tr-all') : null;
-    if (!t || !(sBox.contains(t) || tBox.contains(t))) return;
-    if (t.id === 'sk-all') { sAll = !sAll; store.set('wowf-skall', sAll); renderStock(); }
-    else if (t.id === 'tr-all') { tAll = !tAll; renderTrade(); }
-    else if (t.hasAttribute('data-item')) M.choose(+t.getAttribute('data-item'), true);
-    else M.openRecipe(t.getAttribute('data-rxopen'));
+    var t = e.target && e.target.closest ? e.target.closest('#sk-all,#tr-all') : null;
+    if (!t) return;
+    if (t.id === 'sk-all') { sAll = !sAll; store.set('wowf-skall', sAll); renderStock(); } else { tAll = !tAll; renderTrade(); }
+    var b = $(t.id); if (b) b.focus({ preventScroll: true });
   });
   tBox.addEventListener('change', function (e) {
     if (!e.target || e.target.id !== 'tr-gold') return;
@@ -296,7 +392,15 @@
   });
   var soon = null;
   function later() { clearTimeout(soon); soon = setTimeout(function () { renderStock(); renderTrade(); }, 40); }
-  ['wowf:prices', 'wowf:char', 'wowf:char-changed'].forEach(function (e) { document.addEventListener(e, later); });
-  renderStock(); renderTrade();
-  window.WOWF_TRADE = { trades: trades, useOf: useOf, makeOf: makeOf, odds: odds };
+  ['wowf:prices', 'wowf:char-changed'].forEach(function (e) { document.addEventListener(e, later); });
+  renderStock(); renderTrade(); renderMore();
+  window.WOWF_TRADE = { trades: trades, useOf: useOf, makeOf: makeOf, odds: odds, openRecipe: openRecipe };
+  window.WOWF_SEARCH = window.WOWF_SEARCH || [];
+  window.WOWF_SEARCH.push(function () {
+    luFill();
+    return LU.map(function (x) {
+      return x.rid ? { t: x.n, k: 'Recipe', s: M.RXP[M.RX[x.rid][1]] + ' ' + M.RX[x.rid][5] + (M.rxState(x.rid) === 'known' ? ', you know it' : ''), go: function () { openRecipe(x.rid); } }
+        : { t: x.n, k: 'Best use', s: 'sell, craft or vendor', go: function () { luIn.value = x.n; store.set('wowf-herbq', x.n); renderLookup(); window.wowfGo('stock', $('lu-h')); } };
+    });
+  });
 })();

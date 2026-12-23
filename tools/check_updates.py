@@ -28,8 +28,8 @@ try:
 except (OSError, ValueError) as e:
     sys.exit(f"Can't read {path}: {e}")
 
-if not isinstance(u, dict) or set(u) != {"checked", "entries", "sources"}:
-    problems.append('top level: needs exactly "checked", "entries" and "sources"')
+if not isinstance(u, dict) or set(u) != {"checked", "entries"}:
+    problems.append('top level: needs exactly "checked" and "entries"')
     u = u if isinstance(u, dict) else {}
 if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", str(u.get("checked", ""))):
     problems.append('"checked": use UTC like 2026-11-10T05:37:00Z')
@@ -89,19 +89,10 @@ for i, e in enumerate(entries):
                         problems.append(f"{bw}.byClass[{k}]: use [class name, text]")
                     else:
                         text(r[1], f"{bw}.byClass[{k}]")
-sources = u.get("sources")
-if not isinstance(sources, list):
-    problems.append('"sources": needs a list')
-    sources = []
-for i, s in enumerate(sources):
-    if not (isinstance(s, dict) and set(s) == {"title", "url"} and re.match(r"https?://\S+$", str(s.get("url", "")))):
-        problems.append(f'sources[{i}]: use {{"title": ..., "url": "https://..."}}')
-    else:
-        text(s["title"], f"sources[{i}].title")
 
 if problems:
     print("data/updates.json has problems:")
     for p in problems:
         print(" -", p)
     sys.exit(1)
-print(f"OK: {len(entries)} entries, {len(sources)} sources, checked {u['checked']}")
+print(f"OK: {len(entries)} entries, checked {u['checked']}")

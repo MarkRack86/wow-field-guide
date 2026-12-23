@@ -169,7 +169,6 @@
   "6905": -2.7,
   "7730": -3.1,
   "7753": -7.5,
-  "9449": 52.2,
   "9486": -3.7,
   "13016": -4.4,
   "13045": -9.5,
@@ -385,5 +384,5 @@
   "282070": -7.2,
   "287046": -9.5
  },
- "noteWeapons": "Two-handers: how far each one's simulated damage was from what its stats alone predict, in points of Strength (procs, uses and speed)."
+ "noteWeapons": "Two-handers: how far each one's simulated damage was from what its stats alone predict, in points of Strength (procs, uses and speed). Manual Crowd Pummeler is left out: its haste has three charges and then it's gone, so it counts at its stats."
 }

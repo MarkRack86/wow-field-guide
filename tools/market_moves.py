@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""List the Gold tab's sharp price moves, for the morning check that writes data/market-notes.json.
+"""List the sharp price moves, for the morning check that writes data/market-notes.json.
 
 Usage: python3 tools/market_moves.py
 Reads data/latest.json, data/char/current.json, data/market-notes.json and the tables in market.js, and prints

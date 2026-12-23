@@ -1,6 +1,6 @@
-/* Build tab: the best talents, rotation and gear for each character's two specs.
-   Talent plans come from the page's tc-data ("lv" is the first spec, "hv" the second). Gear and stat weights come from
-   gear-data.js. The rotations, reasons and test results below were worked out on 23 Dec 2026 in WoWSims Forever
+/* Build tab: the best talents, rotation, gear, potions and food for each character's two specs, and the class quests.
+   Talent plans come from the page's tc-data ("lv" is the first spec, "hv" the second). Gear, potions, food and stat weights
+   come from gear-data.js. The rotations, reasons and test results below were worked out on 23 Dec 2026 in WoWSims Forever
    (https://github.com/wowsims/forever) at levels 11 to 60: see "How the builds were worked out" in CLAUDE.md. */
 (function () {
   'use strict';
@@ -9,7 +9,7 @@
   var esc = M.esc, money = M.money, store = M.store;
 
   /* ---------- The specs ----------
-     why: a talent's reason. rot: [from level, to level, what, how]. tips: [from, to, heading, text]. */
+     why: a talent's reason. rot: [from level, to level, what, how, a shorter name for "Coming up"]. tips: [from, to, heading, text]. */
   var SPECS = {
     Shaman: [
       { k: 'enh', n: 'Enhancement', role: 'Questing and damage', plan: 'lv', stat: 'S',
@@ -37,7 +37,7 @@
         rot: [
           [1, 60, 'Before the fight', function (L) { return (L >= 8 ? 'Lightning Shield up. ' : '') + (L >= 30 ? 'Windfury Weapon on a weapon slower than about 2.8 seconds a swing; Rockbiter Weapon on a faster one.' : 'Rockbiter Weapon on your weapon.'); }],
           [32, 60, 'Windfury Totem', 'In any fight over 15 seconds: about 10% more damage. It works alongside Windfury Weapon, and helps your group’s melee too.'],
-          [35, 60, 'At 5 Maelstrom stacks: Lightning Bolt', 'It’s instant and nearly free. Wait for all five: casting at 3 or 4 did 3 to 10% less damage in long fights.'],
+          [35, 60, 'At 5 Maelstrom stacks: Lightning Bolt', 'It’s instant and nearly free. Wait for all five: casting at 3 or 4 did 3 to 10% less damage in long fights.', 'free Lightning Bolts from Maelstrom Weapon'],
           [10, 60, 'Flame Shock', 'First, if the enemy will live 9 seconds or more. Put it back when it runs out.'],
           [25, 60, 'Stormstrike', 'Every time it’s ready.'],
           [4, 60, 'Earth Shock', function (L) { return 'Every other time your shocks are ready' + (L >= 25 ? ', best straight after Stormstrike, which adds 20% to it.' : '.'); }],
@@ -47,7 +47,9 @@
         tips: [
           [4, 60, 'Quick kills', 'Skip Flame Shock and the totems. Earth Shock, Stormstrike, Earth Shock.'],
           [25, 60, 'Low on mana', 'Stop Earth Shock first, below about a third. Stormstrike and Flame Shock give the most damage for their mana.'],
-          [1, 60, 'Pulling', 'Pull with a shock, not a Lightning Bolt: casting one first lost 4 to 9% damage and cost more mana.']
+          [1, 60, 'Pulling', 'Pull with a shock, not a Lightning Bolt: casting one first lost 4 to 9% damage and cost more mana.'],
+          [12, 60, 'Several enemies', 'Fire Nova, and Magma Totem from 26, do most of your damage to packs. Earthbind Totem slows them.'],
+          [1, 60, 'In trouble', 'Healing Wave between swings, or Ghost Wolf from 20 to get away.']
         ],
         proof: 'Tested at every level from 31 to 60. Against this page’s old plan it does up to 4% more damage in the thirties. A popular guide order, which takes Tidal Focus before Maelstrom Weapon, was 7 to 12% behind in the forties.',
         differ: ['Most guides rank Intellect low. For you a point is worth three quarters of a point of Strength at 30, and as much as Strength from 35, because Mental Dexterity and Mental Quickness turn it into attack power and spell damage.',
@@ -121,7 +123,10 @@
         ],
         tips: [
           [20, 60, 'Elites and bosses', 'Curse of the Elements too, if the fight lasts over half a minute. A curse and a bane can be up together.'],
-          [10, 39, 'Your wand', 'It’s your most important item until 40. One point of wand damage a second is worth about 4½ spell power.']
+          [10, 39, 'Your wand', 'It’s your most important item until 40. One point of wand damage a second is worth about 4½ spell power.'],
+          [4, 60, 'Several enemies', 'Corruption and Bane of Agony on everything your demon holds. Fear one that comes for you, but look first: feared enemies run into others.'],
+          [10, 60, 'Soul Shards', 'Drain Soul on an enemy as it dies gives one. Your Healthstone, Soulstone and demons need them.'],
+          [12, 60, 'In trouble', 'Health Funnel heals your demon, and Drain Life heals you.']
         ],
         proof: 'Tested at every level from 11 to 60. It does up to 6% more damage than this page’s old plan.',
         differ: ['Guides take Improved Drains, Soul Harvest and Fel Concentration in the teens. They add nothing while your wand is your filler.',
@@ -164,15 +169,44 @@
         differ: ['Several guides rank Affliction first for raids. The simulator puts Demonology 5% ahead of it since the December hotfixes.'] }
     ]
   };
+  /* Also coming up, by class; [level, what]. */
+  var SOON = { Shaman: [[12, 'Fire Nova'], [20, 'Ghost Wolf'], [26, 'Magma Totem'], [32, 'Chain Lightning'], [40, 'mail armour'], [40, 'riding (about 100 gold)'], [40, 'your second spec']],
+    Warlock: [[20, 'the Succubus'], [30, 'the Felhunter'], [40, 'the Felsteed (a free mount)'], [40, 'your second spec']] };
+  var HANDY = {
+    Shaman: ['Astral Recall is a second hearthstone, with a 15-minute cooldown.', 'Totems only work near you, so place them as the fight starts.', 'Improved Ghost Wolf makes Ghost Wolf instant, which speeds up every herb run.',
+      'Water Breathing lets you pick Stranglekelp without coming up for air.'],
+    Warlock: ['A curse and a bane can be on the same enemy together.', 'Your Enchanting makes your wands, and staves and off-hands only you can use. Your Tailoring makes cloth armour and bags.',
+      'Your Enchanting also turns green items you don’t need into dust and essences. The Cloth & dust tab shows what they fetch.']
+  };
+
+  /* ---------- Class quests, Horde side ----------
+     The quest names in “quotes” in a title, and those in `now`, are matched with your quest log. Ticks you make yourself are kept
+     in this browser (wowf-cqdone) under the class and title, so changing a title loses its tick. */
+  var CQ = {
+    Shaman: [
+      { l: 4, t: 'Earth totem: “Call of Earth”', b: 'Orcs and Trolls: Canaga Earthcaller in Durotar. Tauren: Seer Ravenfeather in Mulgore. It stays in your starting zone.' },
+      { l: 10, t: 'Fire totem: “Call of Fire”', b: 'Your Shaman trainer starts it (Swart in Razor Hill, Narm Skychaser in Bloodhoof Village, or the Orgrimmar and Thunder Bluff trainers), then Kranal Fiss on the hill north of the Crossroads in The Barrens. Expect a fair amount of walking between Durotar and The Barrens.' },
+      { l: 20, t: 'Water totem: “Call of Water”', b: 'Your Shaman trainer sends you to Islen Waterseer, on the coast south of Ratchet. The route covers The Barrens, the Thousand Needles pass, Hillsbrad Foothills, Ashenvale and Silverpine Forest: one to two hours, so give it a whole session.' },
+      { l: 30, t: 'Air totem: “Call of Air”', b: 'Searn Firewarder in Orgrimmar or Xanis Flameweaver in Thunder Bluff sends you to Prate Cloudseer in Thousand Needles. One step, no fighting.' },
+      { l: 30, t: 'Class weapon', b: '“Call of Air” opens the Rage of the Storm chain: Razorfen Kraul, Twisted Totems from four zones, Thousand Needles and Alterac Mountains. Choose Rage of the Storm for Enhancement: 16 Strength and a 3.6 swing suit Windfury. Everyone also gets the Elementalist’s Guard shield. It’s meant for a group of Shamans at 30 to 35.' }
+    ],
+    Warlock: [
+      { l: 10, t: 'Voidwalker', now: ['Creature of the Void'], b: 'Orcs and Trolls: Ophek in Razor Hill, then Gan’rul Bloodeye in Orgrimmar, with a trip to Skull Rock. Undead: Ageron Kargal in Brill, then Carendin Halgar in the Undercity.' },
+      { l: 20, t: 'Succubus or Incubus', b: 'Orcs start with Gan’rul or Cazul, Undead with Carendin; as a Troll, ask Gan’rul first. The routes run through Silverpine Forest, the Wetlands, Ratchet and Fallen Sky Lake. You also get a Small Soul Pouch.' },
+      { l: 30, t: 'Felhunter', b: 'Your trainer sends you to Strahad Farsan’s tower in Ratchet. Collect three book pieces in Hillsbrad Foothills, Thousand Needles and the Wetlands, visit Jorah Annison in the Undercity, then summon in Ratchet. You also get a Box of Souls.' },
+      { l: 40, t: 'Felsteed', b: 'Zevrost in Orgrimmar or Kaal Soulreaper in the Undercity starts it, then Strahad Farsan in Ratchet teaches Summon Felsteed on the spot: a free mount, with Apprentice Riding.' },
+      { l: 60, t: 'Dreadsteed', b: 'A long chain that ends with a ritual in Dire Maul, for an epic summoned mount. It teaches Journeyman Riding when you finish it.' }
+    ]
+  };
   var SLOTS = [['TWO', 'Weapon'], ['HEAD', 'Head'], ['NECK', 'Neck'], ['SHOULDER', 'Shoulders'], ['BACK', 'Back'], ['CHEST', 'Chest'], ['WRIST', 'Wrists'],
     ['HANDS', 'Hands'], ['WAIST', 'Waist'], ['LEGS', 'Legs'], ['FEET', 'Feet'], ['FINGER', 'Rings'], ['TRINKET', 'Trinkets'], ['RANGED', 'Wand']];
   var WNAME = { S: 'Strength', I: 'Intellect', A: 'Agility', T: 'Stamina', P: 'Spirit', AP: 'attack power', SP: 'spell power', H: 'healing', SS: 'shadow damage', SF: 'fire damage', SN: 'nature damage',
     CR: '1% crit', HR: '1% hit', HA: '1% haste', MP: 'mana per 5 sec', DPS: 'weapon damage a second', WD: 'wand damage a second' };
   var TXT = [['S', 'Str'], ['A', 'Agi'], ['T', 'Sta'], ['I', 'Int'], ['P', 'Spi'], ['AP', 'attack power'], ['SP', 'spell power'], ['H', 'healing'], ['SS', 'shadow damage'], ['SF', 'fire damage'],
     ['SN', 'nature damage'], ['MP', 'mana per 5 sec']], PCT = [['CR', 'crit'], ['HR', 'hit'], ['HA', 'haste']];
-  var specK = store.get('wowf-bbspec', ''), viewL = 0, showAll = {};
+  var specK = store.get('wowf-bbspec', ''), viewL = 0;
 
-  function cls() { var el = document.getElementById('char-class'); return el ? el.value : 'Shaman'; }
+  function cls() { return window.WOWF_CHAR().cls; }
   function specs() { return SPECS[cls()] || null; }
   function spec() { var l = specs(); if (!l) return null; for (var i = 0; i < l.length; i++) if (l[i].k === specK) return l[i]; return l[0]; }
   function chSync() { var c = M.ch(); return c && !c.stub && c.cls === cls() ? c : null; }
@@ -216,11 +250,11 @@
   }
   /* What your character has on in a slot, scored the same way. Needs the stats the refresh saves with each item. */
   function worn(slot, w) {
-    var c = chSync(), g = c && c.gear && c.gear.slots, keys = slot === 'TWO' ? ['MAIN_HAND', 'OFF_HAND'] : [slot], out = { items: [], v: 0, known: !!g };
+    var c = chSync(), g = c && c.gear, keys = slot === 'TWO' ? ['MAIN_HAND', 'OFF_HAND'] : [slot], out = { items: [], v: 0, known: !!g };
     if (!g) return out;
     keys.forEach(function (s) {
-      ((g[s] || {}).cur || []).forEach(function (x) {
-        var st = x[5], v = st && typeof st === 'object' ? sum(st, w, s === 'MAIN_HAND' ? 'TWO' : s) : G.items[x[0]] ? scoreId(x[0], (spec() || {}).k, w, s === 'MAIN_HAND' ? 'TWO' : s) : null;
+      (g[s] || []).forEach(function (x) {
+        var st = x[2], v = st && typeof st === 'object' ? sum(st, w, s === 'MAIN_HAND' ? 'TWO' : s) : G.items[x[0]] ? scoreId(x[0], (spec() || {}).k, w, s === 'MAIN_HAND' ? 'TWO' : s) : null;
         var ex = (G.x[(spec() || {}).k] || {})[x[0]];
         if (ex) v = ex + ((st || {}).T || 0) * (w.T || 0);
         else if (v != null && s === 'MAIN_HAND' && (spec() || {}).k === 'enh' && st && st.SPD) v += (G.xr || {})[x[0]] || 0;
@@ -279,7 +313,7 @@
     var h = '<div class="block" id="bb-talents"><h3>Talents</h3>', free = S.points - S.total;
     if (S.first && S.synced) {
       if (S.extra.length) h += '<p><span class="chip bad">Off plan</span> ' + esc('You have ' + M.listAnd(S.extra) + ' that the plan takes later or not at all. That’s fine to keep: the list below carries on from where you are.') + '</p>';
-      else h += '<p><span class="chip ok">On plan</span> ' + esc('Your ' + M.plural(S.total, 'point') + ' match it.' + (free > 0 ? ' You have ' + M.plural(free, 'point') + ' to spend now.' : '')) + '</p>';
+      else h += '<p><span class="chip ok">On plan</span> ' + esc('Your ' + M.plural(S.total, 'point') + (S.total === 1 ? ' matches' : ' match') + ' it.' + (free > 0 ? ' You have ' + M.plural(free, 'point') + ' to spend now.' : '')) + '</p>';
       if (S.next.length) {
         h += '<ol class="bb-next">' + group(S.next).slice(0, 5).map(function (x) {
           var now = x.from - 9 <= S.points;
@@ -296,11 +330,14 @@
 
   /* ---------- Rotation ---------- */
   function rotHtml(sp, L) {
-    var on = sp.rot.filter(function (r) { return L >= r[0] && L <= r[1]; }), soon = sp.rot.filter(function (r) { return r[0] > L && r[0] <= L + 10; }), tips = sp.tips.filter(function (t) { return L >= t[0] && L <= t[1]; });
+    var on = sp.rot.filter(function (r) { return L >= r[0] && L <= r[1]; }), soon = sp.rot.map(function (r) { return [r[0], r[4] || r[2]]; }).concat(SOON[cls()] || []).filter(function (r) { return r[0] > L && r[0] <= L + 10; }), tips = sp.tips.filter(function (t) { return L >= t[0] && L <= t[1]; });
     var h = '<div class="block" id="bb-rot"><h3>Rotation at level ' + L + '</h3><p class="note">In this order: use the first one that’s ready.</p><ol class="bb-rot">' +
       on.map(function (r) { return '<li><b>' + esc(r[2]) + '</b><span>' + esc(txt(r[3], L)) + '</span></li>'; }).join('') + '</ol>';
     if (tips.length) h += '<dl class="rot">' + tips.map(function (t) { return '<div><dt>' + esc(t[2]) + '</dt><dd>' + esc(t[3]) + '</dd></div>'; }).join('') + '</dl>';
-    if (soon.length) h += '<p class="note">Coming up: ' + soon.map(function (r) { return esc(r[2] + ' at ' + r[0]); }).join('; ') + '.</p>';
+    var at = {}; soon.forEach(function (r) { (at[r[0]] = at[r[0]] || []).push(r[1]); });
+    if (soon.length) h += '<p class="note">' + esc('Coming up: ' + Object.keys(at).map(function (l) { return M.listAnd(at[l]) + ' at ' + l; }).join('; ') + '.') + '</p>';
+    var hd = HANDY[cls()];
+    if (hd) h += '<details class="more" data-keep="bb-handy"><summary>Handy to know</summary><div class="more-body"><ul>' + hd.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div></details>';
     return h + '</div>';
   }
 
@@ -321,7 +358,7 @@
   function gainChip(d, k, L) {
     var p = d * perPoint(k, L);
     if (d < 0.5) return '';
-    return '<span class="chip ok"><span class="nc">+' + (p >= 1 ? Math.round(p) : p.toFixed(1)) + '%</span><span class="vh"> ' + (k === 'resto' ? 'healing' : 'damage') + '</span></span>';
+    return '<span class="chip ok"><span class="nc">+' + (p >= 0.95 ? Math.round(p) : p.toFixed(1)) + '%</span><span class="vh"> ' + (k === 'resto' ? 'healing' : 'damage') + '</span></span>';
   }
   function gearRows(sp, L) {
     var w = weights(sp.k, L), mine = L === M.charLevel();
@@ -332,7 +369,7 @@
     }).filter(function (x) { return x.p.set.length || x.worn.items.length; });
   }
   function gearHtml(sp, L, rows) {
-    var mineL = M.charLevel(), mine = L === mineL, w = weights(sp.k, L), synced = chSync() && (chSync().gear || {}).slots, lv2 = [mineL, Math.min(60, mineL + 5), Math.min(60, mineL + 10), 60].filter(function (x, i, a) { return a.indexOf(x) === i; });
+    var mineL = M.charLevel(), mine = L === mineL, w = weights(sp.k, L), synced = chSync() && chSync().gear, lv2 = [mineL, Math.min(60, mineL + 5), Math.min(60, mineL + 10), 60].filter(function (x, i, a) { return a.indexOf(x) === i; });
     var known = rows.some(function (x) { return x.gain != null; }), h = '<div class="block" id="bb-gear"><h3>Best gear at level ' + L + '</h3>';
     h += '<fieldset class="seg compact"><legend class="vh">Show gear for level</legend><div class="seg-opts bb-lvls">' + lv2.map(function (x) {
       return '<label class="seg-opt"><input class="vh" type="radio" name="bblvl" value="' + x + '"' + (x === L ? ' checked' : '') + '><span class="seg-box">' + (x === mineL ? 'Now' : 'At ' + x) + '</span></label>';
@@ -360,6 +397,125 @@
     return h + '</div>';
   }
 
+  /* ---------- Potions and food ----------
+     A kit row is [id, name, level, kind, stats, minutes, cooking recipe]. Kinds: e elixir, s scroll, k flask, f food, o weapon
+     oil, p a 30-second potion, h health, m mana. For each stat only your strongest elixir or scroll counts, and only one
+     elixir's 2% crit; a flask, food, an oil and your totems all add to them. */
+  var KTXT = { S: 'Strength', A: 'Agility', I: 'Intellect', P: 'Spirit', T: 'Stamina', AP: 'attack power', SP: 'spell damage and healing', SD: 'spell damage', H: 'healing', SS: 'Shadow damage', SF: 'Fire damage',
+    SN: 'Nature damage', MP: 'mana every 5 seconds', PD: 'damage on every hit', HP: 'health' };
+  var RXBY = {};  /* the recipe that makes an item */
+  Object.keys(M.RX).forEach(function (rid) { RXBY[M.RX[rid][2]] = rid; });
+  function mixes() { return M.hasProf('Alchemy'); }
+  function kitW(k, L) {
+    var w = weights(k, L), o = {};
+    ['S', 'A', 'I', 'P', 'AP', 'SP', 'H', 'SS', 'SF', 'SN', 'MP', 'CR'].forEach(function (s) { if (w[s]) o[s] = w[s]; });
+    if (k !== 'resto') o.SD = w.SP;
+    if (k === 'enh') o.PD = w.DPS / 3;  /* a swing about every three seconds */
+    return o;
+  }
+  /* A row as you'd drink it: an alchemist's elixirs and flasks are a quarter stronger and last twice as long (Mixology). */
+  function dose(r) {
+    var mix = mixes() && (r[3] === 'e' || r[3] === 'k'), st = {};
+    Object.keys(r[4]).forEach(function (s) { st[s] = mix && s !== 'CR' ? Math.floor(r[4][s] * 1.25) : r[4][s]; });
+    return { id: r[0], n: r[1], l: r[2], k: r[3], st: st, min: r[5] * (mix ? 2 : 1), cook: r[6], mix: mix };
+  }
+  /* What one costs: the lower of buying it and making it, when you know how. */
+  function costOf(x) {
+    var n = M.now(x.id), rid = RXBY[x.id], e = rid && M.rxState(rid) === 'known' ? M.rxEval(rid) : null, make = e && !e.miss ? (e.herbs + e.other) / M.RX[rid][3] : null, buy = n && n.price != null ? n.price : null;
+    var out = { buy: buy, qty: n ? n.qty : 0, make: make, cook: !!(x.cook && M.knowsRecipe(x.cook)) };
+    out.min = make != null && (buy == null || make < buy) ? make : buy;
+    out.ok = out.min != null || out.cook;
+    return out;
+  }
+  function kitFor(sp, L) {
+    var w = kitW(sp.k, L), pp = perPoint(sp.k, L), all = G.kit.filter(function (r) { return r[2] <= L; }).map(dose), has = {}, out = { keep: [], food: [], use: [] };
+    function worth(x, on) { var v = 0; Object.keys(x.st).forEach(function (s) { if (w[s]) v += (s === 'CR' ? (on.CR ? 0 : x.st.CR) : Math.max(0, x.st[s] - (on[s] || 0))) * w[s]; }); return v; }
+    all.forEach(function (x) { x.c = costOf(x); });
+    /* Elixirs and scrolls: the best one, then the best to add to it, while each still adds half a percent. */
+    var pool = all.filter(function (x) { return (x.k === 'e' || x.k === 's') && x.c.ok; });
+    for (var i = 0; i < 5; i++) {
+      var top = null;
+      pool.forEach(function (x) { var g = worth(x, has); if (g * pp >= 0.5 && (!top || g > top.g || (g === top.g && x.c.min < top.x.c.min))) top = { x: x, g: g }; });
+      if (!top) break;
+      Object.keys(top.x.st).forEach(function (s) { has[s] = Math.max(has[s] || 0, top.x.st[s]); });
+      top.x.g = top.g; out.keep.push(top.x);
+    }
+    function best(kind, test) {
+      return all.filter(function (x) { return x.k === kind && x.c.ok && (!test || test(x)); }).map(function (x) { x.g = worth(x, {}); return x; })
+        .sort(function (a, b) { return b.g - a.g || (a.c.min || 0) - (b.c.min || 0); })[0];
+    }
+    var oil = sp.k === 'enh' ? null : best('o'), flask = best('k');  /* no oil for Enhancement: it would replace the weapon imbue */
+    if (oil && oil.g * pp >= 0.5) out.keep.push(oil);
+    var f = best('f'), mine = best('f', function (x) { return x.c.cook; });
+    if (f && f.g > 0) out.food.push(f);
+    if (mine && mine.g > 0 && mine !== f) out.food.push(mine);
+    var burst = best('p'), top1 = function (kind, s) { return all.filter(function (x) { return x.k === kind && x.st[s] && x.c.ok; }).sort(function (a, b) { return b.st[s] - a.st[s]; })[0]; };
+    if (flask && flask.g * pp >= 0.5) out.use.push(flask);
+    if (burst && burst.g > 0) out.use.push(burst);
+    ['h:HEAL', 'm:MANA', 'e:HP'].forEach(function (t) { var x = top1(t.slice(0, 1), t.slice(2)); if (x) out.use.push(x); });
+    /* A stronger one for your level that nobody is selling. */
+    var want = all.filter(function (x) { return (x.k === 'e' || x.k === 's') && !x.c.ok && worth(x, has) * pp >= 0.5; }).sort(function (a, b) { return worth(b, has) - worth(a, has); })[0];
+    out.none = want || null;
+    /* The one that gives most for what it costs an hour. */
+    var paid = out.keep.concat(out.food.slice(0, 1)).filter(function (x) { return x.c.min > 0; }).sort(function (a, b) { return b.g * b.min / b.c.min - a.g * a.min / a.c.min; });
+    if (paid.length > 2) paid[0].value = true;
+    return out;
+  }
+  function lasts(m) { return m >= 60 ? (m === 60 ? 'an hour' : m / 60 + ' hours') : m >= 1 ? m + ' minutes' : Math.round(m * 60) + ' seconds'; }
+  function doseText(x) {
+    if (x.st.HEAL) return 'About ' + x.st.HEAL.toLocaleString('en-GB') + ' health at once';
+    if (x.st.MANA) return 'About ' + x.st.MANA.toLocaleString('en-GB') + ' mana at once';
+    return Object.keys(x.st).map(function (s) { return s === 'CR' ? x.st[s] + '% crit' : '+' + x.st[s] + ' ' + KTXT[s]; }).join(' and ') + ' for ' + lasts(x.min);
+  }
+  function kitRow(x, sp, L, why) {
+    var c = x.c, t = [];
+    if (c.cook) t.push('You can cook it.');
+    if (c.make != null && (c.buy == null || c.make < c.buy)) t.push('Make it for ' + money(Math.round(c.make)) + (c.buy != null ? ', against ' + money(c.buy) + ' to buy.' : '.'));
+    else if (c.buy != null) t.push(money(c.buy) + ' each on the Auction House' + (c.qty < 10 ? ', only ' + c.qty + ' listed' : '') + (c.make != null ? ', cheaper than making it.' : '.'));
+    var name = M.NAMES[x.id] ? '<button type="button" class="mk-item" data-item="' + x.id + '">' + esc(x.n) + '</button>' : esc(x.n);
+    return '<li><div class="bb-pick"><span class="bb-item">' + name + '</span>' + (x.g ? '<span>' + gainChip(x.g, sp.k, L) + (x.value ? ' <span class="chip gold">Best value</span>' : '') + '</span>' : '') + '<span class="mk-sub">' + esc((why ? why + ' ' : '') + doseText(x) + '. ' + t.join(' ')) + '</span></div></li>';
+  }
+  function kitHtml(sp, L) {
+    if (!M.isLoaded() || !M.latest()) return '';
+    var k = kitFor(sp, L), pp = perPoint(sp.k, L), on = k.keep.concat(k.food.slice(0, 1)), tot = on.reduce(function (a, x) { return a + x.g; }, 0) * pp, hour = 0;
+    on.forEach(function (x) { hour += (x.c.min || 0) * 60 / x.min; });
+    var h = '<div class="block" id="bb-kit"><h3>Potions and food at level ' + L + '</h3>';
+    if (on.length) h += '<p class="note">' + esc('All of these work together: about ' + Math.round(tot) + '% more ' + (sp.k === 'resto' ? 'healing' : 'damage') + (hour >= 1 ? ' for about ' + money(Math.round(hour)) + ' an hour' : '') + '. Save them for elites and dungeons.' +
+      (mixes() ? ' Amounts include your Mixology: elixirs you drink are a quarter stronger and last twice as long.' : '')) + '</p>';
+    h += '<ul class="bb-gear">' + k.keep.map(function (x) { return kitRow(x, sp, L, ''); }).join('') + k.food.map(function (x, i) { return kitRow(x, sp, L, i ? 'Or, from your own Cooking:' : 'Food:'); }).join('') + '</ul>';
+    if (k.none) h += '<p class="note">' + esc(k.none.n + ' would add ' + doseText(k.none).replace(/^\+/, '') + ', but none is listed right now.') + '</p>';
+    h += '<p class="note">' + esc('Any food you eat also gives 5% more experience from kills while it lasts.' + (sp.k === 'enh' ? ' Skip sharpening stones and oils: they’d replace your weapon imbue.' : '')) + '</p>';
+    if (k.use.length) h += '<details class="more" data-keep="bb-use"><summary>For emergencies and big fights</summary><div class="more-body"><ul class="bb-gear">' + k.use.map(function (x) { return kitRow(x, sp, L, ''); }).join('') + '</ul><p class="note">' +
+      esc('Potions share one cooldown' + (cls() === 'Warlock' ? ', but your Healthstone doesn’t use it' : '') + '.') + '</p></div></details>';
+    var fish = M.profSkill('Fishing');
+    if (fish && fish.sk >= 20) h += '<p class="note">' + esc('At a campfire, your Fishing can place a Fish Bowl (a Raw Brilliant Smallfish and an Empty Vial): 8% more of every stat for an hour, once you’ve sat by the fire for a minute. It doesn’t stack with Blessing of Kings.') + '</p>';
+    return h + '</div>';
+  }
+
+  /* ---------- Class quests ---------- */
+  var QD = store.get('wowf-cqdone', {}) || {};
+  function cqState(q) {
+    var k = (cls() + '-' + q.t).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80), c = chSync(), n = (/“([^”]+)”/.exec(q.t) || [])[1], now = (c && c.qnow) || [], done = (c && c.qdone) || [];
+    var log = now.indexOf(n) >= 0 || (q.now || []).some(function (x) { return now.indexOf(x) >= 0; }) ? 'now' : n && done.indexOf(n) >= 0 ? 'done' : '';
+    return { q: q, key: k, log: log, done: QD[k] === true || (QD[k] !== false && log === 'done') };
+  }
+  function quests() { return (CQ[cls()] || []).map(cqState); }
+  function openQuests(L) { return quests().filter(function (x) { return !x.done && x.q.l <= L; }); }
+  function questHtml(L) {
+    var all = quests(), open = openQuests(L), next = all.filter(function (x) { return !x.done && x.q.l > L; }), done = all.filter(function (x) { return x.done; });
+    if (!all.length) return '';
+    function row(x, lab) {
+      return '<li class="' + (x.done ? 'done' : '') + '"><span class="lv">Lv ' + x.q.l + '</span><div class="cq-body"><div class="cq-head"><p class="cq-title">' + esc(x.q.t) + (lab ? ' <span class="kind' + (x.log === 'now' ? ' now' : '') + '">' + lab + '</span>' : '') + '</p>' +
+        '<label class="cq-tick"><input type="checkbox" data-cq="' + esc(x.key) + '"' + (x.done ? ' checked' : '') + '> Done</label></div>' + (x.done ? '' : '<p>' + esc(x.q.b) + '</p>') + '</div></li>';
+    }
+    var h = '<div class="block" id="bb-cq"><h3>Class quests</h3>';
+    if (open.length) h += '<ol class="cq">' + open.map(function (x) { return row(x, x.log === 'now' ? 'In your quest log' : 'Open now'); }).join('') + '</ol>';
+    else h += '<p>' + esc(next.length ? 'None open at your level. The next is at ' + next[0].q.l + ': ' + next[0].q.t + '.' : 'You’ve done them all.') + '</p>';
+    if (next.length) h += '<details class="more" data-keep="bb-cqnext"><summary>Later (' + next.length + ')</summary><div class="more-body"><ol class="cq">' + next.map(function (x) { return row(x, ''); }).join('') + '</ol></div></details>';
+    if (done.length) h += '<details class="more" data-keep="bb-cqdone"><summary>Done (' + done.length + ')</summary><div class="more-body"><ol class="cq">' + done.map(function (x) { return row(x, ''); }).join('') + '</ol></div></details>';
+    return h + '</div>';
+  }
+
   /* Something nearly as good that you can make yourself. */
   function ownMake(x) {
     var mine = ['Tailoring', 'Enchanting', 'Alchemy'].filter(M.hasProf).map(function (p) { return 'Made with ' + p; }), need = x.worn.v + x.gain * 0.75;
@@ -384,29 +540,55 @@
     });
     return out.sort(function (a, b) { return b.g - a.g; }).slice(0, 2);
   }
-  function pct(sp, L, g) { var c = perPoint(sp.k, L) * g; return '+' + (c >= 1 ? Math.round(c) : c.toFixed(1)) + '%'; }
+  function pct(sp, L, g) { var c = perPoint(sp.k, L) * g; return '+' + (c >= 0.95 ? Math.round(c) : c.toFixed(1)) + '%'; }
+
+  /* The best upgrade for a slot that you can go and get: listed for no more than the money on the Trader tab, or from a
+     quest, a boss, a vendor or a craft. */
+  function getNow(x) {
+    var pair = x.p.set.length > 1, l = pair ? x.p.set : x.p.set.concat(x.p.rest), cap = store.get('wowf-gold', 50000);
+    for (var i = 0; i < l.length; i++) {
+      var r = G.items[l[i].id], p = r[5] ? priceOf(l[i].id) : null;
+      if (p > cap) p = null;
+      if (p || !/^World drop/.test(r[4][0])) return { x: x, id: l[i].id, p: p, g: pair ? x.gain : l[i].v - x.worn.v };
+    }
+    return null;
+  }
 
   /* ---------- The tab ---------- */
+  /* What changed while you were away, when something did. Price moves are on the Herbs tab. */
+  function sinceHtml() {
+    var c = M.isLoaded() ? M.changes() : null, t = [];
+    if (!c || (!c.up.length && !c.hotfix)) return '';
+    if (c.up.length) t.push(esc(M.listAnd(c.up)));
+    if (c.hotfix) t.push('<button type="button" class="linkish" data-goto="updates">new hotfix notes</button>');
+    return '<p class="note">' + esc('Since ' + M.when(c.at) + ': ') + M.listAnd(t) + '.</p>';
+  }
   function topHtml(sp, S, rows, L) {
-    var h = '<div class="now-box bb-do"><p class="label">Do this next</p><ul class="plain">', n = S && S.first && S.synced && S.next[0], free = S ? S.points - S.total : 0;
-    var gaps = rows.filter(function (x) { return x.gain != null && x.gain >= 0.5 && x.p.set.length; }).sort(function (a, b) { return b.gain - a.gain; });
+    var h = '<div class="now-box bb-do"><p class="label">Do this next</p>' + sinceHtml() + '<ul class="plain">', n = S && S.first && S.synced && S.next[0], free = S ? S.points - S.total : 0;
+    var gaps = rows.filter(function (x) { return x.gain != null && x.gain >= 0.5 && x.p.set.length; }).map(getNow).filter(function (o) { return o && o.g >= 0.5; }).sort(function (a, b) { return b.g - a.g; }).slice(0, 2);
     if (n) h += '<li><b>' + (free > 0 ? 'Spend your talent ' + (free > 1 ? 'points' : 'point') + ':' : 'Next talent, at ' + n.lvl + ':') + '</b> ' + esc(n.n + ' ' + n.r + '/' + n.max) + '</li>';
-    gaps.slice(0, 2).forEach(function (x) {
-      var i = x.p.set[0].id, r = G.items[i], p = r[5] ? priceOf(i) : null, c = perPoint(sp.k, L) * x.gain;
-      h += '<li><b>' + esc(x.worn.items.length ? 'Replace your ' + (x.slot === 'TWO' ? 'weapon' : x.name.toLowerCase()) + ':' : 'Fill your empty ' + x.name.toLowerCase() + ' slot:') + '</b> ' + esc(r[0] + ', about +' + (c >= 1 ? Math.round(c) : c.toFixed(1)) + '% ' + (sp.k === 'resto' ? 'healing' : 'damage') + '. ' + (p ? money(p) + ' on the Auction House now' : r[4][0]) + '.' + ownMake(x)) + '</li>';
+    gaps.forEach(function (o) {
+      var x = o.x, r = G.items[o.id], p = o.p, c = perPoint(sp.k, L) * o.g;
+      h += '<li><b>' + esc(x.worn.items.length ? 'Replace your ' + (x.slot === 'TWO' ? 'weapon' : x.name.toLowerCase()) + ':' : 'Fill your empty ' + x.name.toLowerCase() + ' slot:') + '</b> ' + esc(r[0] + ', about +' + (c >= 0.95 ? Math.round(c) : c.toFixed(1)) + '% ' + (sp.k === 'resto' ? 'healing' : 'damage') + '. ' + (p ? money(p) + ' on the Auction House now' : r[4][0]) + '.' + (o.id === x.p.set[0].id ? ownMake(x) : '')) + '</li>';
     });
-    var shown = {}; gaps.slice(0, 2).forEach(function (x) { if (G.items[x.p.set[0].id][5] && priceOf(x.p.set[0].id)) shown[x.slot] = 1; });
+    var shown = {}; gaps.forEach(function (o) { if (o.p) shown[o.x.slot] = 1; });
     var buy = buyNow(sp, rows, L, shown);
     if (buy.length) h += '<li><b>Buy today:</b> ' + buy.map(function (b, i) {
       return esc(G.items[b.id][0] + ' (' + b.slot.toLowerCase() + ')') + ' for <b class="bb-ah">' + money(b.p) + '</b>, about ' + pct(sp, L, b.g) + (i ? '' : ' ' + (sp.k === 'resto' ? 'healing' : 'damage'));
     }).join('; ') + '.</li>';
-    if (!n && !gaps.length) h += '<li>' + esc(sp.sum) + '</li>';
+    var q = openQuests(M.charLevel()).sort(function (a, b) { return (b.log === 'now' ? 1 : 0) - (a.log === 'now' ? 1 : 0); })[0];
+    if (q) h += '<li><b>Class quest:</b> ' + esc(q.q.t + (q.log === 'now' ? ', in your quest log.' : ', open now.')) + ' <button type="button" class="linkish" data-goto="build" data-at="#bb-cq">Where to go</button></li>';
+    ((M.ch() || {}).profs || []).forEach(function (p) {
+      var o = { sk: +p[1] || 0, max: +p[2] || 0 }, t = M.rankHint(o, M.charLevel(), p[0]);
+      if (t && t.go) h += '<li><b>' + esc(p[0]) + ':</b> ' + esc(t.t.charAt(0).toLowerCase() + t.t.slice(1)) + '</li>';
+    });
+    if (!/<li>/.test(h)) h += '<li>' + esc(sp.sum) + '</li>';
     return h + '</ul></div>';
   }
   function render() {
     var l = specs(), sp = spec(), c = M.ch(), L = M.charLevel();
     if (!l) {
-      root.innerHTML = '<div class="intro"><h2>Build</h2><p>' + esc('This tab covers your characters’ classes, Shaman and Warlock. ') + '<button type="button" class="linkish" data-goto="class">The class guide</button>' + esc(' has notes for every class, and the talent plans are under ') + '<button type="button" class="linkish" data-goto="talents">Talents</button>.</p></div>';
+      root.innerHTML = '<div class="intro"><h2>Build</h2><p>' + esc('This tab has builds for Shamans and Warlocks. Ask Claude to work one out for your ' + cls() + '.') + '</p></div>';
       return;
     }
     var gl = viewL && viewL >= 1 ? viewL : L, S = talentState(sp), rows = gearRows(sp, L), show = gl === L ? rows : gearRows(sp, gl);
@@ -414,7 +596,9 @@
     h += '<fieldset class="seg"><legend class="vh">Spec</legend><div class="seg-opts two">' + l.map(function (x) {
       return '<label class="seg-opt"><input class="vh" type="radio" name="bbspec" value="' + x.k + '"' + (x.k === sp.k ? ' checked' : '') + '><span class="seg-box">' + esc(x.n) + '<small>' + esc(x.role) + '</small></span></label>';
     }).join('') + '</div></fieldset>';
-    h += topHtml(sp, S, rows, L) + talentHtml(sp, S) + rotHtml(sp, L) + gearHtml(sp, gl, show);
+    h += topHtml(sp, S, rows, L) + '<div class="bb-jump" role="group" aria-label="Jump to">' + [['talents', 'Talents'], ['rot', 'Rotation'], ['gear', 'Gear'], ['kit', 'Potions and food'], ['cq', 'Class quests']].map(function (x) {
+      return '<button type="button" data-goto="build" data-at="#bb-' + x[0] + ' h3">' + x[1] + '</button>'; }).join('') + '</div>' +
+      talentHtml(sp, S) + rotHtml(sp, L) + gearHtml(sp, gl, show) + kitHtml(sp, L) + questHtml(L);
     h += '<details class="more" data-keep="bb-how"><summary>How this was worked out</summary><div class="more-body"><p>' + esc(sp.proof) + '</p><p><b>Where it differs from the guides</b></p><ul>' + sp.differ.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
       '<p class="note">Simulated on 23 Dec 2026 with <a href="https://github.com/wowsims/forever" target="_blank" rel="noopener">WoWSims Forever</a>, an open simulator that reads its spells and items from Blizzard’s game files (build ' + esc(G.build || '') + '), with the hotfixes up to 22 Dec. I scaled it down to your levels; the project itself only covers level 60, so treat small differences as ties. Gains are for one enemy of your level.</p></div></details>';
     root.innerHTML = h;
@@ -423,14 +607,19 @@
   root.addEventListener('change', function (e) {
     var t = e.target;
     if (!t) return;
+    if (t.hasAttribute('data-cq')) {
+      var k = t.getAttribute('data-cq'); QD[k] = !!t.checked; store.set('wowf-cqdone', QD); render();
+      var x = root.querySelector('[data-cq="' + k + '"]'); if (x && x.offsetParent) x.focus({ preventScroll: true });
+      return;
+    }
     if (t.name === 'bbspec') { specK = t.value; store.set('wowf-bbspec', specK); render(); var a = root.querySelector('input[name="bbspec"]:checked'); if (a) a.focus({ preventScroll: true }); }
     if (t.name === 'bblvl') { viewL = +t.value === M.charLevel() ? 0 : +t.value; render(); var b = root.querySelector('input[name="bblvl"]:checked'); if (b) b.focus({ preventScroll: true }); }
   });
   var soon = null;
   function later() { clearTimeout(soon); soon = setTimeout(render, 30); }
-  ['wowf:char', 'wowf:char-changed', 'wowf:prices'].forEach(function (e) { document.addEventListener(e, later); });
+  ['wowf:char-changed', 'wowf:prices'].forEach(function (e) { document.addEventListener(e, later); });
   render();
-  window.WOWF_BUILD = { pick: pick, weights: weights, rows: gearRows, talents: talentState, specs: SPECS };
+  window.WOWF_BUILD = { pick: pick, weights: weights, rows: gearRows, talents: talentState, kit: kitFor, specs: SPECS };
   window.WOWF_SEARCH = window.WOWF_SEARCH || [];
   window.WOWF_SEARCH.push(function () {
     var l = specs(), out = [], seen = {};
@@ -444,6 +633,9 @@
         });
       });
     });
+    var L = M.charLevel(), go = function (sel) { return function () { window.wowfGo('build', document.querySelector(sel)); }; };
+    quests().forEach(function (x) { out.push({ t: x.q.t, k: 'Class quest', s: 'level ' + x.q.l + (x.done ? ', done' : ''), go: go(x.done || x.q.l > L ? '#bb-cq' : '[data-cq="' + x.key + '"]') }); });
+    out.push({ t: 'Potions, elixirs and food', k: 'Build', s: 'what to drink and eat at your level', go: go('#bb-kit') });
     return out;
   });
 })();

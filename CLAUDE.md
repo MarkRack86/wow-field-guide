@@ -29,7 +29,7 @@ Mark asked for the builds to be worked out from Blizzard's numbers, not copied f
 - Demonology (Dexxis's second spec): Imp out, Searing Pain and Demonic Brand, Succubus sacrificed from 40. 15 to 35% ahead of Affliction from 35 to 60 when someone else tanks.
 - Restoration: from the spell numbers (the simulator has no healing). Healing Way first, as soon as its row opens.
 - The Talents page's trees and numbers were brought up to date for all nine classes from the same data (`tools/sim/tipcmp.py` compares them). Only the Shaman and Warlock plans were tested again; the page says the others are from launch week.
-- When a hotfix changes a Shaman or Warlock spell, talent or demon, say so in the morning report: the numbers on the Build tab may need testing again.
+- When a hotfix changes a Shaman or Warlock spell, talent or demon, the morning check adds a line to that day's entry in `data/updates.json`: "Shaman: the Build tab was worked out before this change, so its numbers may be a little off." Test the builds again when Mark next asks for work on the app, then remove the line.
 
 ## The Trader's rules
 

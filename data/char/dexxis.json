@@ -10,7 +10,7 @@
   "xp": 2169,
   "ilvl": null,
   "login": 1797721081000,
-  "at": "2026-12-23T05:55:04Z",
+  "at": "2026-12-23T06:55:03Z",
   "profs": [
     [
       "Tailoring",
@@ -131,7 +131,7 @@
       "BACK": {"cur":[[2580,"Reinforced Linen Cape","U",null,1.1]],"up":[]},
       "CHEST": {
         "cur": [[2578,"Barbaric Linen Vest","U",null,2.8]],
-        "up": [[2582,"Green Woolen Vest","U",12,500,2.5,"+4 Spi, +4 spell power, 30 armor"]]
+        "up": [[2582,"Green Woolen Vest","U",12,510,2.5,"+4 Spi, +4 spell power, 30 armor"]]
       },
       "WRIST": {"cur":[[3323,"Ghostly Bracers","U",null,1.0]],"up":[]},
       "HANDS": {
@@ -148,28 +148,28 @@
       },
       "FEET": {
         "cur": [[2569,"Linen Boots","U",null,0.8]],
-        "up": [[4312,"Soft-soled Linen Boots","U",11,280,2.0,"+2 Sta, +2 spell power, 20 armor"]]
+        "up": [[4312,"Soft-soled Linen Boots","U",11,320,2.0,"+2 Sta, +2 spell power, 20 armor"]]
       },
       "MAIN_HAND": {
         "cur": [[2092,"Worn Dagger","C",null,0.5]],
         "up": [
           [1413,"Feeble Sword","P",3,59,0.8,"2.5 DPS"],
           [2764,"Small Dagger","P",13,440,2.2,"5.4 DPS"],
-          [4766,"Feral Blade","U",8,6980,3.0,"6.9 DPS, +1 Agi"]
+          [4766,"Feral Blade","U",8,6987,3.0,"6.9 DPS, +1 Agi"]
         ]
       },
       "OFF_HAND": {
         "cur": [],
         "up": [
-          [15944,"Ancestral Orb","U",7,718,1.0,"+1 Int"],
+          [15944,"Ancestral Orb","U",7,720,1.0,"+1 Int"],
           [15926,"Spellbinder Orb","U",12,1000,3.0,"+3 Int"]
         ]
       },
       "RANGED": {
         "cur": [[247789,"Novice's Practice Wand","C",null,2.0]],
         "up": [
-          [11287,"Lesser Magic Wand","U",5,138,4.7,"11.3 DPS, +1 spell power"],
-          [11288,"Greater Magic Wand","U",13,220,8.8,"17.5 DPS, +2 spell power"]
+          [11287,"Lesser Magic Wand","U",5,137,4.7,"11.3 DPS, +1 spell power"],
+          [11288,"Greater Magic Wand","U",13,200,8.8,"17.5 DPS, +2 spell power"]
         ]
       }
     }

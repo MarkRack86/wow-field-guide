@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-23T00:55:03Z",
+  "at": "2026-12-23T01:55:03Z",
   "cls": "Shaman",
   "faction": "Horde",
   "gear": {
@@ -22,17 +22,17 @@
             "Double-Stitched Woolen Shoulders",
             "U",
             17,
-            549,
+            519,
             0.6,
             "+4 Sta, +4 spell power, 27 armor"
           ],
-          [4251,"Hillman's Shoulders","U",21,1335,1.5,"+5 Sta, +3 Spi, 65 armor"],
-          [5964,"Barbaric Shoulders","U",30,2599,9.2,"+5 Str, +5 Agi, +6 Sta, 76 armor"]
+          [4251,"Hillman's Shoulders","U",21,1280,1.5,"+5 Sta, +3 Spi, 65 armor"],
+          [5964,"Barbaric Shoulders","U",30,2600,9.2,"+5 Str, +5 Agi, +6 Sta, 76 armor"]
         ]
       },
       "BACK": {
         "cur": [[15501,"Outrunner's Cloak of Power","U",null,3.0]],
-        "up": [[2316,"Dark Leather Cloak","U",17,555,0.9,"+2 Str, +3 Agi, 18 armor"]]
+        "up": [[2316,"Dark Leather Cloak","U",17,500,0.9,"+2 Str, +3 Agi, 18 armor"]]
       },
       "CHEST": {
         "cur": [[15471,"Brawnhide Armor","U",null,7.3]],
@@ -44,7 +44,7 @@
       "WRIST": {
         "cur": [[15453,"Savannah Bracers","U",null,1.7]],
         "up": [
-          [4259,"Green Leather Bracers","U",31,1931,3.0,"+6 Agi, +5 Int, 45 armor"],
+          [4259,"Green Leather Bracers","U",31,1929,3.0,"+6 Agi, +5 Int, 45 armor"],
           [18948,"Barbaric Bracers","R",27,10599,7.3,"+4 Str, +4 Agi, +6 Sta, 47 armor"]
         ]
       },
@@ -52,13 +52,13 @@
         "cur": [[5299,"Gloves of the Moon","U",null,3.5]],
         "up": [
           [7285,"Nimble Leather Gloves","U",19,588,0.9,"+4 Agi, +4 Sta, 52 armor"],
-          [7348,"Fletcher's Gloves","U",20,699,14.4,"1.4% crit, 53 armor"]
+          [7348,"Fletcher's Gloves","U",20,700,14.4,"1.4% crit, 53 armor"]
         ]
       },
       "WAIST": {
         "cur": [[13011,"Silver-lined Belt","R",null,2.9]],
         "up": [
-          [4249,"Dark Leather Belt","U",20,693,1.5,"+4 Agi, +4 Sta, 48 armor"],
+          [4249,"Dark Leather Belt","U",20,700,1.5,"+4 Agi, +4 Sta, 48 armor"],
           [4257,"Green Leather Belt","U",27,1499,2.1,"+6 Agi, +6 Int, 54 armor"],
           [4456,"Raptor Hide Belt","U",28,1999,6.3,"+6 Str, +6 Sta, 55 armor"]
         ]
@@ -76,7 +76,7 @@
         "cur": [[5322,"Demolition Hammer","U",null,97.0]],
         "up": [
           [7958,"Bronze Battle Axe","U",22,6799,4.5,"18.3 DPS, +10 Str"],
-          [3855,"Massive Iron Axe","U",32,22802,44.4,"25.6 DPS, +11 Str, +7 Sta"]
+          [3855,"Massive Iron Axe","U",32,22804,44.4,"25.6 DPS, +11 Str, +7 Sta"]
         ]
       },
       "RANGED": {"cur":[[263412,"Totem of Charged Flames","U",null,0]],"up":[]}

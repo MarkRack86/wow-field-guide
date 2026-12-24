@@ -1,0 +1,198 @@
+/* The parts every page is made of: lines that open, key figures, and the landscapes at the top. The landscapes are drawn from
+   the numbers the pages pass in: the road to 60 on Build (climb), what your herbs are worth on Herbs & potions (peaks), and an
+   item's last week on Trader (trade). The far ridges are only scenery: red rock for a Shaman, green isles for a Warlock.
+   Shared as window.WOWF_LOOK. */
+(function () {
+  'use strict';
+  var html = document.documentElement;
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  /* A line that opens. name, val and body are HTML. o: h (heading level for the name), keep (open or closed is remembered in
+     this browser), ses (remembered until the page closes), id, cls, attr, open. */
+  function row(name, val, body, o) {
+    o = o || {};
+    var t = o.h ? 'h' + o.h : 'span';
+    return '<details class="row' + (o.cls ? ' ' + o.cls : '') + '"' + (o.id ? ' id="' + o.id + '"' : '') + (o.keep ? ' data-keep="' + esc(o.keep) + '"' : '') + (o.ses ? ' data-ses="' + esc(o.ses) + '"' : '') +
+      (o.attr ? ' ' + o.attr : '') + (o.open ? ' open' : '') + '><summary><span class="row-text"><' + t + ' class="row-name">' + name + '</' + t + '>' + (val ? '<span class="row-val">' + val + '</span>' : '') + '</span></summary>' +
+      '<div class="row-body">' + body + '</div></details>';
+  }
+  /* A line that goes to another page. */
+  function go(name, val, attr) { return '<button type="button" class="row-go" ' + attr + '><span class="row-text"><span class="row-name">' + name + '</span>' + (val ? '<span class="row-val">' + val + '</span>' : '') + '</span></button>'; }
+  function lines(l) { return '<div class="lines">' + l.filter(Boolean).join('') + '</div>'; }
+  function facts(l) { return l.length ? '<ul class="facts">' + l.map(function (x) { return '<li><b>' + x[0] + '</b><span>' + x[1] + '</span></li>'; }).join('') + '</ul>' : ''; }
+  /* Redraw a box, keeping its lines as you left them. */
+  function fill(el, h) {
+    var was = {}, all = function (fn) { Array.prototype.forEach.call(el.querySelectorAll('details'), function (d) { var k = d.getAttribute('data-keep') || d.getAttribute('data-ses'); if (k) fn(d, k); }); };
+    all(function (d, k) { was[k] = d.open; });
+    el.innerHTML = h;
+    if (window.wowfApplyOpen) window.wowfApplyOpen(el);
+    all(function (d, k) { if (k in was && d.open !== was[k]) d.open = was[k]; });
+  }
+  /* Values side by side as bars: [[label, value, text, true for the best], ...] */
+  function bars(l) {
+    var top = Math.max.apply(null, l.map(function (x) { return x[1] || 0; })) || 1;
+    return '<dl class="bars">' + l.map(function (x) {
+      return '<div' + (x[3] ? ' class="on"' : '') + '><dt>' + x[0] + '</dt>' + (x[1] > 0 ? '<i style="--v:' + (x[1] / top).toFixed(3) + '" aria-hidden="true"></i>' : '<span></span>') + '<dd>' + x[2] + '</dd></div>';
+    }).join('') + '</dl>';
+  }
+
+  /* ---------- Drawing ---------- */
+  var RIDGE = {
+    rock: { far: 'M0,200V118L10,112H58L66,124L74,126L80,150L104,156L110,96L114,90L130,90L134,97L140,158L176,164L182,70L186,62L204,60L209,68L214,120L220,166L262,170L270,134L278,128H352L360,137L368,160L398,166L404,84L408,78L422,78L427,86L434,168L460,163L466,140L472,134H480V200Z',
+      mid: 'M0,200V164L24,160L30,138L36,133H92L99,141L106,166L150,172L200,174L210,150L216,146H248L255,153L262,174L320,178L332,158L338,154H410L418,161L424,176L480,164V200Z', palms: [] },
+    isles: { far: 'M0,200V150C40,118 70,112 104,140C128,158 150,150 176,122L204,88L214,83L229,83L239,90L268,126C292,152 320,150 344,134C376,112 412,118 440,144C456,158 470,152 480,150V200Z',
+      mid: 'M0,200V172C50,150 96,152 140,170C190,188 236,160 286,162C340,164 372,184 420,176C446,170 466,172 480,172V200Z', palms: [[36, 164, 1.15], [64, 159, 0.85], [296, 164, 1.05], [330, 168, 0.8]] }
+  };
+  var PALM = 'M0,2C2,-14 1,-26 6,-40M6,-40C-4,-46 -12,-42 -16,-34M6,-40C0,-50 -8,-52 -16,-50M6,-40C10,-52 20,-52 26,-46M6,-40C16,-44 24,-38 26,-30M6,-40C8,-48 8,-54 4,-58';
+  function ridges(W, base, size) {
+    if (size) return '<g transform="translate(0,' + base + ') scale(' + size + ')">' + ridges(W / size, 0) + '</g>';
+    var r = RIDGE[html.getAttribute('data-cls') === 'Warlock' ? 'isles' : 'rock'], o = '';
+    for (var x = 0, i = 0; x < W; x += 479, i++) {  /* each strip overlaps the last by a pixel, so no join shows */
+      o += '<g transform="translate(' + (i % 2 ? x + 480 : x) + ',' + (base - 200) + ')' + (i % 2 ? ' scale(-1,1)' : '') + '"><path class="far" d="' + r.far + '"/>' +
+        r.palms.map(function (p) { return '<path class="palm" transform="translate(' + p[0] + ',' + p[1] + ') scale(' + p[2] + ')" d="' + PALM + '"/>'; }).join('') + '<path class="mid" d="' + r.mid + '"/></g>';
+    }
+    return o;
+  }
+  function f1(n) { return n.toFixed(1); }
+  /* Land standing behind a road that climbs: buttes for a Shaman, hills and palms for a Warlock. Each rises above the road where
+     it stands, and stops short of anything written above it. road(x, x) is the road's highest point between two places, roof(x, x)
+     the lowest thing written there. [offset, width, rise], one every 62 pixels, up to where the road gets steep. */
+  var STAND = [[10, 58, 46], [24, 20, 74], [14, 66, 30], [26, 26, 56], [20, 22, 50], [26, 58, 30], [12, 40, 40]], HILL = [[2, 120, 34], [44, 150, 52], [30, 120, 30], [20, 170, 46], [34, 130, 28], [10, 150, 42], [30, 110, 30]];
+  function stand(W, H, road, roof) {
+    var isle = html.getAttribute('data-cls') === 'Warlock', back = '', front = '';
+    for (var i = 0; i * 62 < W * 0.76; i++) {
+      var q = (isle ? HILL : STAND)[i % STAND.length], c = i * 62 + q[0], w = q[1], e = isle ? w * 0.22 : w / 2, a = c - e, b = c + e, y0 = road(a, b), top = Math.max(roof(a - 8, b + 8), y0 - q[2]), h = y0 - top;
+      if (h < 14) continue;
+      if (isle) {
+        var g = '<path class="' + (i % 2 ? 'mid' : 'far') + '" d="M' + f1(c - w * 0.7) + ',' + H + 'C' + [c - w * 0.42, H - (H - top) * 0.3, c - w * 0.27, top, c, top].map(f1).join(',') + 'C' + [c + w * 0.27, top, c + w * 0.42, H - (H - top) * 0.3, c + w * 0.7, H].map(f1).join(',') + 'Z"/>';
+        if (i % 2) back += g; else front += (top - 30 > roof(c - 24, c + 26) ? '<path class="palm" transform="translate(' + f1(c) + ',' + f1(top + 4) + ') scale(.72)" d="' + PALM + '"/>' : '') + g;
+        continue;
+      }
+      var foot = top + (H - top) * 0.62, d = '<path class="' + (i % 2 ? 'far' : 'mid') + '" d="M' + [a - 34, H].map(f1) + 'L' + [a - 5, foot].map(f1) + 'L' + [a, top + 6].map(f1) + 'L' + [a + 4, top + 0.5].map(f1) + 'L' + [b - 7, top].map(f1) + 'L' + [b - 2, top + 7].map(f1) + 'L' + [b + 6, foot].map(f1) + 'L' + [b + 38, H].map(f1) + 'Z"/>';
+      if (i % 2) front += d; else back += d;
+    }
+    return back + front;
+  }
+  /* A smooth line through the points that never overshoots them. */
+  function curve(p) {
+    var n = p.length, d = [], m = [], s = f1(p[0][0]) + ',' + f1(p[0][1]), i;
+    for (i = 0; i < n - 1; i++) d.push((p[i + 1][1] - p[i][1]) / ((p[i + 1][0] - p[i][0]) || 1));
+    for (i = 0; i < n; i++) m.push(i === 0 ? d[0] || 0 : i === n - 1 ? d[n - 2] : d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i]));
+    for (i = 0; i < n - 1; i++) {
+      var h = (p[i + 1][0] - p[i][0]) / 3;
+      s += 'C' + [p[i][0] + h, p[i][1] + m[i] * h, p[i + 1][0] - h, p[i + 1][1] - m[i + 1] * h, p[i + 1][0], p[i + 1][1]].map(f1).join(',');
+    }
+    return s;
+  }
+  function area(p, W, H) { return 'M0,' + H + 'V' + f1(p[0][1]) + 'L' + curve(p) + 'L' + W + ',' + f1(p[p.length - 1][1]) + 'V' + H + 'Z'; }
+  function pin(x, y, r, t, soft) {
+    return '<circle class="' + (soft ? 'stop' : 'pin') + '" cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(r) + '"/><text class="' + (soft ? 'pin-soft-n' : 'pin-n') + '" x="' + f1(x) + '" y="' + f1(y + r * 0.31) + '" text-anchor="middle">' + esc(t) + '</text>';
+  }
+  function text(x, y, s, o) { o = o || {}; return '<text' + (o.cls ? ' class="' + o.cls + '"' : '') + ' x="' + f1(x) + '" y="' + f1(y) + '"' + (o.end ? ' text-anchor="end"' : o.mid ? ' text-anchor="middle"' : '') + '>' + s + '</text>'; }
+  /* Rough width of a label, for keeping labels apart. */
+  function wide(s, k) { return s.length * 6.9 * k; }
+
+  var KINDS = {
+    /* The road from your level to 60. data: [[level, value], ...]; stops: [[level, name], ...]; say(level, value): what a tap shows. */
+    climb: function (s, W, k) {
+      var H = 198 + 32 * k, pad = Math.max(20, (W - 992) / 2 + 20), r = 15.5 * k, x0 = pad + r, x1 = W - pad - r, a = s.now, b = s.to, low0 = s.at(a) - (s.at(b) - s.at(a)) * 0.08, top = s.at(b) - low0, base = H - 20 * k - r;
+      var X = function (l) { return b > a ? x0 + (l - a) / (b - a) * (x1 - x0) : x1; }, Y = function (l) { return b > a ? base - (s.at(l) - low0) / top * (base - r - 3) : base; }, p = [], l, g, back = '';
+      for (l = a; l < b; l++) p.push([X(l), Y(l)]);
+      p.push([X(b), Y(b)]);
+      g = '<path class="land" d="' + (p.length > 1 ? area(p, W, H) : 'M0,' + H + 'V' + f1(base) + 'H' + W + 'V' + H + 'Z') + '"/>';
+      if (p.length > 1) g += '<path class="route" d="M' + curve(p) + '"/>';
+      /* the next stops: the nearest has the highest label, so no line crosses another label */
+      var line = 21 * k, st = s.stops.filter(function (q) { return q[0] > a && q[0] < b; }).slice(0, W > 700 ? 5 : 3), low;
+      for (;;) {
+        low = H * 0.62;
+        st.forEach(function (q) { var end = X(q[0]) + 14 + wide(q[0] + ' ' + q[1], k); for (var n = q[0]; n <= b && X(n - 1) <= end; n++) low = Math.min(low, Y(n)); });
+        if (st.length < 2 || low - 12 - (st.length - 1) * line >= 11 * k) break;
+        st.pop();  /* no room for this many names above the road */
+      }
+      var said = st.map(function (q, i) { return [X(q[0]) + 7, X(q[0]) + 7 + wide(q[0] + ' ' + q[1], k), Math.max(11 * k, low - 12 - (st.length - 1 - i) * line)]; });
+      back = p.length > 1 ? stand(W, H, function (u, v) { var m = H; p.forEach(function (q, i) { if (q[0] >= u - 6 && q[0] <= v + 6 || (i === 0 && q[0] >= u) || (p[i + 1] && q[0] < u && p[i + 1][0] > v)) m = Math.min(m, q[1]); }); return m; },
+        function (u, v) { return said.reduce(function (m, q) { return q[0] < v && q[1] > u ? Math.max(m, q[2] + 9 * k) : m; }, 10); }) : ridges(W, base + 14);
+      st.forEach(function (q, i) {
+        var x = X(q[0]), y = said[i][2];
+        g += '<path class="lead" d="M' + f1(x) + ',' + f1(Y(q[0]) - 8) + 'V' + f1(y - 9 * k) + '"/><circle class="stop" cx="' + f1(x) + '" cy="' + f1(Y(q[0])) + '" r="5.5"/>' + text(x + 7, y, '<tspan class="strong">' + q[0] + '</tspan> ' + esc(q[1]));
+      });
+      g += (b > a ? pin(X(b), Y(b), r, b, true) : '') + pin(X(a), Y(a), r, a);
+      if (s.foot && b > a) g += text(X(a) - r, Y(a) + r + 15 * k, esc(s.foot[0]), { cls: 'soft' }) + text(X(b) + r, Y(b) + r + 18 * k, esc(s.foot[1]), { cls: 'soft', end: true });
+      return { H: H, g: back + g, near: function (x) { var l3 = Math.max(a, Math.min(b, Math.round(a + (x - x0) / ((x1 - x0) || 1) * (b - a)))); return { x: X(l3), y: Y(l3), t: s.say(l3, s.at(l3)) }; } };
+    },
+    /* What things are worth, dearest first. items: [{n: name, v: value, t: text, a: 'sell' | 'craft' | 'vendor', w: the word for it, go: id}, ...] */
+    peaks: function (s, W, k) {
+      var pad = Math.max(14, (W - 992) / 2 + 14), n = Math.min(s.items.length, Math.max(3, Math.min(8, Math.floor((W - 2 * pad) / (86 * k))))), col = (W - 2 * pad) / n, foot = 58 * k, H = 176 + foot, base = H - foot, g = ridges(W, base + 22), it = s.items.slice(0, n), top = it[0].v;
+      var hOf = function (x) { return 14 + x.v / top * (base - 66 * k); }, xs = it.map(function (x, i) { return pad + (i + 0.5) * col; });
+      g += '<path class="land" d="M0,' + H + 'V' + base + 'H' + W + 'V' + H + 'Z"/>';
+      it.forEach(function (x, i) {
+        var c = xs[i], y = base - hOf(x), w = col * 0.72;
+        g += '<path class="land" d="M' + f1(c - w) + ',' + f1(base + 1) + 'C' + [c - w * 0.42, base + 1, c - w * 0.2, y, c, y].map(f1).join(',') + 'C' + [c + w * 0.2, y, c + w * 0.42, base + 1, c + w, base + 1].map(f1).join(',') + 'Z"/>';
+      });
+      it.forEach(function (x, i) {
+        var c = xs[i], y = base - hOf(x), nm = x.n.split(' '), l1 = nm[0], l2 = nm.slice(1).join(' ');
+        if (nm.length > 2 && (nm[0] + ' ' + nm[1]).length <= 13) { l1 = nm[0] + ' ' + nm[1]; l2 = nm.slice(2).join(' '); }
+        var fit = Math.floor((col - 4) / (6.6 * k)); if (l2.length > fit) l2 = l2.slice(0, fit - 1) + '…';
+        g += '<g data-go="' + x.go + '"><rect x="' + f1(c - col / 2) + '" y="0" width="' + f1(col) + '" height="' + H + '" fill="transparent"/><path class="route" d="M' + f1(c) + ',' + f1(y) + 'V' + f1(y - 17 * k) + '" style="stroke-width:2;stroke:var(--ink-2)"/><path class="f-' + x.a + '" d="M' + f1(c) + ',' + f1(y - 19 * k) + 'l' + f1(14 * k) + ',' + f1(4.5 * k) + 'l' + f1(-14 * k) + ',' + f1(4.5 * k) + 'z"/>' +
+          text(c, y - 25 * k, esc(x.t), { cls: 'strong', mid: 1 }) + text(c, base + 15 * k, esc(l1), { mid: 1 }) + (l2 ? text(c, base + 30 * k, esc(l2), { mid: 1 }) : '') + text(c, base + (l2 ? 46 : 31) * k, esc(x.w), { cls: 'strong t-' + x.a, mid: 1 }) + '</g>';
+      });
+      return { H: H, g: g };
+    },
+    /* An item's last days, and the trade. days: [[low, high], ...], oldest first (or [price, price]); buy, sell: prices; now, list: their labels. */
+    trade: function (s, W, k) {
+      var H = 206 + 30 * k, pad = Math.max(20, (W - 992) / 2 + 20), x1 = W - pad, xn = pad + (x1 - pad) * (W < 560 ? 0.62 : 0.74), base = H - 26 * k, n = s.days.length, r = 7;
+      var hi = Math.max.apply(null, s.days.map(function (d) { return d[1]; }).concat([s.sell])), cap = Math.min(hi, s.sell * 3.2), Y = function (v) { return base - Math.min(v, cap) / cap * (base - 46 * k); }, X = function (i) { return n > 1 ? pad + i / (n - 1) * (xn - pad) : xn; };
+      var hs = s.days.map(function (d, i) { return [X(i), Y(d[1])]; }), ls = s.days.map(function (d, i) { return [X(i), Y(d[0])]; });
+      hs[n - 1][1] = Math.min(hs[n - 1][1], Y(s.buy)); ls[n - 1][1] = Y(s.buy);
+      var yb = Y(s.buy), ys = Y(s.sell), end = x1 - 10, g = ridges(W, H - 8);
+      g += '<path class="back" d="' + area(hs.concat([[xn + (x1 - xn) * 0.55, Math.max(yb, hs[n - 1][1]) + (base - yb) * 0.4], [x1, base - 4]]), W, H) + '"/><path class="land" d="' + area(ls.concat([[xn + (x1 - xn) * 0.6, yb + (base - yb) * 0.55], [x1, base]]), W, H) + '"/>';
+      g += '<path class="mark" d="M' + f1(pad) + ',' + f1(ys) + 'H' + f1(end - r - 3) + '"/>';
+      g += '<path class="route" d="M' + f1(xn) + ',' + f1(yb) + 'C' + [xn + (end - xn) * 0.55, yb, end - (end - xn) * 0.35, ys, end, ys].map(f1).join(',') + '"/><circle class="pin" cx="' + f1(xn) + '" cy="' + f1(yb) + '" r="' + r + '"/><circle class="stop" cx="' + f1(end) + '" cy="' + f1(ys) + '" r="' + r + '"/>';
+      g += text(x1, ys - 13 * k, esc(s.list), { cls: 'strong', end: 1 }) + text(xn + 2, Math.min(base + 2, yb + 24 * k), esc(s.now), { cls: 'strong', mid: xn > pad + 60 }) + (s.reach ? text(pad, ys - 9 * k, esc(s.reach)) : '') + text(pad, H - 6 * k, esc(s.from), { cls: 'soft' }) + text(xn, H - 6 * k, 'Today', { cls: 'soft', mid: 1 });
+      return { H: H, g: g, near: s.say ? function (x) { if (x > xn + 14) return null; var i = Math.max(0, Math.min(n - 1, Math.round((x - pad) / ((xn - pad) || 1) * (n - 1)))); return { x: X(i), y: Y(s.days[i][1]), t: s.say(i) }; } : null };
+    },
+    /* Only scenery, under the title of the other pages. */
+    low: function (s, W) { return { H: 84, g: ridges(W, 84, 0.56) + '<path class="land" d="M0,84V78C' + [W * 0.25, 70, W * 0.4, 82, W * 0.62, 77].map(f1).join(',') + 'C' + [W * 0.8, 73, W * 0.9, 78, W, 75].map(f1).join(',') + 'V84Z"/>' }; }
+  };
+  function draw(el) {
+    var s = el.__scene, W = el.clientWidth;
+    if (!s || !W) return;
+    var k = parseFloat(getComputedStyle(html).fontSize) / 16 || 1, d = KINDS[s.kind](s, W, k);
+    el.__w = W; el.__d = d;
+    el.innerHTML = '<svg width="' + W + '" height="' + Math.round(d.H) + '" viewBox="0 0 ' + W + ' ' + Math.round(d.H) + '" aria-hidden="true">' + d.g + (d.near ? '<g class="read" visibility="hidden"><line class="rule" y1="0" y2="' + Math.round(d.H) + '"/><circle class="dot" r="5.5"/></g>' : '') + '</svg>' + (d.near ? '<div class="tip" hidden></div>' : '');
+  }
+  function read(el, x) {
+    var d = el.__d, q = d && d.near ? d.near(x) : null, g = el.querySelector('.read'), tip = el.querySelector('.tip');
+    if (!g || !tip) return;
+    if (!q) { g.setAttribute('visibility', 'hidden'); tip.hidden = true; return; }
+    g.setAttribute('visibility', 'visible');
+    g.firstChild.setAttribute('x1', q.x); g.firstChild.setAttribute('x2', q.x); g.lastChild.setAttribute('cx', q.x); g.lastChild.setAttribute('cy', q.y);
+    tip.innerHTML = q.t; tip.hidden = false;
+    tip.style.left = Math.max(8, Math.min(el.clientWidth - tip.offsetWidth - 8, q.x - tip.offsetWidth / 2)) + 'px';
+    tip.style.top = (q.y - tip.offsetHeight - 16 > 0 ? q.y - tip.offsetHeight - 16 : q.y + 18) + 'px';
+  }
+  function hide(el) { var g = el.querySelector('.read'), t = el.querySelector('.tip'); if (g) g.setAttribute('visibility', 'hidden'); if (t) t.hidden = true; }
+  var ro = null;
+  try { ro = new ResizeObserver(function (l) { l.forEach(function (x) { if (x.target.clientWidth && x.target.clientWidth !== x.target.__w) draw(x.target); }); }); } catch (e) {}
+  /* Put a landscape in el, or change the one there. spec.kind: climb, peaks, trade or low; spec.label describes it for a screen reader. */
+  function scene(el, spec) {
+    if (!el) return;
+    var first = !el.__scene;
+    el.__scene = spec;
+    if (!spec) { el.innerHTML = ''; return; }
+    if (spec.label) { el.setAttribute('role', 'img'); el.setAttribute('aria-label', spec.label); } else el.setAttribute('aria-hidden', 'true');
+    draw(el);
+    if (!first) return;
+    if (ro) ro.observe(el); else window.addEventListener('resize', function () { draw(el); });
+    el.addEventListener('pointermove', function (e) { read(el, e.clientX - el.getBoundingClientRect().left); });
+    el.addEventListener('pointerdown', function (e) { read(el, e.clientX - el.getBoundingClientRect().left); });
+    el.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hide(el); });
+  }
+  document.addEventListener('pointerdown', function (e) { Array.prototype.forEach.call(document.querySelectorAll('.scene'), function (el) { if (!el.contains(e.target)) hide(el); }); });
+  function redraw() { Array.prototype.forEach.call(document.querySelectorAll('.scene'), draw); }
+  Array.prototype.forEach.call(document.querySelectorAll('.scene.low'), function (el) { scene(el, { kind: 'low' }); });
+  document.addEventListener('wowf:scale', redraw);
+  document.addEventListener('wowf:char-changed', redraw);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw, function () {});
+  window.WOWF_LOOK = { esc: esc, row: row, go: go, lines: lines, facts: facts, bars: bars, fill: fill, scene: scene, redraw: redraw };
+})();

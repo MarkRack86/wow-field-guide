@@ -1,18 +1,25 @@
-/* Build tab: the best talents, rotation, gear, potions and food for each character's two specs, and the class quests.
+/* Build tab: what to do next for your character, then the best talents, rotation, gear, potions and food for its two specs,
+   and the class quests, each on a line that opens.
    Talent plans come from the page's tc-data ("lv" is the first spec, "hv" the second). Gear, potions, food and stat weights
    come from gear-data.js. The rotations, reasons and test results below were worked out on 23 Dec 2026 in WoWSims Forever
    (https://github.com/wowsims/forever) at levels 11 to 60: see "How the builds were worked out" in CLAUDE.md. */
 (function () {
   'use strict';
-  var root = document.getElementById('bb-root'), M = window.WOWF_M, G = window.WOWF_GEAR, DB = window.WOWF_DB;
-  if (!root || !M || !G || !DB) return;
-  var esc = M.esc, money = M.money, store = M.store;
+  var root = document.getElementById('bb-root'), top = document.getElementById('bb-top'), sky = document.getElementById('bb-scene'), panel = document.getElementById('panel-best');
+  var M = window.WOWF_M, G = window.WOWF_GEAR, DB = window.WOWF_DB, LOOK = window.WOWF_LOOK;
+  if (!root || !top || !M || !G || !DB || !LOOK) return;
+  var esc = M.esc, money = M.money, store = M.store, row = LOOK.row;
 
   /* ---------- The specs ----------
+     head: the headline when there's nothing to do next. road: the stops on the picture, [level, what]. climb: what the plan does at
+     each level in LV (damage a second; for healing, thousands healed from one mana bar in three minutes), from tools/sim/climb.py.
      why: a talent's reason. rot: [from level, to level, what, how, a shorter name for "Coming up"]. tips: [from, to, heading, text]. */
+  var LV = [10, 12, 14, 16, 18, 20, 22, 24, 25, 26, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60];
   var SPECS = {
     Shaman: [
       { k: 'enh', n: 'Enhancement', role: 'Questing and damage', plan: 'lv', stat: 'S',
+        head: 'A slow weapon and Windfury', road: [[20, 'Ghost Wolf'], [25, 'Stormstrike'], [30, 'Windfury Weapon'], [32, 'Windfury Totem'], [35, 'Maelstrom Weapon'], [40, 'Rage of the Farseer'], [45, 'Tidal Focus'], [48, 'Flurry']],
+        climb: [24, 28, 31, 36, 40, 46, 48, 60, 77, 78, 84, 110, 114, 127, 130, 132, 173, 182, 184, 192, 196, 218, 223, 233, 266, 287, 322, 334, 341, 372, 384, 454],
         sum: 'A slow two-handed weapon with Windfury Weapon. It is also the strongest Shaman damage spec at 60: 14% ahead of Elemental in raid gear.',
         why: {
           'Thundering Strikes': '5% more critical strikes, on spells and swings.',
@@ -56,7 +63,9 @@
           'One guide skips Maelstrom Weapon while levelling. It’s the best talent in the tree.',
           'Hit rating does almost nothing against enemies of your level once you have Tidal Focus at 45.'] },
       { k: 'resto', n: 'Restoration', role: 'Healing dungeons', plan: 'hv', stat: 'H',
-        sum: 'Your second spec. It opens at 40 with 31 points, which is exactly enough for Riptide.',
+        head: 'Healing opens at 40, with Riptide', road: [], from: 40,
+        climb: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 51, 52, 58, 71, 72, 81, 81, 106, 109, 110],
+        sum: 'That’s when your second spec opens, with 31 points: exactly enough for Riptide. Save the Intellect and healing gear you find on the way.',
         why: {
           'Improved Healing Wave': 'Healing Wave is half a second faster.',
           'Mindfulness': 'Half your mana regeneration keeps going while you cast: 30 to 45% more healing over a three-minute fight.',
@@ -91,6 +100,8 @@
     ],
     Warlock: [
       { k: 'aff', n: 'Affliction', role: 'Questing', plan: 'lv', stat: 'SP',
+        head: 'Spells tick while your wand works', road: [[14, 'instant Corruption'], [20, 'the Succubus'], [25, 'Nightfall'], [30, 'Siphon Life'], [40, 'Wrack'], [43, 'Soul Siphon']],
+        climb: [17, 18, 27, 28, 36, 46, 47, 58, 60, 61, 65, 75, 75, 76, 76, 79, 82, 84, 91, 99, 100, 120, 131, 148, 164, 187, 203, 210, 225, 256, 282, 321],
         sum: 'Damage over time while your wand does the rest. The best of the three trees up to level 24, and the easiest on mana all the way.',
         why: {
           'Improved Corruption': 'Corruption gets faster with each point, and instant at level 14.',
@@ -133,6 +144,8 @@
           'Guides often fill with Shadow Bolt. Up to 40 your wand does as much for no mana.',
           'If you don’t mind drinking, Destruction with Conflagrate does 4 to 12% more damage from 25 to 39, for 30 to 80% more mana.'] },
       { k: 'demo', n: 'Demonology', role: 'Dungeons and raids', plan: 'hv', stat: 'SP',
+        head: 'The strongest in a group from 35', road: [[20, 'Demonic Sacrifice'], [25, 'Demonic Brand'], [33, 'Soul Link'], [40, 'Demonic Pact'], [50, 'Aftermath']],
+        climb: [12, 13, 15, 16, 28, 33, 37, 42, 50, 54, 59, 76, 86, 97, 102, 107, 116, 121, 126, 137, 142, 160, 174, 182, 197, 213, 244, 251, 262, 287, 323, 390],
         sum: 'From level 35 it does 15 to 35% more damage to one enemy than Affliction, as long as someone else holds it. Use it as your second spec at 40, or respec around 31 if you mostly run dungeons.',
         why: {
           'Unholy Power': 'Your demon does 10% more.',
@@ -204,6 +217,10 @@
     CR: '1% crit', HR: '1% hit', HA: '1% haste', MP: 'mana per 5 sec', DPS: 'weapon damage a second', WD: 'wand damage a second' };
   var TXT = [['S', 'Str'], ['A', 'Agi'], ['T', 'Sta'], ['I', 'Int'], ['P', 'Spi'], ['AP', 'attack power'], ['SP', 'spell power'], ['H', 'healing'], ['SS', 'shadow damage'], ['SF', 'fire damage'],
     ['SN', 'nature damage'], ['MP', 'mana per 5 sec']], PCT = [['CR', 'crit'], ['HR', 'hit'], ['HA', 'haste']];
+  /* What to call each slot in a sentence: [name, 1 if it's plural]. */
+  var NOUN = { TWO: ['weapon'], HEAD: ['helm'], NECK: ['necklace'], SHOULDER: ['shoulders', 1], BACK: ['cloak'], CHEST: ['chest piece'], WRIST: ['bracers', 1], HANDS: ['gloves', 1], WAIST: ['belt'], LEGS: ['leggings', 1], FEET: ['boots', 1],
+    FINGER: ['rings', 1], TRINKET: ['trinkets', 1], RANGED: ['wand'] };
+  var PREP = { 'Before the fight': 1, 'Demon': 1 }, SHORT = { 'At 5 Maelstrom stacks: Lightning Bolt': 'Lightning Bolt at 5 stacks', 'Nature’s Swiftness, then Healing Wave': 'Nature’s Swiftness' };
   var specK = store.get('wowf-bbspec', ''), viewL = 0;
 
   function cls() { return window.WOWF_CHAR().cls; }
@@ -307,38 +324,35 @@
     next.forEach(function (x) { var l = out[out.length - 1]; if (l && l.n === x.n) { l.to = x.lvl; l.r = x.r; } else out.push({ n: x.n, from: x.lvl, to: x.lvl, r: x.r, max: x.max, text: x.text }); });
     return out;
   }
-  function lv(a, b) { return a === b ? 'Level ' + a : 'Levels ' + a + '–' + b; }
-  function talentHtml(sp, S) {
+  function steps(l) { return '<ol class="steps">' + l.map(function (x) { return '<li' + (x[3] ? ' class="done"' : '') + '><span class="lv">' + esc(x[0]) + '</span><span>' + x[1] + '<span class="note">' + esc(x[2]) + '</span></span></li>'; }).join('') + '</ol>'; }
+  function talentRow(sp, S) {
     if (!S) return '';
-    var h = '<div class="block" id="bb-talents"><h3>Talents</h3>', free = S.points - S.total;
-    if (S.first && S.synced) {
-      if (S.extra.length) h += '<p><span class="chip bad">Off plan</span> ' + esc('You have ' + M.listAnd(S.extra) + ' that the plan takes later or not at all. That’s fine to keep: the list below carries on from where you are.') + '</p>';
-      else h += '<p><span class="chip ok">On plan</span> ' + esc('Your ' + M.plural(S.total, 'point') + (S.total === 1 ? ' matches' : ' match') + ' it.' + (free > 0 ? ' You have ' + M.plural(free, 'point') + ' to spend now.' : '')) + '</p>';
-      if (S.next.length) {
-        h += '<ol class="bb-next">' + group(S.next).slice(0, 5).map(function (x) {
-          var now = x.from - 9 <= S.points;
-          if (now && x.to - 9 > S.points) now = false, x.lab = 'Up to level ' + x.to;
-          return '<li><span class="bb-lv">' + (now ? 'Now' : esc(x.lab || lv(x.from, x.to))) + '</span><span><b>' + esc(x.n) + '</b> ' + x.r + '/' + x.max + '<span class="note bb-why">' + esc(whyOf(sp, x.n) || x.text) + '</span></span></li>';
-        }).join('') + '</ol>';
-      } else h += '<p>You have every point in the plan.</p>';
-    } else if (!S.first) h += '<p class="note">' + esc('Your second spec opens at level 40. ' + (sp.k === 'demo' ? 'Before that it means a respec.' : 'Put all 31 points in at once, in any order the tree allows.')) + '</p>';
-    h += '<details class="more" data-keep="bb-order"' + (S.first && S.synced ? '' : ' open') + '><summary>The full order, 10 to 60</summary><div class="more-body"><ol class="bb-next">' + S.runs.map(function (x) {
-      return '<li' + (S.first && S.synced && x.to < S.L ? ' class="done"' : '') + '><span class="bb-lv">' + esc(x.from === x.to ? '' + x.from : x.from + '–' + x.to) + '</span><span><b>' + esc(x.n) + '</b> ' + x.r + '/' + x.max + '<span class="note bb-why">' + esc(whyOf(sp, x.n) || x.text) + '</span></span></li>';
-    }).join('') + '</ol><p><button type="button" class="linkish" data-goto="talents">Open the talent calculator</button></p></div></details></div>';
-    return h;
+    var h = '', val = 'Levels 10 to 60', free = S.points - S.total, mine = S.first && S.synced;
+    if (mine) {
+      if (S.extra.length) h += '<p>' + esc('You have ' + M.listAnd(S.extra) + ' that the plan takes later or not at all. That’s fine to keep: the list below carries on from where you are.') + '</p>';
+      else h += '<p>' + esc('Your ' + M.plural(S.total, 'point') + (S.total === 1 ? ' matches' : ' match') + ' the plan.' + (free > 0 ? ' You have ' + M.plural(free, 'point') + ' to spend now.' : '')) + '</p>';
+      val = free > 0 && S.next.length ? M.plural(free, 'point') + ' to spend' : S.next.length ? (S.extra.length ? 'Off plan' : 'On plan') + ', next at ' + S.next[0].lvl : 'All done';
+      if (S.next.length) h += steps(group(S.next).slice(0, 5).map(function (x) {
+        var now = x.from - 9 <= S.points;
+        if (now && x.to - 9 > S.points) now = false, x.lab = 'Up to ' + x.to;
+        return [now ? 'Now' : x.lab || (x.from === x.to ? 'At ' + x.from : x.from + '–' + x.to), '<b>' + esc(x.n) + '</b> ' + x.r + '/' + x.max, whyOf(sp, x.n) || x.text];
+      }));
+      else h += '<p>You have every point in the plan.</p>';
+    } else if (!S.first) { h += '<p>' + esc('Your second spec opens at level 40. ' + (sp.k === 'demo' ? 'Before that it means a respec.' : 'Put all 31 points in at once, in any order the tree allows.')) + '</p>'; val = 'From level 40'; }
+    var all = steps(S.runs.map(function (x) { return [x.from === x.to ? '' + x.from : x.from + '–' + x.to, '<b>' + esc(x.n) + '</b> ' + x.r + '/' + x.max, whyOf(sp, x.n) || x.text, mine && x.to < S.L]; }));
+    h += mine ? '<details class="more" data-keep="bb-order"><summary>The full order, 10 to 60</summary><div class="more-body">' + all + '</div></details>' : all;
+    return row('Talents', esc(val), h + '<p><button type="button" class="linkish" data-goto="talents">Open the talent trees</button></p>', { h: 3, keep: 'b-talents', id: 'bb-talents' });
   }
 
   /* ---------- Rotation ---------- */
-  function rotHtml(sp, L) {
-    var on = sp.rot.filter(function (r) { return L >= r[0] && L <= r[1]; }), soon = sp.rot.map(function (r) { return [r[0], r[4] || r[2]]; }).concat(SOON[cls()] || []).filter(function (r) { return r[0] > L && r[0] <= L + 10; }), tips = sp.tips.filter(function (t) { return L >= t[0] && L <= t[1]; });
-    var h = '<div class="block" id="bb-rot"><h3>Rotation at level ' + L + '</h3><p class="note">In this order: use the first one that’s ready.</p><ol class="bb-rot">' +
-      on.map(function (r) { return '<li><b>' + esc(r[2]) + '</b><span>' + esc(txt(r[3], L)) + '</span></li>'; }).join('') + '</ol>';
-    if (tips.length) h += '<dl class="rot">' + tips.map(function (t) { return '<div><dt>' + esc(t[2]) + '</dt><dd>' + esc(t[3]) + '</dd></div>'; }).join('') + '</dl>';
-    var at = {}; soon.forEach(function (r) { (at[r[0]] = at[r[0]] || []).push(r[1]); });
-    if (soon.length) h += '<p class="note">' + esc('Coming up: ' + Object.keys(at).map(function (l) { return M.listAnd(at[l]) + ' at ' + l; }).join('; ') + '.') + '</p>';
-    var hd = HANDY[cls()];
-    if (hd) h += '<details class="more" data-keep="bb-handy"><summary>Handy to know</summary><div class="more-body"><ul>' + hd.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div></details>';
-    return h + '</div>';
+  function rotRow(sp, L) {
+    var on = sp.rot.filter(function (r) { return L >= r[0] && L <= r[1]; }), tips = sp.tips.filter(function (t) { return L >= t[0] && L <= t[1]; }), at = {}, hd = HANDY[cls()];
+    sp.rot.map(function (r) { return [r[0], r[4] || r[2]]; }).concat(SOON[cls()] || []).forEach(function (r) { if (r[0] > L && r[0] <= L + 10) (at[r[0]] = at[r[0]] || []).push(r[1]); });
+    var h = '<p class="note">Use the first one that’s ready.</p><ol class="pins">' + on.map(function (r) { return '<li><b>' + esc(r[2]) + '</b><span>' + esc(txt(r[3], L)) + '</span></li>'; }).join('') + '</ol>';
+    if (tips.length) h += '<details class="more" data-keep="b-tips"><summary>' + esc(M.listAnd(tips.map(function (t, i) { return i ? t[2].charAt(0).toLowerCase() + t[2].slice(1) : t[2]; }))) + '</summary><div class="more-body"><dl class="kv">' + tips.map(function (t) { return '<div><dt>' + esc(t[2]) + '</dt><dd>' + esc(t[3]) + '</dd></div>'; }).join('') + '</dl></div></details>';
+    if (Object.keys(at).length || hd) h += '<details class="more" data-keep="b-soon"><summary>Coming up, and handy to know</summary><div class="more-body"><ul class="dots">' + Object.keys(at).map(function (l) { return '<li>' + esc('At ' + l + ': ' + M.listAnd(at[l]) + '.') + '</li>'; }).join('') + (hd || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div></details>';
+    var val = on.filter(function (r) { return !PREP[r[2]]; }).slice(0, 3).map(function (r) { return SHORT[r[2]] || r[2]; }).join(', ');
+    return row('Rotation', esc(val), h, { h: 3, keep: 'b-rot', id: 'bb-rot' });
   }
 
   /* ---------- Gear ---------- */
@@ -349,17 +363,16 @@
     return out.join(', ');
   }
   function priceOf(id) { var p = M.gearPrices(), v = p && p.p && p.p[id]; return v > 0 ? v : null; }
-  function itemHtml(id, gain, slot) {
-    var r = G.items[id], p = r[5] ? priceOf(id) : null;
-    return '<span class="bb-item q' + esc(r[1]) + '">' + esc(r[0]) + '</span>' + (gain ? ' ' + gain : '') +
-      '<span class="mk-sub">' + esc([r[2] > 1 ? (r[4][0].indexOf('Quest') === 0 ? 'About level ' : 'Level ') + r[2] : '', statTxt(id, slot) || 'works by its effect'].filter(Boolean).join(' · ')) + '</span>' +
-      '<span class="mk-sub">' + esc(r[4].join(', or ')) + (p ? ' · <b class="bb-ah">' + money(p) + ' on the Auction House now</b>' : r[5] && M.gearPrices() ? ' · none listed right now' : '') + '</span>';
+  function qname(id) { var r = G.items[id]; return '<span class="q' + esc(r[1]) + '">' + esc(r[0]) + '</span>'; }
+  /* An item's level and stats, then where it comes from and what one costs now. */
+  function itemFacts(id, slot) {
+    var r = G.items[id], p = r[5] ? priceOf(id) : null, st = statTxt(id, slot), src = r[4].join(', or ');
+    if (p) src = src.replace(/: (watch the Auction House|buy it)/g, '');  /* the price that follows says the same */
+    return '<p class="note">' + esc((r[2] > 1 ? (r[4][0].indexOf('Quest') === 0 ? 'About level ' : 'Level ') + r[2] + ': ' : '') + (st || 'works by its effect')) + '</p>' +
+      '<p>' + esc(src) + '.' + (p ? ' <b class="up">' + money(p) + ' on the Auction House now.</b>' : r[5] && M.gearPrices() ? ' None listed right now.' : '') + '</p>';
   }
-  function gainChip(d, k, L) {
-    var p = d * perPoint(k, L);
-    if (d < 0.5) return '';
-    return '<span class="chip ok"><span class="nc">+' + (p >= 0.95 ? Math.round(p) : p.toFixed(1)) + '%</span><span class="vh"> ' + (k === 'resto' ? 'healing' : 'damage') + '</span></span>';
-  }
+  function pctOf(d, k, L) { var p = d * perPoint(k, L); return p >= 0.95 ? Math.round(p) : p.toFixed(1); }
+  function gain(d, k, L) { return d < 0.5 ? '' : '<b class="up">+' + pctOf(d, k, L) + '%</b><span class="vh"> ' + (k === 'resto' ? 'healing' : 'damage') + '</span>'; }
   function gearRows(sp, L) {
     var w = weights(sp.k, L), mine = L === M.charLevel();
     return SLOTS.filter(function (s) { return s[0] !== 'RANGED' || (cls() === 'Warlock' ? true : best(sp.k, 'RANGED', L, w).length > 0); }).map(function (s) {
@@ -368,33 +381,35 @@
       return { slot: s[0], name: name, p: p, worn: n, v: v, gain: n.known && mine ? v - n.v : null };
     }).filter(function (x) { return x.p.set.length || x.worn.items.length; });
   }
-  function gearHtml(sp, L, rows) {
+  function gearRow(sp, L, rows, now) {
     var mineL = M.charLevel(), mine = L === mineL, w = weights(sp.k, L), synced = chSync() && chSync().gear, lv2 = [mineL, Math.min(60, mineL + 5), Math.min(60, mineL + 10), 60].filter(function (x, i, a) { return a.indexOf(x) === i; });
-    var known = rows.some(function (x) { return x.gain != null; }), h = '<div class="block" id="bb-gear"><h3>Best gear at level ' + L + '</h3>';
-    h += '<fieldset class="seg compact"><legend class="vh">Show gear for level</legend><div class="seg-opts bb-lvls">' + lv2.map(function (x) {
+    var known = rows.some(function (x) { return x.gain != null; }), list = rows.slice(), h = '';
+    if (lv2.length > 1) h += '<fieldset><legend class="vh">Show gear for level</legend><div class="seg">' + lv2.map(function (x) {
       return '<label class="seg-opt"><input class="vh" type="radio" name="bblvl" value="' + x + '"' + (x === L ? ' checked' : '') + '><span class="seg-box">' + (x === mineL ? 'Now' : 'At ' + x) + '</span></label>';
     }).join('') + '</div></fieldset>';
-    h += '<p class="note">' + esc(mine && known ? 'Biggest gains first, against what ' + (chSync().name || 'you') + ' has on.' : 'The best you can wear at this level, from quests, dungeons, crafting and the Auction House.') + (L === 60 ? ' Raid drops are left out.' : '') + '</p>';
-    var list = rows.slice();
+    h += '<p class="note">' + esc((mine && known ? 'Biggest gains first, against what ' + (chSync().name || 'you') + ' has on.' : 'The best you can wear at level ' + L + ', from quests, dungeons, crafting and the Auction House.') + (L === 60 ? ' Raid drops are left out.' : '')) + '</p>';
     if (mine && known) list.sort(function (a, b) { return (b.gain == null ? -1 : b.gain) - (a.gain == null ? -1 : a.gain); });
-    h += '<ul class="bb-gear">' + list.map(function (x) {
-      var done = mine && x.gain != null && x.gain < 0.5, cur = x.worn.items, set = x.p.set;
-      var row = '<li' + (done ? ' class="done"' : '') + '><div class="bb-slot"><span class="kv-name">' + esc(x.name) + '</span>' + (synced && mine ? '<span class="note">' + (cur.length ? 'Now: ' + esc(M.listAnd(cur.map(function (c) { return c.n; }))) : '<b>Empty now</b>') + '</span>' : '') + '</div>';
-      if (done) return row + '<p class="note">Nothing better at your level.</p></li>';
-      var own = {}; cur.forEach(function (c) { own[c.id] = 1; });
-      set.forEach(function (i, n) { row += '<div class="bb-pick">' + itemHtml(i.id, n === 0 && x.gain != null ? gainChip(x.gain, sp.k, L) : '', x.slot) + (own[i.id] && mine ? '<span class="mk-sub"><b>You have it.</b></span>' : '') + '</div>'; });
-      if (x.p.rest.length) row += '<details class="more bb-alt" data-keep="bb-' + x.slot + '"><summary>Other good ones</summary><div class="more-body">' + x.p.rest.map(function (i) {
+    h += '<div class="sub" id="bb-slots">' + list.map(function (x) {
+      var cur = x.worn.items, set = x.p.set, own = {}, has = M.listAnd(cur.map(function (c) { return c.n; }));
+      cur.forEach(function (c) { own[c.id] = 1; });
+      if (mine && x.gain != null && x.gain < 0.5) return '<div class="plainrow soft"><span class="slot">' + esc(x.name) + '</span>' + esc(has || 'Nothing') + ': nothing better at your level</div>';
+      var b = synced && mine ? '<p>' + (cur.length ? 'You’re wearing ' + esc(has) + '.' : 'This slot is empty.') + '</p>' : '';
+      b += set.map(function (i) { return (set.length > 1 ? '<h4>' + qname(i.id) + '</h4>' : '') + itemFacts(i.id, x.slot) + (own[i.id] && mine ? '<p><b>You have it.</b></p>' : ''); }).join('');
+      var alts = x.p.rest.map(function (i) {
         var base = x.gain != null ? i.v - (cur.length > 1 ? Math.min.apply(null, cur.map(function (c) { return c.v; })) : cur[0] ? cur[0].v : 0) : 0;
-        return '<div class="bb-pick">' + itemHtml(i.id, x.gain != null ? gainChip(base, sp.k, L) : '', x.slot) + '</div>';
-      }).join('') + '</div></details>';
-      return row + '</li>';
-    }).join('') + '</ul>';
+        return '<li><div class="alt"><span>' + qname(i.id) + '</span><span>' + (x.gain != null ? gain(base, sp.k, L) : '') + '</span></div>' + itemFacts(i.id, x.slot) + '</li>';
+      });
+      if (alts.length) b += '<h4>Also good</h4><ul class="alts">' + alts.slice(0, 3).join('') + '</ul>';
+      if (alts.length > 3) b += '<details class="more" data-ses="ga-' + x.slot + '"><summary>' + (alts.length - 3) + ' more</summary><div class="more-body"><ul class="alts">' + alts.slice(3).join('') + '</ul></div></details>';
+      return row('<span class="slot">' + esc(x.name) + '</span>' + M.listAnd(set.map(function (i) { return qname(i.id); })), x.gain != null ? gain(x.gain, sp.k, L) : '', b, { ses: 'g-' + x.slot });
+    }).join('') + '</div>';
     /* the weights behind it */
     var order = Object.keys(w).filter(function (k) { return WNAME[k] && w[k] >= 0.1 && k !== 'T' && k !== sp.stat && !(k === 'SP' && sp.k === 'resto') && !(k === 'H'); }).sort(function (a, b) { return w[b] - w[a]; });
-    h += '<details class="more" data-keep="bb-weights"><summary>What each stat is worth</summary><div class="more-body"><p>' + esc('In points of ' + (sp.k === 'resto' ? 'healing' : WNAME[sp.stat]) + ', at level ' + L + '. One point is about ' + (perPoint(sp.k, L)).toFixed(2) + '% more ' + (sp.k === 'resto' ? 'healing' : 'damage') + '.') + '</p><ul class="bb-w">' +
-      order.map(function (k) { return '<li><span>' + esc(WNAME[k].charAt(0).toUpperCase() + WNAME[k].slice(1)) + '</span><b>' + (w[k] >= 10 ? Math.round(w[k]) : w[k].toFixed(1)) + '</b></li>'; }).join('') +
-      '</ul><p class="note">Items with random stats, like “of the Bear”, aren’t here. Score one yourself with these numbers.</p></div></details>';
-    return h + '</div>';
+    h += '<details class="more" data-keep="bb-weights"><summary>What each stat is worth</summary><div class="more-body"><p>' + esc('In points of ' + (sp.k === 'resto' ? 'healing' : WNAME[sp.stat]) + ', at level ' + L + '. One point is about ' + (perPoint(sp.k, L)).toFixed(2) + '% more ' + (sp.k === 'resto' ? 'healing' : 'damage') + '.') + '</p><dl class="led">' +
+      order.map(function (k) { return '<div><dt>' + esc(WNAME[k].charAt(0).toUpperCase() + WNAME[k].slice(1)) + '</dt><dd>' + (w[k] >= 10 ? Math.round(w[k]) : w[k].toFixed(1)) + '</dd></div>'; }).join('') +
+      '</dl><p class="note">Items with random stats, like “of the Bear”, aren’t here. Score one yourself with these numbers.</p></div></details>';
+    var up = now.filter(function (x) { return x.gain != null && x.gain >= 0.5; }).sort(function (a, b) { return b.gain - a.gain; }), any = now.some(function (x) { return x.gain != null; });
+    return row('Gear', up.length ? M.plural(up.length, 'upgrade') + ', up to ' + gain(up[0].gain, sp.k, mineL) : any ? 'Nothing better yet' : 'The best in each slot', h, { h: 3, keep: 'b-gear', id: 'bb-gear' });
   }
 
   /* ---------- Potions and food ----------
@@ -469,29 +484,31 @@
     if (x.st.MANA) return 'About ' + x.st.MANA.toLocaleString('en-GB') + ' mana at once';
     return Object.keys(x.st).map(function (s) { return s === 'CR' ? x.st[s] + '% crit' : '+' + x.st[s] + ' ' + KTXT[s]; }).join(' and ') + ' for ' + lasts(x.min);
   }
-  function kitRow(x, sp, L, why) {
-    var c = x.c, t = [];
-    if (c.cook) t.push('You can cook it.');
-    if (c.make != null && (c.buy == null || c.make < c.buy)) t.push('Make it for ' + money(Math.round(c.make)) + (c.buy != null ? ', against ' + money(c.buy) + ' to buy.' : '.'));
-    else if (c.buy != null) t.push(money(c.buy) + ' each on the Auction House' + (c.qty < 10 ? ', only ' + c.qty + ' listed' : '') + (c.make != null ? ', cheaper than making it.' : '.'));
-    var name = M.NAMES[x.id] ? '<button type="button" class="mk-item" data-item="' + x.id + '">' + esc(x.n) + '</button>' : esc(x.n);
-    return '<li><div class="bb-pick"><span class="bb-item">' + name + '</span>' + (x.g ? '<span>' + gainChip(x.g, sp.k, L) + (x.value ? ' <span class="chip gold">Best value</span>' : '') + '</span>' : '') + '<span class="mk-sub">' + esc((why ? why + ' ' : '') + doseText(x) + '. ' + t.join(' ')) + '</span></div></li>';
+  /* One to drink or eat: what it adds, what it does, and the cheapest way to get it. */
+  function kitLine(x, sp, L, why) {
+    var c = x.c, t = c.cook ? 'You can cook it' : c.make != null && (c.buy == null || c.make < c.buy) ? 'Make it: ' + money(Math.round(c.make)) : c.buy != null ? money(c.buy) + ' to buy' + (c.qty < 10 ? ', only ' + c.qty + ' listed' : '') : '';
+    var name = M.NAMES[x.id] ? '<button type="button" class="mk-item" data-item="' + x.id + '"><b>' + esc(x.n) + '</b></button>' : '<b>' + esc(x.n) + '</b>';
+    return '<li><div class="alt"><span>' + name + (x.value ? ' <span class="chip is-good">Best value</span>' : '') + '</span><span>' + (x.g ? gain(x.g, sp.k, L) : '') + '</span></div><p class="note">' + esc((why ? why + ' ' : '') + doseText(x) + '. ' + (t ? t + '.' : '')) + '</p></li>';
   }
-  function kitHtml(sp, L) {
-    if (!M.isLoaded() || !M.latest()) return '';
-    var k = kitFor(sp, L), pp = perPoint(sp.k, L), on = k.keep.concat(k.food.slice(0, 1)), tot = on.reduce(function (a, x) { return a + x.g; }, 0) * pp, hour = 0;
+  function kitSum(sp, L, k) {
+    var on = k.keep.concat(k.food.slice(0, 1)), tot = on.reduce(function (a, x) { return a + x.g; }, 0) * perPoint(sp.k, L), hour = 0;
     on.forEach(function (x) { hour += (x.c.min || 0) * 60 / x.min; });
-    var h = '<div class="block" id="bb-kit"><h3>Potions and food at level ' + L + '</h3>';
-    if (on.length) h += '<p class="note">' + esc('All of these work together: about ' + Math.round(tot) + '% more ' + (sp.k === 'resto' ? 'healing' : 'damage') + (hour >= 1 ? ' for about ' + money(Math.round(hour)) + ' an hour' : '') + '. Save them for elites and dungeons.' +
-      (mixes() ? ' Amounts include your Mixology: elixirs you drink are a quarter stronger and last twice as long.' : '')) + '</p>';
-    h += '<ul class="bb-gear">' + k.keep.map(function (x) { return kitRow(x, sp, L, ''); }).join('') + k.food.map(function (x, i) { return kitRow(x, sp, L, i ? 'Or, from your own Cooking:' : 'Food:'); }).join('') + '</ul>';
-    if (k.none) h += '<p class="note">' + esc(k.none.n + ' would add ' + doseText(k.none).replace(/^\+/, '') + ', but none is listed right now.') + '</p>';
-    h += '<p class="note">' + esc('Any food you eat also gives 5% more experience from kills while it lasts.' + (sp.k === 'enh' ? ' Skip sharpening stones and oils: they’d replace your weapon imbue.' : '')) + '</p>';
-    if (k.use.length) h += '<details class="more" data-keep="bb-use"><summary>For emergencies and big fights</summary><div class="more-body"><ul class="bb-gear">' + k.use.map(function (x) { return kitRow(x, sp, L, ''); }).join('') + '</ul><p class="note">' +
-      esc('Potions share one cooldown' + (cls() === 'Warlock' ? ', but your Healthstone doesn’t use it' : '') + '.') + '</p></div></details>';
-    var fish = M.profSkill('Fishing');
-    if (fish && fish.sk >= 20) h += '<p class="note">' + esc('At a campfire, your Fishing can place a Fish Bowl (a Raw Brilliant Smallfish and an Empty Vial): 8% more of every stat for an hour, once you’ve sat by the fire for a minute. It doesn’t stack with Blessing of Kings.') + '</p>';
-    return h + '</div>';
+    return on.length ? { pct: Math.round(tot), hour: hour >= 1 ? money(Math.round(hour)) : '' } : null;
+  }
+  function kitRow(sp, L, k) {
+    if (!k) return '';
+    var s = kitSum(sp, L, k), fish = M.profSkill('Fishing'), t = [], h = '';
+    if (s) h += '<p>' + esc('All of these work together. Save them for elites and dungeons.') + '</p>';
+    h += '<ul class="alts">' + k.keep.map(function (x) { return kitLine(x, sp, L, ''); }).join('') + k.food.map(function (x, i) { return kitLine(x, sp, L, i ? 'Or, from your own Cooking:' : 'Food:'); }).join('') + '</ul>';
+    if (k.use.length) h += '<details class="more" data-keep="bb-use"><summary>For emergencies and big fights</summary><div class="more-body"><ul class="alts">' + k.use.map(function (x) { return kitLine(x, sp, L, ''); }).join('') + '</ul></div></details>';
+    if (mixes()) t.push('Amounts include your Mixology: elixirs you drink are a quarter stronger and last twice as long.');
+    t.push('Any food you eat also gives 5% more experience from kills while it lasts.');
+    if (sp.k === 'enh') t.push('Skip sharpening stones and oils: they’d replace your weapon imbue.');
+    if (k.use.length) t.push('Potions share one cooldown' + (cls() === 'Warlock' ? ', but your Healthstone doesn’t use it' : '') + '.');
+    if (k.none) t.push(k.none.n + ' would add ' + doseText(k.none).replace(/^\+/, '') + ', but none is listed right now.');
+    if (fish && fish.sk >= 20) t.push('At a campfire, your Fishing can place a Fish Bowl (a Raw Brilliant Smallfish and an Empty Vial): 8% more of every stat for an hour, once you’ve sat by the fire for a minute. It doesn’t stack with Blessing of Kings.');
+    h += '<details class="more" data-keep="b-kitnotes"><summary>Good to know</summary><div class="more-body"><ul class="dots">' + t.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></details>';
+    return row('Potions and food', s ? '<b class="up">+' + s.pct + '%</b>' + (s.hour ? ' for ' + s.hour + ' an hour' : '') : 'Nothing worth it yet', h, { h: 3, keep: 'b-kit', id: 'bb-kit' });
   }
 
   /* ---------- Class quests ---------- */
@@ -503,19 +520,18 @@
   }
   function quests() { return (CQ[cls()] || []).map(cqState); }
   function openQuests(L) { return quests().filter(function (x) { return !x.done && x.q.l <= L; }); }
-  function questHtml(L) {
+  function questRow(L) {
     var all = quests(), open = openQuests(L), next = all.filter(function (x) { return !x.done && x.q.l > L; }), done = all.filter(function (x) { return x.done; });
     if (!all.length) return '';
-    function row(x, lab) {
-      return '<li class="' + (x.done ? 'done' : '') + '"><span class="lv">Lv ' + x.q.l + '</span><div class="cq-body"><div class="cq-head"><p class="cq-title">' + esc(x.q.t) + (lab ? ' <span class="kind' + (x.log === 'now' ? ' now' : '') + '">' + lab + '</span>' : '') + '</p>' +
-        '<label class="cq-tick"><input type="checkbox" data-cq="' + esc(x.key) + '"' + (x.done ? ' checked' : '') + '> Done</label></div>' + (x.done ? '' : '<p>' + esc(x.q.b) + '</p>') + '</div></li>';
+    function one(x, lab) {
+      return '<li' + (x.done ? ' class="done"' : '') + '><label class="tick"><input type="checkbox" data-cq="' + esc(x.key) + '"' + (x.done ? ' checked' : '') + '><span class="cq-title">' + esc(x.q.t) + '</span></label>' +
+        '<p class="note">' + esc(lab || 'Level ' + x.q.l + '.') + (x.done ? '' : ' ' + esc(x.q.b)) + '</p></li>';
     }
-    var h = '<div class="block" id="bb-cq"><h3>Class quests</h3>';
-    if (open.length) h += '<ol class="cq">' + open.map(function (x) { return row(x, x.log === 'now' ? 'In your quest log' : 'Open now'); }).join('') + '</ol>';
-    else h += '<p>' + esc(next.length ? 'None open at your level. The next is at ' + next[0].q.l + ': ' + next[0].q.t + '.' : 'You’ve done them all.') + '</p>';
-    if (next.length) h += '<details class="more" data-keep="bb-cqnext"><summary>Later (' + next.length + ')</summary><div class="more-body"><ol class="cq">' + next.map(function (x) { return row(x, ''); }).join('') + '</ol></div></details>';
-    if (done.length) h += '<details class="more" data-keep="bb-cqdone"><summary>Done (' + done.length + ')</summary><div class="more-body"><ol class="cq">' + done.map(function (x) { return row(x, ''); }).join('') + '</ol></div></details>';
-    return h + '</div>';
+    function list(l, lab) { return '<ol class="cq">' + l.map(function (x) { return one(x, lab ? lab(x) : ''); }).join('') + '</ol>'; }
+    var h = open.length ? list(open, function (x) { return x.log === 'now' ? 'In your quest log.' : 'Open now, from level ' + x.q.l + '.'; }) : '<p>' + esc(next.length ? 'None open at your level.' : 'You’ve done them all.') + '</p>';
+    if (next.length) h += '<details class="more" data-keep="bb-cqnext"><summary>Later (' + next.length + ')</summary><div class="more-body">' + list(next) + '</div></details>';
+    if (done.length) h += '<details class="more" data-keep="bb-cqdone"><summary>Done (' + done.length + ')</summary><div class="more-body">' + list(done) + '</div></details>';
+    return row('Class quests', open.length ? open.length + ' to do' : next.length ? 'Next at ' + next[0].q.l : 'All done', h, { h: 3, keep: 'b-cq', id: 'bb-cq' });
   }
 
   /* Something nearly as good that you can make yourself. */
@@ -542,8 +558,6 @@
     });
     return out.sort(function (a, b) { return b.g - a.g; }).slice(0, 2);
   }
-  function pct(sp, L, g) { var c = perPoint(sp.k, L) * g; return '+' + (c >= 0.95 ? Math.round(c) : c.toFixed(1)) + '%'; }
-
   /* The best upgrade for a slot that you can go and get: listed for no more than the money on the Trader tab, or from a
      quest, a boss, a vendor or a craft. */
   function getNow(x) {
@@ -557,6 +571,15 @@
   }
 
   /* ---------- The tab ---------- */
+  /* Where an item comes from, to follow its name in a sentence. */
+  function from(id, p) {
+    var t = G.items[id][4][0], m;
+    if (p) return ', listed for ' + money(p) + ' on the Auction House now';
+    if ((m = /^Quest: (.+?)(?: \(([^()]+)\))?$/.exec(t))) return ', from the quest “' + m[1] + '”' + (m[2] ? ' (' + m[2] + ')' : '');
+    if ((m = /^(.+): ordinary enemies$/.exec(t))) return ', from ordinary enemies (' + m[1] + ')';
+    if (/^(Made with|Sold by|Friendly|Honored|Revered|Exalted|World drop)/.test(t)) return ': ' + t.charAt(0).toLowerCase() + t.slice(1);
+    return ', from ' + t;
+  }
   /* What changed while you were away, when something did. Price moves are on the Herbs tab. */
   function sinceHtml() {
     var c = M.isLoaded() ? M.changes() : null, t = [];
@@ -565,48 +588,69 @@
     if (c.hotfix) t.push('<button type="button" class="linkish" data-goto="updates">new hotfix notes</button>');
     return '<p class="note">' + esc('Since ' + M.when(c.at) + ': ') + M.listAnd(t) + '.</p>';
   }
-  function topHtml(sp, S, rows, L) {
-    var h = '<div class="now-box bb-do"><p class="label">Do this next</p>' + sinceHtml() + '<ul class="plain">', n = S && S.first && S.synced && S.next[0], free = S ? S.points - S.total : 0;
-    var gaps = rows.filter(function (x) { return x.gain != null && x.gain >= 0.5 && x.p.set.length; }).map(getNow).filter(function (o) { return o && o.g >= 0.5; }).sort(function (a, b) { return b.g - a.g; }).slice(0, 2);
-    if (n) h += '<li><b>' + (free > 0 ? 'Spend your talent ' + (free > 1 ? 'points' : 'point') + ':' : 'Next talent, at ' + n.lvl + ':') + '</b> ' + esc(n.n + ' ' + n.r + '/' + n.max) + '</li>';
-    gaps.forEach(function (o) {
-      var x = o.x, r = G.items[o.id], p = o.p, c = perPoint(sp.k, L) * o.g;
-      h += '<li><b>' + esc(x.worn.items.length ? 'Replace your ' + (x.slot === 'TWO' ? 'weapon' : x.name.toLowerCase()) + ':' : 'Fill your empty ' + x.name.toLowerCase() + ' slot:') + '</b> ' + esc(r[0] + ', about +' + (c >= 0.95 ? Math.round(c) : c.toFixed(1)) + '% ' + (sp.k === 'resto' ? 'healing' : 'damage') + '. ' + (p ? money(p) + ' on the Auction House now' : r[4][0]) + '.' + (o.id === x.p.set[0].id ? ownMake(x) : '')) + '</li>';
-    });
-    var shown = {}; gaps.forEach(function (o) { if (o.p) shown[o.x.slot] = 1; });
-    var buy = buyNow(sp, rows, L, shown);
-    if (buy.length) h += '<li><b>Buy today:</b> ' + buy.map(function (b, i) {
-      return esc(G.items[b.id][0] + ' (' + b.slot.toLowerCase() + ')') + ' for <b class="bb-ah">' + money(b.p) + '</b>, about ' + pct(sp, L, b.g) + (i ? '' : ' ' + (sp.k === 'resto' ? 'healing' : 'damage'));
-    }).join('; ') + '.</li>';
-    var q = openQuests(M.charLevel()).sort(function (a, b) { return (b.log === 'now' ? 1 : 0) - (a.log === 'now' ? 1 : 0); })[0];
-    if (q) h += '<li><b>Class quest:</b> ' + esc(q.q.t + (q.log === 'now' ? ', in your quest log.' : ', open now.')) + ' <button type="button" class="linkish" data-goto="build" data-at="#bb-cq">Where to go</button></li>';
-    ((M.ch() || {}).profs || []).forEach(function (p) {
-      var o = { sk: +p[1] || 0, max: +p[2] || 0 }, t = M.rankHint(o, M.charLevel(), p[0]);
-      if (t && t.go) h += '<li><b>' + esc(p[0]) + ':</b> ' + esc(t.t.charAt(0).toLowerCase() + t.t.slice(1)) + '</li>';
-    });
-    if (!/<li>/.test(h)) h += '<li>' + esc(sp.sum) + '</li>';
-    return h + '</ul></div>';
+  /* The headline: spend a point, change the item that gains most, or wait for the next talent. */
+  function headline(sp, S, rows, L) {
+    var word = sp.k === 'resto' ? 'healing' : 'damage', n = S && S.first && S.synced && S.next[0], free = n ? S.points - S.total : 0, out = { h: sp.head, p: sp.sum, facts: [], also: '' };
+    var gaps = rows.filter(function (x) { return x.gain != null && x.gain >= 0.5 && x.p.set.length; }).map(getNow).filter(function (o) { return o && o.g >= 0.5; }).sort(function (a, b) { return b.g - a.g; }), g = gaps[0], shown = {};
+    function noun(x) { var t = NOUN[x.slot]; return x.slot === 'RANGED' && cls() === 'Shaman' ? ['totem'] : t; }
+    function gearSay() {
+      var x = g.x, buy, own = g.id === x.p.set[0].id ? ownMake(x) : '', t = G.items[g.id][0] + from(g.id, g.p) + '.' + own;
+      if (g.p) shown[x.slot] = 1;
+      buy = buyNow(sp, rows, L, shown)[0];
+      if (buy) t += ' Or buy ' + G.items[buy.id][0] + (buy.slot === x.name ? '' : ' (' + buy.slot.toLowerCase() + ')') + ' for ' + money(buy.p) + ' today: +' + pctOf(buy.g, sp.k, L) + '%.';
+      return t;
+    }
+    if (free > 0) { out.h = 'Spend ' + (free > 1 ? 'your ' + free + ' talent points' : 'your talent point'); out.p = 'Next in the plan: ' + n.n + ' ' + n.r + '/' + n.max + '.' + (free > 1 && S.next[free - 1] ? ' After ' + free + ' points you’ll have ' + S.next[free - 1].n + ' ' + S.next[free - 1].r + '/' + S.next[free - 1].max + '.' : '') + ' ' + (whyOf(sp, n.n) || ''); }
+    else if (g && g.g * perPoint(sp.k, L) >= 2 && (L >= 40 || S && S.first)) {  /* a second spec opens at 40, so its gear can wait */
+      var w = noun(g.x), had = g.x.worn.items.length;
+      out.h = (had ? 'Swap your ' : 'Get ' + (w[1] ? '' : 'a ')) + w[0] + ' for ' + pctOf(g.g, sp.k, L) + '% more ' + word; out.p = gearSay();
+    } else if (n) { out.h = 'Next: ' + n.n + ', at level ' + n.lvl; out.p = whyOf(sp, n.n) || sp.sum; }
+    if (free > 0 && g) out.facts.push(['+' + pctOf(g.g, sp.k, L) + '%', esc(G.items[g.id][0] + ', your biggest upgrade')]);
+    else if (n && out.h.indexOf('Next') !== 0) out.facts.push(['Level ' + n.lvl, esc('Your next talent: ' + n.n)]);
+    else if (S && !S.first && L < 40) out.facts.push(['Level 40', 'When your second spec opens']);
+    return out;
+  }
+  function at(sp) {
+    return function (l) {
+      if (l <= LV[0]) return sp.climb[0] * l / LV[0];
+      for (var i = 1; i < LV.length; i++) if (LV[i] >= l) { var f = (l - LV[i - 1]) / (LV[i] - LV[i - 1]); return sp.climb[i - 1] * (1 - f) + sp.climb[i] * f; }
+      return sp.climb[LV.length - 1];
+    };
+  }
+  /* The road to 60: what the plan does at each level, and the next things that change how you play. */
+  function drawRoad(sp, L) {
+    var v = at(sp), a = Math.max(L, sp.from || 1), heal = sp.k === 'resto', unit = heal ? 'thousand healed from one mana bar' : 'damage a second', n = Math.round(v(a));
+    LOOK.scene(sky, { kind: 'climb', now: a, to: 60, at: v, stops: sp.road, foot: [n + ' ' + unit, '' + Math.round(v(60))],
+      say: function (l, x) { var t = x / v(a); return '<b>Level ' + l + '</b><br>About ' + Math.round(x) + ' ' + unit + (l > a ? ',<br>' + (t >= 1.95 ? t.toFixed(1) + ' times' : Math.round((t - 1) * 100) + '% more than') + ' level ' + a : ''); },
+      label: 'The road from level ' + a + ' to 60 with this plan: ' + n + ' ' + unit + ' now, ' + Math.round(v(60)) + ' at 60.' + (sp.road.some(function (q) { return q[0] > a; }) ? ' On the way: ' + M.listAnd(sp.road.filter(function (q) { return q[0] > a; }).map(function (q) { return q[1] + ' at ' + q[0]; })) + '.' : '') });
   }
   function render() {
-    var l = specs(), sp = spec(), c = M.ch(), L = M.charLevel();
+    var l = specs(), sp = spec(), L = M.charLevel();
     if (!l) {
-      root.innerHTML = '<div class="intro"><h2>Build</h2><p>' + esc('This tab has builds for Shamans and Warlocks. Ask Claude to work one out for your ' + cls() + '.') + '</p></div>';
+      top.innerHTML = '<div class="hero-text"><h1>No build yet</h1><p class="lede">' + esc('This page has builds for Shamans and Warlocks. Ask Claude to work one out for your ' + cls() + '.') + '</p></div>';
+      root.innerHTML = ''; LOOK.scene(sky, { kind: 'low' });
       return;
     }
-    var gl = viewL && viewL >= 1 ? viewL : L, S = talentState(sp), rows = gearRows(sp, L), show = gl === L ? rows : gearRows(sp, gl);
-    var h = '<div class="intro"><p class="label">' + esc((c && c.name && c.cls === cls() ? c.name + ' · ' : '') + 'level ' + L + ' ' + cls()) + '</p><h2>' + esc(sp.n) + '</h2><p>' + esc(sp.sum) + '</p></div>';
-    h += '<fieldset class="seg"><legend class="vh">Spec</legend><div class="seg-opts two">' + l.map(function (x) {
-      return '<label class="seg-opt"><input class="vh" type="radio" name="bbspec" value="' + x.k + '"' + (x.k === sp.k ? ' checked' : '') + '><span class="seg-box">' + esc(x.n) + '<small>' + esc(x.role) + '</small></span></label>';
-    }).join('') + '</div></fieldset>';
-    h += topHtml(sp, S, rows, L) + '<div class="bb-jump" role="group" aria-label="Jump to">' + [['talents', 'Talents'], ['rot', 'Rotation'], ['gear', 'Gear'], ['kit', 'Potions and food'], ['cq', 'Class quests']].map(function (x) {
-      return '<button type="button" data-goto="build" data-at="#bb-' + x[0] + ' h3">' + x[1] + '</button>'; }).join('') + '</div>' +
-      talentHtml(sp, S) + rotHtml(sp, L) + gearHtml(sp, gl, show) + kitHtml(sp, L) + questHtml(L);
-    h += '<details class="more" data-keep="bb-how"><summary>How this was worked out</summary><div class="more-body"><p>' + esc(sp.proof) + '</p><p><b>Where it differs from the guides</b></p><ul>' + sp.differ.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
-      '<p class="note">Simulated on 23 Dec 2026 with <a href="https://github.com/wowsims/forever" target="_blank" rel="noopener">WoWSims Forever</a>, an open simulator that reads its spells and items from Blizzard’s game files (build ' + esc(G.build || '') + '), with the hotfixes up to 22 Dec. I scaled it down to your levels; the project itself only covers level 60, so treat small differences as ties. Gains are for one enemy of your level.</p></div></details>';
-    root.innerHTML = h;
-    if (window.wowfApplyOpen) window.wowfApplyOpen(root);
+    var gl = viewL && viewL >= 1 ? viewL : L, S = talentState(sp), rows = gearRows(sp, L), show = gl === L ? rows : gearRows(sp, gl), H = headline(sp, S, rows, L), kit = M.isLoaded() && M.latest() ? kitFor(sp, L) : null, ks = kit && kitSum(sp, L, kit);
+    top.innerHTML = '<fieldset><legend class="vh">Spec</legend><div class="seg">' + l.map(function (x) {
+      return '<label class="seg-opt"><input class="vh" type="radio" name="bbspec" value="' + x.k + '"' + (x.k === sp.k ? ' checked' : '') + '><span class="seg-box">' + esc(x.n) + '</span></label>';
+    }).join('') + '</div></fieldset><div class="hero-text"><h1>' + esc(H.h) + '</h1><p class="lede">' + esc(H.p) + '</p></div>';
+    drawRoad(sp, L);
+    if (ks) H.facts.push(['+' + ks.pct + '%', esc('From potions and food' + (ks.hour ? ', for about ' + ks.hour + ' an hour' : ''))]);
+    var q = openQuests(L).sort(function (a, b) { return (b.log === 'now' ? 1 : 0) - (a.log === 'now' ? 1 : 0); }), later = quests().filter(function (x) { return !x.done && x.q.l > L; })[0], qn = function (x) { return (/“([^”]+)”/.exec(x.q.t) || [])[1] || x.q.t; };
+    if (q.length) H.facts.push([M.plural(q.length, 'quest'), esc('For your class. ' + qn(q[0]) + (q[0].log === 'now' ? ' is in your log' : ' is open now'))]);
+    else if (later) H.facts.push(['Level ' + later.q.l, esc('Your next class quest: ' + qn(later))]);
+    var also = sinceHtml();
+    ((M.ch() || {}).profs || []).forEach(function (p) {
+      var t = M.rankHint({ sk: +p[1] || 0, max: +p[2] || 0 }, L, p[0]);
+      if (t && t.go) also += '<p class="note"><b>' + esc(p[0]) + ':</b> ' + esc(t.t.charAt(0).toLowerCase() + t.t.slice(1)) + '</p>';
+    });
+    LOOK.fill(root, LOOK.facts(H.facts) + (also ? '<div class="also">' + also + '</div>' : '') + '<div class="split gap"><h2>' + esc('Your build at ' + L) + '</h2>' +
+      LOOK.lines([talentRow(sp, S), rotRow(sp, L), gearRow(sp, gl, show, rows), kitRow(sp, L, kit), questRow(L),
+        row('How it was worked out', '', '<p>' + esc(sp.sum) + '</p><p>' + esc(sp.proof) + '</p><h4>Where it differs from the guides</h4><ul class="dots">' + sp.differ.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
+          '<p class="note">The picture shows ' + (sp.k === 'resto' ? 'how much one mana bar heals in a three-minute fight' : 'damage a second against one enemy of your level, averaged over short and long fights') + ', in ordinary gear for each level. Simulated on 23 and 24 Dec 2026 with <a href="https://github.com/wowsims/forever" target="_blank" rel="noopener">WoWSims Forever</a>, an open simulator that reads its spells and items from Blizzard’s game files (build ' + esc(G.build || '') + '), with the hotfixes up to 22 Dec. I scaled it down to your levels; the project itself only covers level 60, so treat small differences as ties.</p>', { h: 3, keep: 'b-how' })]) + '</div>');
   }
-  root.addEventListener('change', function (e) {
+  panel.addEventListener('change', function (e) {
     var t = e.target;
     if (!t) return;
     if (t.hasAttribute('data-cq')) {
@@ -614,12 +658,12 @@
       var x = root.querySelector('[data-cq="' + k + '"]'); if (x && x.offsetParent) x.focus({ preventScroll: true });
       return;
     }
-    if (t.name === 'bbspec') { specK = t.value; store.set('wowf-bbspec', specK); render(); var a = root.querySelector('input[name="bbspec"]:checked'); if (a) a.focus({ preventScroll: true }); }
+    if (t.name === 'bbspec') { specK = t.value; store.set('wowf-bbspec', specK); render(); var a = panel.querySelector('input[name="bbspec"]:checked'); if (a) a.focus({ preventScroll: true }); }
     if (t.name === 'bblvl') { viewL = +t.value === M.charLevel() ? 0 : +t.value; render(); var b = root.querySelector('input[name="bblvl"]:checked'); if (b) b.focus({ preventScroll: true }); }
   });
   var soon = null;
   function later() { clearTimeout(soon); soon = setTimeout(render, 30); }
-  ['wowf:char-changed', 'wowf:prices'].forEach(function (e) { document.addEventListener(e, later); });
+  ['wowf:char-changed', 'wowf:prices', 'wowf:gold'].forEach(function (e) { document.addEventListener(e, later); });
   render();
   window.WOWF_BUILD = { pick: pick, weights: weights, rows: gearRows, talents: talentState, kit: kitFor, specs: SPECS };
   window.WOWF_SEARCH = window.WOWF_SEARCH || [];
@@ -631,12 +675,12 @@
         G.pool[sp.k][s].forEach(function (id) {
           if (seen[id]) return; seen[id] = 1;
           var r = G.items[id];
-          out.push({ t: r[0], k: 'Gear', s: 'level ' + r[2] + ' · ' + r[4][0], go: function () { specK = sp.k; viewL = Math.max(M.charLevel(), r[2]) === M.charLevel() ? 0 : Math.max(M.charLevel(), r[2]); render(); window.wowfGo('build', document.getElementById('bb-gear')); } });
+          out.push({ t: r[0], k: 'Gear', s: 'level ' + r[2] + ', ' + r[4][0], go: function () { specK = sp.k; viewL = Math.max(M.charLevel(), r[2]) === M.charLevel() ? 0 : Math.max(M.charLevel(), r[2]); render(); window.wowfGo('build', document.getElementById('bb-gear')); } });
         });
       });
     });
-    var L = M.charLevel(), go = function (sel) { return function () { window.wowfGo('build', document.querySelector(sel)); }; };
-    quests().forEach(function (x) { out.push({ t: x.q.t, k: 'Class quest', s: 'level ' + x.q.l + (x.done ? ', done' : ''), go: go(x.done || x.q.l > L ? '#bb-cq' : '[data-cq="' + x.key + '"]') }); });
+    var go = function (sel) { return function () { window.wowfGo('build', document.querySelector(sel)); }; };
+    quests().forEach(function (x) { out.push({ t: x.q.t, k: 'Class quest', s: 'level ' + x.q.l + (x.done ? ', done' : ''), go: go('[data-cq="' + x.key + '"]') }); });
     out.push({ t: 'Potions, elixirs and food', k: 'Build', s: 'what to drink and eat at your level', go: go('#bb-kit') });
     return out;
   });

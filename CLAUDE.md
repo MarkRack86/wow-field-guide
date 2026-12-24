@@ -4,19 +4,34 @@
 - To change the app: pull main, edit here, test, commit and push straight to main (the owner approved direct pushes; no pull requests). GitHub Pages serves it from main.
 - The repo is public. The Blizzard keys must never appear in it, in commit messages, or in `data/status.json`. They live only in the repo's Actions secrets (`BNET_ID`, `BNET_SECRET`).
 - `data/` is written by the GitHub Actions refresh (`tools/ci_refresh.py`), apart from `updates.json` and `market-notes.json`, which Claude's morning check writes. Don't hand-edit the rest except to fix a mistake.
-- Test before pushing: serve the folder (`python3 -m http.server`) and load it in headless Chrome, as Brakka and as Dexxis, at 320, 390 and 1100 pixels wide: the three main tabs (Build: both specs, the gear levels, ticking a class quest; Herbs & potions: the look-up, opening a recipe; Trader: change the money, add an item to the chart), then every page under More, the search, and the character switch. Open every section too. No page errors, and nothing wider than the screen.
+- Before pushing a change to the page:
+  1. Run `python3 tools/stamp.py`. It marks `style.css` and each script in `index.html` with a hash of its contents, so a browser never mixes a new page with an old script (GitHub Pages lets a browser keep a file for ten minutes).
+  2. Serve the folder with `python3 -m http.server 8765 --bind 127.0.0.1`, and run `NODE_PATH=$(npm root -g) node tools/test/page.js`, then `edge.js` the same way. `page.js` goes through every page as Brakka and as Dexxis at 320, 390 and 1100 pixels, with normal and the largest text, lines closed and open, and works the main controls. `edge.js` covers a first visit, a visit after five hours, an alt Blizzard hasn't found, another class, no data, late prices, a page left open, and names and labels for a screen reader. Both should end in "all … passed".
+  3. Look at pictures of what changed, in light and in dark, on a phone width and at 1100 pixels.
 - The refresh reads at five to every hour, day and night (Mark's call: the repo is public, so Actions minutes cost nothing). One run (`tools/ci_refresh.py --hourly`) reads hourly for about five hours, then its last step starts the next run with `gh workflow run refresh.yml -f chain=true`, which skips its first read if prices are under 40 minutes old. GitHub's own schedule (every 3 hours) only restarts the chain if it stops; while a run is going it waits in the queue and is replaced. Every run checks out the newest `main` (`ref: main`): a run that had waited in the queue used to start from its old commit, and then couldn't push any of its reads. Each read also works out sell speed from the previous read's listings (kept in the run, and in the Actions cache between runs).
 - A running refresh keeps the code it started with until it hands over (up to about five hours). After a push that changes `refresh.py`, `tools/ci_refresh.py` or the workflow, a run waits in the queue; to apply the change at once, cancel the running "Refresh prices and character" run, and the queued one starts and reads straight away.
 - The Claude scheduled task "WoW Forever sync" runs at 04:52 and 19:52 UK: it checks the hourly reads arrived, nudges the refresh (pushes the time to `config/refresh-request`) if the newest read is over 90 minutes old, and in the morning does the hotfix check (`data/updates.json`) and the "Why" notes (`data/market-notes.json`).
 
 ## What's in the app (slimmed down on 23 Dec 2026)
 
-Mark asked for three things front and centre, then agreed to prune the rest. The tab bar has four tabs: Build (`#build`), Herbs & potions (`#stock`, called Cloth & dust for Dexxis), Trader (`#trade`) and More (`#more`). More leads to Talents, Skill-up, Herb zones (Brakka only), World, Legacy and Updates; their tab buttons are in the tab list, hidden, with the class `tab-sub`, and `selectTab` lights More and shows the "‹ More" line (`#crumb`) for them. After four hours away the page opens on Build.
+Mark asked for three things front and centre, then agreed to prune the rest. The tab bar has four tabs: Build (`#build`), Herbs & potions (`#stock`, called Cloth & dust for Dexxis), Trader (`#trade`) and More (`#more`). More leads to Talents, Skill-up, Herb zones (Brakka only), World, Legacy and Updates; their tab buttons are in the tab list, hidden, with the class `tab-sub`, `selectTab` lights More for them, and each has a "More" button (`.crumb`) at its top. After four hours away the page opens on Build.
 
 - Dropped, with Mark's agreement: the Today, Gold, Class guide, Consumables, Camp, Blueprints and Map pages, the other seven classes, the class and faction pickers, professions neither character has, the Sources list, the watchlist and alerts, the settings copied from the old Claude artifact, and the single-file offline copy. What was worth keeping moved: class quests, potions and food, and "since your last visit" to Build; the glance, the look-up and the recipe sums to Herbs & potions; the price chart, big moves and how the Auction House works to Trader. **The last version with the old pages is commit `a6ac3a4`**, if he wants one back. Old links (`#gold`, `#today`...) go to the tab that took the content over (`ALIAS` in `index.html`).
-- `index.html` has the page, the talent calculator (data in `tc-data`: Shaman and Warlock only), zones, dungeons, timers, search and Updates. `market.js` loads `data/latest.json`, holds the item, recipe, route and herb tables, draws the price chart, Skill-up and Herb zones, and shares its sums as `window.WOWF_M`. `build.js` draws Build. `trade.js` draws Herbs & potions and Trader. `legacy.js` draws Legacy. They redraw on `wowf:prices` (after a data load, or a change of skill) and `wowf:char-changed` (a change of level).
-- The page takes class and faction from the character; only the level can be changed, under the title. It fetches its data again when it comes back into view, if its copy is over ten minutes old.
-- What Mark sets stays in his browser: quest ticks (`wowf-cqdone`), Legacy loadouts (`wowf-legacy`), the money to trade with (`wowf-gold`), the chart (`wowf-mkchart`), his own talent builds (`wowf-tc`).
+- `index.html` has the page, the talent calculator (data in `tc-data`: Shaman and Warlock only), zones, dungeons, timers, search and Updates. `style.css` has all the styles, and `look.js` the shared parts and the landscapes (see The look, below). `market.js` loads `data/latest.json`, holds the item, recipe, route and herb tables, draws the price chart, Skill-up and Herb zones, and shares its sums as `window.WOWF_M`. `build.js` draws Build. `trade.js` draws Herbs & potions and Trader. `legacy.js` draws Legacy. They redraw on `wowf:prices` (after a data load, or a change of skill), `wowf:char-changed` (a change of level), `wowf:gold` (the money to trade with) and `wowf:scale` (the text size).
+- The page takes class and faction from the character; only the level can be changed. That, the text size, an alt's skills and when everything was last read are behind the button beside the characters (`#set-btn` opens `#mast-set`). A line appears under the characters (`#late-note`) only when prices are over three hours old or didn't load. It fetches its data again when it comes back into view, if its copy is over ten minutes old.
+- What Mark sets stays in his browser: quest ticks (`wowf-cqdone`), Legacy loadouts (`wowf-legacy`), the money to trade with (`wowf-gold`), the chart (`wowf-mkchart`), his own talent builds (`wowf-tc`), which lines are open (`wowf-open`).
+
+## The look (24 Dec 2026)
+
+Mark liked what the app did but found it dense to read, and didn't like the design. It was redrawn as a survey map of the road to 60. Keep to these when changing a page:
+
+- **The answer first.** Each page opens with a headline (`h1`) that says what to do now, a sentence or two (`.lede`), a landscape, and up to three figures (`.facts`). Under that come lines that open (`details.row` in a `.lines` box): closed, a line is a name and one value.
+- **Detail stays inside the lines.** Something new goes inside a line unless he needs it at a glance. Numbers go in a short list (`dl.led`) or bars (`.bars`), not in a sentence. Say each thing once: if the figures at the top show it, the line below doesn't repeat it.
+- **The landscapes are drawn from real numbers** by `scene()` in `look.js`: `climb` (Build: damage a second from his level to 60, with the next stops), `peaks` (Herbs & potions: what each herb is worth, with its best use on a flag), `trade` (Trader: the item's last week and the trade), and `low`, which is only scenery. `label` describes each for a screen reader. `climb` in `SPECS` (`build.js`) holds the damage at the levels in `LV`, from `tools/sim/climb.py`; `road` holds the stops, `[level, name]`.
+- **The class sets the land and the accent** (`data-cls` on `<html>`): red rock and blue for a Shaman, green hills and violet for a Warlock. Every colour is a token at the top of `style.css`, light and dark, and text has at least 4.5:1 contrast. The type is Overpass, kept in `fonts/` (SIL Open Font License), so the page asks no other site for it.
+- **Few boxes.** Bands run edge to edge, one white box holds the lines, and controls are pills (`.seg`, `.ask`, `.stepper`, `.switch`, `.btn`). No boxes inside boxes.
+- `LOOK.row(name, value, body, {h, keep, ses, id, cls, attr, open})` makes a line. `keep` remembers whether it's open in his browser, `ses` only until the page closes. `LOOK.fill(el, html)` redraws a box and leaves its lines as he had them, so use it rather than `innerHTML` for anything with lines in it.
+- `money()` joins its parts with non-breaking spaces, so prices don't split over two lines.
 
 ## Tables to keep up
 
@@ -24,7 +39,7 @@ Mark asked for three things front and centre, then agreed to prune the rest. The
 - **A recipe:** `RX` in `market.js` (or `RCP` for one only the skill-up routes use, `MADE` for anything else worth making). Each recipe is in one place only. When a hotfix changes one, correct it there; the workflow's `profs` input prints the current amounts. On 23 Dec every name and vendor price was checked against Blizzard's data.
 - **Class quests:** `CQ` in `build.js`, Horde side. Quests in Blizzard's log tick themselves when the title has the quest's name in “quotes”. Renaming a title loses its tick.
 - **Gear, potions and food:** `gear-data.js` is made by `tools/build_gear.py` (its docstring says how); don't edit it by hand. It holds every item among the best for its slot at some level with where a Horde character gets it, `kit` (elixirs, scrolls, flasks, oils, potions and cookable food), and the stat weights from `tools/weights.py`. It also writes `tools/gear_items.json`, the item ids the refresh reads prices for. The page scores items itself, for the level shown.
-- `data/range/<day>.json` has each item's lowest and highest cheapest-listing price that UTC day (14 days kept), `data/book/now.json` what the cheapest 100 and 500 cost each, and `data/gear/now.json` today's price of wearable items. `tools/build_latest.py` turns the ranges into `range/recent`.
+- `data/range/<day>.json` has each item's lowest and highest cheapest-listing price that UTC day (14 days kept), `data/book/now.json` what the cheapest 100 and 500 cost each, and `data/gear/now.json` today's price of wearable items. `tools/build_latest.py` turns the ranges into `range/recent` (the sell targets) and `range/days` (each day's low and high, only for items that could be worth trading, for the Trader's landscape).
 
 ## How the builds were worked out
 
@@ -52,7 +67,7 @@ They come from a back-test on this repo's hourly prices, 12 Nov to 23 Dec 2026 (
 - `config/char.json` lists the main character (`name`, `surname`) and `alts`, each with `name`, `surname`, and `cls` and `profs` for the page to use until Blizzard has synced it. Blizzard's API lists a character only from level 10, after a logout. `tools/game_data.py` (the **Look up game data** workflow, `chars` input) prints a character's public summary to test a name.
 - `refresh.py` syncs each alt to `out/alts/<slug>.json` (slug: the first name in lower case); `tools/ci_refresh.py` files it in `data/char/<slug>.json` and adds `alts` to `data/status.json`; `tools/build_latest.py` adds `char/<slug>` and `char/roster` to `data/latest.json`. A character's `gear` is `{slot: [[item id, name, {stat: value}], ...]}`, scored by `build.js`.
 - `index.html` keeps the choice in `wowf-who` and reloads on a switch. Browser keys that belong to one character get `@<slug>` for an alt (the `PER` list in `index.html`; `window.WOWF_KEY` in `market.js`). Brakka's keys are unchanged.
-- An alt Blizzard hasn't found is a stub: class and professions from the roster, level and skills from the boxes under the title (`wowf-skills`).
+- An alt Blizzard hasn't found is a stub: class and professions from the roster, level and skills from the boxes behind the button beside the characters (`wowf-skills`).
 - Herbs & potions follows the character's professions: recipes in `RX` cover Alchemy, First Aid, Tailoring and Enchanting. Own materials (`myMats()` in `market.js`) are herbs for a herbalist, cloth by level for a tailor, and disenchanting results by level for an enchanter.
 - A character of another class gets a note on Build and Talents saying what's missing. To add a class: its trees and plan in `tc-data` (commit `a6ac3a4` has all nine), its specs in `SPECS`, `SOON`, `HANDY` and `CQ` in `build.js`, and its weights and gear pool in `tools/`.
 
@@ -60,16 +75,16 @@ They come from a back-test on this repo's hourly prices, 12 Nov to 23 Dec 2026 (
 
 Claude's daily hotfix check edits only this file and `data/market-notes.json` (below), never `index.html`. The page escapes everything, so write plain text only.
 
-- `checked`: when the check last ran, in UTC, like `2026-11-10T05:37:00Z`. The page shows it in UK time under the title, on the Updates page and in the footer.
+- `checked`: when the check last ran, in UTC, like `2026-11-10T05:37:00Z`. The page shows it in UK time on the Updates page, behind the button beside the characters, and in the footer.
 - `entries`: newest first, with future events (like raids opening) at the bottom. Each entry has:
   - `date`: `YYYY-MM-DD`, or `null` when there's no exact date
   - `label`: the date as shown, like `Tue 10 Nov`
-  - `chips`: tags such as `["Hotfixes"]`
+  - `chips`: tags such as `["Hotfixes"]`. The page no longer shows them, so new entries can leave them out.
   - `state`: `"new"` for entries added by today's check, `"due"` for something expected today, otherwise `""`
   - `title`
   - `blocks`: a list of `{"heading": "...", "items": ["..."]}` (heading optional), `{"heading": "By class", "byClass": [["Shaman", "..."]]}` or `{"note": "..."}`
 
-The page shows the newest ten entries, plus anything due or still to come, and the first five lines of each list; the rest wait behind a button. So put the lines that matter most first.
+Each entry is one line that opens: closed, it shows only the date and the title, so make the title say what changed in plain words ("Food and drink restore 25% more mana", not "Hotfixes"). The newest ten show, plus anything due or still to come; the rest wait behind a button.
 
 Each run:
 - Add new entries at the top with state `"new"`.

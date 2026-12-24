@@ -6,8 +6,8 @@
    (https://gamerblurb.com/guides/wow-forever-how-to-reset-legacy-points). */
 (function () {
   'use strict';
-  var M = window.WOWF_M, panel = document.getElementById('panel-legacy');
-  if (!M || !panel) return;
+  var M = window.WOWF_M, LOOK = window.WOWF_LOOK, panel = document.getElementById('panel-legacy');
+  if (!M || !LOOK || !panel) return;
   var esc = M.esc, money = M.money, nm = M.nm, store = M.store, plural = M.plural;
   function $(s) { return document.querySelector(s); }
   function $$(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
@@ -65,29 +65,28 @@
     var done = L >= 25 || top >= 150 || !!other, sec = [];
     if (fa && fa < 150) sec.push('First Aid 150 (you’re ' + fa + ')');
     if (ck && ck < 150) sec.push('Cooking 150 (you’re ' + ck + ')');
-    el.innerHTML = '<p>' + esc(done ? (L < 25 && top < 150 && other ? 'Legacy Points count across your account, and ' + other.name + ' is level ' + other.level + ', so Legacy should already be open. ' : 'You’ve likely earned your first Legacy Point. ') + 'Open Legacy with Y, or the Legacy button in the menu.' :
-      'Legacy opens with your first Legacy Point, from level 25 on any character or 150 in a non-gathering tradeskill. Nearest for you: ' + M.listAnd(near) + '.') + '</p>' +
-      (sec.length ? '<p class="note">' + esc('Guides also list First Aid and Cooking at 150, 225 and 300: ' + M.listAnd(sec) + '.') + '</p>' : '') +
-      '<p class="note">Points are earned across your account (65 so far) and spent per character, up to 16 each at launch. A respec happens at your class trainer.</p>';
+    el.innerHTML = done ? '<h1>Legacy is open</h1><p class="lede">' + esc((L < 25 && top < 150 && other ? 'Points count across your account, and ' + other.name + ' is level ' + other.level + '.' : 'You’ve likely earned your first point.') + ' Open Legacy with Y, or its button in the menu.') + '</p>' :
+      '<h1>Legacy opens at 25</h1><p class="lede">' + esc('Or with 150 in a non-gathering tradeskill. Nearest for you: ' + M.listAnd(near) + '.') + '</p>';
+    $('#lg-also').textContent = 'It opens with your first point, from level 25 on any character or 150 in a non-gathering tradeskill.' + (sec.length ? ' Guides also list First Aid and Cooking at 150, 225 and 300: ' + M.listAnd(sec) + '.' : '');
   }
   function renderLegacy() {
     var trees = $('#lg-trees');
     var set = LGS[LGS.cur], u = used(set);
     $$('input[name="lgset"]').forEach(function (r) { r.checked = r.value === LGS.cur; });
-    $('#lg-used').textContent = 'This loadout uses ' + u + ' of ' + CAP + ' points.' + (u === CAP ? ' That’s the cap.' : '');
+    $('#lg-used').textContent = u + ' of ' + CAP + ' points used.' + (u === CAP ? ' That’s the cap.' : '');
     keepFocus(trees, function () {
-      trees.innerHTML = TREES.map(function (tr) {
-        var pts = LEG.filter(function (p) { return p[0] === tr; }).reduce(function (a, p) { return a + (set[p[2]] || 0); }, 0);
-        return '<div class="pl-tree"><h4>' + esc(tr) + ' <span class="pl-why">' + esc(plural(pts, 'point')) + '</span></h4>' + LEG.filter(function (p) { return p[0] === tr; }).map(function (p) {
+      LOOK.fill(trees, TREES.map(function (tr) {
+        var mine = LEG.filter(function (p) { return p[0] === tr; }), pts = mine.reduce(function (a, p) { return a + (set[p[2]] || 0); }, 0);
+        return LOOK.row(esc(tr), pts ? '<b>' + esc(plural(pts, 'point')) + '</b>' : 'No points', '<div class="sub">' + mine.map(function (p) {
           var r = set[p[2]] || 0, needOk = !p[4] || (set[p[4]] || 0) > 0, canUp = r < p[3] && u < CAP && needOk, deps = dependents(set, p[2]), canDown = r > 0 && !(r === 1 && deps.length);
           var key = p[2].replace(/[^a-z]/gi, '');
-          return '<div class="pl-perk' + (r ? ' on' : '') + '"><span class="pl-perk-n">' + esc(p[2]) + '<span class="pl-why">' + esc('Tier ' + p[1] + (p[4] ? ' · needs ' + p[4] : '')) + '</span></span>' +
-            '<span class="pl-steps"><button type="button" class="pl-step" data-lg="' + esc(p[2]) + '" data-d="-1" data-k="m' + key + '" aria-disabled="' + !canDown + '" aria-label="' + esc('One less ' + p[2]) + '"' + (deps.length && r === 1 ? ' title="' + esc(deps.map(function (d) { return d[2]; }).join(', ') + ' needs it') + '"' : '') + '>−</button>' +
-            '<span class="pl-rank" aria-label="' + esc(r + ' of ' + p[3]) + '">' + r + '/' + p[3] + '</span>' +
-            '<button type="button" class="pl-step" data-lg="' + esc(p[2]) + '" data-d="1" data-k="p' + key + '" aria-disabled="' + !canUp + '" aria-label="' + esc('One more ' + p[2]) + '"' + (!needOk ? ' title="' + esc('Needs ' + p[4]) + '"' : '') + '>+</button></span>' +
-            '<span class="pl-fx">' + esc(p[5]) + '</span></div>';
-        }).join('') + '</div>';
-      }).join('');
+          return '<div class="perk' + (r ? ' on' : '') + '"><b>' + esc(p[2]) + '</b>' +
+            '<span class="stepper"><button type="button" data-lg="' + esc(p[2]) + '" data-d="-1" data-k="m' + key + '" aria-disabled="' + !canDown + '" aria-label="' + esc('One less ' + p[2]) + '"' + (deps.length && r === 1 ? ' title="' + esc(deps.map(function (d) { return d[2]; }).join(', ') + ' needs it') + '"' : '') + '>−</button>' +
+            '<output aria-label="' + esc(r + ' of ' + p[3]) + '">' + r + '/' + p[3] + '</output>' +
+            '<button type="button" data-lg="' + esc(p[2]) + '" data-d="1" data-k="p' + key + '" aria-disabled="' + !canUp + '" aria-label="' + esc('One more ' + p[2]) + '"' + (!needOk ? ' title="' + esc('Needs ' + p[4]) + '"' : '') + '>+</button></span>' +
+            '<span class="note">' + esc(p[5] + ' Tier ' + p[1] + (p[4] ? ', needs ' + p[4] : '') + '.') + '</span></div>';
+        }).join('') + '</div>', { ses: 'lg-' + tr, h: 3, open: pts > 0 && !trees.firstChild });
+      }).join(''));
     });
     var other = LGS[LGS.cur === 'lvl' ? 'gath' : 'lvl'], diff = [];
     LEG.forEach(function (p) { var d = (set[p[2]] || 0) - (other[p[2]] || 0); if (d) diff.push((d > 0 ? '+' : '−') + Math.abs(d) + ' ' + p[2]); });
@@ -114,11 +113,11 @@
     if (costIn) { if (cost == null) costIn.setAttribute('aria-invalid', 'true'); else costIn.removeAttribute('aria-invalid'); }
     var can = SCARCE.filter(function (s) { return s[1] && hs >= s[1] && M.sellNet(s[0]) != null; }), avg = can.length ? can.reduce(function (a, s) { return a + M.sellNet(s[0]); }, 0) / can.length : null;
     if (avg == null) { out.innerHTML = '<p class="note">No prices for the Scarce herbs you can find yet.</p>'; if (sum) sum.textContent = ''; return; }
-    var h = '<table class="pl-table"><caption class="vh">What Bountiful Harvest adds in an hour of picking</caption><thead><tr><th scope="col">Ranks</th>' +
-      '<th scope="col" class="num">Extra finds an hour</th><th scope="col" class="num">Gold an hour</th><th scope="col" class="num">Hours to repay two respecs</th></tr></thead><tbody>';
+    var h = '<table class="tbl"><caption class="vh">What Bountiful Harvest adds in an hour of picking</caption><thead><tr><th scope="col">Ranks</th>' +
+      '<th scope="col">Extra finds an hour</th><th scope="col">Gold an hour</th><th scope="col">Hours to repay two respecs</th></tr></thead><tbody>';
     for (var r = 1; r <= 5; r++) {
       var extra = f * 0.2 * r, g = extra * avg, pay = cost && g > 0 ? 2 * cost / g : null;
-      h += '<tr><th scope="row">' + r + '<span class="pl-why">+' + (20 * r) + '%</span></th><td class="num">' + extra.toFixed(1) + '</td><td class="num">' + money(g) + '</td><td class="num">' + (pay != null ? (pay < 100 ? pay.toFixed(1) : Math.round(pay)) : '—') + '</td></tr>';
+      h += '<tr><th scope="row">' + r + '</th><td>' + extra.toFixed(1) + '</td><td>' + money(g) + '</td><td>' + (pay != null ? (pay < 100 ? pay.toFixed(1) : Math.round(pay)) : '—') + '</td></tr>';
     }
     out.innerHTML = h + '</tbody></table>';
     if (sum) sum.textContent = 'Priced at ' + M.listAnd(can.map(function (s) { return nm(s[0]) + ' (' + money(M.sellNet(s[0])) + ')'; })) + ' after the cut, the Scarce herbs you can find at Herbalism ' + hs + '. ' +

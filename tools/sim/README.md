@@ -28,6 +28,7 @@ again after a big hotfix. The page doesn't use them.
 - `wl.py`, `wbeam.py`, `wb2.py`, `ww.py`, `demo3.py`, `cmp.py`: the same for the Warlock's three trees.
 - `weapfit.py`, `weapres.py`, `misc.py`, `misc_wl.py`: every two-hander, trinket, totem and wand, for `tools/gear_sim.json`.
 - `tipcmp.py`: compares every number in the Talents page's text, for all nine classes, with the game's current wording (rounding aside).
+- `climb.py`: damage a second at each level with the finished plans, for the landscape at the top of the Build tab (`climb` in `build.js`).
 - `heal.py`, `healw.py`: Restoration, worked out from the spell numbers, because the simulator doesn't cover healing.
 
 `levelling.patch`, `lvl_main.go.txt` and `dump_main.go.txt` build on WoWSims Forever's code: Copyright (c) 2022 wowsims team, used under

@@ -1,678 +1,64 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>WoW Forever Field Guide</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">
-<style>
-:root{
-  /* Layout: single-column field companion on a 44rem measure. Masthead band holds your character and live timers; sticky tab bar; cards only around the tools you touch. */
-  --bg:#f4f5f9;
-  --surface:#ffffff;
-  --sunken:#e9ecf3;
-  --ink:#121826;
-  --ink-soft:#465066;
-  --line:#d3d8e3;
-  --gold:#85580a;
-  --gold-fill:#e2aa33;
-  --on-gold:#1c1503;
-  --rested:#2c68d4;
-  --xp:#8a40c4;
-  --link:#1d4fae;
-  --focus:#1d5bd0;
-  --good:#1b7044;
-  --bad:#b42318;
-  --gold-tint:#f7e7c1;--field:#737c8f;
-  --s0:#2a78d6;--s1:#eb6834;--s2:#1baf7a;--s3:#eda100;--s4:#e87ba4;--s5:#008300;
-  --shadow:rgba(18,24,38,.16);
-  --font-display:"Marcellus","Iowan Old Style",Georgia,serif;
-  --font-body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --font-mono:"Atkinson Hyperlegible Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --radius:14px;
-  --scale:1;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0c1019;--surface:#141a27;--sunken:#111622;--ink:#edf0f7;--ink-soft:#a9b1c4;--line:#29324a;
-    --gold:#f0c04c;--gold-fill:#dba633;--on-gold:#1c1503;--rested:#5b94f2;--xp:#b476e8;--link:#93b9ff;--focus:#93b9ff;--good:#6fd6a1;--bad:#ff8f80;--gold-tint:#3b3018;--field:#68738f;--shadow:rgba(0,0,0,.55);--s0:#3987e5;--s1:#d95926;--s2:#199e70;--s3:#c98500;--s4:#d55181;--s5:#008300;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0c1019;--surface:#141a27;--sunken:#111622;--ink:#edf0f7;--ink-soft:#a9b1c4;--line:#29324a;
-  --gold:#f0c04c;--gold-fill:#dba633;--on-gold:#1c1503;--rested:#5b94f2;--xp:#b476e8;--link:#93b9ff;--focus:#93b9ff;--good:#6fd6a1;--bad:#ff8f80;--gold-tint:#3b3018;--field:#68738f;--shadow:rgba(0,0,0,.55);--s0:#3987e5;--s1:#d95926;--s2:#199e70;--s3:#c98500;--s4:#d55181;--s5:#008300;
-  color-scheme:dark;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{font-size:calc(100% * var(--scale));-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:1.0625rem;line-height:1.6}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.wrap{max-width:44rem;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-p{margin:0;max-width:65ch}
-h1,h2,h3{margin:0;text-wrap:balance}
-h2{font-family:var(--font-display);font-weight:400;font-size:1.875rem;line-height:1.15;letter-spacing:.005em}
-h3{font-size:1.1875rem;line-height:1.3;font-weight:700}
-.label{font-family:var(--font-mono);font-size:.8125rem;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
-.note{font-size:.9375rem;color:var(--ink-soft)}
-ul.plain{margin:0;padding-left:1.15rem;display:grid;gap:.45rem}
-.skip{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 8px);z-index:30;background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:8px;font-weight:700;transform:translateY(-300%)}
-.skip:focus{transform:none}
-/* Masthead */
-.masthead{background:var(--sunken);border-bottom:3px solid var(--gold-fill)}
-.mast{padding-block:.9rem 1.25rem;display:grid;gap:.9rem}
-.mast-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem}
-.textsize{display:inline-flex;align-items:center;gap:.15rem;border:1px solid var(--line);border-radius:999px;padding:.2rem;background:var(--surface)}
-.ts-btn{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:1rem;min-width:2.75rem;min-height:2.75rem;border-radius:999px;cursor:pointer}
-.ts-btn:hover{background:var(--sunken)}
-.ts-btn[aria-disabled="true"]{color:var(--ink-soft);cursor:default;background:transparent}
-.ts-out{font-family:var(--font-mono);font-size:.875rem;min-width:3.2rem;text-align:center;color:var(--ink-soft);font-variant-numeric:tabular-nums}
-h1{font-family:var(--font-display);font-weight:400;line-height:1}
-.h1-main{display:block;font-size:clamp(2.6rem,12vw,3.9rem);color:var(--gold);letter-spacing:.01em;margin-top:.06em}
-.charbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.75rem 1rem}
-.cb-field{display:grid;gap:.3rem;min-width:0}
-.cb-field>label{font-family:var(--font-mono);font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
-.select{font:inherit;min-height:2.75rem;padding:.35rem .7rem;border-radius:10px;border:1.5px solid var(--field);background:var(--surface);color:var(--ink);max-width:100%}
-.select.big{min-height:3rem;font-weight:700;font-size:1.0625rem;min-width:8.5rem}
-.stepper{display:inline-flex;align-items:center;border:1.5px solid var(--field);border-radius:12px;background:var(--surface)}
-.stepper button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:1.3rem;line-height:1;min-width:3rem;min-height:3rem;cursor:pointer;border-radius:10px}
-.stepper button:hover{background:var(--sunken)}
-.stepper button[aria-disabled="true"]{color:var(--ink-soft);cursor:default;background:transparent}
-.stepper input{width:3.4rem;min-height:3rem;border:0;background:transparent;color:var(--ink);font-family:var(--font-display);font-size:1.65rem;text-align:center;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
-.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.cb-hint{flex:1 1 100%}
-.cb-who{flex:1 1 100%}
-.cb-who legend{font-family:var(--font-mono);font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin-bottom:.3rem}
-.cb-who .seg-opts{grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));max-width:34rem}
-.cb-skills{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:flex-end}
-.cb-skills .cb-field .numin{width:7rem}
-.mchips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
-.mchip{appearance:none;-webkit-appearance:none;display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .45rem;min-height:2.75rem;padding:.4rem .8rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.875rem;line-height:1.3;cursor:pointer;text-align:left}
-.mchip:hover{border-color:var(--ink-soft)}
-.mchip b{font-weight:700}
-.mchip .t{font-family:var(--font-mono);font-variant-numeric:tabular-nums;color:var(--gold);font-weight:600}
-/* Tabs */
-.tabbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4rem)}
-.tab{appearance:none;-webkit-appearance:none;background:transparent;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;min-height:3.25rem;padding:.55rem .15rem .45rem;font:inherit;font-size:.9375rem;font-weight:700;line-height:1.2;color:var(--ink-soft);cursor:pointer;text-wrap:balance}
-.tab:hover{color:var(--ink)}
-.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
-.tab:focus-visible{outline-offset:-3px}
-@media (max-width:39.99em){.tab{min-height:2.75rem;padding-block:.4rem .35rem}}
-/* Panels */
-.panel{padding-block:1.75rem 3rem;display:grid;gap:2.25rem}
-.panel:focus-visible{outline-offset:-3px}
-.panel>*{min-width:0}
-.block{display:grid;gap:1rem;min-width:0}
-.intro{display:grid;gap:.6rem}
-.chip{display:inline-block;font-family:var(--font-mono);font-size:.8125rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.1rem .55rem;border-radius:999px;border:1px solid var(--line);color:var(--ink-soft);line-height:1.45;white-space:nowrap}
-.chip.gold{background:var(--gold-fill);border-color:var(--gold-fill);color:var(--on-gold)}
-.chip.ok{border-color:var(--good);color:var(--good)}
-.chip.blue{border-color:var(--rested);color:var(--rested)}
-.btn{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:2.875rem;padding:.55rem 1.15rem;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:inherit;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
-.btn:hover{opacity:.9}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn.ghost:hover{background:var(--sunken);opacity:1}
-.btn.small{min-height:2.75rem;font-size:.9375rem;padding:.45rem .95rem}
-.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
-.linkish{appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px;cursor:pointer;min-height:1.75rem}
-.linkish:hover{text-decoration-thickness:2px}
-/* Accordions */
-.acc{display:grid;border-bottom:1px solid var(--line)}
-.more{border-top:1px solid var(--line)}
-.more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.1rem;padding-block:.6rem;font-weight:700}
-.more>summary::-webkit-details-marker{display:none}
-.more>summary::after{content:"+";content:"+" / "";font-family:var(--font-mono);font-size:1.375rem;line-height:1;color:var(--gold);flex:none}
-.more[open]>summary::after{content:"\2212";content:"\2212" / ""}
-.more-body{padding-bottom:1.1rem;display:grid;gap:.65rem}
-.more-body ul{margin:0;padding-left:1.15rem;display:grid;gap:.45rem}
-/* Tools and controls */
-.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;display:grid;grid-template-columns:minmax(0,1fr);gap:1.1rem;min-width:0}
-.tool-head{display:grid;gap:.35rem}
-.val{font-family:var(--font-mono);font-weight:600;font-variant-numeric:tabular-nums}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2.75rem;background:transparent;cursor:pointer;margin:0}
-input[type=range]::-webkit-slider-runnable-track{height:.5rem;border-radius:999px;background:var(--line)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--gold-fill);border:3px solid var(--surface);box-shadow:0 0 0 1.5px var(--ink);margin-top:-.625rem}
-input[type=range]::-moz-range-track{height:.5rem;border-radius:999px;background:var(--line)}
-input[type=range]::-moz-range-thumb{width:1.75rem;height:1.75rem;border-radius:50%;background:var(--gold-fill);border:3px solid var(--surface);box-shadow:0 0 0 1.5px var(--ink)}
-input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
-.seg{border:0;margin:0;padding:0;min-width:0}
-.seg legend{padding:0;margin-bottom:.45rem;font-weight:700}
-.seg-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
-.seg-opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.seg-opt{position:relative;display:block;cursor:pointer;min-width:0}
-.seg-box{display:grid;place-content:center;text-align:center;min-height:3.6rem;padding:.4rem .3rem;border:1.5px solid var(--line);border-radius:10px;line-height:1.2;font-weight:700;font-size:.9375rem;background:var(--surface)}
-.seg-box small{display:block;font-weight:400;font-size:.8125rem;color:var(--ink-soft);margin-top:.15rem}
-.seg-opt:hover .seg-box{border-color:var(--ink-soft)}
-.seg-opt input:checked+.seg-box{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.seg-opt input:checked+.seg-box small{color:var(--bg)}
-.seg-opt input:focus-visible+.seg-box{outline:3px solid var(--focus);outline-offset:2px}
-.seg-opt input:disabled+.seg-box{border-style:dashed;color:var(--ink-soft);cursor:not-allowed;background:transparent}
-.seg.compact .seg-box{min-height:2.75rem}
-.numfield{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem}
-.numfield label{font-weight:700}
-.numin{font:inherit;font-family:var(--font-mono);font-weight:600;font-size:1.125rem;width:7.5rem;min-height:2.875rem;padding:.35rem .7rem;border-radius:10px;border:1.5px solid var(--field);background:var(--surface);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
-.bar{position:relative;height:.75rem;border-radius:999px;background:var(--line);overflow:hidden}
-.bar>span{position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;background:var(--gold-fill);transition:width .3s ease}
-/* Section heads */
-.check-head{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem 1rem;flex-wrap:wrap}
-/* Timeline (updates) */
-.timeline{list-style:none;margin:0;padding:0;display:grid}
-.tl{position:relative;display:grid;grid-template-columns:1.25rem minmax(0,1fr);gap:1rem;padding-bottom:1.75rem}
-.tl::before{content:"";position:absolute;left:calc(.625rem - 1px);top:1.4rem;bottom:0;width:2px;background:var(--line)}
-.tl:last-child{padding-bottom:0}
-.tl:last-child::before{display:none}
-.tl-dot{width:1.25rem;height:1.25rem;border-radius:50%;border:2px solid var(--ink-soft);background:var(--bg);margin-top:.2rem;position:relative;z-index:1}
-.tl.is-new .tl-dot{background:var(--gold-fill);border-color:var(--gold-fill)}
-.tl.is-due .tl-dot{border-style:dashed;border-color:var(--gold-fill)}
-.tl-body{display:grid;gap:.45rem;min-width:0}
-.tl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .7rem}
-.tl-date{font-family:var(--font-mono);font-weight:600;font-size:.9375rem;font-variant-numeric:tabular-nums}
-.tl-title{font-weight:700;font-size:1.0625rem}
-.tl-body ul{margin:0;padding-left:1.1rem;display:grid;gap:.4rem}
-.tl-body ul li.own{background:var(--gold-tint);border-radius:8px;padding:.25rem .5rem;margin-left:-.5rem}
-.tl-sub{font-family:var(--font-mono);font-size:.8125rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin-top:.35rem}
-.tl-body ul.clsch{padding-left:0;gap:0}
-.clsch{list-style:none;margin:0;padding:0;display:grid}
-.clsch li{display:grid;grid-template-columns:5.25rem minmax(0,1fr);gap:.2rem .9rem;padding:.6rem .5rem;border-top:1px solid var(--line)}
-.clsch li:first-child{border-top:0}
-.clsch .cn{font-weight:700}
-.clsch .mine-tag{display:none}
-.clsch li.mine{background:var(--gold-tint);border-radius:10px;border-top-color:transparent}
-.clsch li.mine+li{border-top-color:transparent}
-.clsch li.mine .mine-tag{display:inline-block;margin-top:.2rem}
-@media (max-width:30em){.clsch li{grid-template-columns:1fr}}
-/* Talent calculator */
-.seg-opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.tree-pick .seg-box small{white-space:pre-line}
-.tc-vs{display:grid;gap:1rem;padding:1.1rem 1.15rem;border-radius:var(--radius);border:1.5px solid var(--line);background:var(--surface);scroll-margin-top:7rem}
-.tc-vs-head{display:grid;gap:.25rem;min-width:0}
-.tc-vs-title{font-family:var(--font-display);font-size:1.75rem;font-weight:400;line-height:1.15}
-.tc-vs.is-on .tc-vs-title{color:var(--good)}
-.tc-vs.is-off .tc-vs-title{color:var(--bad)}
-.tc-vs-wrap:empty{display:none}
-.tc-vs-table{width:100%;border-collapse:collapse;font-size:.9375rem}
-.tc-vs-table th,.tc-vs-table td{padding:.5rem .35rem;border-top:1px solid var(--line);text-align:left;vertical-align:baseline;font-weight:400}
-.tc-vs-table th:first-child{padding-left:0}
-.tc-vs-table th:last-child,.tc-vs-table td:last-child{padding-right:0}
-.tc-vs-table thead th{border-top:0;padding-top:0;font-family:var(--font-mono);font-size:.75rem;line-height:1.25;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;vertical-align:bottom}
-.tc-vs-table .num{width:3.6rem;text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
-.tc-vs-table .chg{width:3.4rem;text-align:right}
-.tc-at{display:block}
-.tc-vs-table .grp th,.tc-vs-table .grp td{padding-top:.9rem;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
-.tc-vs-table tbody:first-of-type .grp th,.tc-vs-table tbody:first-of-type .grp td{padding-top:.5rem}
-.tc-vs-table tr.ok .tc-go{font-weight:400}
-.tc-go{appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--ink);text-align:left;cursor:pointer;text-decoration:underline dotted var(--ink-soft);text-underline-offset:.22em}
-.tc-go:hover{text-decoration-style:solid}
-.tc-why{display:block;margin-top:.1rem;font-size:.8125rem;color:var(--ink-soft)}
-.tc-d{display:inline-block;min-width:2.5rem;padding:0 .3rem;border:1.5px solid transparent;border-radius:6px;text-align:center;font-family:var(--font-mono);font-size:.875rem;font-weight:700;line-height:1.45}
-.tc-d.ok{color:var(--good)}
-.tc-d.add{background:var(--gold-fill);border-color:var(--gold-fill);color:var(--on-gold)}
-.tc-d.take{border-color:var(--bad);color:var(--bad)}
-.tc-fix{display:grid;gap:.6rem}
-.tc-opts{display:grid;gap:.6rem}
-@media (min-width:40em){.tc-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tc-opt{display:grid;gap:.3rem;align-content:start;padding:.85rem 1rem;border-radius:12px;border:1.5px solid var(--line)}
-.tc-opt-h{font-weight:700;font-size:1.0625rem}
-.tc-opt-k{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
-.tc-vs .tc-actions{margin-top:-.25rem}
-.tc-vs .tc-status{min-height:0}
-.tc-about{border-top:1px solid var(--line);margin-bottom:-.6rem}
-.tc-about>p{margin-bottom:.6rem}
-.tc-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;font-size:.8125rem;color:var(--ink-soft)}
-.tc-legend li{display:inline-flex;align-items:center;gap:.4rem}
-.tc-lg-ring{display:inline-block;width:1rem;height:1rem;margin:0 .2rem;border-radius:4px;border:1.5px solid var(--ink-soft);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold-fill)}
-.tc-board:not(.ov) .tc-legend{display:none}
-.switch{position:relative;display:inline-flex;align-items:center;gap:.7rem;cursor:pointer;font-weight:700;min-height:2.75rem}
-.switch input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-.sw-track{position:relative;width:3rem;height:1.75rem;border-radius:999px;background:var(--ink-soft);transition:background-color .2s ease;flex:none}
-.sw-track::after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.35rem;height:1.35rem;border-radius:50%;background:var(--surface);box-shadow:0 1px 3px var(--shadow);transition:transform .2s ease}
-.switch input:checked+.sw-track{background:var(--gold)}
-.switch input:checked+.sw-track::after{transform:translateX(1.25rem)}
-.switch input:focus-visible+.sw-track{outline:3px solid var(--focus);outline-offset:2px}
-.tc-next{display:grid;gap:.3rem;padding:.9rem 1rem;border-radius:12px;background:var(--sunken)}
-.tc-next-main{font-size:1.125rem;line-height:1.35}
-.tc-next-main b{color:var(--gold)}
-.tc-next-what{font-size:.9375rem}
-.tc-next-what:empty{display:none}
-.tc-next-what b{color:var(--gold);font-weight:700}
-.tc-then{display:grid;gap:.3rem;margin-top:.4rem}
-.tc-then:empty{display:none}
-.tc-soon{list-style:none;margin:0;padding:0;display:grid;gap:.25rem}
-.tc-soon li{display:grid;grid-template-columns:4.75rem minmax(0,1fr);gap:.5rem;align-items:baseline}
-.tc-soon-lv{font-family:var(--font-mono);font-size:.8125rem;color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
-.tc-actions{display:flex;flex-wrap:wrap;gap:.5rem}
-.tc-status{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem;font-size:.9375rem;min-height:1.5rem}
-.tc-fallback{width:100%;min-height:8rem;font:inherit;font-size:.875rem;padding:.6rem;border-radius:10px;border:1.5px solid var(--field);background:var(--surface);color:var(--ink);resize:vertical}
-.tc-board{display:grid;gap:1rem;scroll-margin-top:7rem}
-.tc-grid-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem 1rem;flex-wrap:wrap}
-.tc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(7,minmax(4.75rem,auto));column-gap:.625rem;row-gap:1rem}
-.tc-conn{position:relative;z-index:0;pointer-events:none}
-.tc-conn::before{content:"";position:absolute;background:var(--line)}
-.tc-conn.v::before{left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%)}
-.tc-conn.h::before{top:50%;left:0;right:0;height:3px;transform:translateY(-50%)}
-.tc-conn.on::before{background:var(--gold-fill)}
-.tal{--conn:var(--line);position:relative;z-index:1;display:grid;grid-template-rows:1fr auto;gap:.35rem;min-width:0;padding:.45rem .4rem .4rem;border:1.5px solid var(--ink-soft);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
-.tal:hover{border-color:var(--ink)}
-.tal-name{font-size:.8125rem;font-weight:700;line-height:1.18;overflow-wrap:anywhere;-webkit-hyphens:manual;hyphens:manual}
-.tal-foot{display:flex;align-items:center;justify-content:space-between;gap:.25rem}
-.tal-rank{font-family:var(--font-mono);font-size:.75rem;font-weight:600;line-height:1;padding:.2rem .35rem;border-radius:6px;border:1px solid var(--line);background:var(--sunken);color:var(--ink);font-variant-numeric:tabular-nums}
-.tal-plan{font-family:var(--font-mono);font-size:.6875rem;font-weight:600;line-height:1;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
-.tal.locked{border-color:var(--line);background:transparent;color:var(--ink-soft)}
-.tal.locked .tal-rank{color:var(--ink-soft);background:transparent}
-.tal.some,.tal.full{border:2px solid var(--gold-fill)}
-.tal.full{background:var(--gold-tint)}
-.tal.some .tal-rank,.tal.full .tal-rank{background:var(--gold-fill);border-color:var(--gold-fill);color:var(--on-gold)}
-.ov .tal.todo:not(.some){border:1.5px dashed var(--gold-fill);border-color:color-mix(in srgb,var(--gold-fill) 60%,var(--surface))}
-.ov .tal.off:not(.some):not(.full){border-color:var(--line);color:var(--ink-soft)}
-.ov .tal.off:not(.some):not(.full) .tal-rank{color:var(--ink-soft);background:transparent}
-.ov .tal.nextpt{box-shadow:0 0 0 3px var(--bg),0 0 0 5.5px var(--gold-fill)}
-.ov .tal.vs-add{border:2px dashed var(--gold-fill)}
-.ov .tal.vs-take{border:2px dashed var(--bad)}
-.tal-plan.ok{color:var(--good)}
-.tal-plan.add{padding:.12rem .3rem;border-radius:5px;background:var(--gold-fill);color:var(--on-gold)}
-.tal-plan.take{padding:.08rem .26rem;border-radius:5px;border:1px solid var(--bad);color:var(--bad)}
-.tal.sel,.ov .tal.sel{box-shadow:0 0 0 3px var(--bg),0 0 0 5.5px var(--ink)}
-.tal.from-up::before,.tal.from-left::before,.tal.from-right::before{content:"";position:absolute;width:0;height:0;border:6px solid transparent}
-.tal.from-up::before{top:-8px;left:50%;transform:translateX(-50%);border-bottom-width:0;border-top-color:var(--conn)}
-.tal.from-left::before{left:-8px;top:50%;transform:translateY(-50%);border-right-width:0;border-left-color:var(--conn)}
-.tal.from-right::before{right:-8px;top:50%;transform:translateY(-50%);border-left-width:0;border-right-color:var(--conn)}
-@media (max-width:30em){.tc-grid{column-gap:.5rem}.tal{padding:.4rem .3rem .35rem}.tal-name{font-size:.78rem}.tal-plan{font-size:.625rem}}
-.tc-detail{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + .5rem);z-index:3;display:grid;gap:.6rem;padding:.85rem 1rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:0 10px 30px var(--shadow);max-height:48vh;overflow:auto}
-.tcd-top{display:flex;align-items:flex-start;gap:.75rem}
-.tcd-title{flex:1;min-width:0;display:grid;gap:.1rem}
-.tcd-title h3{font-size:1.125rem}
-.tcd-meta{font-size:.875rem;color:var(--ink-soft)}
-.tcd-actions{display:flex;gap:.4rem;flex:none}
-.tcd-btn{appearance:none;-webkit-appearance:none;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:1.375rem;font-weight:700;line-height:1;cursor:pointer}
-.tcd-btn.plus{background:var(--ink);color:var(--bg)}
-.tcd-btn[aria-disabled="true"]{border-color:var(--line);background:transparent;color:var(--ink-soft);cursor:not-allowed}
-.tcd-body{display:grid;gap:.5rem;font-size:.9375rem}
-.tcd-line{display:grid;gap:.1rem}
-.tcd-lab{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
-.tcd-line b{color:var(--gold);font-weight:700}
-.tcd-req{display:flex;gap:.45rem;align-items:baseline;font-size:.875rem}
-.tcd-req .mk{font-weight:700;flex:none}
-.tcd-req.ok .mk{color:var(--good)}
-.tcd-req.no .mk{color:var(--bad)}
-.tcd-msg{font-size:.875rem;font-weight:700;color:var(--bad)}
-.tcd-msg:empty{display:none}
-/* Class quests, and boxes used by several tabs */
-.now-box{display:grid;gap:.7rem;padding:1rem 1.1rem;border-radius:var(--radius);background:var(--sunken)}
-.lv{font-family:var(--font-mono);font-weight:600;font-size:.875rem;font-variant-numeric:tabular-nums;color:var(--ink-soft);white-space:nowrap;justify-self:start}
-.kind{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;white-space:nowrap}
-.rot{margin:0;display:grid}
-.rot>div{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.2rem 1rem;padding-block:.7rem;border-top:1px solid var(--line)}
-.rot>div:last-child{border-bottom:1px solid var(--line)}
-.rot dt{font-weight:700}
-.rot dd{margin:0}
-@media (max-width:30em){.rot>div{grid-template-columns:1fr}}
-.cq{list-style:none;margin:0;padding:0;display:grid}
-.cq li{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:.25rem .8rem;align-items:baseline;padding-block:.8rem;border-top:1px solid var(--line)}
-.cq li:last-child{border-bottom:1px solid var(--line)}
-.cq-body{display:grid;gap:.3rem;min-width:0}
-.cq-title{font-weight:700}
-/* World */
-.zl{list-style:none;margin:0;padding:0;display:grid}
-.zl li{display:grid;grid-template-columns:4.75rem minmax(0,1fr);gap:.2rem .8rem;align-items:baseline;padding:.7rem .5rem;border-top:1px solid var(--line)}
-.zl li:first-child{border-top:0}
-.zl li.here{background:var(--gold-tint);border-radius:10px;border-top-color:transparent}
-.zl li.here+li{border-top-color:transparent}
-.zl .zt{display:grid;gap:.25rem;min-width:0}
-.dg{list-style:none;margin:0;padding:0;display:grid}
-.dg li{display:grid;grid-template-columns:4.75rem minmax(0,1fr);gap:.2rem .8rem;align-items:baseline;padding:.7rem .5rem;border-top:1px solid var(--line)}
-.dg li:first-child{border-top:0}
-.dg li.here{background:var(--gold-tint);border-radius:10px;border-top-color:transparent}
-.dg li.here+li{border-top-color:transparent}
-.dg li.here+li.here{margin-top:.3rem}
-.dg li.past .dg-name{color:var(--ink-soft)}
-.dg-body{display:grid;gap:.2rem;min-width:0}
-.dg-head{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .55rem}
-.dg-name{font-weight:700}
-.timers{display:grid;gap:1rem}
-@media (min-width:40em){.timers{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;display:grid;gap:.7rem;align-content:start;min-width:0}
-.tcard.wide{grid-column:1/-1}
-.cd-units{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;align-items:baseline}
-.cd-unit{display:inline-flex;align-items:baseline;gap:.35rem}
-.cd-num{font-family:var(--font-display);font-size:2.5rem;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
-.cd-lab{font-size:.9375rem;color:var(--ink-soft)}
-.tstate{font-family:var(--font-display);font-size:1.6rem;line-height:1.15}
-.tstate .num{color:var(--gold);font-variant-numeric:tabular-nums}
-@media (max-width:26em){.tab{font-size:.875rem;padding-inline:.45rem}}
-@media (max-width:22em){.tab{font-size:.8125rem}}
-/* The sums for one craft */
-.gc-body{display:grid;gap:.6rem;padding:0 .15rem 1.1rem;font-size:.9375rem}
-.gc-body p{margin:0}
-.gc-sums{width:100%;border-collapse:collapse}
-.gc-sums th{text-align:left;font-weight:600;padding:.35rem .5rem .35rem 0;vertical-align:baseline}
-.gc-sums td{color:var(--ink-soft);font-size:.875rem;padding:.35rem .5rem;vertical-align:baseline}
-.gc-sums td.m{color:var(--ink);font-family:var(--font-mono);font-size:.9375rem;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;padding-right:0}
-.gc-sums tr+tr>*{border-top:1px solid var(--line)}
-.gc-sums tr.tot>*{border-top:1.5px solid var(--ink);font-weight:700}
-.gc-hist{font-size:.875rem;color:var(--ink-soft)}
-.gc-hist .mk-item{font-weight:600}
-.cq li.done .cq-title{color:var(--ink-soft)}
-.cq-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.25rem 1rem}
-.cq-tick{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;font-weight:700;cursor:pointer;white-space:nowrap}
-.cq-tick input{width:1.3rem;height:1.3rem;margin:0;accent-color:var(--gold-fill)}
-.kind.ok{color:var(--good)}
-.kind.now{color:var(--gold)}
-/* Price chart, Skill-up and Herb zones */
-.mk-mode{max-width:22rem}
-.mk-x{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--ink-soft);font:inherit;font-size:1.15rem;line-height:1;width:2.25rem;height:2.25rem;border-radius:50%;cursor:pointer}
-.mk-x:hover{background:var(--sunken);color:var(--ink)}
-.mk-sw{display:inline-block;flex:none;width:.85rem;height:.25rem;border-radius:2px;vertical-align:middle;margin-right:.35rem;background:var(--s0)}
-.mk-name .mk-sw{margin-right:0}
-.mk-sw.s1{background:var(--s1)}.mk-sw.s2{background:var(--s2)}.mk-sw.s3{background:var(--s3)}.mk-sw.s4{background:var(--s4)}.mk-sw.s5{background:var(--s5)}
-.mk-chart .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;stroke:var(--s0)}
-.mk-chart .dot,.mk-chart .hot{stroke:var(--surface);stroke-width:2;fill:var(--s0)}
-.mk-chart .s1{stroke:var(--s1)}.mk-chart .s2{stroke:var(--s2)}.mk-chart .s3{stroke:var(--s3)}.mk-chart .s4{stroke:var(--s4)}.mk-chart .s5{stroke:var(--s5)}
-.mk-chart .dot.s1,.mk-chart .hot.s1{fill:var(--s1);stroke:var(--surface)}.mk-chart .dot.s2,.mk-chart .hot.s2{fill:var(--s2);stroke:var(--surface)}
-.mk-chart .dot.s3,.mk-chart .hot.s3{fill:var(--s3);stroke:var(--surface)}.mk-chart .dot.s4,.mk-chart .hot.s4{fill:var(--s4);stroke:var(--surface)}
-.mk-chart .dot.s5,.mk-chart .hot.s5{fill:var(--s5);stroke:var(--surface)}
-.mk-chart .dot.s0,.mk-chart .hot.s0{fill:var(--s0);stroke:var(--surface)}
-.mk-chart .grid.base{stroke:var(--ink-soft);stroke-dasharray:2 3}
-.mk-chart .dlab{fill:var(--ink-soft);font-size:11.5px;font-weight:600}
-.mk-tip .mk-sw{margin-right:.35rem}
-.mk-tablewrap{overflow-x:auto}
-.mk-table{border-collapse:collapse;font-size:.875rem;min-width:100%}
-.mk-table th,.mk-table td{padding:.35rem .6rem;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.mk-table th:first-child{text-align:left}
-.mk-table thead th{font-weight:700}
-.mk-table td{font-family:var(--font-mono)}
-.t-idx{color:var(--ink-soft)}
-.mk-name{display:flex;align-items:baseline;gap:.4rem;min-width:0}
-.mk-name>.mk-item{min-width:0;overflow-wrap:anywhere}
-.mk-verdict{vertical-align:baseline}
-.chip.gold.mk-verdict{background:transparent;border-color:var(--gold);color:var(--gold)}
-.chip.bad{border-color:var(--bad);color:var(--bad)}
-.linkish[aria-disabled="true"]{color:var(--ink-soft);text-decoration:none;cursor:not-allowed}
-.tc-sync{gap:.35rem}
-.tc-sync .switch{justify-self:start}
-.mk-up{color:var(--good);font-weight:700;white-space:nowrap}
-.mk-herb-form{display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem;margin:.25rem 0 .9rem}
-.mk-herb-form label{font-weight:700}
-.mk-herb-bar{display:flex;flex-wrap:wrap;gap:.5rem}
-.mk-herb-in{flex:1 1 9rem;min-width:0;font:inherit;min-height:2.875rem;padding:.4rem .85rem;border-radius:10px;border:1.5px solid var(--field);background:var(--surface);color:var(--ink)}
-.mk-herb-dl{display:grid;gap:.25rem .9rem;margin:0}
-.mk-herb-dl dt{margin-top:.5rem;font-family:var(--font-mono);font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
-.mk-herb-dl dd{margin:0}
-.mk-herb-dl .mk-learn{display:block;margin-top:.2rem;font-size:.875rem;color:var(--ink-soft)}
-@media (min-width:40em){.mk-herb-dl{grid-template-columns:11.5rem minmax(0,1fr)}.mk-herb-dl dt{margin-top:.1rem}}
-.mk-why{display:block;margin-top:.15rem;font-size:.8125rem;color:var(--ink-soft)}
-.mk-why b,.mk-learn b{font-weight:600;color:var(--ink)}
-.mk-list .mk-learn{margin-top:.2rem}
-.kv-name{font-weight:700}
-.mk-chart-wrap{position:relative}
-.mk-chart{min-height:12.5rem;border-radius:10px}
-.mk-chart:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
-.mk-chart svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
-.mk-chart .grid{stroke:var(--line);stroke-width:1}
-.mk-chart .ylab,.mk-chart .xlab,.mk-chart .ulab{fill:var(--ink-soft);font-family:var(--font-mono);font-size:11px}
-.mk-chart .ulab{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
-.mk-chart .usual{stroke:var(--ink-soft);stroke-width:1.5;stroke-dasharray:4 4}
-.mk-chart .dot{fill:var(--gold);stroke:var(--surface);stroke-width:2}
-.mk-chart .cross{stroke:var(--ink-soft);stroke-width:1}
-.mk-empty{padding:3rem 0;text-align:center}
-.mk-tip{position:absolute;z-index:2;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px var(--shadow);padding:.4rem .6rem;font-size:.8125rem;line-height:1.4;white-space:nowrap;transform:translate(-50%,calc(-100% - 10px))}
-.mk-tip b{font-weight:700}
-.mk-list{list-style:none;margin:0;padding:0;display:grid}
-.mk-list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.1rem .6rem;align-items:baseline;padding:.55rem .5rem .6rem;border-top:1px solid var(--line)}
-.mk-list li:first-child{border-top:0}
-.mk-facts .mk-name{align-items:center;font-weight:700}
-.mk-facts .mk-x{margin-block:-.4rem}
-.mk-facts .mk-why{grid-column:1/-1}
-.mk-list li.on{background:var(--sunken);border-radius:10px;border-top-color:transparent}
-.mk-list li.on+li{border-top-color:transparent}
-.mk-item{appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--ink);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:.2em;min-height:1.75rem}
-.mk-item:hover{text-decoration-color:var(--ink)}
-.mk-item,.linkish{position:relative;text-align:left}.mk-item::after,.linkish::after{content:"";position:absolute;inset:-.5rem -.25rem}
-.chip .nc{text-transform:none}
-.mk-price{font-family:var(--font-mono);font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-.mk-chg{font-family:var(--font-mono);font-size:.875rem;color:var(--ink-soft);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.mk-sub{grid-column:1/-1;font-size:.8125rem;color:var(--ink-soft)}
-.mk-chips{display:inline-flex;flex-wrap:wrap;gap:.3rem;align-items:baseline}
-.mk-24h{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .5rem;margin:.3rem 0 0;font-size:.8125rem;color:var(--ink-soft)}
-.mk-24h-k{font-weight:600}
-.mk-24h strong{color:var(--ink);font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-weight:700}
-.su-controls{gap:.85rem}
-.su-prof .select{width:100%;max-width:22rem}
-.mk-check{display:flex;align-items:center;gap:.65rem;min-height:2.75rem;font-weight:700;cursor:pointer}
-/* Legacy */
-.pl-fx{display:block;font-weight:400;font-size:.9375rem;margin-top:.15rem}
-.pl-scroll{overflow-x:auto;min-width:0;position:relative}
-.pl-table{width:100%;border-collapse:collapse;font-size:.9375rem}
-.pl-table th,.pl-table td{padding:.55rem .45rem;border-top:1px solid var(--line);text-align:left;vertical-align:baseline;font-weight:400}
-.pl-table th:first-child{padding-left:0}
-.pl-table th:last-child,.pl-table td:last-child{padding-right:0}
-.pl-table thead th{border-top:0;padding-top:0;font-family:var(--font-mono);font-size:.75rem;line-height:1.25;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;vertical-align:bottom}
-.pl-table tbody th{font-weight:700}
-.pl-table .num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
-.pl-why{display:block;font-size:.8125rem;font-weight:400;color:var(--ink-soft);margin-top:.1rem;font-family:var(--font-body)}
-.pl-table .num .pl-why{font-family:var(--font-mono)}
-.pl-form{display:flex;flex-wrap:wrap;gap:.75rem 1.1rem;align-items:flex-end}
-.pl-form label{display:grid;gap:.3rem;font-weight:700;font-size:.9375rem}
-.pl-form .pl-wide{flex-basis:100%}
-.pl-in{font:inherit;font-family:var(--font-mono);font-size:.9375rem;width:7.5rem;min-height:2.75rem;padding:.3rem .6rem;border-radius:10px;border:1.5px solid var(--field);background:var(--surface);color:var(--ink)}
-.pl-in[aria-invalid="true"]{border-color:var(--bad)}
-.pl-table .pl-in{width:6.5rem;min-height:2.5rem}
-.pl-seg{min-width:min(16rem,100%)}
-.pl-trees{display:grid;gap:1rem}
-@media (min-width:62em){.pl-trees{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.pl-tree{display:grid;align-content:start;padding:.9rem 1rem .4rem;border-radius:var(--radius);border:1.5px solid var(--line);background:var(--surface)}
-.pl-tree h4{font-size:1.0625rem;margin:0 0 .35rem}
-.pl-tree h4 .pl-why{display:inline;margin-left:.35rem;font-family:var(--font-mono)}
-.pl-perk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .6rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--line)}
-.pl-perk-n{font-weight:700}
-.pl-perk.on .pl-perk-n{color:var(--gold)}
-.pl-perk .pl-fx{grid-column:1/-1;margin:0;font-size:.875rem;color:var(--ink-soft)}
-.pl-steps{display:inline-flex;align-items:center;gap:.3rem}
-.pl-step{appearance:none;-webkit-appearance:none;min-width:2.75rem;min-height:2.75rem;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:1.125rem;font-weight:700;cursor:pointer}
-.pl-step:hover{background:var(--sunken)}
-.pl-step[aria-disabled="true"]{opacity:.35;cursor:not-allowed;background:transparent}
-.pl-rank{font-family:var(--font-mono);font-variant-numeric:tabular-nums;min-width:2.6rem;text-align:center}
-#lg-status{display:grid;gap:.5rem}
-.mk-check input{width:1.35rem;height:1.35rem;margin:0;accent-color:var(--gold-fill);flex:none}
-.mk-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.6rem}
-.mk-tiles:empty{display:none}
-.mk-tile{background:var(--sunken);border-radius:12px;padding:.75rem .9rem;display:grid;gap:.2rem;align-content:start;min-width:0}
-.t-num{font-family:var(--font-display);font-size:1.5rem;line-height:1.15;color:var(--gold);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.t-lab{font-size:.875rem;line-height:1.35;color:var(--ink-soft)}
-.sk-steps{list-style:none;margin:0;padding:0;display:grid}
-.sk-steps li{display:grid;grid-template-columns:4.75rem minmax(0,1fr);gap:.2rem .8rem;align-items:baseline;padding:.7rem .5rem;border-top:1px solid var(--line)}
-.sk-steps li:first-child{border-top:0}
-.sk-steps li.now{background:var(--gold-tint);border-radius:10px;border-top-color:transparent}
-.sk-steps li.now+li{border-top-color:transparent}
-.sk-steps li.done .mk-sub{font-style:italic}
-.sk-range{font-family:var(--font-mono);font-size:.875rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-soft);white-space:nowrap}
-.sk-body{display:grid;gap:.3rem;min-width:0}
-.sk-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem .75rem}
-.sk-head .val{font-family:var(--font-mono);font-weight:600;font-variant-numeric:tabular-nums}
-.sk-head .chip{white-space:normal}
-.sk-alt-l{display:block;margin-top:.2rem}
-.sk-alt{font-size:.9375rem;width:100%;max-width:26rem}
-.sk-shop li{grid-template-columns:minmax(0,1fr) auto auto;padding-left:.5rem}
-.sk-shop .mk-sub{grid-column:1/-1}
-.sk-shop li.picked .mk-price{color:var(--good)}
-.hz-wrap{display:grid;min-width:0}
-.hz-cols,.hz-list li{display:grid;grid-template-columns:minmax(0,1fr) 5.25rem 3.25rem;gap:.1rem .6rem;padding-left:.5rem;padding-right:.5rem}
-.hz-cols{margin:0;max-width:none;padding-bottom:.4rem;border-bottom:1px solid var(--line);font-family:var(--font-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
-.hz-cols span+span{text-align:right}
-.hz-list .mk-sub,.hz-list .hz-bar{grid-column:1/-1}
-.hz-list .hz-bar{height:.5rem;margin:.3rem 0 .15rem}
-.hz-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .5rem;min-width:0}
-.hz-list .mk-chg{font-size:.9375rem;font-weight:700;color:var(--ink)}
-.dg-facts{margin:.35rem 0 0;display:grid;gap:.25rem}
-.dg-facts>div{display:grid;grid-template-columns:3.75rem minmax(0,1fr);gap:.6rem;font-size:.9375rem;line-height:1.45}
-.dg-facts dt{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;padding-top:.12rem}
-.dg-facts dd{margin:0}
-/* One row of tabs that scrolls sideways when it doesn't fit, with search at the end */
-.tb-row{display:flex;align-items:stretch;gap:.15rem}
-.tablist{position:relative;display:flex;flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.tablist::-webkit-scrollbar{display:none}
-.tab{flex:1 0 auto;white-space:nowrap;padding-inline:.65rem;text-wrap:nowrap}
-@media (min-width:40em){.tab{padding-inline:.45rem}}
-.tablist.fade-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 2.25rem),transparent)}
-.tablist.fade-l{-webkit-mask-image:linear-gradient(to right,transparent,#000 2.25rem);mask-image:linear-gradient(to right,transparent,#000 2.25rem)}
-.tablist.fade-l.fade-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 2.25rem,#000 calc(100% - 2.25rem),transparent);mask-image:linear-gradient(to right,transparent,#000 2.25rem,#000 calc(100% - 2.25rem),transparent)}
-.tb-search{appearance:none;-webkit-appearance:none;flex:none;display:grid;place-items:center;width:3rem;min-height:2.75rem;margin-bottom:-1px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--ink-soft);cursor:pointer}
-.tb-search:hover,.tb-search[aria-expanded="true"]{color:var(--ink)}
-.tb-search[aria-expanded="true"]{border-bottom-color:var(--gold)}
-.tb-search:focus-visible{outline-offset:-3px}
-.tb-search svg{width:1.4rem;height:1.4rem}
-.search{border-top:1px solid var(--line);background:var(--bg);padding-block:.65rem .8rem;box-shadow:0 12px 24px -12px var(--shadow)}
-.search-in{width:100%;font:inherit;min-height:3rem;padding:.4rem .85rem;border-radius:10px;border:1.5px solid var(--field);background:var(--surface);color:var(--ink)}
-.search-list{list-style:none;margin:.45rem 0 0;padding:0;display:grid;gap:.1rem;max-height:min(58vh,27rem);overflow-y:auto;overscroll-behavior:contain}
-.search-list:empty{display:none}
-.search-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.05rem .75rem;align-items:baseline;padding:.5rem .65rem;border-radius:8px;cursor:pointer;min-height:2.75rem}
-.search-list li:hover{background:var(--sunken)}
-.search-list li[aria-selected="true"]{background:var(--sunken);box-shadow:inset 0 0 0 2px var(--focus)}
-.sr-t{font-weight:700;overflow-wrap:anywhere}
-.sr-k{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;white-space:nowrap}
-.sr-s{grid-column:1/-1;font-size:.875rem;color:var(--ink-soft);overflow-wrap:anywhere}
-.search-note{margin-top:.35rem}
-.search-note:empty{display:none}
-.flash{outline:3px solid var(--gold-fill)!important;outline-offset:4px;border-radius:8px}
-.site{overflow-x:clip}
-/* When each kind of data was last refreshed, under the timers */
-.tab[hidden]{display:none}
-.tab.sub-on{color:var(--ink);border-bottom-color:var(--gold)}
-.crumb{margin:0;padding-top:1rem;font-weight:700}
-.mast{padding-block:.7rem .25rem;gap:.45rem}
-.mast-top{flex-wrap:nowrap}
-.h1-main{font-size:clamp(1.7rem,8vw,2.4rem);margin-top:0}
-.mast-top .cb-who{flex:0 1 auto;min-width:0}
-.mast-top .cb-who legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.mast-top .cb-who .seg-opts{display:flex;gap:.35rem}
-.mast-top{gap:.6rem}
-.mast-top .cb-who .seg-box{min-height:2.75rem;padding:.25rem .55rem;white-space:nowrap}
-.fresh>.label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.mast-top .cb-who .seg-box small{font-size:.75rem;margin-top:0}
-@media (max-width:30em){.fresh{font-size:.8125rem}}
-.mast-set{border-top-color:transparent}
-.mast-set>summary{min-height:2.5rem;padding-block:.2rem;font-weight:400;font-size:.9375rem;color:var(--ink-soft)}
-.mast-set .more-body{gap:1rem}
-.mast-set .mchips{padding-left:0;display:flex}
-.mast-set .textsize{justify-self:start}
-.panel{padding-block:1.35rem 3rem;gap:1.75rem}
-/* Build, Herbs & potions, Trader */
-.bb{display:grid;gap:1.75rem;min-width:0}
-.bb>.more{margin-top:-.75rem}
-.bb-jump{display:flex;flex-wrap:wrap;gap:.35rem .5rem;margin-top:-1rem}
-.bb-jump button{min-height:2.5rem;padding:.3rem .8rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:.9375rem;cursor:pointer}
-.bb-jump button:hover{border-color:var(--ink-soft)}
-.bb-do{gap:.5rem}
-.bb-do ul{margin:0;padding-left:1.1rem;display:grid;gap:.4rem}
-.bb-next,.bb-rot,.bb-gear,.tv-list,.tr-mk,.bb-w,.more-list{list-style:none;margin:0;padding:0;display:grid}
-.bb-next li{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:.2rem .8rem;padding-block:.6rem;border-top:1px solid var(--line)}
-.bb-next li:first-child{border-top:0}
-.bb-next li.done{opacity:.6}
-.bb-lv{font-family:var(--font-mono);font-weight:600;font-size:.875rem;color:var(--ink-soft);padding-top:.15rem;font-variant-numeric:tabular-nums}
-.bb-why{display:block}
-.bb-rot{counter-reset:r}
-.bb-rot li{counter-increment:r;position:relative;display:grid;gap:.1rem;padding:.6rem 0 .6rem 2.4rem;border-top:1px solid var(--line)}
-.bb-rot li:first-child{border-top:0}
-.bb-rot li::before{content:counter(r);position:absolute;left:0;top:.7rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--gold-tint);border:1px solid var(--gold-fill);display:grid;place-items:center;font-family:var(--font-mono);font-size:.8125rem;font-weight:600}
-.bb-lvls{grid-template-columns:repeat(auto-fit,minmax(4.5rem,1fr))}
-.bb-gear>li{display:grid;gap:.45rem;padding-block:.85rem;border-top:1px solid var(--line)}
-.bb-gear>li.done{gap:.1rem}
-.bb-slot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.1rem .8rem}
-.bb-item{font-weight:700}
-.bb-item.qR{color:var(--rested)}.bb-item.qE{color:var(--xp)}.bb-item.qU{color:var(--good)}
-.bb-pick{display:grid;grid-template-columns:auto 1fr;gap:.1rem .6rem;align-items:baseline;justify-items:start}
-.bb-pick .mk-sub{font-size:.875rem}
-.bb-ah{color:var(--good)}
-.bb-alt{border-top:0}
-.bb-alt>summary{min-height:2.75rem;font-weight:400;font-size:.9375rem;color:var(--link);justify-content:flex-start;padding-block:.2rem}
-.bb-alt .more-body{padding-left:.9rem;border-left:2px solid var(--line)}
-.bb-w{grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.2rem 1.5rem}
-.more-body ul.bb-w{padding-left:0}
-.bb-w li{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding-block:.35rem}
-.bb-w b{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
-.tv-list>li{display:grid;gap:.45rem;padding-block:.8rem;border-top:1px solid var(--line)}
-.more-body ul.tv-list{padding-left:0;gap:0}
-.tv-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.25rem .8rem}
-.tvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin:0}
-.tv{padding:.35rem .6rem;border-radius:10px;border:1px solid var(--line);background:var(--surface);min-width:0}
-.tv dt{font-size:.8125rem;color:var(--ink-soft)}
-.tv dd{margin:0;font-family:var(--font-mono);font-weight:600;font-variant-numeric:tabular-nums;font-size:.9375rem;overflow-wrap:anywhere}
-.tv.on{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
-.tv-list .mk-sub{font-size:.875rem;margin:0}
-.tv-list p{margin:0}
-.tr-top p{margin:0}
-.tr-mk li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem .8rem;padding-block:.6rem;border-top:1px solid var(--line)}
-.tr-mk li:first-child{border-top:0}
-.tr-mk b{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
-.more-list{gap:.6rem}
-@media (min-width:40em){.more-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.more-list button{appearance:none;-webkit-appearance:none;width:100%;height:100%;text-align:left;display:grid;align-content:start;gap:.15rem;padding:.8rem 1rem;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
-.more-list button:hover{border-color:var(--ink-soft)}
-.more-list b{font-size:1.0625rem}
-.more-list span{font-size:.9375rem;color:var(--ink-soft)}
-.fresh{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem 0;font-size:.875rem;color:var(--ink-soft);max-width:none}
-.fresh>.label{margin-right:.6rem}
-.fresh-body{display:inline-flex;flex-wrap:wrap;align-items:baseline}
-.fr{appearance:none;-webkit-appearance:none;border:0;background:none;padding:.15rem 0;font:inherit;color:var(--ink-soft);cursor:pointer;min-height:1.75rem;text-align:left}
-.fr:hover{color:var(--ink)}
-.fr-t{font-family:var(--font-mono);font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
-.fr.late,.fr.late .fr-t{color:var(--bad)}
-.fr-i{display:inline-grid;place-items:center;width:1.05rem;height:1.05rem;border-radius:50%;background:var(--bad);color:var(--surface);font-weight:700;font-size:.75rem;line-height:1;margin-right:.3rem;vertical-align:-.1em}
-.fr-l{font-weight:700}
-.fr-sep{padding-inline:.45rem}
-/* The last day's line, in the look-up */
-.spark{display:inline-block;vertical-align:middle;overflow:visible;flex:none}
-.spark path{fill:none;stroke:var(--ink-soft);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
-.spark circle{fill:var(--gold);stroke:var(--surface);stroke-width:1}
-/* Footer */
-.foot{background:var(--sunken);border-top:1px solid var(--line)}
-.foot-note{margin:0;padding-bottom:2rem}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-</style>
-
-<div class="site" lang="en-GB">
+<meta name="description" content="A companion for World of Warcraft: Forever: what to do next for your character, what your herbs and crafts are worth, and what to trade.">
+<meta name="theme-color" content="#b4dfe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12425a" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Field Guide">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=231effca">
+<script>
+/* Before anything is drawn: your character's class sets the land and the accent colour, and your text size applies. */
+(function () {
+  try {
+    var g = function (k) { return JSON.parse(localStorage.getItem(k)); }, r = g('wowf-roster'), w = g('wowf-who') || '', h = document.documentElement;
+    ((r && r.chars) || []).forEach(function (c) { if ((c.slug || '') === w && c.cls) h.setAttribute('data-cls', c.cls); });
+    h.style.setProperty('--scale', String([1, 1.125, 1.25, 1.375][g('wowf-scale') || 0] || 1));
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<div class="site">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="masthead">
   <div class="wrap mast">
-    <div class="mast-top">
-      <h1><span class="vh">World of Warcraft </span><span class="h1-main">Forever</span></h1>
-      <fieldset class="seg compact cb-who" id="cb-who" hidden>
-        <legend>Character</legend>
-        <div class="seg-opts" id="cb-who-opts"></div>
-      </fieldset>
-    </div>
-    <p class="fresh" id="fresh"><span class="label">Data</span><span class="fresh-body" id="fresh-body">Checking…</span></p>
-    <details class="more mast-set" id="mast-set">
-      <summary>Level, text size and timers</summary>
-      <div class="more-body">
-    <div class="charbar" role="group" aria-label="Your character">
-      <div class="cb-field">
-        <label for="char-lvl">Level</label>
+    <fieldset class="who" id="cb-who" hidden>
+      <legend class="vh">Character</legend>
+      <div class="seg" id="cb-who-opts"></div>
+    </fieldset>
+    <p class="mast-name">Field Guide</p>
+    <button type="button" class="icon-btn" id="set-btn" aria-expanded="false" aria-controls="mast-set" aria-label="Level, text size and data"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M4 8h8M18.5 8H20M4 16h1.5M12 16h8"/><circle cx="15.25" cy="8" r="2.75"/><circle cx="8.75" cy="16" r="2.75"/></svg></button>
+  </div>
+  <div class="wrap">
+    <div class="set" id="mast-set" hidden>
+      <div class="set-row">
+        <label class="set-name" for="char-lvl">Level</label>
         <div class="stepper">
           <button type="button" id="lvl-down" aria-label="One level lower"><span aria-hidden="true">&minus;</span></button>
           <input id="char-lvl" type="number" min="1" max="60" step="1" value="1" inputmode="numeric">
           <button type="button" id="lvl-up" aria-label="One level higher"><span aria-hidden="true">+</span></button>
         </div>
       </div>
+      <p class="note" id="cb-hint">Change it to see your build at another level. The next hourly read from Blizzard puts your own back.</p>
       <div class="cb-skills" id="cb-skills" hidden></div>
-      <p class="note cb-hint" id="cb-hint">Blizzard sends your level after each logout. Change it here to see your build at another level; the next hourly read puts your own back.</p>
+      <div class="set-row" role="group" aria-label="Text size">
+        <span class="set-name">Text size</span>
+        <div class="stepper">
+          <button type="button" id="size-down" aria-label="Make text smaller"><span aria-hidden="true">&minus;</span></button>
+          <output id="size-out" aria-live="polite">100%</output>
+          <button type="button" id="size-up" aria-label="Make text larger"><span aria-hidden="true">+</span></button>
+        </div>
+      </div>
+      <p class="fresh" id="fresh-body">Checking the data…</p>
     </div>
-      <div class="textsize" role="group" aria-label="Text size">
-        <button type="button" id="size-down" class="ts-btn" aria-label="Make text smaller">A<span aria-hidden="true">&minus;</span></button>
-        <output id="size-out" class="ts-out" aria-live="polite">100%</output>
-        <button type="button" id="size-up" class="ts-btn" aria-label="Make text larger">A<span aria-hidden="true">+</span></button>
-      </div>
-    <ul class="mchips" aria-label="Timers">
-      <li><button type="button" class="mchip" data-goto="world"><b>Weekly reset</b> <span class="t" id="mc-reset">Wed 4:00 am · 4d 19h</span></button></li>
-      <li><button type="button" class="mchip" data-goto="world"><b>Darkmoon Faire</b> <span class="t" id="mc-dmf">Mon 9 Nov · 3 days</span></button></li>
-      <li><button type="button" class="mchip" data-goto="world"><b>Hardcore opens</b> <span class="t" id="mc-raid">Thu 4 Feb</span></button></li>
-    </ul>
-      </div>
-    </details>
+    <p class="late-note" id="late-note" hidden></p>
   </div>
 </header>
 
@@ -690,448 +76,453 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
       <button type="button" class="tab tab-sub" role="tab" id="tab-legacy" aria-controls="panel-legacy" aria-selected="false" tabindex="-1" hidden data-token="legacy">Legacy</button>
       <button type="button" class="tab tab-sub" role="tab" id="tab-updates" aria-controls="panel-updates" aria-selected="false" tabindex="-1" hidden data-token="updates">Updates</button>
     </div>
-    <button type="button" class="tb-search" id="search-btn" aria-expanded="false" aria-controls="search-box" aria-label="Search the guide" title="Search the guide (press /)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.25" fill="none" stroke="currentColor" stroke-width="2.25"/><path d="M15.25 15.25 20.5 20.5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/></svg></button>
+    <button type="button" class="icon-btn" id="search-btn" aria-expanded="false" aria-controls="search-box" aria-label="Search the guide" title="Search the guide (press /)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.25"/><path d="M15.25 15.25 20.5 20.5"/></svg></button>
   </div>
   <div class="search" id="search-box" hidden>
     <div class="wrap">
       <label class="vh" for="search-in">Search the guide</label>
       <input class="search-in" id="search-in" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Items, recipes, gear, talents, zones…">
       <ul class="search-list" id="search-list" role="listbox" aria-label="Search results"></ul>
-      <p class="note search-note" id="search-note" aria-live="polite"></p>
+      <p class="note" id="search-note" aria-live="polite"></p>
     </div>
   </div>
 </div>
 
 <main id="main" tabindex="-1">
-<div class="wrap">
 
-<p class="crumb" id="crumb" hidden><button type="button" class="linkish" data-goto="more"><span aria-hidden="true">‹ </span>More</button> <span id="crumb-name"></span></p>
-
-<!-- BUILD, HERBS & POTIONS, TRADER: filled by build.js and trade.js; market.js draws the price chart -->
+<!-- BUILD: filled by build.js -->
 <section class="panel" id="panel-best" role="tabpanel" aria-labelledby="tab-best" tabindex="0">
-  <div class="bb" id="bb-root"><p class="note">Loading your build…</p></div>
+  <header class="hero">
+    <div class="wrap" id="bb-top"><p class="note">Loading your build…</p></div>
+    <div class="scene" id="bb-scene"></div>
+  </header>
+  <div class="band"><div class="wrap" id="bb-root"></div></div>
 </section>
+
+<!-- HERBS & POTIONS: filled by trade.js -->
 <section class="panel" id="panel-stock" role="tabpanel" aria-labelledby="tab-stock" tabindex="0" hidden>
-  <div class="bb" id="sk-top"><p class="note">Loading prices…</p></div>
-  <div class="block" id="lu">
-    <h3 id="lu-h">Look something up</h3>
-    <form class="mk-herb-form" id="lu-form" role="search" autocomplete="off">
-      <label for="lu-q" id="lu-label">A herb or a recipe</label>
-      <div class="mk-herb-bar">
-        <input class="mk-herb-in" id="lu-q" type="search" list="lu-list" autocapitalize="words" spellcheck="false" enterkeyhint="search" placeholder="Earthroot">
-        <button type="submit" class="btn small">Look up</button>
+  <header class="hero">
+    <div class="wrap">
+      <div class="stack" id="lu">
+        <form class="ask find" id="lu-form" role="search" autocomplete="off">
+          <span class="ask-in"><label class="vh" for="lu-q" id="lu-label">Look up a herb or a recipe</label><input id="lu-q" type="search" list="lu-list" autocapitalize="words" spellcheck="false" enterkeyhint="search" placeholder="Look up a herb or recipe"></span>
+          <button type="submit" class="btn round" aria-label="Look up"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.25"/><path d="M15.25 15.25 20.5 20.5"/></svg></button>
+          <datalist id="lu-list"></datalist>
+        </form>
+        <div id="lu-out" aria-live="polite"></div>
       </div>
-      <datalist id="lu-list"></datalist>
-    </form>
-    <div id="lu-out" aria-live="polite"></div>
-  </div>
-  <div class="bb" id="sk-root"></div>
+      <div class="hero-text" id="sk-top"><p class="note">Loading prices…</p></div>
+    </div>
+    <div class="scene" id="sk-scene"></div>
+  </header>
+  <div class="band"><div class="wrap" id="sk-root"></div></div>
 </section>
+
+<!-- TRADER: filled by trade.js; market.js draws the price chart -->
 <section class="panel" id="panel-trade" role="tabpanel" aria-labelledby="tab-trade" tabindex="0" hidden>
-  <div class="bb" id="tr-root"><p class="note">Loading prices…</p></div>
-  <div class="tool" id="tr-chart">
-    <div class="tool-head">
-      <p class="label">Price charts</p>
-      <h3 id="mk-chart-title">Peacebloom</h3>
-      <p class="note" id="mk-chart-note"></p>
+  <header class="hero">
+    <div class="wrap">
+      <div class="ask"><label for="tr-gold">Money to trade with</label><span class="ask-in"><input id="tr-gold" type="number" min="0" step="0.5" inputmode="decimal" value="5"><span aria-hidden="true">g</span><span class="vh">gold</span></span></div>
+      <div class="hero-text" id="tr-top"><p class="note">Loading prices…</p></div>
     </div>
-    <form class="mk-herb-form" id="mk-add-form" autocomplete="off">
-      <label for="mk-add">Add an item</label>
-      <div class="mk-herb-bar">
-        <input class="mk-herb-in" id="mk-add" type="search" list="mk-add-list" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Any item">
-        <button type="submit" class="btn small">Add</button>
+    <div class="scene" id="tr-scene"></div>
+  </header>
+  <div class="band"><div class="wrap" id="tr-root"></div></div>
+  <div class="band white">
+    <div class="wrap">
+      <div class="stack" id="tr-market"></div>
+      <div class="stack gap" id="tr-chart">
+        <h2>Price charts</h2>
+        <form class="ask find" id="mk-add-form" autocomplete="off">
+          <span class="ask-in"><label class="vh" for="mk-add">Add an item to the chart</label><input id="mk-add" type="search" list="mk-add-list" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Add any item"></span>
+          <button type="submit" class="btn">Add</button>
+          <datalist id="mk-add-list"></datalist>
+        </form>
+        <p class="note" id="mk-add-msg" aria-live="polite"></p>
+        <h3 class="vh" id="mk-chart-title">Peacebloom</h3>
+        <div class="mk-chart-wrap">
+          <div class="mk-chart" id="mk-chart" role="img" aria-label="Price chart" tabindex="0"></div>
+          <div class="tip" id="mk-tip" hidden></div>
+        </div>
+        <ul class="mk-legend" id="mk-legend" aria-label="On the chart"></ul>
+        <fieldset class="mk-mode">
+          <legend class="vh">Show the chart as</legend>
+          <div class="seg">
+            <label class="seg-opt"><input class="vh" type="radio" name="mkmode" value="price" checked><span class="seg-box">Price</span></label>
+            <label class="seg-opt"><input class="vh" type="radio" name="mkmode" value="index"><span class="seg-box">Rebased to 100</span></label>
+          </div>
+        </fieldset>
+        <p class="note" id="mk-chart-note"></p>
+        <p class="vh" id="mk-live" aria-live="polite"></p>
+        <details class="more" data-keep="mk-table">
+          <summary>All the figures</summary>
+          <div class="more-body"><div class="scroll" id="mk-table" tabindex="0" role="region" aria-label="Prices, day by day"></div></div>
+        </details>
       </div>
-      <datalist id="mk-add-list"></datalist>
-      <p class="note" id="mk-add-msg" aria-live="polite"></p>
-    </form>
-    <fieldset class="seg compact mk-mode">
-      <legend class="vh">Show the chart as</legend>
-      <div class="seg-opts two">
-        <label class="seg-opt"><input class="vh" type="radio" name="mkmode" value="price" checked><span class="seg-box">Price</span></label>
-        <label class="seg-opt"><input class="vh" type="radio" name="mkmode" value="index"><span class="seg-box">Rebased to 100</span></label>
-      </div>
-    </fieldset>
-    <div class="mk-chart-wrap">
-      <div class="mk-chart" id="mk-chart" role="img" aria-label="Price chart" tabindex="0"></div>
-      <div class="mk-tip" id="mk-tip" hidden></div>
     </div>
-    <ul class="mk-list mk-facts" id="mk-legend" aria-label="On the chart"></ul>
-    <p class="vh" id="mk-live" aria-live="polite"></p>
-    <details class="more">
-      <summary>Show as a table</summary>
-      <div class="more-body mk-tablewrap" id="mk-table"></div>
-    </details>
   </div>
-  <div class="bb" id="tr-more"></div>
+  <div class="band"><div class="wrap" id="tr-more"></div></div>
 </section>
 
 <!-- MORE: everything else -->
 <section class="panel" id="panel-more" role="tabpanel" aria-labelledby="tab-more" tabindex="0" hidden>
-  <div class="intro">
-    <h2>More</h2>
-    <p>The pages you need now and then.</p>
-  </div>
-  <ul class="more-list" id="more-list">
-    <li><button type="button" data-goto="talents"><b>Talents</b><span>The talent trees, with your points and the plan marked on them</span></button></li>
-    <li><button type="button" data-goto="skillup"><b>Skill-up</b><span>The cheapest way to level each of your professions</span></button></li>
-    <li><button type="button" data-goto="herbs"><b>Herb zones</b><span>Where to pick, by what the herbs there are worth</span></button></li>
-    <li><button type="button" data-goto="world"><b>World</b><span>Zones and dungeons by level, resets and events</span></button></li>
-    <li><button type="button" data-goto="legacy"><b>Legacy</b><span>Legacy perks and what to pick first</span></button></li>
-    <li><button type="button" data-goto="updates"><b>Updates</b><span>Hotfixes and patch notes, checked every morning</span></button></li>
-  </ul>
+  <header class="hero">
+    <div class="wrap"><div class="hero-text"><h1>More</h1><p class="lede">The pages you need now and then.</p></div></div>
+    <div class="scene low"></div>
+  </header>
+  <div class="band"><div class="wrap">
+    <div class="lines" id="more-list">
+      <button type="button" class="row-go" data-goto="talents"><span class="row-text"><span class="row-name">Talents</span><span class="row-val">The trees, with your points</span></span></button>
+      <button type="button" class="row-go" data-goto="skillup"><span class="row-text"><span class="row-name">Skill-up</span><span class="row-val">Cheapest way to 300</span></span></button>
+      <button type="button" class="row-go" data-goto="herbs"><span class="row-text"><span class="row-name">Herb zones</span><span class="row-val">Where picking pays</span></span></button>
+      <button type="button" class="row-go" data-goto="world"><span class="row-text"><span class="row-name">World</span><span class="row-val">Zones, dungeons, resets</span></span></button>
+      <button type="button" class="row-go" data-goto="legacy"><span class="row-text"><span class="row-name">Legacy</span><span class="row-val">Perks to pick first</span></span></button>
+      <button type="button" class="row-go" data-goto="updates"><span class="row-text"><span class="row-name">Updates</span><span class="row-val" id="more-upd">Hotfixes, every morning</span></span></button>
+    </div>
+  </div></div>
 </section>
 
 <!-- TALENTS -->
 <section class="panel" id="panel-talents" role="tabpanel" aria-labelledby="tab-talents" tabindex="0" hidden>
-  <div class="intro">
-    <h2>Talents</h2>
-    <p class="note">The trees and numbers as they were in the game on 23 Dec 2026, hotfixes included, with the plans from the Build tab. Your first point comes at level 10, then one each level, so 51 by level 60. The Legacy perk Talented brings every point up to five levels sooner (still 51 in all); the plans assume you don’t have it.</p>
-  </div>
-
-  <p id="tc-none" hidden></p>
-
-  <div class="now-box tc-sync" id="tc-sync" hidden>
-    <label class="switch" for="tc-sync-on"><input type="checkbox" id="tc-sync-on" role="switch" checked><span class="sw-track" aria-hidden="true"></span><span id="tc-sync-label">Show your character’s talents</span></label>
-    <p class="note" id="tc-sync-note" aria-live="polite"></p>
-  </div>
-
-  <div class="tc-vs" id="tc-vs">
-    <div class="tc-vs-head">
-      <p class="label" id="tc-vs-who">Your build</p>
-      <h3 class="tc-vs-title" id="tc-vs-title">Not started</h3>
-      <p class="note" id="tc-vs-sum"></p>
-    </div>
-    <div class="tc-vs-wrap" id="tc-vs-wrap"></div>
-    <div class="tc-fix" id="tc-fix" hidden></div>
-    <div class="tc-next" aria-live="polite">
-      <p class="label" id="tc-next-label">Next up</p>
-      <p class="tc-next-main" id="tc-next-main">Level 10: <b>Thundering Strikes</b> 1/5</p>
-      <p class="tc-next-what" id="tc-next-what"></p>
-      <p class="note" id="tc-next-note">Your first talent point arrives at level 10.</p>
-      <div class="tc-then" id="tc-then"></div>
-    </div>
-    <div class="tc-actions">
-      <button type="button" class="btn small" id="tc-next-add">Add this point</button>
-      <button type="button" class="btn ghost small" id="tc-next-show">Show in tree</button>
-      <button type="button" class="btn ghost small" id="tc-match">Match plan to my level</button>
-      <button type="button" class="btn ghost small" id="tc-copy">Copy build</button>
-      <button type="button" class="btn ghost small" id="tc-reset-all">Reset build</button>
-    </div>
-    <p class="tc-status" aria-live="polite" hidden><span id="tc-status-text"></span><button type="button" class="linkish" id="tc-undo" hidden>Undo</button></p>
-    <textarea class="tc-fallback" id="tc-fallback" aria-label="Build text to copy" readonly hidden></textarea>
-    <details class="more tc-about">
-      <summary>About this plan</summary>
-      <p><strong id="tc-plan-name">The plan</strong></p>
-      <p class="note" id="tc-plan-src">Plan source</p>
-    </details>
-  </div>
-
-  <fieldset class="seg spec-pick">
-    <legend>Spec</legend>
-    <div class="seg-opts two">
-      <label class="seg-opt"><input class="vh" type="radio" name="tcspec" id="tcs-q" value="q" checked><span class="seg-box">Questing<small id="tcs-q-sub">Enhancement levelling</small></span></label>
-      <label class="seg-opt"><input class="vh" type="radio" name="tcspec" id="tcs-h" value="h"><span class="seg-box"><span id="tcs-h-name">Healing</span><small id="tcs-h-sub">Second spec from 40</small></span></label>
-    </div>
-    <p class="note" id="tcs-note">Each spec keeps its own build, like Dual Specialization in game.</p>
-  </fieldset>
-
-  <fieldset class="seg tree-pick">
-    <legend>Tree</legend>
-    <div class="seg-opts three">
-      <label class="seg-opt"><input class="vh" type="radio" name="tctree" id="tct-0" value="0"><span class="seg-box"><span id="tct-name-0">Elemental</span><small id="tct-pts-0">0 points</small></span></label>
-      <label class="seg-opt"><input class="vh" type="radio" name="tctree" id="tct-1" value="1" checked><span class="seg-box"><span id="tct-name-1">Enhancement</span><small id="tct-pts-1">0 points</small></span></label>
-      <label class="seg-opt"><input class="vh" type="radio" name="tctree" id="tct-2" value="2"><span class="seg-box"><span id="tct-name-2">Restoration</span><small id="tct-pts-2">0 points</small></span></label>
-    </div>
-  </fieldset>
-
-  <div class="tc-board ov" id="tc-board">
-    <div class="tc-grid-head">
-      <label class="switch" for="tc-ov"><input type="checkbox" id="tc-ov" role="switch" checked><span class="sw-track" aria-hidden="true"></span><span>Show the plan on the tree</span></label>
-      <button type="button" class="linkish" id="tc-reset-tree">Reset this tree</button>
-    </div>
-    <ul class="tc-legend" id="tc-legend" aria-label="What the marks on the tree mean">
-      <li><span class="tal-plan ok" aria-hidden="true">✓</span><span>matches the plan</span></li>
-      <li><span class="tal-plan add" aria-hidden="true">+2</span><span>the plan has more <span class="tc-lg-by"></span></span></li>
-      <li><span class="tal-plan take" aria-hidden="true">−2</span><span>more than the plan has <span class="tc-lg-by"></span></span></li>
-      <li><span class="tal-plan" aria-hidden="true">Lv 25</span><span>the plan’s next point there</span></li>
-      <li><span class="tc-lg-ring" aria-hidden="true"></span><span>your next point</span></li>
-    </ul>
-    <p class="note" id="tc-grid-note">Tap a talent to read it. Tap it again, or press +, to add a point.</p>
-    <div class="tc-grid" id="tc-grid" role="group" aria-label="Talent tree"></div>
-    <div class="tc-detail" id="tc-detail">
-      <div class="tcd-top">
-        <div class="tcd-title">
-          <h3 id="tcd-name">Choose a talent</h3>
-          <p class="tcd-meta" id="tcd-meta" aria-live="polite">Tap any talent in the tree.</p>
+  <header class="hero">
+    <div class="wrap">
+      <button type="button" class="crumb" data-goto="more">More</button>
+      <fieldset class="spec-pick" id="tc-specs">
+        <legend class="vh">Spec</legend>
+        <div class="seg">
+          <label class="seg-opt"><input class="vh" type="radio" name="tcspec" id="tcs-q" value="q" checked><span class="seg-box"><span>Questing</span><small id="tcs-q-sub">Enhancement levelling</small></span></label>
+          <label class="seg-opt"><input class="vh" type="radio" name="tcspec" id="tcs-h" value="h"><span class="seg-box"><span id="tcs-h-name">Healing</span><small id="tcs-h-sub">Second spec from 40</small></span></label>
         </div>
-        <div class="tcd-actions">
-          <button type="button" class="tcd-btn" id="tcd-minus" aria-label="Remove a point"><span aria-hidden="true">&minus;</span></button>
-          <button type="button" class="tcd-btn plus" id="tcd-plus" aria-label="Add a point"><span aria-hidden="true">+</span></button>
+      </fieldset>
+      <div class="hero-text" id="tc-vs">
+        <h1><span class="vh">Talents: </span><span id="tc-vs-title">Not started</span></h1>
+        <div class="tc-next" aria-live="polite">
+          <p class="vh" id="tc-next-label">Next up</p>
+          <p class="lede" id="tc-next-main">Level 10: <b>Thundering Strikes</b> 1/5</p>
+          <p class="note" id="tc-next-what"></p>
         </div>
       </div>
-      <p class="tcd-msg" id="tcd-msg" role="status"></p>
-      <div class="tcd-body" id="tcd-body"></div>
     </div>
-  </div>
-
-  <div class="acc">
-    <details class="more">
-      <summary>How the talent rules work</summary>
-      <div class="more-body">
-        <ul>
-          <li>You get your first talent point at level 10 and one more each level, so 51 at level 60. Each rank of the Legacy perk Talented moves the first point a level earlier, down to level 5.</li>
-          <li>Each row needs 5 more points spent higher up in the same tree: 5 for row 2, 10 for row 3, and 30 for the bottom row.</li>
-          <li>Talents joined by a line need the talent above or beside them filled first.</li>
-          <li>Tap a talent to read it, then tap it again or use + to add a point and &minus; to take one away. With a keyboard, + and &minus; work on the focused talent. With a mouse, right-click removes a point.</li>
-          <li>A gold border means some points and a gold fill means maxed. A faded talent is still locked.</li>
-          <li>Dual Specialization arrives at level 40, when you have 31 points. The second spec's first 31 points make a complete spec, and the rest go in as you level.</li>
-          <li>Every plan was checked point by point, so each step is legal at its level. Match plan to my level sets the build to the plan's first points for your level, and Undo puts your own build back.</li>
-          <li>Once your character is synced from Blizzard, the questing spec shows the talents you really have, and the tree can’t be changed while that’s on. Turn it off to plan freely: your own build is kept separately, and the sync updates from your last logout every hour.</li>
-          <li>Builds are saved in this browser only.</li>
-        </ul>
+    <div class="scene low"></div>
+  </header>
+  <div class="band"><div class="wrap">
+    <p id="tc-none" hidden></p>
+    <div class="stack" id="tc-body">
+      <div class="tc-sync" id="tc-sync" hidden>
+        <label class="switch" for="tc-sync-on"><input type="checkbox" id="tc-sync-on" role="switch" checked><span id="tc-sync-label">Show your character’s talents</span></label>
       </div>
-    </details>
-  </div>
+      <div class="tc-fix" id="tc-fix" hidden></div>
+      <fieldset class="tree-pick">
+        <legend class="vh">Tree</legend>
+        <div class="seg">
+          <label class="seg-opt"><input class="vh" type="radio" name="tctree" id="tct-0" value="0"><span class="seg-box"><span id="tct-name-0">Elemental</span><small id="tct-pts-0">0 points</small></span></label>
+          <label class="seg-opt"><input class="vh" type="radio" name="tctree" id="tct-1" value="1" checked><span class="seg-box"><span id="tct-name-1">Enhancement</span><small id="tct-pts-1">0 points</small></span></label>
+          <label class="seg-opt"><input class="vh" type="radio" name="tctree" id="tct-2" value="2"><span class="seg-box"><span id="tct-name-2">Restoration</span><small id="tct-pts-2">0 points</small></span></label>
+        </div>
+      </fieldset>
+      <div class="tc-board ov" id="tc-board">
+        <p class="note" id="tc-grid-note">Tap a talent to read it. Tap it again, or press +, to add a point.</p>
+        <div class="tc-grid" id="tc-grid" role="group" aria-label="Talent tree"></div>
+        <div class="tc-detail" id="tc-detail">
+          <div class="tcd-top">
+            <div class="tcd-title">
+              <h3 id="tcd-name">Choose a talent</h3>
+              <p class="note" id="tcd-meta" aria-live="polite">Tap any talent in the tree.</p>
+            </div>
+            <div class="tcd-actions">
+              <button type="button" class="tcd-btn" id="tcd-minus" aria-label="Remove a point"><span aria-hidden="true">&minus;</span></button>
+              <button type="button" class="tcd-btn plus" id="tcd-plus" aria-label="Add a point"><span aria-hidden="true">+</span></button>
+              <button type="button" class="tcd-btn close" id="tcd-close" aria-label="Close this box"><span aria-hidden="true">×</span></button>
+            </div>
+          </div>
+          <p class="tcd-msg" id="tcd-msg" role="status"></p>
+          <div class="tcd-body" id="tcd-body"></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" id="tc-next-add">Add this point</button>
+        <button type="button" class="btn quiet" id="tc-next-show">Show next in tree</button>
+        <button type="button" class="btn quiet" id="tc-match">Match plan to my level</button>
+      </div>
+      <p class="note tc-status" aria-live="polite" hidden><span id="tc-status-text"></span> <button type="button" class="linkish" id="tc-undo" hidden>Undo</button></p>
+      <textarea class="in" id="tc-fallback" rows="6" aria-label="Build text to copy" readonly hidden></textarea>
+      <div class="lines">
+        <details class="row" data-keep="tc-then"><summary><span class="row-text"><h3 class="row-name">Next points</h3><span class="row-val" id="tc-val-next"></span></span></summary>
+          <div class="row-body"><p class="note" id="tc-next-note"></p><div id="tc-then"></div></div></details>
+        <details class="row" data-keep="tc-vsplan"><summary><span class="row-text"><h3 class="row-name">You against the plan</h3><span class="row-val" id="tc-val-vs"></span></span></summary>
+          <div class="row-body"><p class="note"><span id="tc-vs-who"></span> <span id="tc-vs-sum"></span></p><div id="tc-vs-wrap"></div></div></details>
+        <details class="row" data-keep="tc-tools"><summary><span class="row-text"><h3 class="row-name">Marks, copy and reset</h3></span></summary>
+          <div class="row-body">
+            <label class="switch" for="tc-ov"><input type="checkbox" id="tc-ov" role="switch" checked><span>Show the plan on the tree</span></label>
+            <ul class="tc-legend" id="tc-legend" aria-label="What the marks on the tree mean">
+              <li><span class="tal-plan ok" aria-hidden="true">✓</span><span>matches the plan</span></li>
+              <li><span class="tal-plan add" aria-hidden="true">+2</span><span>the plan has more <span class="tc-lg-by"></span></span></li>
+              <li><span class="tal-plan take" aria-hidden="true">−2</span><span>more than the plan has <span class="tc-lg-by"></span></span></li>
+              <li><span class="tal-plan" aria-hidden="true">Lv 25</span><span>the plan’s next point there</span></li>
+              <li><span class="tc-lg-ring" aria-hidden="true"></span><span>your next point</span></li>
+            </ul>
+            <p class="note" id="tc-sync-note" aria-live="polite"></p>
+            <p class="note" id="tcs-note"></p>
+            <div class="actions">
+              <button type="button" class="btn quiet" id="tc-copy">Copy build</button>
+              <button type="button" class="btn quiet" id="tc-reset-tree">Reset this tree</button>
+              <button type="button" class="btn quiet" id="tc-reset-all">Reset build</button>
+            </div>
+          </div></details>
+        <details class="row" data-keep="tc-rules"><summary><span class="row-text"><h3 class="row-name">How the rules and the plan work</h3></span></summary>
+          <div class="row-body">
+            <p><b id="tc-plan-name">The plan</b></p>
+            <p class="note" id="tc-plan-src">Plan source</p>
+            <ul class="dots">
+              <li>You get your first talent point at level 10 and one more each level, so 51 at level 60. Each rank of the Legacy perk Talented moves the first point a level earlier, down to level 5. The plans assume you don’t have it.</li>
+              <li>Each row needs 5 more points spent higher up in the same tree: 5 for row 2, 10 for row 3, and 30 for the bottom row.</li>
+              <li>Talents joined by a line need the talent above or beside them filled first.</li>
+              <li>Tap a talent to read it, then tap it again or use + to add a point and &minus; to take one away. With a keyboard, + and &minus; work on the focused talent. With a mouse, right-click removes a point.</li>
+              <li>An outline means some points, a filled talent is maxed, and a faded one is still locked.</li>
+              <li>Dual Specialization arrives at level 40, when you have 31 points. The second spec’s first 31 points make a complete spec, and the rest go in as you level.</li>
+              <li>Every plan was checked point by point, so each step is legal at its level. “Match plan” sets the build to the plan’s first points for your level, and Undo puts your own build back.</li>
+              <li>Once your character is synced from Blizzard, the questing spec shows the talents you really have, and the tree can’t be changed while that’s on. Turn it off to plan freely: your own build is kept separately, and the sync updates from your last logout every hour.</li>
+              <li>Builds are saved in this browser only. The trees and numbers are as they were in the game on 23 Dec 2026, hotfixes included.</li>
+            </ul>
+          </div></details>
+      </div>
+    </div>
+  </div></div>
 </section>
 
 <!-- WORLD -->
 <section class="panel" id="panel-world" role="tabpanel" aria-labelledby="tab-world" tabindex="0" hidden>
-  <div class="intro">
-    <h2>Where to go</h2>
-    <p>Questing zones and dungeons for your faction and level, then the few things that run on a shared clock.</p>
-  </div>
-
-  <div class="block">
-    <div class="check-head">
-      <h3 id="zone-head">Questing zones · Horde</h3>
-      <span class="chip gold" id="zone-now">Level 1</span>
+  <header class="hero">
+    <div class="wrap">
+      <button type="button" class="crumb" data-goto="more">More</button>
+      <div class="hero-text"><h1 id="zone-now">Where to go</h1><p class="lede" id="zone-here"></p></div>
     </div>
-    <ol class="zl" id="zone-list"></ol>
-    <p class="note">Zone ranges come from a pre-launch Forever route. Riverglades and Shen'dralas are new zones, and Mount Hyjal is a level 60 questing zone.</p>
-  </div>
-
-  <div class="block">
-    <h3>Dungeons</h3>
-    <fieldset class="seg compact">
-      <legend>Show</legend>
-      <div class="seg-opts two">
-        <label class="seg-opt"><input class="vh" type="radio" name="dgshow" id="dg-near" value="near" checked><span class="seg-box">Near my level<small>Your faction</small></span></label>
-        <label class="seg-opt"><input class="vh" type="radio" name="dgshow" id="dg-all" value="all"><span class="seg-box">All 34<small>Both factions</small></span></label>
-      </div>
-    </fieldset>
-    <ol class="dg" id="dg-list"></ol>
-    <p class="note">Times and how each dungeon feels come from Classic runs at the right level, except where beta players reported on Forever's new dungeons. Forever reworked boss loot and quest rewards in the original dungeons, so named drops are Classic favourites, not promises.</p>
-    <div class="acc">
-      <details class="more">
-        <summary>How dungeons work in Forever</summary>
-        <div class="more-body">
-          <ul>
-            <li>Monsters inside give little XP. Most of the reward is in each dungeon's one-time quests, so pick them up before you go and run each dungeon once.</li>
-            <li>There's no automatic Group Finder. List a group or browse the Group Browser, message the leader, then travel to the entrance yourself.</li>
-            <li>Meeting stones can't summon. Only a Warlock's Ritual of Summoning can, with the Warlock and two others at the entrance.</li>
-            <li>Nine dungeons are new to Forever. Level ranges are the in-game Group Browser ones, from Warcraft Tavern's dungeon list.</li>
-            <li>There are no Heroic or Mythic versions: each dungeon has one difficulty.</li>
-            <li>Every dungeon drop unlocks its look for transmog, and dungeons drop Tarnished Undermine Reals, a currency.</li>
-            <li>Clearing a dungeon's Spelunker challenges earns Legacy Points.</li>
-            <li>Once you've finished a dungeon's quests, repeat runs give much less XP than questing outside.</li>
-          </ul>
-        </div>
-      </details>
-    </div>
-  </div>
-
-  <div class="block">
-    <h3>Timers</h3>
-    <p class="note">Shown in your device's time zone.</p>
-    <div class="timers">
-      <div class="tcard wide" id="t-reset">
-        <p class="label">Weekly reset</p>
-        <div class="cd-units" role="timer" aria-live="off">
-          <span class="cd-unit"><span class="cd-num" id="rs-d">4</span> <span class="cd-lab">days</span></span>
-          <span class="cd-unit"><span class="cd-num" id="rs-h">19</span> <span class="cd-lab">hours</span></span>
-          <span class="cd-unit"><span class="cd-num" id="rs-m">00</span> <span class="cd-lab">mins</span></span>
-        </div>
-        <p id="rs-when"><strong>Wed 11 Nov, 4:00 am</strong></p>
-        <fieldset class="seg compact">
-          <legend>Region</legend>
-          <div class="seg-opts two">
-            <label class="seg-opt"><input class="vh" type="radio" name="region" id="rg-eu" value="eu" checked><span class="seg-box">Europe</span></label>
-            <label class="seg-opt"><input class="vh" type="radio" name="region" id="rg-na" value="na"><span class="seg-box">Americas</span></label>
+    <div class="scene low"></div>
+  </header>
+  <div class="band"><div class="wrap">
+    <ul class="facts" aria-label="Timers">
+      <li><b id="rs-n">–</b><span>To the weekly reset, <span id="rs-short"></span></span></li>
+      <li><b id="dmf-n">–</b><span id="dmf-state"></span></li>
+      <li><b id="raid-n">–</b><span id="raid-state"></span></li>
+    </ul>
+    <div class="split gap">
+      <h2>Dungeons</h2>
+      <div class="stack">
+        <fieldset>
+          <legend class="vh">Dungeons to show</legend>
+          <div class="seg">
+            <label class="seg-opt"><input class="vh" type="radio" name="dgshow" id="dg-near" value="near" checked><span class="seg-box">Near your level</span></label>
+            <label class="seg-opt"><input class="vh" type="radio" name="dgshow" id="dg-all" value="all"><span class="seg-box">All 34</span></label>
           </div>
         </fieldset>
-        <p class="note">Raid lockouts reset here: Blizzard says all raids reset each week, but hasn't published a separate time for Forever, so this uses the standard reset for your region (Wednesday 04:00 UTC in Europe, Tuesday 15:00 UTC in the Americas). Weekly maintenance usually happens around it.</p>
-      </div>
-      <div class="tcard" id="t-dmf">
-        <p class="label">Darkmoon Faire</p>
-        <p class="tstate" id="dmf-state">Arrives in <span class="num">3</span> days</p>
-        <p id="dmf-when"><strong>Mon 9 Nov to Sun 15 Nov</strong></p>
-        <p class="note">A week each month, opening on the Monday after the first Friday. It alternates between Elwynn Forest and Mulgore, and barkers in Ironforge and Orgrimmar announce it. Sayge's fortune gives a buff, and turning in trade goods earns prize tickets.</p>
-        <p class="note" id="dmf-src">November's dates come from the game's data.</p>
-      </div>
-      <div class="tcard" id="t-raid">
-        <p class="label">Hardcore opens</p>
-        <p class="tstate" id="raid-state">–</p>
-        <p><strong>Thu 4 Feb 2027, 11pm UK time</strong></p>
-        <p class="note">A ruleset you pick for a new character: one death ends the run. The first raids, Barrow Deeps (10 players), Hyjal Summit (20) and Onyxia's Lair (40), have been open since 9 December.</p>
+        <div class="lines" id="dg-list"></div>
       </div>
     </div>
-    <p>Rare monsters and named quest targets respawn on their own timers, and there's no world boss schedule yet. Respawn speed varies by zone, with starting zones the fastest, and herbs and ore go to whoever reaches them first. None of it runs on a clock you can track. The timer worth watching at your pace is your own rested XP: it builds while you're logged out in an inn or a city, up to a level and a half of bonus XP.</p>
-  </div>
+    <div class="split gap">
+      <h2>Good to know</h2>
+      <div class="lines">
+        <details class="row" data-keep="w-zones"><summary><span class="row-text"><h3 class="row-name" id="zone-head">Questing zones by level</h3></span></summary>
+          <div class="row-body"><ol class="steps" id="zone-list"></ol>
+            <p class="note">Zone ranges come from a pre-launch Forever route. Riverglades and Shen’dralas are new zones, and Mount Hyjal is a level 60 questing zone.</p></div></details>
+        <details class="row" id="t-reset" data-keep="w-reset"><summary><span class="row-text"><h3 class="row-name">Weekly reset</h3></span></summary>
+          <div class="row-body">
+            <p id="rs-when"></p>
+            <fieldset>
+              <legend class="vh">Region</legend>
+              <div class="seg">
+                <label class="seg-opt"><input class="vh" type="radio" name="region" id="rg-eu" value="eu" checked><span class="seg-box">Europe</span></label>
+                <label class="seg-opt"><input class="vh" type="radio" name="region" id="rg-na" value="na"><span class="seg-box">Americas</span></label>
+              </div>
+            </fieldset>
+            <p class="note">Raid lockouts reset here: Blizzard says all raids reset each week, but hasn’t published a separate time for Forever, so this uses the standard reset for your region (Wednesday 04:00 UTC in Europe, Tuesday 15:00 UTC in the Americas). Weekly maintenance usually happens around it.</p>
+          </div></details>
+        <details class="row" id="t-dmf" data-keep="w-dmf"><summary><span class="row-text"><h3 class="row-name">Darkmoon Faire</h3></span></summary>
+          <div class="row-body">
+            <p id="dmf-when"></p>
+            <p class="note">A week each month, opening on the Monday after the first Friday. It alternates between Elwynn Forest and Mulgore, and barkers in Ironforge and Orgrimmar announce it. Sayge’s fortune gives a buff, and turning in trade goods earns prize tickets.</p>
+            <p class="note" id="dmf-src"></p>
+          </div></details>
+        <details class="row" id="t-raid" data-keep="w-raid"><summary><span class="row-text"><h3 class="row-name">Hardcore</h3></span></summary>
+          <div class="row-body">
+            <p>Opens on Thursday 4 February 2027, at 11pm UK time.</p>
+            <p class="note">A ruleset you pick for a new character: one death ends the run. The first raids, Barrow Deeps (10 players), Hyjal Summit (20) and Onyxia’s Lair (40), have been open since 9 December.</p>
+          </div></details>
+        <details class="row" data-keep="w-how"><summary><span class="row-text"><h3 class="row-name">How dungeons work in Forever</h3></span></summary>
+          <div class="row-body">
+            <ul class="dots">
+              <li>Monsters inside give little XP. Most of the reward is in each dungeon’s one-time quests, so pick them up before you go and run each dungeon once.</li>
+              <li>There’s no automatic Group Finder. List a group or browse the Group Browser, message the leader, then travel to the entrance yourself.</li>
+              <li>Meeting stones can’t summon. Only a Warlock’s Ritual of Summoning can, with the Warlock and two others at the entrance.</li>
+              <li>Nine dungeons are new to Forever. Level ranges are the in-game Group Browser ones, from Warcraft Tavern’s dungeon list.</li>
+              <li>There are no Heroic or Mythic versions: each dungeon has one difficulty.</li>
+              <li>Every dungeon drop unlocks its look for transmog, and dungeons drop Tarnished Undermine Reals, a currency.</li>
+              <li>Clearing a dungeon’s Spelunker challenges earns Legacy Points.</li>
+              <li>Once you’ve finished a dungeon’s quests, repeat runs give much less XP than questing outside.</li>
+              <li>Times and how each dungeon feels come from Classic runs at the right level, except where beta players reported on Forever’s new dungeons. Forever reworked boss loot and quest rewards in the original dungeons, so named drops are Classic favourites, not promises.</li>
+            </ul>
+          </div></details>
+        <details class="row" data-keep="w-rare"><summary><span class="row-text"><h3 class="row-name">Rares, respawns and rested XP</h3></span></summary>
+          <div class="row-body"><p>Rare monsters and named quest targets respawn on their own timers, and there’s no world boss schedule yet. Respawn speed varies by zone, with starting zones the fastest, and herbs and ore go to whoever reaches them first. None of it runs on a clock you can track.</p>
+            <p>The timer worth watching at your pace is your own rested XP: it builds while you’re logged out in an inn or a city, up to a level and a half of bonus XP.</p></div></details>
+      </div>
+    </div>
+  </div></div>
 </section>
 
-
-<!-- SKILL-UP -->
+<!-- SKILL-UP: filled by market.js -->
 <section class="panel" id="panel-skillup" role="tabpanel" aria-labelledby="tab-skillup" tabindex="0" hidden>
-  <div class="intro">
-    <h2>Skill-up</h2>
-    <p>A route from 1 to 300 for each profession you have, with a shopping list priced from today's Auction House. Your skill comes from your character at each refresh, and you can change it to plan from anywhere.</p>
-    <p class="note">Craft counts are the guides' estimates, since yellow and green recipes don't always give a point, so buy a few spares.</p>
-  </div>
-
-  <div class="tool su-controls">
-    <div class="cb-field su-prof">
-      <label for="su-prof">Profession</label>
-      <select id="su-prof" class="select big"></select>
-    </div>
-    <div class="numfield"><label for="su-cur" id="su-cur-label">Your Alchemy skill</label><input class="numin" id="su-cur" type="number" inputmode="numeric" min="1" max="300" step="1" value="1"></div>
-    <label class="mk-check" id="su-pick-row" hidden><input type="checkbox" id="su-pick"> I'll pick my own herbs</label>
-    <p class="note" id="su-src"></p>
-  </div>
-
-  <div class="mk-tiles" id="su-tiles"></div>
-
-  <div class="block">
-    <h3 id="su-steps-head">Alchemy, step by step</h3>
-    <p class="note">Each step lists the crafts still to make from your skill, from Conquest Capped's and MetaBot's Forever guides. Where a step has a choice of recipe, pick the one that suits what you have. Tap a name to see its price chart.</p>
-    <ol class="sk-steps" id="su-steps"></ol>
-  </div>
-
-  <div class="block">
-    <h3>What to buy</h3>
-    <ul class="mk-list sk-shop" id="su-shop"></ul>
-    <p class="note" id="su-shop-note"></p>
-  </div>
-</section>
-
-<!-- HERB ZONES -->
-<section class="panel" id="panel-herbs" role="tabpanel" aria-labelledby="tab-herbs" tabindex="0" hidden>
-  <div class="intro">
-    <h2>Herb zones</h2>
-    <p>Where your Herbalism earns the most. Each zone is scored on how many herbs you can pick there for its size, and what they sell for today, so a zone packed with good herbs beats a big empty one.</p>
-  </div>
-
-  <div class="tool su-controls">
-    <div class="numfield"><label for="hz-skill">Your Herbalism skill</label><input class="numin" id="hz-skill" type="number" inputmode="numeric" min="1" max="300" step="1" value="1"></div>
-    <label class="mk-check"><input type="checkbox" id="hz-all"> Show every zone, not just those near your level</label>
-    <p class="note" id="hz-src"></p>
-  </div>
-
-  <div class="block">
-    <h3>Best zones for you</h3>
-    <p class="note">The score compares herb value per square kilometre, with 100 for the best zone you can farm. "Per herb" is what a typical herb you can pick there sells for after the Auction House's 5% cut. Herbs in brackets need more skill.</p>
-    <div class="hz-wrap">
-      <p class="hz-cols" aria-hidden="true"><span>Zone</span><span>Per herb</span><span>Score</span></p>
-      <ul class="mk-list hz-list" id="hz-list"></ul>
-    </div>
-  </div>
-
-  <div class="acc">
-    <details class="more">
-      <summary>How the score works</summary>
-      <div class="more-body">
-        <ul>
-          <li>Every herb has a set of spawn points in each zone, taken from Questie's Forever data. A zone's herb mix shows how often each herb turns up there.</li>
-          <li>Each spawn point you can pick counts at its herb's price, using the average of the cheapest 20 listed today, less the 5% cut. Herbs with fewer than 20 listed aren't priced, so they don't add to the score.</li>
-          <li>The total is divided by the zone's area from the game's own map data. A dense zone means less riding between herbs.</li>
-          <li>Only some spawn points have a herb at any moment, and the area counts water and mountains too, so treat the score as a guide. Other gatherers matter as much as the map: quieter zones and quieter hours pay better.</li>
-          <li>Zones for the other faction are left out. Questie's data has no herb spawns for Forever's new zones yet, so they aren't listed.</li>
-          <li>Bonus finds aren't in the score, because their drop rates aren't known. They're worth far more than common herbs, so zones rich in Earthroot, Mageroyal, Briarthorn and Stranglekelp are better than their score suggests.</li>
-        </ul>
+  <header class="hero">
+    <div class="wrap">
+      <button type="button" class="crumb" data-goto="more">More</button>
+      <div class="ask su-ask">
+        <span class="ask-in choice"><label class="vh" for="su-prof">Profession</label><select id="su-prof"></select></span>
+        <label for="su-cur" id="su-cur-label">Skill</label><span class="ask-in"><input id="su-cur" type="number" inputmode="numeric" min="1" max="300" step="1" value="1"></span>
       </div>
-    </details>
-  </div>
-
-  <div class="block">
-    <h3>Bonus finds</h3>
-    <p class="note">Forever adds scarce materials and Herb Seeds that sometimes come with a normal herb. They don't grow on their own, and they sell for far more than the herbs they come from. Prices are after the 5% cut.</p>
-    <div class="hz-wrap">
-      <p class="hz-cols" aria-hidden="true"><span>Find</span><span>Each</span><span>Listed</span></p>
-      <ul class="mk-list hz-list" id="hz-bonus"></ul>
+      <div class="hero-text" id="su-top"><h1>Skill-up</h1></div>
     </div>
-    <p class="note">Forever's three new endgame herbs: Death Lotus comes from any herb in Mount Hyjal once you have the Lotus Claw glove enchant. Where Marefoil and Demonsage grow isn't known yet.</p>
-  </div>
+    <div class="scene low"></div>
+  </header>
+  <div class="band"><div class="wrap">
+    <div id="su-tiles"></div>
+    <label class="switch also" id="su-pick-row" hidden><input type="checkbox" role="switch" id="su-pick"><span>I’ll pick my own herbs</span></label>
+    <div class="split gap">
+      <h2 id="su-steps-head">Alchemy, step by step</h2>
+      <div class="stack">
+        <div class="lines" id="su-steps"></div>
+      </div>
+    </div>
+    <div class="split gap">
+      <h2>What to buy</h2>
+      <div class="stack">
+        <div class="lines" id="su-shop"></div>
+        <p class="note" id="su-shop-note"></p>
+        <details class="more" data-keep="su-about"><summary>Where this comes from</summary><div class="more-body">
+          <p class="note" id="su-src"></p>
+          <p class="note">Each step lists the crafts still to make from your skill. Craft counts are the guides’ estimates, since yellow and green recipes don’t always give a point, so buy a few spares. Where a step has a choice of recipe, pick the one that suits what you have.</p>
+        </div></details>
+      </div>
+    </div>
+  </div></div>
 </section>
 
-<!-- LEGACY -->
+<!-- HERB ZONES: filled by market.js -->
+<section class="panel" id="panel-herbs" role="tabpanel" aria-labelledby="tab-herbs" tabindex="0" hidden>
+  <header class="hero">
+    <div class="wrap">
+      <button type="button" class="crumb" data-goto="more">More</button>
+      <div class="ask"><label for="hz-skill">Your Herbalism skill</label><span class="ask-in"><input id="hz-skill" type="number" inputmode="numeric" min="1" max="300" step="1" value="1"></span></div>
+      <div class="hero-text" id="hz-top"><h1>Herb zones</h1></div>
+    </div>
+    <div class="scene low"></div>
+  </header>
+  <div class="band"><div class="wrap">
+    <div id="hz-facts"></div>
+    <div class="split gap">
+      <div class="stack"><h2>Best zones for you</h2><p class="note">Longer bars earn more for the ground you cover. Prices are for a typical herb there.</p></div>
+      <div class="stack">
+        <label class="switch"><input type="checkbox" role="switch" id="hz-all"><span>Show every zone</span></label>
+        <div class="lines" id="hz-list"></div>
+        <p class="note" id="hz-src"></p>
+      </div>
+    </div>
+    <div class="split gap">
+      <div class="stack"><h2>Bonus finds</h2><p class="note">These sometimes come with a normal herb, and sell for far more.</p></div>
+      <div class="stack">
+        <div class="lines" id="hz-bonus"></div>
+        <p class="note">Forever’s three new endgame herbs: Death Lotus comes from any herb in Mount Hyjal once you have the Lotus Claw glove enchant. Where Marefoil and Demonsage grow isn’t known yet.</p>
+        <details class="more" data-keep="hz-how"><summary>How the score works</summary><div class="more-body">
+          <ul class="dots">
+            <li>The score compares herb value per square kilometre, with 100 for the best zone you can farm at your skill. A dense zone means less riding between herbs.</li>
+            <li>Every herb has a set of spawn points in each zone, taken from Questie’s Forever data. A zone’s herb mix shows how often each herb turns up there.</li>
+            <li>Each spawn point you can pick counts at its herb’s price, using the average of the cheapest 20 listed today, less the 5% cut. Herbs with fewer than 20 listed aren’t priced, so they don’t add to the score.</li>
+            <li>Only some spawn points have a herb at any moment, and the area counts water and mountains too, so treat the score as a guide. Other gatherers matter as much as the map: quieter zones and quieter hours pay better.</li>
+            <li>Zones for the other faction are left out. Questie’s data has no herb spawns for Forever’s new zones yet, so they aren’t listed.</li>
+            <li>Bonus finds aren’t in the score, because their drop rates aren’t known. They’re worth far more than common herbs, so zones rich in Earthroot, Mageroyal, Briarthorn and Stranglekelp are better than their score suggests.</li>
+          </ul>
+        </div></details>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- LEGACY: filled by legacy.js -->
 <section class="panel" id="panel-legacy" role="tabpanel" aria-labelledby="tab-legacy" tabindex="0" hidden>
-  <div class="intro">
-    <h2>Legacy</h2>
-    <p>Legacy Points are earned across your account and spent per character, up to 16 each at launch, in three trees. Plan two loadouts here, one for levelling and one for gathering, and see whether swapping pays.</p>
-  </div>
-  <div class="block">
-    <h3>When it opens for you</h3>
-    <div id="lg-status"></div>
-  </div>
-  <div class="block">
-    <h3>Loadouts</h3>
-    <div class="pl-form">
-      <fieldset class="seg compact pl-seg">
+  <header class="hero">
+    <div class="wrap">
+      <button type="button" class="crumb" data-goto="more">More</button>
+      <fieldset>
         <legend class="vh">Loadout</legend>
-        <div class="seg-opts two">
+        <div class="seg">
           <label class="seg-opt"><input class="vh" type="radio" name="lgset" value="lvl" checked><span class="seg-box">Levelling</span></label>
           <label class="seg-opt"><input class="vh" type="radio" name="lgset" value="gath"><span class="seg-box">Gathering</span></label>
         </div>
       </fieldset>
-      <button type="button" class="linkish" id="lg-reset">Reset this loadout</button>
+      <div class="hero-text" id="lg-status"><h1>Legacy</h1></div>
     </div>
-    <p class="note" id="lg-used" aria-live="polite"></p>
-    <div class="pl-trees" id="lg-trees"></div>
-    <p class="note" id="lg-diff" aria-live="polite"></p>
-    <p class="note">Tiers and prerequisites follow Warcraft Wiki; nobody has published how many points each tier needs, so the planner only checks prerequisites. Guides disagree on some ranks: Warcraft Tavern gives Master Chef 5 ranks and Frequent Flier 1.</p>
-  </div>
-  <div class="block">
-    <h3>Is Bountiful Harvest worth swapping in?</h3>
-    <div class="tool pl-form">
-      <label for="bh-n">Scarce finds in an hour of picking<input class="pl-in" id="bh-n" type="number" min="0" max="100" step="1" value="4" inputmode="numeric"></label>
-      <label for="bh-cost">One Legacy respec costs<input class="pl-in" id="bh-cost" type="text" value="10g" inputmode="decimal"></label>
-      <p class="note pl-wide">The finds an hour is a guess: count yours over an evening of picking.</p>
+    <div class="scene low"></div>
+  </header>
+  <div class="band"><div class="wrap">
+    <div class="split">
+      <div class="stack"><h2>Your perks</h2><p class="note" id="lg-used" aria-live="polite"></p><p><button type="button" class="linkish" id="lg-reset">Reset this loadout</button></p></div>
+      <div class="lines" id="lg-trees"></div>
     </div>
-    <div class="pl-scroll" id="bh-out"></div>
-    <p class="note" id="bh-sum"></p>
-  </div>
+    <div class="split gap">
+      <h2>Good to know</h2>
+      <div class="lines">
+        <details class="row" data-keep="lg-swap"><summary><span class="row-text"><h3 class="row-name">Swapping loadouts</h3></span></summary><div class="row-body"><p id="lg-diff" aria-live="polite"></p></div></details>
+        <details class="row" id="lg-bh" data-keep="lg-bh"><summary><span class="row-text"><h3 class="row-name">Is Bountiful Harvest worth it?</h3></span></summary>
+          <div class="row-body">
+            <div class="pair">
+              <div class="field"><label for="bh-n">Scarce finds an hour</label><input class="in" id="bh-n" type="number" min="0" max="100" step="1" value="4" inputmode="numeric"></div>
+              <div class="field"><label for="bh-cost">One Legacy respec</label><input class="in" id="bh-cost" type="text" value="10g" inputmode="decimal"></div>
+            </div>
+            <p class="note">The finds an hour is a guess: count yours over an evening of picking.</p>
+            <div class="scroll" id="bh-out" tabindex="0" role="region" aria-label="What Bountiful Harvest adds"></div>
+            <p class="note" id="bh-sum"></p>
+          </div></details>
+        <details class="row" data-keep="lg-how"><summary><span class="row-text"><h3 class="row-name">How Legacy works</h3></span></summary>
+          <div class="row-body"><ul class="dots">
+            <li>Points are earned across your account (65 so far) and spent per character, up to 16 each at launch, in three trees. A respec happens at your class trainer.</li>
+            <li id="lg-also"></li>
+            <li>Tiers and prerequisites follow Warcraft Wiki; nobody has published how many points each tier needs, so the planner only checks prerequisites. Guides disagree on some ranks: Warcraft Tavern gives Master Chef 5 ranks and Frequent Flier 1.</li>
+          </ul></div></details>
+      </div>
+    </div>
+  </div></div>
 </section>
 
 <!-- UPDATES -->
 <section class="panel" id="panel-updates" role="tabpanel" aria-labelledby="tab-updates" tabindex="0" hidden>
-  <div class="intro">
-    <h2>Patch notes and hotfixes</h2>
-    <p>The changes that affect how you play, newest first. Changes for your class are highlighted.</p>
-    <p class="note"><span id="upd-snapshot"></span>A scheduled check adds new hotfixes here early every morning, after the price refresh. <a href="https://worldofwarcraft.blizzard.com/en-gb/news" rel="noopener">Blizzard's news page</a> has anything newer.</p>
-  </div>
-
-  <ol class="timeline" id="upd-list"></ol>
-  <p><button type="button" class="btn" id="upd-older" hidden></button></p>
+  <header class="hero">
+    <div class="wrap">
+      <button type="button" class="crumb" data-goto="more">More</button>
+      <div class="hero-text"><h1 id="upd-h">Hotfixes and patch notes</h1><p class="lede" id="upd-snapshot"></p></div>
+    </div>
+    <div class="scene low"></div>
+  </header>
+  <div class="band"><div class="wrap stack">
+    <div class="lines" id="upd-list"></div>
+    <p><button type="button" class="btn quiet" id="upd-older" hidden></button></p>
+    <p class="note">A scheduled check adds new hotfixes early every morning. <a href="https://worldofwarcraft.blizzard.com/en-gb/news" rel="noopener">Blizzard’s news page</a> has anything newer.</p>
+  </div></div>
 </section>
 
 <!-- END PANELS -->
-
-</div>
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <p class="note foot-note">Prices and characters come from Blizzard, every hour. The builds were worked out in WoWSims Forever, and herb spawns come from Questie. <span id="upd-checked"></span>A fan’s page, not Blizzard’s.</p>
-  </div>
-</footer>
+<footer class="foot"><div class="wrap">
+  <p>Prices and characters come from Blizzard, every hour. The builds were worked out in WoWSims Forever, and herb spawns come from Questie. <span id="upd-checked"></span>A fan’s page, not Blizzard’s.</p>
+</div></footer>
 </div>
 
 <script type="application/json" id="tc-data">{"data":{"Shaman":{"trees":["Elemental","Enhancement","Restoration"],"t":[[0,1,2,"Convection",5,-1,0,0,"","","Reduces the mana cost of Shocks, Lightning Bolt and Chain Lightning by 2/4/6/8/10%","Con­vec­tion",""],[0,1,3,"Concussion",5,-1,0,0,"","","Increases the damage of Lightning Bolt, Chain Lightning and Earth Shock by 1/2/3/4/5%","Con­cus­sion",""],[0,2,1,"Elemental Devastation",3,-1,0,0,"","","After a direct damage spell crit, gain 3/6/9% melee crit chance for 10 sec","Ele­mental Dev­ast­a­tion",""],[0,2,2,"Reverberation",5,-1,0,0,"","","Reduces Shock cooldowns by 0.2/0.4/0.6/0.8/1.0 sec","Rever­ber­a­tion",""],[0,2,3,"Elemental Alacrity",3,-1,0,0,"","","Reduces the cast time of Lightning Bolt and Chain Lightning by 0.17/0.33/0.50 sec","Ele­mental Alac­rity",""],[0,2,4,"Call of Flame",3,-1,0,0,"","","Fire Totem, Flame Shock and Fire Nova damage +5/10/15%; Flame Shock duration +3/6/9 sec","Call of Flame",""],[0,3,1,"Elemental Focus",1,-1,0,0,"","","10% chance after a Fire, Frost or Nature damage spell to gain Clearcasting, making your next damage spell cost 100% less mana","Ele­mental Focus",""],[0,3,2,"Elemental Warding",3,-1,0,0,"","","Reduces damage taken from Fire, Frost and Nature effects by 3/7/10%","Ele­mental Warding",""],[0,4,1,"Trial by Fire",2,-1,0,0,"","","Fire Nova damage +10/20%, Fire Nova cooldown -2/4 sec, Magma Totem duration +10/20 sec","Trial by Fire",""],[0,4,2,"Eye of the Storm",3,-1,0,0,"","","Lightning Bolt and Chain Lightning have a 23/47/70% chance to keep their cast time when you're damaged","Eye of the Storm",""],[0,4,4,"Earthbound",1,-1,0,0,"","","Earthbind Totem immobilizes nearby targets for 5 sec when cast","Earth­bound",""],[0,5,1,"Elemental Reach",2,-1,0,0,"","","Increases the range of Lightning Bolt, Chain Lightning and Fire Nova by 3/6 yards","Ele­mental Reach",""],[0,5,2,"Call of Thunder",1,-1,0,0,"","","Lightning Bolt and Chain Lightning have 5% more critical strike chance and cost half the mana","Call of Thunder",""],[0,5,3,"Lightning Overload",3,4,3,0,"","","Lightning Bolt and Chain Lightning have a 10/20/30% chance to cast a free copy on the same target for half damage, with no threat","Light­ning Over­load",""],[0,6,3,"Elemental Fury",5,13,3,0,"","","Critical strike damage bonus of Searing and Magma Totems and Fire, Frost and Nature spells +20/40/60/80/100%","Ele­mental Fury",""],[0,7,2,"Lightning Mastery",1,12,1,1,"","","Instant; 2 min cooldown; for 15 sec, Lightning Bolt cast time is 0.5 sec shorter and Chain Lightning has no cooldown","Light­ning Mastery",""],[1,1,1,"Earth's Grasp",2,-1,0,0,"","","Stoneclaw Totem health +25/50%; Earthbind Totem radius +10/20%","Earth's Grasp",""],[1,1,2,"Thundering Strikes",5,-1,0,0,"","","Critical strike chance with all spells and attacks +1/2/3/4/5%","Thun­der­ing Strikes",""],[1,1,3,"Ancestral Knowledge",5,-1,0,0,"","","Increases Intellect by 2/4/6/8/10%","Ances­tral Know­ledge",""],[1,2,1,"Guardian Totems",2,-1,0,0,"","","Stoneskin and Windwall Totem damage reduction +10/20%; Grounding Totem cooldown -1/2 sec","Guard­ian Totems",""],[1,2,2,"Mental Dexterity",3,-1,0,0,"","","Attack Power increased by 33/66/100% of Intellect","Mental Dex­ter­ity",""],[1,2,3,"Improved Lightning Shield",3,-1,0,0,"","","Lightning Shield orb damage +5/10/15%","Improved Light­ning Shield","Imp. Light­ning Shield"],[1,3,1,"Elemental Weapons",3,-1,0,0,"","","Rockbiter melee attack power bonus +7/13/20%; Windfury effect +13/27/40%; Flametongue and Frostbrand damage +5/10/15%","Ele­mental Weapons",""],[1,3,3,"Shamanistic Focus",1,-1,0,0,"","","Reduces the mana cost of Shocks and Lightning Shield by 45%","Sham­an­istic Focus",""],[1,3,4,"Anticipation",3,-1,0,0,"","","Increases dodge chance by an additional 2/4/6%","Anti­cip­a­tion",""],[1,4,1,"Toughness",5,-1,0,0,"","","Increases Stamina by 2/4/6/8/10%","Tough­ness",""],[1,4,2,"Flurry",5,20,3,0,"","","After a melee crit, attack speed +6/12/18/24/30% for your next 3 swings","Flurry",""],[1,4,3,"Stormstrike",1,-1,0,1,"","","8% base mana; melee range; instant; 8 sec cooldown; strikes for 100% weapon damage and boosts your next Lightning Bolt, Chain Lightning or Earth Shock by 20% for 12 sec","Storm­strike",""],[1,4,4,"Improved Ghost Wolf",2,-1,0,0,"","","Reduces Ghost Wolf cast time by 1.0/3.0 sec; usable indoors","Improved Ghost Wolf","Imp. Ghost Wolf"],[1,5,1,"Spirit Weapons",1,-1,0,0,"","","Gives a chance to parry melee attacks; reduces threat from attacks by 30% without Rockbiter Weapon, or increases it by 30% with it","Spirit Weapons",""],[1,5,2,"Mental Quickness",2,-1,0,0,"","","Spell damage and healing increased by up to 15/30% of Intellect","Mental Quick­ness",""],[1,5,3,"Improved Stormstrike",2,27,1,0,"","","On Stormstrike, 50/100% chance for 50% mana regeneration while casting for 15 sec; 50/100% chance to reset Stormstrike's cooldown on dodge or parry","Improved Storm­strike","Imp. Storm­strike"],[1,6,3,"Maelstrom Weapon",5,-1,0,0,"","","Melee damage has a chance, about 6/7/8/9/10 times a minute, to cut your next Lightning Bolt's cast time and mana cost by 20% and raise its damage by 3/6/9/12/15%; stacks 5 times; lasts 30 sec. Spell hit chance +1/3/5/7/9%","Mael­strom Weapon",""],[1,7,2,"Rage of the Farseer",1,30,2,1,"","","Instant; 3 min cooldown; increases attack speed by 30% for 25 sec","Rage of the Farseer",""],[2,1,2,"Improved Healing Wave",5,-1,0,0,"","","Reduces Healing Wave cast time by 0.1/0.2/0.3/0.4/0.5 sec","Improved Healing Wave","Imp. Healing Wave"],[2,1,3,"Tidal Focus",5,-1,0,0,"","","Reduces healing spell mana cost by 2/4/6/8/10% and increases your chance to hit with attacks and spells by 1/2/3/4/5%","Tidal Focus",""],[2,2,1,"Mindfulness",3,-1,0,0,"","","Allows 17/33/50% of mana regeneration to continue while casting","Mind­ful­ness",""],[2,2,2,"Natural Grace",3,-1,0,0,"","","Reduces threat generated by spells by 5/10/15%","Natural Grace",""],[2,2,3,"Totemic Focus",5,-1,0,0,"","","Reduces the mana cost of totems and totem summon or move spells by 5/10/15/20/25%","Totemic Focus",""],[2,2,4,"Improved Reincarnation",2,-1,0,0,"","","Reincarnation cooldown -10/20 min; max health +2/4%; Reincarnation health and mana +10/20%","Improved Rein­carn­a­tion","Imp. Rein­carn­a­tion"],[2,3,1,"Ancestral Healing",3,-1,0,0,"","","Raises the target's armor by 8/17/25% for 15 sec after a critical heal","Ances­tral Healing",""],[2,3,2,"Healing Focus",3,-1,0,0,"","","Healing spells have a 23/47/70% chance to keep their cast time when you're damaged","Healing Focus",""],[2,3,3,"Water Shield",1,-1,0,1,"","","Instant; lasts 10 min; 3 water globes each restore 2% of max mana when you're hit or land a spell crit","Water Shield",""],[2,4,1,"Tidal Mastery",5,-1,0,0,"","","Increases the critical effect chance of healing spells by 1/2/3/4/5%","Tidal Mastery",""],[2,4,2,"Restorative Totems",5,-1,0,0,"","","Mana Spring Totem effect +5/10/15/20/25%; Healing Stream Totem effect +10/20/30/40/50%","Res­tor­at­ive Totems",""],[2,4,3,"Mana Tide Totem",1,-1,0,1,"","","10 Mana; instant; 5 min cooldown; requires a Water Totem; restores 110 mana every 3 sec to your group within 30 yards for 12 sec","Mana Tide Totem",""],[2,5,2,"Healing Way",3,-1,0,0,"","","Increases Healing Wave healing by 8/17/25%","Healing Way",""],[2,5,3,"Nature's Swiftness",1,-1,0,1,"","","Instant; 3 min cooldown; your next Nature spell with a cast time under 10 sec becomes instant","Nature's Swift­ness",""],[2,6,3,"Purification",5,-1,0,0,"","","Increases healing effectiveness by 2/4/6/8/10%; Healing Wave and Chain Heal cast time -0.1/0.2/0.3/0.4/0.5 sec","Puri­fic­a­tion",""],[2,7,2,"Riptide",1,46,3,1,"","","150 mana; 40 yd range; instant; 8 sec cooldown; heals the target at once and for 445 more over 15 sec, and Chain Heal on that target heals 50% more","Riptide",""]],"lv":[17,17,17,17,17,20,20,20,21,21,22,22,22,23,21,27,28,28,26,26,31,31,29,30,30,32,32,32,32,32,33,35,35,35,35,35,26,26,26,36,36,36,1,1,1,1,1,5,5,5,2],"lvSpec":"Windfury Enhancement","lvNote":"Worked out on 23 Dec 2026 by simulating every order at each level in WoWSims Forever, on Blizzard’s current spell and talent numbers. Mental Quickness comes before the rest of Flurry, and Maelstrom Weapon is finished by 39: up to 4% more damage in the thirties than the plan here before, and about 10% more in the forties than a popular guide’s order. Call of Flame beats Elemental Devastation at the end","hv":[34,34,34,34,34,36,36,36,35,35,42,35,35,35,40,45,43,43,43,43,46,46,46,47,43,48,48,48,48,48,49,40,40,17,17,17,17,17,18,18,18,18,18,44,44,44,44,44,41,41,41],"hvSpec":"Restoration healer","hvNote":"Worked out on 23 Dec 2026 from Blizzard’s healing numbers. Healing Way adds the most for each point, then Mana Tide Totem, Mindfulness and Purification, so they come as soon as their rows open, and Riptide still lands at 40"},"Warlock":{"trees":["Affliction","Demonology","Destruction"],"t":[[0,1,1,"Improved Life Tap",2,-1,0,0,"","","Increases the mana from Life Tap by 10/20%","Improved Life Tap","Imp. Life Tap"],[0,1,2,"Suppression",5,-1,0,0,"","","Raises chance to hit by 1/2/3/4/5%; reduces threat generated by 4/8/12/16/20%","Sup­pres­sion",""],[0,1,3,"Improved Corruption",5,-1,0,0,"","","Corruption cast time -0.4/0.8/1.2/1.6/2.0 sec; Corruption damage +2/4/6/8/10%","Improved Cor­rup­tion","Imp. Cor­rup­tion"],[0,2,1,"Grim Reach",2,-1,0,0,"","","Affliction spell range +10/20%","Grim Reach",""],[0,2,2,"Soul Harvest",2,-1,0,0,"","","Killing a non-trivial Drain Soul target gives +50/100% mana regen for 10 sec, continuing at 50/100% while casting","Soul Harvest",""],[0,2,3,"Improved Drains",3,-1,0,0,"","","Drain Life, Drain Soul and Drain Mana health, damage and mana drained +7/13/20%","Improved Drains","Imp. Drains"],[0,3,1,"Improved Bane of Agony",2,-1,0,0,"","","Bane of Agony damage +5/10%","Improved Bane of Agony","Imp. Bane of Agony"],[0,3,2,"Fel Concentration",3,-1,0,0,"","","Drain Life, Drain Mana, Drain Soul and Wrack have a 23/47/70% chance to keep their casting time when you're damaged","Fel Con­cen­tra­tion",""],[0,3,3,"Amplify Curse",1,-1,0,1,"","","Instant; 3 min cooldown. Your next Curse of Weakness or Bane of Agony is 50% stronger, or Curse of Exhaustion 20% stronger; lasts 30 sec","Amplify Curse",""],[0,3,4,"Pandemic",3,-1,0,0,"","","Critical damage bonus +33/67/100% for Corruption, Bane of Agony, Bane of Doom, Drain Soul, Drain Life, Siphon Life and Wrack","Pan­demic",""],[0,4,1,"Malevolence",5,-1,0,0,"","","Shadow spell critical effect chance +1/2/3/4/5%","Malevol­ence",""],[0,4,2,"Nightfall",2,-1,0,0,"","","Corruption, Drain Soul, Drain Life and Wrack have a 2/4% chance to give Shadow Trance, making your next Shadow Bolt instant","Night­fall",""],[0,4,3,"Curse of Exhaustion",1,8,1,1,"","","8% of base mana; 30 yd; instant. Reduces the target's movement speed by 30% for 12 sec; one Curse per Warlock per target","Curse of Exhaus­tion",""],[0,5,2,"Siphon Life",1,-1,0,1,"","","150 Mana; 30 yd; instant. Transfers 11 health from the target to you every 3 sec for 30 sec","Siphon Life",""],[0,5,3,"Soul Siphon",3,-1,0,0,"","","Drain Life, Drain Soul and Wrack damage and health +4/8/12% for each of Corruption, Siphon Life and Bane of Agony on the target, up to +12/24/36%","Soul Siphon",""],[0,6,3,"Shadow Mastery",5,-1,0,0,"","","Shadow spell damage and life drained +2/4/6/8/10%","Shadow Mastery",""],[0,7,2,"Wrack",1,13,1,1,"","","200 Mana; 30 yd; channelled for 6 sec. 60 Shadow damage every second, and while you channel it, Corruption, Siphon Life and Bane of Agony tick twice as fast","Wrack",""],[1,1,1,"Improved Health Funnel",2,-1,0,0,"","","Health Funnel transfer +20/40%, cost -15/30%, threat -50/100%; usable at any demon health","Improved Health Funnel","Imp. Health Funnel"],[1,1,2,"Improved Imp",3,-1,0,0,"","","Imp Firebolt damage and Fire Shield effect +10/20/30%","Improved Imp","Imp. Imp"],[1,1,3,"Demonic Embrace",5,-1,0,0,"","","Total Stamina +3/6/9/12/15%","Demonic Embrace",""],[1,1,4,"Unholy Power",5,-1,0,0,"","","Imp, Voidwalker, Succubus, Incubus and Felhunter damage +2/4/6/8/10%","Unholy Power",""],[1,2,1,"Demonic Aegis",2,-1,0,0,"","","Demon Skin and Demon Armor effectiveness +15/30%","Demonic Aegis",""],[1,2,2,"Improved Voidwalker",3,-1,0,0,"","","Voidwalker Torment, Consume Shadows, Sacrifice and Suffering effectiveness +10/20/30%","Improved Void­walker","Imp. Void­walker"],[1,2,3,"Fel Vitality",3,-1,0,0,"","","Pet max health and mana +5/10/15%; your max mana +5/10/15%","Fel Vital­ity",""],[1,2,4,"Demonic Energies",2,-1,0,0,"","","Heals your pet for 8/15% of your spell damage; your demon gets 50/100% of the mana you gain from Life Tap","Demonic Ener­gies",""],[1,3,1,"Improved Sayaad",3,-1,0,0,"","","Succubus and Incubus Lash of Pain and Soothing Kiss +10/20/30%; Seduction and Lesser Invisibility duration +10/20/30%","Improved Sayaad","Imp. Sayaad"],[1,3,2,"Demonic Sacrifice",1,-1,0,1,"","","Instant; 100 yd. Sacrifices your pet for a 2 hr effect: Imp +15% Shadow damage; Voidwalker restores 2% mana every 4 sec; Succubus or Incubus +15% Fire damage; Felhunter restores 3% health every 4 sec","Demonic Sac­ri­fice",""],[1,3,3,"Master Summoner",2,-1,0,0,"","","Demon summon cast time -2/4 sec and mana cost -20/40%","Master Sum­moner",""],[1,4,1,"Decimation",2,-1,0,0,"","","Soul Fire cooldown -45/90%; Shadow Bolt or Searing Pain on an enemy below 35% health adds +3/6% damage and, for 10 sec, cuts Soul Fire cast time by 20/40% with no Soul Shard cost","Decim­a­tion",""],[1,4,3,"Fel Domination",1,27,2,1,"","","Instant; 5 min cooldown. Your next demon summon is 5.5 sec faster and costs 50% less mana","Fel Dom­in­a­tion",""],[1,4,4,"Demonic Brand",3,-1,0,0,"","","Searing Pain threat -17/33/50% and it brands the target for 10 sec; your pet's next 2/4/6 attacks deal 65 to 68 Fire or Shadow damage","Demonic Brand",""],[1,5,1,"Improved Felhunter",3,-1,0,0,"","","Tainted Blood, Devour Magic healing and Paranoia detection +10/20/30%; Spell Lock cooldown -2/4/6 sec","Improved Fel­hunter","Imp. Fel­hunter"],[1,5,2,"Soul Link",1,26,1,1,"","","20% of base mana; 100 yd; instant. 30% of your damage taken goes to your pet; both deal 3% more damage while your pet is active","Soul Link",""],[1,5,3,"Demonic Knowledge",3,-1,0,0,"","","Spell damage for you and your pet up to +33/67/100% of your level while a demon is active","Demonic Know­ledge",""],[1,6,3,"Master Demonologist",5,-1,0,0,"","","You and your demon gain: Imp +2/4/6/8/10% Fire damage; Voidwalker -2/4/6/8/10% Physical damage taken; Succubus or Incubus +2/4/6/8/10% Shadow damage; Felhunter -2/4/6/8/10% Magic damage taken","Master Demon­o­log­ist",""],[1,7,2,"Demonic Pact",1,32,1,0,"","","Summoning a different demon no longer cancels Demonic Sacrifice; resummoning the sacrificed pet still does","Demonic Pact",""],[2,1,1,"Destructive Reach",2,-1,0,0,"","","Destruction spell range +10/20%","Destruct­ive Reach",""],[2,1,2,"Improved Shadow Bolt",5,-1,0,0,"","","Shadow Bolt crits raise the target's Shadow damage taken from you by 4/8/12/16/20% for 12 sec","Improved Shadow Bolt","Imp. Shadow Bolt"],[2,1,3,"Bane",5,-1,0,0,"","","Shadow Bolt, Immolate and Incinerate cast time -0.1/0.2/0.3/0.4/0.5 sec; Soul Fire cast time -0.4/0.8/1.2/1.6/2.0 sec","Bane",""],[2,2,1,"Molten Skin",5,-1,0,0,"","","All damage taken -2/4/6/8/10%","Molten Skin",""],[2,2,2,"Cataclysm",3,-1,0,0,"","","Destruction spell mana cost -3/6/10%","Cata­clysm",""],[2,2,3,"Aftermath",5,-1,0,0,"","","Immolate initial damage +10/20/30/40/50%; Conflagrate has a 20/40/60/80/100% chance to Daze the target, -50% movement speed for 5 sec","After­math",""],[2,3,2,"Ruin",5,-1,0,0,"","","Destruction spell critical damage bonus +20/40/60/80/100%","Ruin",""],[2,3,3,"Shadowburn",1,-1,0,1,"","","105 Mana; 30 yd; instant; 15 sec cooldown; costs a Soul Shard. 65 to 73 Shadow damage; you regain a Soul Shard if a non-trivial target dies within 8 sec","Shad­ow­burn",""],[2,4,1,"Intensity",3,-1,0,0,"","","Destruction spells have a 23/47/70% chance to keep their casting time when you're damaged","Intens­ity",""],[2,4,2,"Agonizing Flames",3,-1,0,0,"","","Searing Pain crit chance +3/7/10%; all Destruction damage +3/7/10%","Agon­iz­ing Flames",""],[2,4,3,"Conflagrate",1,-1,0,1,"","","100 Mana; 30 yd; instant; 10 sec cooldown. Deals 88 to 110 Fire damage to an Immolated target, consuming Immolate","Con­flag­rate",""],[2,5,1,"Pyroclasm",2,44,3,0,"","","Soul Fire has a 13/26% chance to stun for 3 sec; Rain of Fire and Hellfire have a 13/26% chance over their duration to stun damaged targets for 3 sec","Pyro­clasm",""],[2,5,2,"Bane of Havoc",1,-1,0,1,"","","5% of base mana; 30 yd; instant. For 5 min, 15% of your damage to other targets also hits the cursed target; one Bane per Warlock per target","Bane of Havoc",""],[2,5,3,"Fire and Brimstone",3,46,1,0,"","","Conflagrate critical chance +8/17/25%","Fire and Brim­stone",""],[2,6,3,"Shadow and Flame",5,-1,0,0,"","","Conflagrate gives +4/8/12/16/20% Shadow damage for 20 sec and Shadowburn +4/8/12/16/20% Fire damage for 20 sec; Conflagrate has a 20/40/60/80/100% chance to keep Immolate and Shadowburn the same chance to refund a Soul Shard","Shadow and Flame",""],[2,7,2,"Incinerate",1,48,1,1,"","","205 Mana; 30 yd; 2.5 sec cast. Deals 99 to 113 Fire damage, +25% if the target has Immolate","Incin­er­ate",""]],"lv":[2,2,2,2,2,1,1,1,1,1,6,6,9,9,9,11,11,10,10,10,13,10,10,0,5,15,15,15,15,15,16,14,14,14,20,20,20,20,20,0,23,23,23,37,37,37,37,37,5,5,19],"lvSpec":"Affliction","lvNote":"Worked out on 23 Dec 2026 by simulating every order at each level in WoWSims Forever, on Blizzard’s current spell and talent numbers. Suppression comes straight after Improved Corruption: 5% more hits, on wand shots as well as spells. The drain talents the guides take early add nothing while your wand is your filler, so they wait until Wrack at 40","hv":[20,20,20,20,20,18,18,18,23,23,26,23,24,24,19,30,30,30,19,19,33,33,33,32,19,34,34,34,34,34,35,1,1,38,38,38,38,38,41,41,41,41,41,42,42,42,42,42,45,45,45],"hvSpec":"Demonology","hvRole":"dungeon","hvNote":"Worked out on 23 Dec 2026 in WoWSims Forever. With the Imp out and Searing Pain as the filler, it does 15 to 35% more damage than Affliction from 35 to 60, when somebody else holds the enemy"}}}</script>
+<script src="look.js?v=3e7b3a58"></script>
 <script>
 (function () {
   'use strict';
   try { document.documentElement.lang = 'en-GB'; } catch (e) {}
 
-  var $ = function (s) { return document.querySelector(s); };
+  var $ = function (s) { return document.querySelector(s); }, LOOK = window.WOWF_LOOK;
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   /* ---------- Whose guide this is: the main character, or an alt from config/char.json ----------
      Each character keeps its own talents, quest ticks, plans and settings in this browser: the keys below get
@@ -1154,7 +545,7 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
     var hzTab = document.getElementById('tab-herbs');  /* no herbs to pick: no Herb zones tab (its panel stays, hidden) */
     if (hzTab && hzTab.parentNode) hzTab.parentNode.removeChild(hzTab);
     var hzLi = document.querySelector('#more-list [data-goto="herbs"]');
-    if (hzLi) hzLi.parentNode.hidden = true;
+    if (hzLi) hzLi.hidden = true;
   }
   var reduceMotion = false;
   try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
@@ -1172,13 +563,18 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
     sOut.textContent = Math.round(scales[si] * 100) + '%';
     sDown.setAttribute('aria-disabled', si === 0 ? 'true' : 'false');
     sUp.setAttribute('aria-disabled', si === scales.length - 1 ? 'true' : 'false');
+    try { document.dispatchEvent(new CustomEvent('wowf:scale')); } catch (e) {}
   }
   sDown.addEventListener('click', function () { if (si > 0) { si--; store.set('wowf-scale', si); applyScale(); } });
   sUp.addEventListener('click', function () { if (si < scales.length - 1) { si++; store.set('wowf-scale', si); applyScale(); } });
   applyScale();
 
+  /* ---------- Level, text size and data: behind the button beside the characters ---------- */
+  var setBtn = $('#set-btn'), setBox = $('#mast-set');
+  setBtn.addEventListener('click', function () { setBox.hidden = !setBox.hidden; setBtn.setAttribute('aria-expanded', setBox.hidden ? 'false' : 'true'); });
+
   /* ---------- Tabs: one row that scrolls sideways on a phone; each tab keeps its scroll position ---------- */
-  var tabs = $$('[role="tab"]'), crumb = document.getElementById('crumb');
+  var tabs = $$('[role="tab"]');
   function isSub(i) { return tabs[i].classList.contains('tab-sub'); }
   var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
   var tokens = tabs.map(function (t) { return t.getAttribute('data-token'); });
@@ -1216,10 +612,9 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
       t.tabIndex = on ? 0 : -1;
       panels[j].hidden = !on;
     });
-    /* The pages under More have no tab of their own: More stays lit, and a line at the top leads back to it. */
+    /* The pages under More have no tab of their own: More stays lit, and a link at the top leads back to it. */
     var more = tokens.indexOf('more'), sub = isSub(i);
     if (more >= 0) { tabs[more].classList.toggle('sub-on', sub); if (sub) tabs[more].tabIndex = 0; }
-    if (crumb) { crumb.hidden = !sub; document.getElementById('crumb-name').textContent = sub ? tabs[i].textContent : ''; }
     store.set('wowf-tab', tokens[i]);
     store.set('wowf-tabat', Date.now());
     try { history.replaceState(null, '', '#' + tokens[i]); } catch (e) {}
@@ -1250,6 +645,7 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
   /* Open a tab and bring one thing on it into view: search results and links between tabs. */
   function flash(el) {
     if (!el || !el.classList) return;
+    $$('.flash').forEach(function (x) { x.classList.remove('flash'); });
     el.classList.add('flash');
     setTimeout(function () { el.classList.remove('flash'); }, 2400);
   }
@@ -1258,6 +654,7 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
     if (i < 0) return;
     selectTab(i, el ? {} : { scroll: true });
     if (!el) return;
+    for (var d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;  /* it may be inside a closed line */
     try { el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); } catch (e) { el.scrollIntoView(); }
     if (!el.matches('a[href],button,input,select,textarea,summary,[tabindex]')) el.setAttribute('tabindex', '-1');
     try { el.focus({ preventScroll: true }); } catch (e) {}
@@ -1303,6 +700,7 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
     if (document.activeElement !== inLvl || clampLvl(inLvl.value) !== CHAR.lvl) inLvl.value = String(CHAR.lvl);
     lvDown.setAttribute('aria-disabled', CHAR.lvl <= 1 ? 'true' : 'false');
     lvUp.setAttribute('aria-disabled', CHAR.lvl >= 60 ? 'true' : 'false');
+    document.documentElement.setAttribute('data-cls', CHAR.cls);  /* the land and the accent colour */
   }
   function setChar(patch) {
     var changed = false;
@@ -1340,9 +738,8 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
     var list = rosterList();
     if (!whoBox || !whoOpts || list.length < 2) { if (whoBox) whoBox.hidden = true; return; }
     whoOpts.innerHTML = list.map(function (c) {
-      var sub = [c.cls, c.level ? 'level ' + c.level : ''].filter(Boolean).join(' · ');
       return '<label class="seg-opt"><input class="vh" type="radio" name="who" value="' + esc(c.slug) + '"' + (c.slug === WHO ? ' checked' : '') + '>' +
-        '<span class="seg-box">' + esc(c.name) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></label>';
+        '<span class="seg-box">' + esc(c.name) + (c.level ? '<small><span class="vh">level </span>' + c.level + '</small>' : '') + '</span></label>';
     }).join('');
     whoBox.hidden = false;
   }
@@ -1436,7 +833,7 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
   grid.addEventListener('focusin', function (e) { var b = e.target.closest ? e.target.closest('.tal') : null, d = document.getElementById('tc-detail'); if (!b || !d) return; var r = b.getBoundingClientRect(), dr = d.getBoundingClientRect(); if (r.bottom > dr.top - 8 && r.top < dr.bottom) window.scrollBy(0, r.bottom - dr.top + 16); });
     var none = $('#tc-none');
     if (!DB || !grid || !DB.data[CHAR.cls]) {  /* a character of another class: its trees and plan aren't here yet */
-      Array.prototype.forEach.call(document.getElementById('panel-talents').children, function (el) { if (!el.classList.contains('intro') && el !== none) el.hidden = true; });
+      ['#tc-body', '#tc-specs', '#tc-vs .tc-next'].forEach(function (q) { $(q).hidden = true; }); $('#tc-vs-title').textContent = 'No trees yet';
       none.textContent = 'This page has the Shaman and Warlock trees. Ask Claude to add ' + CHAR.cls + ' if you want its trees and a plan.';
       none.hidden = false;
       return null;
@@ -1453,7 +850,7 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
     var GRID_NOTE = gridNote ? gridNote.textContent : '', syFmt = null;
     try { syFmt = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }); } catch (e) {}
 
-    var board = $('#tc-board'), vsBox = $('#tc-vs'), ovBox = $('#tc-ov'), fixEl = $('#tc-fix');
+    var board = $('#tc-board'), ovBox = $('#tc-ov'), fixEl = $('#tc-fix');
     var nameEl = $('#tcd-name'), metaEl = $('#tcd-meta'), msgEl = $('#tcd-msg'), bodyEl = $('#tcd-body');
     var plusBtn = $('#tcd-plus'), minusBtn = $('#tcd-minus');
     var statusEl = $('#tc-status-text'), undoBtn = $('#tc-undo'), fallback = $('#tc-fallback');
@@ -1484,7 +881,7 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
     SYR = syncRanks();
     function synced() { return syncOn && !!SY && !!SYR && SY.cls === cls && spec === 'q'; }
     function syWho() { return SY && SY.name ? SY.name : 'your character'; }
-    function lockMsg() { return 'These are ' + syWho() + '’s talents from Blizzard. Turn off “Show ' + syWho() + '’s talents” above to try other builds.'; }
+    function lockMsg() { return 'These are ' + syWho() + '’s talents from Blizzard. Turn off “Show ' + syWho() + '’s talents” to try other builds.'; }
     function syWhen() {
       var t = Date.parse(SY && SY.at);
       if (!isFinite(t)) return '';
@@ -1493,7 +890,7 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
     function renderSync() {
       var on = synced();
       if (board) board.classList.toggle('is-synced', on);
-      if (gridNote) gridNote.textContent = on ? 'Tap a talent to read it. These are ' + syWho() + '’s talents, so points can’t be added or removed here.' : GRID_NOTE;
+      if (gridNote) gridNote.textContent = on ? 'Tap a talent to read it. These are ' + syWho() + '’s own talents, so they can’t be changed here.' : GRID_NOTE;
       if (!syncBox) return;
       syncBox.hidden = !SY;
       if (!SY) return;
@@ -1563,7 +960,7 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
       ft.appendChild(pl);
       b.appendChild(nm);
       b.appendChild(ft);
-      b.addEventListener('click', function () { if (sel === i) add(i); else select(i); });
+      b.addEventListener('click', function () { if (sel === i && board.classList.contains('picked')) add(i); else select(i); });
       b.addEventListener('contextmenu', function (e) { e.preventDefault(); if (sel !== i) select(i); remove(i); });
       b.addEventListener('keydown', function (e) {
         if (e.key === '+' || e.key === '=') { e.preventDefault(); if (sel !== i) select(i); add(i); }
@@ -1601,7 +998,7 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
     }
 
     function line(label, html) {
-      return '<div class="tcd-line"><span class="tcd-lab">' + esc(label) + '</span><span>' + html + '</span></div>';
+      return '<p><b>' + esc(label) + ':</b> ' + html + '</p>';
     }
     function reqLine(ok, text) {
       return '<p class="tcd-req ' + (ok ? 'ok' : 'no') + '"><span class="mk" aria-hidden="true">' + (ok ? '✓' : '✕') +
@@ -1612,7 +1009,7 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
       if (!t) return;
       var r = ranks[sel], max = t[4], trees = DB.data[cls].trees;
       nameEl.textContent = t[3];
-      metaEl.textContent = 'Rank ' + r + ' of ' + max + ' · ' + (t[7] ? 'Active ability' : 'Passive') + ' · ' + trees[t[0]] + ', row ' + t[1];
+      metaEl.textContent = 'Rank ' + r + ' of ' + max + (t[7] ? ', an ability. ' : ', always on. ') + trees[t[0]] + ', row ' + t[1] + '.';
       var h = '';
       if (r === 0) {
         h += line(max > 1 ? 'Rank 1' : 'Effect', fmt(t[10], max, 0));
@@ -1626,7 +1023,7 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
       if (P) {
         var pr = P.rank[sel], w = V ? V.want[sel] : 0, by = byText();
         h += line(spec === 'h' ? hRole(true) + ' plan' : 'Levelling plan', pr
-          ? esc((by ? w + '/' + max + ' ' + by + ' · ' : '') + pr + '/' + max + ' at ' + atLv(sel))
+          ? esc((by ? w + '/' + max + ' ' + by + ', ' : '') + pr + '/' + max + ' at ' + atLv(sel))
           : 'Not in the plan');
         if (V && by && r !== w) h += line('Against the plan', esc(r > w ? 'You have ' + (r - w) + ' more than the plan has ' + by + '.' : 'The plan has ' + (w - r) + ' more ' + by + '.'));
       }
@@ -1699,7 +1096,7 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
       var badge = d > 0 ? '<span aria-hidden="true">−' + d + '</span><span class="vh">' + d + ' to take out</span>'
         : d < 0 ? '<span aria-hidden="true">+' + (-d) + '</span><span class="vh">' + (-d) + ' to add</span>'
         : '<span aria-hidden="true">✓</span><span class="vh">matches</span>';
-      return '<tr class="' + k + '"><th scope="row">' + tgo(x.i) + (why ? '<span class="tc-why">' + esc(why) + '</span>' : '') + '</th>' +
+      return '<tr class="' + k + '"><th scope="row">' + tgo(x.i) + (why ? '<span class="note">' + esc(why) + '</span>' : '') + '</th>' +
         '<td class="num">' + (x.have ? x.have + '/' + t[4] : '–') + '</td><td class="num">' + (x.want ? x.want + '/' + t[4] : '–') + '</td>' +
         '<td class="chg"><span class="tc-d ' + k + '">' + badge + '</span></td></tr>';
     }
@@ -1707,9 +1104,9 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
       if (!V.rows.length) return '';
       var trees = DB.data[cls].trees, by = byText(), lock = synced();
       var order = [0, 1, 2].sort(function (a, b) { return P.split[b] - P.split[a] || a - b; });
-      var h = '<table class="tc-vs-table"><caption class="vh">' + esc((lock ? syWho() + '’s' : 'Your') + ' talents against the plan' + (by ? ' ' + by : '')) + '</caption>' +
+      var h = '<table class="tbl tc-vs-table"><caption class="vh">' + esc((lock ? syWho() + '’s' : 'Your') + ' talents against the plan' + (by ? ' ' + by : '')) + '</caption>' +
         '<thead><tr><th scope="col">Talent</th><th scope="col" class="num">You</th><th scope="col" class="num">Plan' +
-        (by ? '<span class="tc-at">' + esc(preHeal() ? 'at ' + V.n : 'at ' + (V.n + 9)) + '</span>' : '') + '</th><th scope="col" class="chg"><span class="vh">Difference</span></th></tr></thead>';
+        (by ? ' <span class="tc-at">' + esc(preHeal() ? 'at ' + V.n : 'at ' + (V.n + 9)) + '</span>' : '') + '</th><th scope="col" class="chg"><span class="vh">Difference</span></th></tr></thead>';
       order.forEach(function (k) {
         var rs = V.rows.filter(function (x) { return T[x.i][0] === k; });
         if (!rs.length) return;
@@ -1748,18 +1145,16 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
         if (keys.length) o2 += ' That puts ' + andList(keys.map(function (x) { return T[x.i][3] + ' at ' + x.lvl + ' instead of ' + x.plan; })) + '.';
         if (lost > 0) o2 += lost > 1 ? ' The plan’s last ' + lost + ' points don’t fit by 60.' : ' The plan’s last point doesn’t fit by 60.';
       }
-      return '<p class="label">To get back on plan</p><div class="tc-opts">' +
-        '<div class="tc-opt"><p class="tc-opt-h">' + (lock ? 'Respec' : 'Match the plan') + '</p><p class="tc-opt-k">On plan straight away</p><p>' + esc(o1) + '</p></div>' +
-        '<div class="tc-opt"><p class="tc-opt-h">Or keep them</p>' + (k2 ? '<p class="tc-opt-k">' + esc(k2) + '</p>' : '') + '<p>' + esc(o2.trim()) + '</p></div></div>';
+      return LOOK.lines([LOOK.row(lock ? 'Respec' : 'Match the plan', 'On plan straight away', '<p>' + esc(o1) + '</p>', { keep: 'tc-fix1' }), LOOK.row('Or keep them', esc(k2), '<p>' + esc(o2.trim()) + '</p>', { keep: 'tc-fix2' })]);
     }
     function renderSpecPick() {
       var lvP = planOf(cls, 'lv'), hvP = planOf(cls, 'hv');
       specQ.checked = spec === 'q';
       specH.checked = spec === 'h';
       specH.disabled = !hvP;
-      $('#tcs-q-sub').textContent = lvP ? lvP.spec : 'Levelling';
+      $('#tcs-q-sub').textContent = lvP ? lvP.spec.replace('Windfury ', '') : 'Levelling';
       $('#tcs-h-name').textContent = hvP && hRole() !== 'healing' ? 'Dungeons' : 'Healing';
-      $('#tcs-h-sub').textContent = hvP ? hvP.spec.replace(' healer', '') + ', from 40' : 'Not a healing class';
+      $('#tcs-h-sub').textContent = hvP ? hvP.spec.replace(' healer', '') : 'Not a healing class';
       $('#tcs-note').textContent = hvP
         ? 'Each spec keeps its own build, like Dual Specialization in game.'
         : cls + 's don’t heal, so there’s one spec to plan.';
@@ -1768,11 +1163,11 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
       board.classList.toggle('ov', ov);
       ovBox.checked = ov;
       var lock = synced(), trees = DB.data[cls].trees, pre = preHeal();
-      $('#tc-vs-who').textContent = (lock ? syWho() + ' · level ' + CHAR.lvl : cls + ' · your build') + ' · ' + (spec === 'h' ? hRole() + ' spec' : 'questing spec');
+      $('#tc-vs-who').textContent = lock ? syWho() + ' at level ' + CHAR.lvl + '.' : 'Your own build.';
+      $('#tc-val-next').textContent = ''; $('#tc-val-vs').textContent = '';
       nextAdd.hidden = lock; matchBtn.hidden = lock; resetAll.hidden = lock; resetTree.hidden = lock;
       matchBtn.textContent = 'Match plan to level ' + CHAR.lvl;
       if (!P || !V) {
-        vsBox.className = 'tc-vs';
         $('#tc-vs-title').textContent = 'No plan for this spec';
         $('#tc-vs-sum').textContent = '';
         $('#tc-vs-wrap').innerHTML = ''; fixEl.innerHTML = ''; fixEl.hidden = true;
@@ -1781,16 +1176,16 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
       }
       var title, state = '', by = byText();
       if (!V.total) title = V.n ? plural(V.n, 'point') + ' to spend' : (pre ? 'Not started' : 'Talents start at level 10');
-      else if (!V.extra) { state = 'on'; title = V.unspent ? 'On plan, ' + plural(V.unspent, 'point') + ' to spend' : 'On plan'; }
+      else if (!V.extra) { state = 'on'; title = V.unspent ? 'On plan, ' + plural(V.unspent, 'point').replace(' ', '\u00a0') + ' to spend' : 'On plan'; }
       else { state = 'off'; title = plural(V.extra, 'point') + ' off the plan' + (V.unspent ? ', ' + V.unspent + ' to spend' : ''); }
-      vsBox.className = 'tc-vs' + (state ? ' is-' + state : '');
+      $('#tc-val-vs').innerHTML = !V.total ? '' : state === 'on' ? 'All ' + V.total + ' match' : '<span class="down">' + V.extra + ' off the plan</span>';
       $('#tc-vs-title').textContent = title;
       $('#tc-vs-sum').textContent = 'The plan: ' + P.spec.replace(' healer', '') + ', ' + P.split.join(' / ') + ' by level 60.' +
         (by ? ' ' + by.charAt(0).toUpperCase() + by.slice(1) + ' it has ' + V.wsplit.join(' / ') + (V.total ? ', and you have ' + V.hsplit.join(' / ') : '') + '.' : '') +
         (pre ? ' Your second spec opens at level 40, with 31 points.' : '');
       $('#tc-vs-wrap').innerHTML = vsTable();
-      if (V.extra) { fixEl.innerHTML = vsFix(); fixEl.hidden = false; } else { fixEl.innerHTML = ''; fixEl.hidden = true; }
-      $('#tc-plan-name').textContent = P.spec.replace(' healer', '') + ' · ' + P.split.join(' / ');
+      if (V.extra) { LOOK.fill(fixEl, vsFix()); fixEl.hidden = false; } else { fixEl.innerHTML = ''; fixEl.hidden = true; }
+      $('#tc-plan-name').textContent = P.spec.replace(' healer', '') + ', ' + P.split.join(' / ');
       $('#tc-plan-src').textContent = P.note + '. Every point is legal in the current trees.' +
         (spec === 'h' ? ' Set it up as your second spec at 40, when you have 31 points.' : '');
       nextLabel.textContent = V.extra ? 'Next up, if you keep your points' : 'Next up';
@@ -1803,6 +1198,7 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
         nextNote.textContent = total >= CAP ? 'All 51 points are spent.' : 'Match plan to my level starts again from the plan.';
       } else {
         var t = T[first.i], note;
+        $('#tc-val-next').textContent = whenOf(first, 0) + ': ' + t[3];
         nextMain.innerHTML = esc(whenOf(first, 0)) + ': <b>' + esc(t[3]) + '</b> ' + first.r + '/' + t[4];
         nextWhat.innerHTML = fmt(t[10], t[4], first.r - 1);
         if (pre) note = 'Your second spec opens at level 40 with 31 points, so you can plan it now and fill it then.';
@@ -1813,8 +1209,8 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
         if (t[0] !== tree) note += ' It’s in the ' + trees[t[0]] + ' tree.';
         nextNote.textContent = note;
         var more = V.path.slice(1, 5), th = '';
-        if (more.length) th += '<p class="label">Then</p><ol class="tc-soon">' + more.map(function (x, j) {
-          return '<li><span class="tc-soon-lv">' + esc(whenOf(x, j + 1)) + '</span><span>' + tgo(x.i, ' ' + x.r + '/' + T[x.i][4]) + '</span></li>';
+        if (more.length) th += '<ol class="steps">' + more.map(function (x, j) {
+          return '<li><span class="lv">' + esc(whenOf(x, j + 1)) + '</span><span>' + tgo(x.i, ' ' + x.r + '/' + T[x.i][4]) + '</span></li>';
         }).join('') + '</ol>';
         var keys = V.path.slice(5).filter(function (x) { return T[x.i][7]; }).slice(0, 3);
         if (keys.length && !pre) th += '<p class="note">' + esc('Later: ' + andList(keys.map(function (x) { return T[x.i][3] + ' at ' + x.lvl; })) + '.') + '</p>';
@@ -1850,7 +1246,7 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
         if (mark && nx && nx.i === i) al += ', next point in the plan';
         c.pl.textContent = lab;
         c.pl.className = 'tal-plan' + lc;
-        if (t[5] >= 0) c.b.style.setProperty('--conn', tcReqOk(T, ranks, i) ? 'var(--gold-fill)' : 'var(--line)');
+        if (t[5] >= 0) c.b.style.setProperty('--conn', tcReqOk(T, ranks, i) ? 'var(--accent)' : 'var(--line)');
         c.b.setAttribute('aria-label', al);
         if (i === sel) c.b.setAttribute('aria-current', 'true'); else c.b.removeAttribute('aria-current');
       });
@@ -1858,7 +1254,7 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
       var tp = [tcTreePts(T, ranks, 0), tcTreePts(T, ranks, 1), tcTreePts(T, ranks, 2)];
       for (var k = 0; k < 3; k++) {
         $('#tct-name-' + k).textContent = DB.data[cls].trees[k];
-        $('#tct-pts-' + k).textContent = plural(tp[k], 'point') + (ov && V ? '\nplan ' + (by ? V.wsplit[k] + ' ' + by.replace('by level ', 'by ') : P.split[k] + ' by 60') : '');
+        $('#tct-pts-' + k).textContent = plural(tp[k], 'point');
       }
       $$('.tc-lg-by').forEach(function (e) { e.textContent = by; });
       renderDetail();
@@ -1896,7 +1292,10 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
       msg(''); setStatus('');
       refresh();
     }
-    function select(i) { sel = i; msg(''); refresh(); }
+    /* The box that describes a talent stays away until you pick one. */
+    function picked(on) { board.classList.toggle('picked', on); }
+    $('#tcd-close').addEventListener('click', function () { picked(false); if (cells[sel]) cells[sel].b.focus({ preventScroll: true }); });
+    function select(i) { sel = i; picked(true); msg(''); refresh(); }
 
     function setTree(k, keepSel) {
       tree = k;
@@ -1940,6 +1339,7 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
     }
     function showTalent(i) {
       if (i < 0 || !T[i]) return;
+      picked(true);
       if (T[i][0] !== tree) { sel = i; setTree(T[i][0], true); }
       else select(i);
       try { board.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); } catch (e) { board.scrollIntoView(); }
@@ -1973,7 +1373,7 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
       add(i);
     });
     nextShow.addEventListener('click', function () { var f = V && V.path[0]; if (f) showTalent(f.i); });
-    vsBox.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-tgo]') : null; if (b) showTalent(+b.getAttribute('data-tgo')); });
+    $('#panel-talents').addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-tgo]') : null; if (b) showTalent(+b.getAttribute('data-tgo')); });
     matchBtn.addEventListener('click', function () {
       if (synced()) { setStatus(lockMsg()); return; }
       if (!P) return;
@@ -2121,42 +1521,28 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
     var show = store.get('wowf-dgshow', 'near');
     if (show !== 'near' && show !== 'all') show = 'near';
     function renderZones() {
-      var lvl = CHAR.lvl, fac = CHAR.fac, h = '';
-      $('#zone-head').textContent = 'Questing zones · ' + fac;
-      $('#zone-now').textContent = 'Level ' + lvl;
-      ZONES.forEach(function (z) {
-        var here = lvl >= z.a && lvl < z.b;
-        var range = z.a === 60 ? '60' : z.a + '–' + z.b;
-        var txt = z.B || (fac === 'Horde' ? z.H : z.A);
-        h += '<li class="' + (here ? 'here' : '') + '"><span class="lv">Lv ' + range + '</span><div class="zt"><span>' + esc(txt) + '</span>' +
-          (here ? '<span><span class="chip gold">You are here</span></span>' : '') + '</div></li>';
-      });
-      zl.innerHTML = h;
+      var lvl = CHAR.lvl, fac = CHAR.fac;
+      $('#zone-now').textContent = 'Where to go at level ' + lvl;
+      zl.innerHTML = ZONES.map(function (z) {
+        var here = lvl >= z.a && lvl < z.b, t = z.B || (fac === 'Horde' ? z.H : z.A);
+        if (here) $('#zone-here').textContent = t;
+        return '<li' + (here ? ' class="here"' : '') + '><span class="lv">' + (z.a === 60 ? '60' : z.a + '–' + z.b) + '</span><span>' + esc(t) + '</span></li>';
+      }).join('');
     }
     function renderDungeons() {
-      var lvl = CHAR.lvl, fac = CHAR.fac, h = '', list;
-      var mine = fac === 'Horde' ? 'H' : 'A';
+      var lvl = CHAR.lvl, fac = CHAR.fac, list, mine = fac === 'Horde' ? 'H' : 'A';
       var side = DUNGEONS.filter(function (d) { return !d[4] || d[4] === mine; });
       if (show === 'near') {
         list = side.filter(function (d) { return d[2] >= lvl && d[1] <= lvl + 6; });
         if (!list.length) list = side.filter(function (d) { return d[1] > lvl; }).slice(0, 4);
         if (!list.length) list = side.filter(function (d) { return d[2] >= 58; });
       } else list = DUNGEONS;
-      list.forEach(function (d) {
-        var here = lvl >= d[1] && lvl <= d[2], past = lvl > d[2];
-        var chips = '';
-        if (d[5]) chips += '<span class="chip gold">New</span>';
-        if (here) chips += '<span class="chip ok">Your level</span>';
-        if (d[4] === 'A') chips += '<span class="chip' + (fac === 'Alliance' ? ' blue' : '') + '">Alliance side</span>';
-        if (d[4] === 'H') chips += '<span class="chip' + (fac === 'Horde' ? ' blue' : '') + '">Horde side</span>';
-        var extra = d[6] ? (d[6].B || d[6][fac === 'Horde' ? 'H' : 'A'] || '') : '';
-        h += '<li class="' + (here ? 'here' : '') + (past ? ' past' : '') + '"><span class="lv">Lv ' + d[1] + '–' + d[2] + '</span><div class="dg-body">' +
-          '<div class="dg-head"><span class="dg-name">' + esc(d[0]) + '</span>' + chips + '</div>' +
-          '<span class="note">' + esc(d[3]) + '</span>' + (extra ? '<span class="note">' + esc(extra) + '</span>' : '') +
-          (d[7] ? '<dl class="dg-facts"><div><dt>Time</dt><dd>' + esc(d[7].t) + '</dd></div><div><dt>Feels</dt><dd>' + esc(d[7].f) + '</dd></div><div><dt>Notes</dt><dd>' + esc(d[7].n) + '</dd></div></dl>' : '') +
-          '</div></li>';
-      });
-      dl.innerHTML = h;
+      LOOK.fill(dl, list.map(function (d) {
+        var here = lvl >= d[1] && lvl <= d[2], extra = d[6] ? (d[6].B || d[6][mine] || '') : '';
+        return LOOK.row('<span class="dg-name">' + esc(d[0]) + '</span>' + (d[5] ? ' <span class="chip is-warm">New</span>' : ''), (here ? '<b>' : '') + d[1] + '–' + d[2] + (here ? '</b>' : ''),
+          '<p>' + esc(d[3] + (d[4] === 'A' ? ', Alliance side.' : d[4] === 'H' ? ', Horde side.' : '.')) + '</p>' + (extra ? '<p class="note">' + esc(extra) + '</p>' : '') +
+          (d[7] ? '<dl class="kv"><div><dt>Time</dt><dd>' + esc(d[7].t) + '</dd></div><div><dt>Feels</dt><dd>' + esc(d[7].f) + '</dd></div><div><dt>Loot</dt><dd>' + esc(d[7].n) + '</dd></div></dl>' : ''), { ses: 'dg-' + d[0], cls: here ? '' : 'soft' });
+      }).join(''));
     }
     $$('input[name="dgshow"]').forEach(function (r) {
       r.checked = r.value === show;
@@ -2167,6 +1553,8 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
     renderDungeons();
   })();
 
+  /* '4:00 am' as '4am', '8:55 am' as '8:55am' */
+  function tidy(s) { return s.replace(':00', '').replace(/\s+([ap]m)\b/i, '$1'); }
   var whenFmt;
   try { whenFmt = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }); }
   catch (e) { whenFmt = { format: function (d) { return d.toLocaleString(); } }; }
@@ -2212,35 +1600,24 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
     }
     var CONFIRMED_DMF = Date.UTC(2026, 10, 9, 3, 0, 0);
     var RAIDS = Date.UTC(2027, 1, 4, 23, 0, 0);  /* Hardcore opens: Thu 4 Feb 2027, 11pm UK time */
-    function pad2(n) { return n < 10 ? '0' + n : String(n); }
     function dhm(ms) { ms = Math.max(0, ms); return { d: Math.floor(ms / 864e5), h: Math.floor((ms % 864e5) / 36e5), m: Math.floor((ms % 36e5) / 6e4) }; }
     function daysLeft(ms) { return Math.max(0, Math.ceil(ms / 864e5)); }
     function tick() {
       var now = Date.now();
       var r = region === 'eu' ? nextEU(now) : nextNA(now), c = dhm(r - now);
-      $('#rs-d').textContent = c.d;
-      $('#rs-h').textContent = pad2(c.h);
-      $('#rs-m').textContent = pad2(c.m);
-      $('#rs-when').innerHTML = '<strong>' + esc(whenFmt.format(new Date(r))) + '</strong>' + (region === 'eu' ? ' · 04:00 UTC: 4am UK in winter, 5am in summer' : ' · 15:00 UTC, 7am Pacific in winter');
-      $('#mc-reset').textContent = shortFmt.format(new Date(r)) + ' · ' + (c.d ? c.d + 'd ' : '') + (c.d || c.h ? c.h + 'h' : c.m + 'm');
+      var left = (c.d ? c.d + 'd ' : '') + (c.d || c.h ? c.h + 'h' : c.m + 'm');
+      $('#rs-n').textContent = left; $('#rs-short').textContent = tidy(shortFmt.format(new Date(r))).replace(/ /g, '\u00a0');
+      $('#rs-when').textContent = tidy(whenFmt.format(new Date(r))) + (region === 'eu' ? '. That’s 04:00 UTC: 4am UK in winter, 5am in summer.' : '. That’s 15:00 UTC, 7am Pacific in winter.');
 
-      var w = dmfWindow(now), sDate = new Date(w.s), eDate = new Date(w.e - 864e5);
-      var open = now >= w.s && now < w.e;
-      var dmfState = $('#dmf-state');
-      if (open) {
-        dmfState.innerHTML = '<span class="num">Open now</span>';
-        $('#mc-dmf').textContent = 'Open until ' + dayFmt.format(eDate);
-      } else {
-        var dl = daysLeft(w.s - now);
-        dmfState.innerHTML = dl <= 1 ? 'Arrives <span class="num">' + (w.s - now < 36e5 * 12 ? 'very soon' : 'tomorrow') + '</span>' : 'Arrives in <span class="num">' + dl + '</span> days';
-        $('#mc-dmf').textContent = dayFmt.format(sDate) + ' · ' + plural(dl, 'day');
-      }
-      $('#dmf-when').innerHTML = '<strong>' + esc(dayFmt.format(sDate)) + ' to ' + esc(dayFmt.format(eDate)) + '</strong>';
+      var w = dmfWindow(now), sDate = new Date(w.s), eDate = new Date(w.e - 864e5), dl = daysLeft(w.s - now), open = now >= w.s && now < w.e;
+      $('#dmf-n').textContent = open ? 'Open' : plural(dl, 'day');
+      $('#dmf-state').textContent = open ? 'The Darkmoon Faire, until ' + dayFmt.format(eDate) : 'To the Darkmoon Faire, ' + dayFmt.format(sDate).replace(/ /g, '\u00a0');
+      $('#dmf-when').textContent = dayFmt.format(sDate) + ' to ' + dayFmt.format(eDate) + '.';
       $('#dmf-src').textContent = w.s === CONFIRMED_DMF ? 'November’s dates come from the game’s data.' : 'Worked out from the usual monthly pattern, so check the date in game.';
 
-      var rl = daysLeft(RAIDS - now);
-      $('#raid-state').innerHTML = RAIDS - now <= 0 ? '<span class="num">Open</span>' : 'In <span class="num">' + rl + '</span> ' + (rl === 1 ? 'day' : 'days');
-      $('#mc-raid').textContent = RAIDS - now <= 0 ? 'Open now' : 'Thu 4 Feb · ' + plural(rl, 'day');
+      var rl = daysLeft(RAIDS - now), on = RAIDS - now <= 0;
+      $('#raid-n').textContent = on ? 'Open' : plural(rl, 'day');
+      $('#raid-state').textContent = on ? 'Hardcore, where one death ends the run' : 'To Hardcore, where one death ends the run';
     }
     $$('input[name="region"]').forEach(function (rb) {
       rb.checked = rb.value === region;
@@ -2272,17 +1649,17 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
       panels.forEach(function (p, i) {
         Array.prototype.forEach.call(p.querySelectorAll('h2, h3'), function (h) {
           var txt = h.textContent.replace(/\s+/g, ' ').trim();
-          if (txt && h.id !== 'mk-chart-title' && !h.closest('[hidden]:not([role="tabpanel"])')) out.push({ t: txt, k: 'Section', s: 'on the ' + tabs[i].textContent.trim() + ' tab', w: 0.5, go: function () { goTo(tokens[i], h); } });
+          if (txt && !h.classList.contains('vh') && !h.closest('[hidden]:not([role="tabpanel"])')) out.push({ t: txt, k: 'Section', s: 'on the ' + tabs[i].textContent.trim() + ' tab', w: 0.5, go: function () { goTo(tokens[i], h); } });
         });
       });
       var D = DB && DB.data ? DB.data[CHAR.cls] : null;
-      if (D && TC) D.t.forEach(function (t) { out.push({ t: t[3], k: 'Talent', s: CHAR.cls + ' · ' + D.trees[t[0]], go: function () { goTab('talents', { scroll: false }); TC.show(t[3]); } }); });
+      if (D && TC) D.t.forEach(function (t) { out.push({ t: t[3], k: 'Talent', s: CHAR.cls + ', ' + D.trees[t[0]], go: function () { goTab('talents', { scroll: false }); TC.show(t[3]); } }); });
       ZONES.forEach(function (z) {
         var txt = z.B || (CHAR.fac === 'Horde' ? z.H : z.A), range = z.a === 60 ? '60' : z.a + '–' + z.b;
         out.push({ t: 'Questing zones, level ' + range, k: 'Zones', s: txt, go: function () { goTo('world', findText('#zone-list li', txt)); } });
       });
       DUNGEONS.forEach(function (d) { out.push({ t: d[0], k: 'Dungeon', s: 'level ' + d[1] + '–' + d[2], go: function () { openDungeon(d[0]); } }); });
-      [['Weekly reset', '#t-reset'], ['Darkmoon Faire', '#t-dmf'], ['Hardcore opens', '#t-raid']].forEach(function (x) { out.push({ t: x[0], k: 'Timer', s: '', w: -0.5, go: function () { goTo('world', $(x[1])); } }); });
+      [['Weekly reset', '#t-reset'], ['Darkmoon Faire', '#t-dmf'], ['Hardcore', '#t-raid']].forEach(function (x) { out.push({ t: x[0], k: 'Timer', s: '', w: -0.5, go: function () { goTo('world', $(x[1])); } }); });
       return out;
     });
     var idx = [], hits = [], act = -1;
@@ -2357,27 +1734,24 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
     document.addEventListener('click', function (e) { if (!box.hidden && !box.contains(e.target) && !btn.contains(e.target)) close(false); });
   })();
 
-  /* ---------- Remember which sections you opened or closed, in this browser ---------- */
+  /* ---------- Remember which of the main lines you opened or closed, in this browser (look.js keeps the rest while the page is open) ---------- */
   (function () {
     var OPEN = store.get('wowf-open', {});
     if (!OPEN || typeof OPEN !== 'object') OPEN = {};
-    function key(dt) {
-      var k = dt.getAttribute('data-keep');
-      if (k) return k;
-      var p = dt.closest('[role="tabpanel"]'), sm = dt.querySelector('summary');
-      return (p ? p.id.replace('panel-', '') : '') + ':' + (sm ? sm.textContent.replace(/\s+/g, ' ').trim().slice(0, 60) : '');
-    }
     function apply(root) {
-      Array.prototype.forEach.call((root || document).querySelectorAll('details'), function (dt) {
-        var k = key(dt);
-        if (Object.prototype.hasOwnProperty.call(OPEN, k) && dt.open !== !!OPEN[k]) dt.open = !!OPEN[k];
+      Array.prototype.forEach.call((root || document).querySelectorAll('details[data-keep]'), function (dt) {
+        var o = OPEN[dt.getAttribute('data-keep') || ''];
+        if (o !== undefined && dt.open !== !!o) dt.open = !!o;
       });
     }
-    /* Only your own clicks count, not a section the page opened for you. */
+    /* Only your own clicks count, not a line the page opened for you. */
     document.addEventListener('click', function (e) {
       var sm = e.target && e.target.closest ? e.target.closest('summary') : null, dt = sm ? sm.parentNode : null;
       if (!dt || dt.tagName !== 'DETAILS') return;
-      setTimeout(function () { OPEN[key(dt)] = dt.open ? 1 : 0; store.set('wowf-open', OPEN); }, 0);
+      setTimeout(function () {
+        var k = dt.getAttribute('data-keep');
+        if (k) { OPEN[k] = dt.open ? 1 : 0; store.set('wowf-open', OPEN); }
+      }, 0);
     });
     window.wowfApplyOpen = apply;
     apply(document);
@@ -2398,45 +1772,41 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
     }
     function day(o, withYear) { return o.weekday + ' ' + o.day + ' ' + o.month + (withYear ? ' ' + o.year : ''); }
     function clock(o) { var hr = +o.hour, mi = +o.minute; return (hr % 12 || 12) + (mi ? ':' + o.minute : '') + (hr < 12 ? 'am' : 'pm'); }
-    var older = false, FIRST = 10, LINES = 5;  /* the newest notes and first lines show; the rest wait behind a button */
-    function lines(l, own, key) {
-      var li = function (s) { return '<li' + (own.indexOf(s) >= 0 ? ' class="own"' : '') + '>' + esc(s) + '</li>'; }, n = l.length > LINES + 1 ? Math.max(LINES, own.length) : l.length;
-      return '<ul>' + l.slice(0, n).map(li).join('') + '</ul>' + (l.length > n ? '<details class="more" data-keep="upd-' + esc(key) + '"><summary>' + (l.length - n) + ' more</summary><div class="more-body"><ul>' + l.slice(n).map(li).join('') + '</ul></div></details>' : '');
-    }
+    var older = false, FIRST = 10;  /* the newest notes show; the rest wait behind a button */
     function render() {
-      var mine = CHAR && CHAR.cls, h = '', today = new Date().toISOString().slice(0, 10), seen = 0, hid = 0;
+      var mine = CHAR && CHAR.cls, h = '', today = new Date().toISOString().slice(0, 10), seen = 0, hid = 0, news = 0, last = '';
+      function li(own) { return function (s) { return '<li' + (own && mine && s.indexOf(mine + ': ') === 0 ? ' class="own"' : '') + '>' + esc(s) + '</li>'; }; }
       (U.entries || []).forEach(function (e, ei) {
-        var coming = e.state === 'due' || (e.date || '') > today;
-        if (!coming && ++seen > FIRST && !older) { hid++; return; }
-        h += '<li class="tl' + (e.state === 'new' ? ' is-new' : e.state === 'due' ? ' is-due' : '') + '"><span class="tl-dot" aria-hidden="true"></span><div class="tl-body"><div class="tl-meta">' +
-          (/^\d{4}-\d{2}-\d{2}$/.test(e.date || '') ? '<time class="tl-date" datetime="' + e.date + '">' + esc(e.label || e.date) + '</time>' : '<span class="tl-date">' + esc(e.label || '') + '</span>') +
-          (e.chips || []).map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('') +
-          '</div><p class="tl-title">' + esc(e.title || '') + '</p>';
-        (e.blocks || []).forEach(function (b, bi) {
-          if (b.heading) h += '<p class="tl-sub">' + esc(b.heading) + '</p>';
+        var coming = e.state === 'due' || (e.date || '') > today, body = '', yours = false;
+        if (e.state === 'new') news++;
+        (e.blocks || []).forEach(function (b) {
+          if (b.heading) body += '<h4>' + esc(b.heading) + '</h4>';
           /* lines that start with a class, like "Shaman: ...": yours come first and stand out */
           var own = b.items ? b.items.filter(function (s) { return mine && s.indexOf(mine + ': ') === 0; }) : [];
-          if (b.items) h += lines(own.concat(b.items.filter(function (s) { return own.indexOf(s) < 0; })), own, (e.date || 'x') + '-' + (U.entries.length - ei) + '-' + bi);
+          if (own.length) yours = true;
+          if (b.items) body += '<ul class="dots">' + own.concat(b.items.filter(function (s) { return own.indexOf(s) < 0; })).map(li(true)).join('') + '</ul>';
           if (b.byClass) {
             var rows = b.byClass.filter(function (r) { return r[0] === mine; }).concat(b.byClass.filter(function (r) { return r[0] !== mine; }));
-            h += '<ul class="clsch" id="cls-changes">' + rows.map(function (r) {
-              return '<li data-cls="' + esc(r[0]) + '"' + (r[0] === mine ? ' class="mine"' : '') + '><span class="cn">' + esc(r[0]) +
-                '<br><span class="chip gold mine-tag">Yours</span></span><span>' + esc(r[1]) + '</span></li>';
-            }).join('') + '</ul>';
+            if (rows.length && rows[0][0] === mine) yours = true;
+            body += '<dl class="kv">' + rows.map(function (r) { return '<div data-cls="' + esc(r[0]) + '"' + (r[0] === mine ? ' class="own"' : '') + '><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>';
           }
-          if (b.note) h += '<p class="note">' + esc(b.note) + '</p>';
+          if (b.note) body += '<p class="note">' + esc(b.note) + '</p>';
         });
-        h += '</div></li>';
+        if (yours && !coming && !last) last = e.label || e.date;
+        if (!coming && ++seen > FIRST && !older) { hid++; return; }
+        h += LOOK.row('<span class="upd-d">' + (/^\d{4}-\d{2}-\d{2}$/.test(e.date || '') ? '<time datetime="' + e.date + '">' + esc(e.label || e.date) + '</time>' : esc(e.label || '')) +
+          (e.state === 'new' ? ' <span class="chip is-warm">New</span>' : coming ? ' <span class="chip">Coming</span>' : '') + (yours ? ' <span class="chip is-mine">' + esc(mine) + '</span>' : '') + '</span>' + esc(e.title || ''), '', body || '<p class="note">No details yet.</p>',
+          { cls: 'upd', ses: 'upd-' + (e.date || 'x') + '-' + (U.entries.length - ei) });
       });
-      list.innerHTML = h;
-      var bt = $('#upd-older'); bt.hidden = !hid; bt.textContent = 'Show the ' + hid + ' older notes';
-      if (window.wowfApplyOpen) window.wowfApplyOpen(list);
-      var t = Date.parse(U.checked || '');
-      if (!isNaN(t)) {
-        var o = ukParts(t);
+      LOOK.fill(list, h);
+      var bt = $('#upd-older'); bt.hidden = !hid; bt.textContent = hid === 1 ? 'Show one older note' : 'Show the ' + hid + ' older notes';
+      var t = Date.parse(U.checked || ''), o = isNaN(t) ? null : ukParts(t), now = ukParts(Date.now()), isToday = o && o.day === now.day && o.month === now.month && o.year === now.year;
+      $('#upd-h').textContent = news && isToday ? (news === 1 ? 'One new note today' : news + ' new notes today') : 'Hotfixes and patch notes';
+      if (o) {
         panel.setAttribute('data-checked', U.checked);
-        $('#upd-snapshot').textContent = 'Snapshot taken on ' + day(o) + ' at ' + clock(o) + ' UK time. ';
+        $('#upd-snapshot').textContent = 'Checked ' + (isToday ? 'today' : 'on ' + day(o)) + ' at ' + clock(o) + '.' + (last && mine ? ' The newest note with a line for ' + mine + 's is from ' + last + '.' : '');
         $('#upd-checked').textContent = 'Hotfix notes checked on ' + day(o, true) + '. ';
+        $('#more-upd').textContent = news && isToday ? news + ' new today' : 'Checked ' + (isToday ? clock(o) : day(o));
       }
       try { document.dispatchEvent(new CustomEvent('wowf:updates')); } catch (e) {}
     }
@@ -2444,8 +1814,7 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
       return fetch('data/updates.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
     }
     load().then(function (u) { U = u && Array.isArray(u.entries) ? u : { entries: [] }; render(); }, function () {
-      list.innerHTML = '<li class="tl"><span class="tl-dot" aria-hidden="true"></span><div class="tl-body"><p class="tl-title">The notes couldn’t load just now.</p>' +
-        '<p class="note">Try again later, or see Blizzard’s news page.</p></div></li>';
+      list.innerHTML = '<div class="plainrow"><p>The notes couldn’t load just now. Try again later, or see Blizzard’s news page.</p></div>';
     });
     $('#upd-older').addEventListener('click', function () {
       var n = list.children.length; older = true; render();
@@ -2456,10 +1825,10 @@ input[type=range]:focus-visible{outline:3px solid var(--focus);outline-offset:2p
 
 })();
 </script>
-<script src="market.js"></script>
-<script src="gear-data.js"></script>
-<script src="build.js"></script>
-<script src="trade.js"></script>
-<script src="legacy.js"></script>
-
-</body></html>
+<script src="market.js?v=02ea2a1d"></script>
+<script src="gear-data.js?v=03b18345"></script>
+<script src="build.js?v=0bc3cb8c"></script>
+<script src="trade.js?v=d60db8f4"></script>
+<script src="legacy.js?v=5ac45b5e"></script>
+</body>
+</html>

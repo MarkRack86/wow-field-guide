@@ -3,11 +3,13 @@
 
 It holds the last 60 days of prices, the last day of hourly reads, the character, the last 24 sell-speed samples (a
 day of hourly reads) and each item's usual daily range, as {"v": 1, "built": "<UTC time>", "docs": {"prices/2026-11-09": {...}, "char/current": {...}, ...}}.
-Each key is the path of a file under data/, but for three made here. "char/roster" is the list the character switch shows.
+Each key is the path of a file under data/, but for the ones made here. "char/roster" is the list the character switch shows.
 "hourly/recent" is {"at": newest snapshot, "t": [snapshot times, oldest first], "b": {"<item id>": [price at each, or null]}},
 the price being what the cheapest 20 cost each. "range/recent" is {"days": n, "m": {"<item id>": [target, high, low]}}: the
 price the cheapest listing reached on nine of the last ten days or so (the 10th percentile of the last seven full days'
 highs), and the usual day's high and low. The Trader tab sells at the target: see "The Trader's rules" in CLAUDE.md.
+"range/days" is {"d": [days, oldest first], "m": {"<item id>": [low, high, low, high, ...]}}: each day's range, with null for a
+day without a price, for the items cheap enough today to be worth a trade. The picture at the top of the Trader is drawn from it.
 
 Usage: python3 tools/build_latest.py [repo folder]
 """
@@ -99,6 +101,16 @@ def ranges(root):
     return {"days": len(files), "m": {k: out[k] for k in sorted(out, key=int)}} if out else None
 
 
+def range_days(root, recent, today):
+    """Each day's range for the items whose target is well above today's price: the ones the Trader may put first."""
+    files = [load(p) for p in sorted(glob.glob(os.path.join(root, "data", "range", "*.json")))]
+    price = {k: v[3] if isinstance(v, list) and len(v) > 3 else None for k, v in ((today or {}).get("m") or {}).items()}
+    pick = [k for k, v in ((recent or {}).get("m") or {}).items() if price.get(k) and v[0] * .95 / price[k] >= 1.1]
+    if not files or not pick:
+        return None
+    return {"d": [f["d"] for f in files], "m": {k: [x for f in files for x in (f["m"].get(k) or [None, None])] for k in pick}}
+
+
 def build(root):
     docs = {}
     for path in sorted(glob.glob(os.path.join(root, "data", "prices", "*.json")))[-PRICE_DAYS:]:
@@ -111,6 +123,10 @@ def build(root):
     recent = ranges(root)
     if recent:
         docs["range/recent"] = recent
+        newest = max((k for k in docs if k.startswith("prices/")), default="")
+        days = range_days(root, recent, docs.get(newest))
+        if days:
+            docs["range/days"] = days
     for name in ("book", "gear"):
         path = os.path.join(root, "data", name, "now.json")
         if os.path.exists(path):

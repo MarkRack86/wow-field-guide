@@ -148,7 +148,7 @@
       g += '<path class="back" d="' + area(hs.concat([[xn + (x1 - xn) * 0.55, Math.max(yb, hs[n - 1][1]) + (base - yb) * 0.4], [x1, base - 4]]), W, H) + '"/><path class="land" d="' + area(ls.concat([[xn + (x1 - xn) * 0.6, yb + (base - yb) * 0.55], [x1, base]]), W, H) + '"/>';
       g += '<path class="mark" d="M' + f1(pad) + ',' + f1(ys) + 'H' + f1(end - r - 3) + '"/>';
       g += '<path class="route" d="M' + f1(xn) + ',' + f1(yb) + 'C' + [xn + (end - xn) * 0.55, yb, end - (end - xn) * 0.35, ys, end, ys].map(f1).join(',') + '"/><circle class="pin" cx="' + f1(xn) + '" cy="' + f1(yb) + '" r="' + r + '"/><circle class="stop" cx="' + f1(end) + '" cy="' + f1(ys) + '" r="' + r + '"/>';
-      g += text(x1, ys - 13 * k, esc(s.list), { cls: 'strong', end: 1 }) + text(xn + 2, Math.min(base + 2, yb + 24 * k), esc(s.now), { cls: 'strong', mid: xn > pad + 60 }) + (s.reach ? text(pad, ys - 9 * k, esc(s.reach)) : '') + text(pad, H - 6 * k, esc(s.from), { cls: 'soft' }) + text(xn, H - 6 * k, 'Today', { cls: 'soft', mid: 1 });
+      g += text(x1, ys - 13 * k, esc(s.list), { cls: 'strong', end: 1 }) + (yb + 24 * k > base + 3 ? text(xn - 12, yb + 4.5 * k, esc(s.now), { cls: 'strong', end: 1 }) : text(xn, yb + 24 * k, esc(s.now), { cls: 'strong', mid: 1 })) + (s.reach ? text(pad, ys - 9 * k, esc(s.reach)) : '') + text(pad, H - 6 * k, esc(s.from), { cls: 'soft' }) + text(xn, H - 6 * k, 'Today', { cls: 'soft', mid: 1 });
       return { H: H, g: g, near: s.say ? function (x) { if (x > xn + 14) return null; var i = Math.max(0, Math.min(n - 1, Math.round((x - pad) / ((xn - pad) || 1) * (n - 1)))); return { x: X(i), y: Y(s.days[i][1]), t: s.say(i) }; } : null };
     },
     /* Only scenery, under the title of the other pages. */

@@ -41,6 +41,8 @@ let fails = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fails++; console.log
   p = await page('', null, 'fail'); await p.waitForTimeout(400); ok(/couldn’t load/.test(await txt(p, '#late-note')), 'no data: ' + await txt(p, '#late-note')); await go(p, 'trade'); ok(/couldn’t load/.test(await txt(p, '#tr-top')), 'no data: trader'); await all(p, 'no data'); await p.context().close();
   /* no money, so no trades; and old prices */
   p = await page('', { 'wowf-gold': 1 }, d => { d.docs[LAST].at = new Date(Date.now() - 6 * 36e5).toISOString(); }); await go(p, 'trade'); ok(/Nothing worth trading/.test(await txt(p, '#tr-top h1')), 'no trades: ' + await txt(p, '#tr-top h1')); ok(/late/.test(await txt(p, '#late-note')), 'late prices: ' + await txt(p, '#late-note')); await all(p, 'no trades'); await p.context().close();
+  /* no daily lows and highs, as an older refresh writes it: the Trader's landscape uses each day's price instead */
+  p = await page('', null, d => { delete d.docs['range/days']; }); await go(p, 'trade'); ok(await p.evaluate(() => document.querySelectorAll('#tr-scene svg path').length > 3), 'no daily ranges: landscape'); await all(p, 'no daily ranges'); await p.context().close();
   /* the page left open: new data after the hour */
   const t0 = new Date(Date.parse(DOCS[LAST].at) + 20 * 6e4), t1 = new Date(t0.getTime() + 35 * 6e4); p = await page('', null, null, { clock: t0 }); const f0 = await p.textContent('#fresh-body');
   p.serve = d => { d.built = 'later'; d.docs[LAST].at = t1.toISOString(); d.docs['char/current'].level = lvl + 1; d.docs['char/current'].at = t1.toISOString(); }; await p.clock.runFor(46 * 6e4); await p.waitForTimeout(800); await p.clock.runFor(1000); const f1 = await p.textContent('#fresh-body');

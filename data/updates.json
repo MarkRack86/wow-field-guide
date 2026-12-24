@@ -1,11 +1,40 @@
 {
-  "checked": "2026-12-23T05:10:00Z",
+  "checked": "2026-12-24T05:11:00Z",
   "entries": [
     {
       "date": "2026-12-23",
       "label": "Wed 23 Dec",
-      "chips": ["Blue post", "Due today"],
-      "state": "due",
+      "chips": ["Unlisted hotfixes"],
+      "state": "new",
+      "title": "Warlock demons and Hunter pets now share your bonus against a type of creature, and three solo gold farms have closed",
+      "blocks": [
+        {
+          "heading": "Classes",
+          "items": [
+            "Warlock: your demons now share your attack power and spell damage against one type of creature, such as Blessed Wizard Oil's extra spell damage against Undead.",
+            "Warlock: the Build tab was worked out before this change, so its numbers may be a little off.",
+            "Hunter: your pet, and the hawk from Summon Hawk, now share your attack power against one type of creature, such as Beastslayer's against Beasts.",
+            "Hunter: since Tue 22 Dec the three ranks of the Sniper Shot talent share one 15-second cooldown. Each rank used to have its own."
+          ]
+        },
+        {
+          "heading": "Gold",
+          "items": [
+            "Three solo gold farms for Mages and Rogues have closed since Fri 18 Dec. Blizzard's notes don't mention them.",
+            "Mage: elites in Krol'dok Stronghold now attack from range when you kite them, and the Lashers in The Shaper's Terrace now cast Poison Bolt.",
+            "Rogue: in Dire Maul North, Cho'Rush the Observer is now immune to Sap. Warder Stilgiss in Blackrock Depths is reported to be immune too."
+          ]
+        },
+        {
+          "note": "ForeverChanges, a fan site that reads the game files, found the pet and demon change on American realms from 1:15am UK time on Wed 23 Dec, and on European realms from 4:48am. Blizzard hasn't posted notes for it. The game data holds no amounts: the server uses your own bonus. The gold farm changes come from players' reports, gathered by Wowhead and other news sites. Blizzard's own hotfix list hasn't changed since Fri 18 Dec."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "label": "Wed 23 Dec",
+      "chips": ["Blue post"],
+      "state": "",
       "title": "Mage buffs reach European realms with today's maintenance",
       "blocks": [
         {
@@ -25,7 +54,7 @@
       "date": "2026-12-22",
       "label": "Tue 22 Dec",
       "chips": ["Unlisted hotfixes"],
-      "state": "new",
+      "state": "",
       "title": "Food and drink restore 25% more mana, and the Felblood Soul Bag holds more shards",
       "blocks": [
         {

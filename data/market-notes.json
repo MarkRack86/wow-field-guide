@@ -1,6 +1,27 @@
 {
-  "checked": "2026-12-24T05:15:00Z",
+  "checked": "2026-12-25T05:04:00Z",
   "notes": [
+    {
+      "ids": [21341, 14482, 14130, 18408, 13870, 10032, 14491, 10023, 22246],
+      "date": "2026-12-25",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 9 to 18 Dec don’t mention it, and nor do the unlisted changes reported from 21 to 23 Dec. This guide has tracked it only since Sat 12 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [4335],
+      "date": "2026-12-25",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 9 to 18 Dec don’t mention it, and nor do the unlisted changes reported from 21 to 23 Dec. This guide has tracked it only since Sun 13 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [9036],
+      "date": "2026-12-25",
+      "text": "It takes Khadgar’s Whisker and Purple Lotus. Both herbs have got cheaper since Blizzard’s 17 Dec hotfixes doubled the herbs you get from each node. No hotfix from 9 to 18 Dec changed the potion’s recipe.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
     {
       "ids": [14044, 4347, 20753, 14506, 14476, 7092, 2583, 4330, 4292, 4324, 6240, 253665, 2576, 11287],
       "date": "2026-12-24",
@@ -901,13 +922,6 @@
       "ids": [6048, 6211, 5051, 3390, 10592, 7071, 3393, 3385, 3827, 2459, 3383, 3355, 3820],
       "date": "2026-11-25",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 23 Nov notes, doesn’t mention it, and nor do the unlisted changes reported up to 24 Nov.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-23-2026"
-    },
-    {
-      "ids": [13495, 250341, 7971, 13458, 250953, 10560, 4624, 12190, 3819, 13445, 6338, 11138, 250339, 9144, 2880, 10978, 1288, 6662, 4231, 6522, 783, 247755, 3384, 6358, 2453],
-      "date": "2026-11-24",
-      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 23 Nov notes, doesn’t mention it, and nor do the unlisted changes players have reported.",
       "source": "Blizzard",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-23-2026"
     }

@@ -1,11 +1,37 @@
 {
-  "checked": "2026-12-24T05:11:00Z",
+  "checked": "2026-12-25T04:59:00Z",
   "entries": [
+    {
+      "date": "2026-12-25",
+      "label": "Fri 25 Dec",
+      "state": "due",
+      "title": "Winter Veil presents appear under the tree in Orgrimmar today",
+      "blocks": [
+        {
+          "items": [
+            "Greatfather Winter's presents appear today under the Winter Veil tree in the Valley of Strength in Orgrimmar. They stay until the event ends on Sat 2 Jan.",
+            "Each character gets one of each. Some need you to be a certain level."
+          ]
+        },
+        {
+          "heading": "What's inside",
+          "items": [
+            "Level 1: two presents with holiday food and drink, such as a Winter Veil Cookie, Winter Veil Roast or Winter Veil Eggnog.",
+            "Level 10: the Festive Gift holds a Wand of Holiday Cheer.",
+            "Level 20: the Gaily Wrapped Present holds one of four holiday pets: Green Helper Box, Red Helper Box, Jingling Bell or Snowman Kit.",
+            "Level 40: the Ticking Present holds a Mechanical Greench or Preserved Holly."
+          ]
+        },
+        {
+          "note": "Fan guides list what the presents held in Classic. Nobody has confirmed the contents in Forever yet, and Blizzard hasn't listed them. One guide, MaxDPS, says the Festive Gift opens from level 1. The others say level 10."
+        }
+      ]
+    },
     {
       "date": "2026-12-23",
       "label": "Wed 23 Dec",
       "chips": ["Unlisted hotfixes"],
-      "state": "new",
+      "state": "",
       "title": "Warlock demons and Hunter pets now share your bonus against a type of creature, and three solo gold farms have closed",
       "blocks": [
         {

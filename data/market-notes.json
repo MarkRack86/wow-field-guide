@@ -1,6 +1,34 @@
 {
-  "checked": "2026-12-25T05:04:00Z",
+  "checked": "2026-12-26T05:17:00Z",
   "notes": [
+    {
+      "ids": [14128, 14485, 275604, 7063, 14144, 10018, 14100, 6264, 253667],
+      "date": "2026-12-26",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 9 to 18 Dec don’t mention it, and nor do the unlisted changes reported from 21 to 24 Dec. This guide has tracked it only since Sat 12 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [14256],
+      "date": "2026-12-26",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 9 to 18 Dec don’t mention it.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [13461],
+      "date": "2026-12-26",
+      "text": "It takes Dreamfoil, and Blizzard’s 17 Dec hotfixes doubled the herbs you get from each node. Dreamfoil has got much cheaper since. No hotfix from 9 to 18 Dec changed this recipe.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
+    {
+      "ids": [3393],
+      "date": "2026-12-26",
+      "text": "No hotfix has changed the recipe itself: Blizzard’s hotfix notes from 9 to 18 Dec don’t mention it, and nor do the unlisted changes reported from 21 to 24 Dec. The potion it teaches takes Mageroyal and Wild Steelbloom, and Blizzard’s 17 Dec hotfixes doubled the herbs you get from each node.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
     {
       "ids": [21341, 14482, 14130, 18408, 13870, 10032, 14491, 10023, 22246],
       "date": "2026-12-25",
@@ -903,27 +931,6 @@
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 25 Nov notes, doesn’t mention it, and nor do the unlisted changes reported up to 25 Nov.",
       "source": "Blizzard",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-25-2026"
-    },
-    {
-      "ids": [5504],
-      "date": "2026-11-25",
-      "text": "Goblin Deviled Clams are cooked from Tangy Clam Meat and Hot Spices, at Cooking 125. Blizzard’s 23 Nov hotfixes gave them the right Well Fed bonus and listed them under Stamina Food, with the other clam dishes.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-23-2026"
-    },
-    {
-      "ids": [21546],
-      "date": "2026-11-25",
-      "text": "Blizzard’s 10 Nov hotfixes renamed its buff Holy Power, and renamed its recipe, once called Elixir of Greater Firepower, to match. No hotfix since has changed it.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-23-2026"
-    },
-    {
-      "ids": [6048, 6211, 5051, 3390, 10592, 7071, 3393, 3385, 3827, 2459, 3383, 3355, 3820],
-      "date": "2026-11-25",
-      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 23 Nov notes, doesn’t mention it, and nor do the unlisted changes reported up to 24 Nov.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-23-2026"
     }
   ]
 }

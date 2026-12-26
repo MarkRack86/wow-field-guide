@@ -1,15 +1,40 @@
 {
-  "checked": "2026-12-25T04:59:00Z",
+  "checked": "2026-12-26T05:07:00Z",
   "entries": [
     {
-      "date": "2026-12-25",
-      "label": "Fri 25 Dec",
-      "state": "due",
-      "title": "Winter Veil presents appear under the tree in Orgrimmar today",
+      "date": "2026-12-26",
+      "label": "Sat 26 Dec",
+      "state": "new",
+      "title": "The Green Helper Box pet from the Winter Veil presents can't be learned yet",
       "blocks": [
         {
           "items": [
-            "Greatfather Winter's presents appear today under the Winter Veil tree in the Valley of Strength in Orgrimmar. They stay until the event ends on Sat 2 Jan.",
+            "Players say the Green Helper Box doesn't work. It is one of the four holiday pets in the level 20 present under the tree.",
+            "Opening it gives the error \"The spell is not available to you\", and you don't learn the pet. A Snowball in your bags makes no difference.",
+            "Players say the Snowman Kit and the other pets they've tried work as normal.",
+            "Blizzard hasn't replied yet. One player is keeping theirs in the bank until it's fixed."
+          ]
+        },
+        {
+          "heading": "Finding the presents",
+          "items": [
+            "One player at level 60 says the presents count as low-level quests, which the game hides unless you track them, so they nearly missed them."
+          ]
+        },
+        {
+          "note": "Players first reported the Green Helper Box on Fri 25 Dec, in five topics on Blizzard's American forums. Nobody has found a way round it yet. Blizzard's own hotfix list hasn't changed since Fri 18 Dec. Its last post about WoW: Forever was about the Mage changes."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "label": "Fri 25 Dec",
+      "state": "",
+      "title": "Winter Veil presents are under the tree in Orgrimmar until Sat 2 Jan",
+      "blocks": [
+        {
+          "items": [
+            "Greatfather Winter's presents have been under the Winter Veil tree in the Valley of Strength in Orgrimmar since Fri 25 Dec. They stay until the event ends on Sat 2 Jan.",
             "Each character gets one of each. Some need you to be a certain level."
           ]
         },
@@ -23,7 +48,7 @@
           ]
         },
         {
-          "note": "Fan guides list what the presents held in Classic. Nobody has confirmed the contents in Forever yet, and Blizzard hasn't listed them. One guide, MaxDPS, says the Festive Gift opens from level 1. The others say level 10."
+          "note": "Fan guides list what the presents held in Classic, and Blizzard hasn't listed them. So far players have confirmed the holiday pets in Forever. One guide, MaxDPS, says the Festive Gift opens from level 1. The others say level 10."
         }
       ]
     },

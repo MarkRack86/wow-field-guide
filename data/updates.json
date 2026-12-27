@@ -1,10 +1,28 @@
 {
-  "checked": "2026-12-26T05:07:00Z",
+  "checked": "2026-12-27T05:11:00Z",
   "entries": [
+    {
+      "date": "2026-12-27",
+      "label": "Sun 27 Dec",
+      "state": "new",
+      "title": "The Green Helper Box fails on European realms too, and so do boxes bought at the Auction House",
+      "blocks": [
+        {
+          "items": [
+            "The Green Helper Box pet still can't be learned, and players on European realms have the same problem. The entry for Sat 26 Dec below has the details.",
+            "Unopened boxes are for sale at the Auction House. One player bought one there and couldn't learn it either. WarcraftMaps, a fan site, says to keep yours and not to buy one until it's fixed.",
+            "One player says Blizzard's support marked their ticket as resolved and told them to check their mailbox, but nothing was there."
+          ]
+        },
+        {
+          "note": "Players went on reporting it through Sat 26 Dec, on Blizzard's American and European forums. Blizzard hadn't replied to them by Saturday evening. Its hotfix list hasn't changed since Fri 18 Dec, and ForeverChanges, the fan site that reads the game files, has found nothing new since Wed 23 Dec."
+        }
+      ]
+    },
     {
       "date": "2026-12-26",
       "label": "Sat 26 Dec",
-      "state": "new",
+      "state": "",
       "title": "The Green Helper Box pet from the Winter Veil presents can't be learned yet",
       "blocks": [
         {

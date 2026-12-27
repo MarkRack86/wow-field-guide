@@ -1,6 +1,62 @@
 {
-  "checked": "2026-12-26T05:17:00Z",
+  "checked": "2026-12-27T05:24:00Z",
   "notes": [
+    {
+      "ids": [10052, 10004],
+      "date": "2026-12-27",
+      "text": "An Expert Craftsman’s Writ asks for one. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 2 gold 50 silver, up from 1 gold. Blizzard’s hotfix notes from 9 to 18 Dec don’t mention the item itself.",
+      "source": "wow.gg",
+      "url": "https://wow.gg/guides/merchants-favor"
+    },
+    {
+      "ids": [10025],
+      "date": "2026-12-27",
+      "text": "An Artisan Craftsman’s Writ asks for one. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 6 gold, up from 2 gold. Blizzard’s hotfix notes from 9 to 18 Dec don’t mention the mask itself.",
+      "source": "wow.gg",
+      "url": "https://wow.gg/guides/merchants-favor"
+    },
+    {
+      "ids": [6263],
+      "date": "2026-12-27",
+      "text": "A Journeyman Craftsman’s Writ asks for one. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 1 gold, up from 50 silver. Blizzard’s hotfix notes from 9 to 18 Dec don’t mention the overalls themselves.",
+      "source": "wow.gg",
+      "url": "https://wow.gg/guides/merchants-favor"
+    },
+    {
+      "ids": [13478],
+      "date": "2026-12-27",
+      "text": "It teaches Elixir of Greater Defense: in Forever the recipe and the elixir have different names. Kor’geld in Orgrimmar sells it for 1 gold 30 silver, in limited stock. Blizzard’s hotfix notes from 9 to 18 Dec don’t mention it.",
+      "source": "Magic Game World",
+      "url": "https://www.magicgameworld.com/wow-forever-why-the-elixir-of-superior-defense-recipe-teaches-greater-defense/"
+    },
+    {
+      "ids": [250944],
+      "date": "2026-12-27",
+      "text": "It takes Mageroyal and Bruiseweed, and Blizzard’s 17 Dec hotfixes doubled the herbs you get from each node. Both herbs have got much cheaper since. No hotfix from 9 to 18 Dec changed the potion itself.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026"
+    },
+    {
+      "ids": [14042, 10300, 277046],
+      "date": "2026-12-27",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 9 to 18 Dec don’t mention it, and nor do the unlisted changes reported since 21 Dec. This guide has tracked it only since Sat 12 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [7058],
+      "date": "2026-12-27",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 9 to 18 Dec don’t mention it, and nor do the unlisted changes reported since 21 Dec. This guide has tracked it only since Wed 23 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [249726],
+      "date": "2026-12-27",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 9 to 18 Dec don’t mention it, and nor do the unlisted changes reported since 21 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
     {
       "ids": [14128, 14485, 275604, 7063, 14144, 10018, 14100, 6264, 253667],
       "date": "2026-12-26",
@@ -922,13 +978,6 @@
       "ids": [250337, 13464, 2321, 4289],
       "date": "2026-11-27",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 25 Nov notes, doesn’t mention it, and nor do the unlisted changes reported up to 26 Nov.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-25-2026"
-    },
-    {
-      "ids": [13496, 9264, 250976, 7068, 8845, 7075, 8836, 250946, 4342, 4291, 250932, 250330, 3825, 3713, 250945, 3828, 250938, 2836, 2457],
-      "date": "2026-11-26",
-      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 25 Nov notes, doesn’t mention it, and nor do the unlisted changes reported up to 25 Nov.",
       "source": "Blizzard",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-25-2026"
     }

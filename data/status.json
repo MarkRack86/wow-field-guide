@@ -1,11 +1,11 @@
 {
  "refresh": {
-  "at": "2026-12-28T11:51:53Z",
+  "at": "2026-12-28T12:55:11Z",
   "ok": true,
   "date": "2026-12-28",
-  "snapshot": "2026-12-28T11:14:36Z",
+  "snapshot": "2026-12-28T12:14:37Z",
   "new": true,
-  "items": 891,
+  "items": 892,
   "of": 947,
   "character": "synced",
   "level": 30,
@@ -15,8 +15,10 @@
   "notes": []
  },
  "speed": {
-  "at": "2026-12-28T11:51:53Z",
-  "ok": false,
-  "reason": "the last run was 420 minutes earlier; sell speed needs runs 30 minutes to 3 hours apart"
+  "at": "2026-12-28T12:55:11Z",
+  "ok": true,
+  "id": "2026-12-28T12",
+  "units": 111528,
+  "minutes": 60
  }
 }

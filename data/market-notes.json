@@ -1,6 +1,41 @@
 {
-  "checked": "2026-12-27T05:24:00Z",
+  "checked": "2026-12-28T05:11:00Z",
   "notes": [
+    {
+      "ids": [10463],
+      "date": "2026-12-28",
+      "text": "It teaches Shadoweave Mask, which an Artisan Craftsman’s Writ asks for. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 6 gold, up from 2 gold. No hotfix has changed the pattern itself.",
+      "source": "wow.gg",
+      "url": "https://wow.gg/guides/merchants-favor"
+    },
+    {
+      "ids": [6274],
+      "date": "2026-12-28",
+      "text": "It teaches Blue Overalls, which a Journeyman Craftsman’s Writ asks for. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 1 gold, up from 50 silver. No hotfix has changed the pattern itself.",
+      "source": "wow.gg",
+      "url": "https://wow.gg/guides/merchants-favor"
+    },
+    {
+      "ids": [275607, 10039, 5770, 254132, 249429, 12655, 14494, 10317],
+      "date": "2026-12-28",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 5 Nov to 18 Dec don’t mention it, and nor do the unlisted changes reported since 21 Dec. This guide has tracked it only since Sat 12 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [10056],
+      "date": "2026-12-28",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 5 Nov to 18 Dec don’t mention it, and nor do the unlisted changes reported since 21 Dec. This guide has tracked it only since Wed 23 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [9297, 13458, 250954],
+      "date": "2026-12-28",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 5 Nov to 18 Dec don’t mention it, and nor do the unlisted changes reported since 21 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
     {
       "ids": [10052, 10004],
       "date": "2026-12-27",
@@ -964,20 +999,6 @@
       "ids": [250346, 249424, 6050, 4340, 9197, 3372],
       "date": "2026-11-28",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 25 Nov notes, doesn’t mention it, and nor do the unlisted changes reported up to 28 Nov.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-25-2026"
-    },
-    {
-      "ids": [11144],
-      "date": "2026-11-27",
-      "text": "Enchanters make it into the Runed Truesilver Rod. Blizzard’s 10 Nov hotfixes made one Enchanting recipe, Arcane Salvager, use the Runed Golden Rod instead of that rod. No hotfix since has changed it.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-25-2026"
-    },
-    {
-      "ids": [250337, 13464, 2321, 4289],
-      "date": "2026-11-27",
-      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 25 Nov notes, doesn’t mention it, and nor do the unlisted changes reported up to 26 Nov.",
       "source": "Blizzard",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-25-2026"
     }

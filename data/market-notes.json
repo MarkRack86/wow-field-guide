@@ -1,6 +1,48 @@
 {
-  "checked": "2026-12-28T05:11:00Z",
+  "checked": "2026-12-29T05:18:00Z",
   "notes": [
+    {
+      "ids": [5766],
+      "date": "2026-12-29",
+      "text": "A Journeyman Craftsman’s Writ asks for one. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 1 gold, up from 50 silver. Blizzard’s hotfix notes from 5 Nov to 18 Dec don’t mention the robe itself.",
+      "source": "wow.gg",
+      "url": "https://wow.gg/guides/merchants-favor"
+    },
+    {
+      "ids": [9197],
+      "date": "2026-12-29",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 5 Nov to 18 Dec don’t mention it, and nor do the unlisted changes reported since 21 Dec. It takes Purple Lotus, which has got much cheaper since Blizzard’s 17 Dec hotfixes doubled the herbs you get from each node.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [10021, 12800, 10024, 2585, 277036, 2601, 5773, 254686, 10011],
+      "date": "2026-12-29",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 5 Nov to 18 Dec don’t mention it, and nor do the unlisted changes reported since 21 Dec. This guide has tracked it only since Sat 12 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [7051, 1712, 954, 4424],
+      "date": "2026-12-29",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 5 Nov to 18 Dec don’t mention it, and nor do the unlisted changes reported since 21 Dec. This guide has tracked it only since Wed 23 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [4592],
+      "date": "2026-12-29",
+      "text": "Blizzard’s 1 Dec hotfixes made food heal 25% more, and no hotfix has changed it since: Blizzard’s notes up to 18 Dec don’t name it, and nor do the unlisted changes reported since 21 Dec. This guide has tracked it only since Wed 23 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [6338, 730],
+      "date": "2026-12-29",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 5 Nov to 18 Dec don’t mention it, and nor do the unlisted changes reported since 21 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
     {
       "ids": [10463],
       "date": "2026-12-28",
@@ -992,13 +1034,6 @@
       "ids": [13493, 13499, 11177, 13926, 9154, 18294, 2313, 250331, 250353, 250944, 4246, 5997, 4470, 4357, 5996, 6373, 8949],
       "date": "2026-11-29",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 25 Nov notes, doesn’t mention it, and nor do the unlisted changes reported up to 29 Nov.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-25-2026"
-    },
-    {
-      "ids": [250346, 249424, 6050, 4340, 9197, 3372],
-      "date": "2026-11-28",
-      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 25 Nov notes, doesn’t mention it, and nor do the unlisted changes reported up to 28 Nov.",
       "source": "Blizzard",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-25-2026"
     }

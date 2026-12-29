@@ -1,24 +1,24 @@
 {
  "refresh": {
-  "at": "2026-12-29T22:55:10Z",
+  "at": "2026-12-29T23:55:10Z",
   "ok": true,
   "date": "2026-12-29",
-  "snapshot": "2026-12-29T22:15:04Z",
+  "snapshot": "2026-12-29T23:15:00Z",
   "new": true,
   "items": 893,
   "of": 947,
   "character": "synced",
-  "level": 30,
+  "level": 31,
   "alts": {
    "dexxis": "synced, level 12"
   },
   "notes": []
  },
  "speed": {
-  "at": "2026-12-29T22:55:10Z",
+  "at": "2026-12-29T23:55:10Z",
   "ok": true,
-  "id": "2026-12-29T22",
-  "units": 118847,
+  "id": "2026-12-29T23",
+  "units": 101653,
   "minutes": 60
  }
 }

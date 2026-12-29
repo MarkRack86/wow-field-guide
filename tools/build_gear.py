@@ -67,7 +67,7 @@ def stats(i):
             out[STAT[k]] = out.get(STAT[k], 0) + v
     if s.get("4", 0) > s.get("5", 0):
         out["H"] = s["4"] - s.get("5", 0)
-    for k, code, per in (("17", "HR", 10), ("18", "CR", 14), ("19", "HA", 10), ("25", "DO", 12)):
+    for k, code, per in (("17", "HR", 10), ("18", "CR", 14), ("19", "HA", 10), ("21", "EX", 10), ("25", "DO", 12)):
         if s.get(k):
             out[code] = round(s[k] / per, 1)
     return {k: v for k, v in out.items() if v}

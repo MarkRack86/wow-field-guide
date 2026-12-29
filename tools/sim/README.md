@@ -33,6 +33,8 @@ again after a big hotfix. The page doesn't use them.
 
 - `enh.py`, `beam.py`, `local60.py`, `recheck.py`: Enhancement talent orders. `beam.py` tries every next point at each level and keeps the
   best ten sets. Each set is scored on fights of 12, 25 and 120 seconds (40/30/30).
+- The Shaman's tests stood behind the enemy. On 29 Dec the two orders were run again with it facing him, as it does alone: kills take 3 to 6% longer,
+  and the comparison between them doesn't change. The Druid's tests all have the enemy facing it (`front` in a job).
 - `rotgrid.py`, `imbue.py`: rotations and weapon imbues. `weights.py`: what each stat is worth.
 - `wl.py`, `wbeam.py`, `wb2.py`, `ww.py`, `demo3.py`, `cmp.py`: the same for the Warlock's three trees.
 - `weapfit.py`, `weapres.py`, `misc.py`, `misc_wl.py`: every two-hander, trinket, totem and wand, for `tools/gear_sim.json`.
@@ -47,6 +49,7 @@ again after a big hotfix. The page doesn't use them.
 - `druid.py`, 29 Dec: both of the Druid's plans. The cat is scored like `solo.py`, alone, as a bear up to 19. The bear is for dungeons only: half
   threat (one enemy, a boss, a pack of three) and half how long it lasts without a heal. Its docstring lists what else it does, such as `tanks`,
   the bear beside a Warrior and a Paladin (their set-ups are in `tanks/`), and `guides`, two published levelling orders against ours.
+- `trinkets.py`, 29 Dec: turns what `misc.py` and `misc_wl.py` measured into the trinket and totem values in `tools/gear_sim.json`.
 - `druid_gear.py`: what each stat, trinket, idol and weapon is worth to the cat and the bear, for `tools/weights.py` and `tools/gear_sim.json`.
 - `heal.py`, `healw.py`: Restoration, worked out from the spell numbers, because the simulator doesn't cover healing.
 

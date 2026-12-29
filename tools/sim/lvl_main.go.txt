@@ -51,7 +51,7 @@ type job struct {
 
 var statIdx = map[string]stats.Stat{"str": stats.Strength, "agi": stats.Agility, "sta": stats.Stamina, "int": stats.Intellect, "spi": stats.Spirit,
 	"ap": stats.AttackPower, "sp": stats.SpellDamage, "shadow": stats.ShadowDamage, "fire": stats.FireDamage, "nature": stats.NatureDamage, "crit": stats.CritRating, "hit": stats.HitRating, "haste": stats.HasteRating, "heal": stats.HealingPower, "mp5": stats.MP5,
-	"armor": stats.Armor, "dodge": stats.DodgeRating, "def": stats.DefenseRating, "health": stats.Health, "arcane": stats.ArcaneDamage}
+	"armor": stats.Armor, "dodge": stats.DodgeRating, "def": stats.DefenseRating, "exp": stats.ExpertiseRating, "health": stats.Health, "arcane": stats.ArcaneDamage}
 
 func main() {
 	elemental.RegisterElementalShaman()

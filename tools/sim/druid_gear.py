@@ -9,10 +9,10 @@ The cat's fights are half a quest kill, then 25 seconds and two minutes. A use w
 import collections, json, math, re, sys
 from druid import *
 A = D + 'wsfD/assets/database/'
-STEP = {'S': 'str', 'A': 'agi', 'AP': 'ap', 'T': 'sta', 'CR': 'crit', 'HR': 'hit', 'HA': 'haste', 'ARM': 'armor', 'DO': 'dodge', 'DE': 'def'}
+STEP = {'S': 'str', 'A': 'agi', 'AP': 'ap', 'T': 'sta', 'CR': 'crit', 'HR': 'hit', 'HA': 'haste', 'ARM': 'armor', 'DO': 'dodge', 'DE': 'def', 'EX': 'exp'}
 def steps(L, names):
     """{stat: (what to add, how many points of the page's stat that is)}"""
-    s = max(8, L * .5); size = {'S': s, 'A': s, 'T': s, 'AP': 2 * s, 'CR': 28, 'HR': 20, 'HA': 20, 'ARM': 300, 'DO': 24, 'DE': 20}; per = {'CR': 14, 'HR': 10, 'HA': 10, 'DO': 12}
+    s = max(8, L * .5); size = {'S': s, 'A': s, 'T': s, 'AP': 2 * s, 'CR': 28, 'HR': 20, 'HA': 20, 'ARM': 300, 'DO': 24, 'DE': 20, 'EX': 20}; per = {'CR': 14, 'HR': 10, 'HA': 10, 'DO': 12, 'EX': 10}
     return {n: (({'wdps': 6}, 6) if n == 'DPS' else ({STEP[n]: size[n]}, size[n] / per.get(n, 1))) for n in names}
 def plus(g, d): return {k: g.get(k, 0) + d.get(k, 0) for k in {**g, **d} if k != 'wdps'}
 def cat_jobs(L, sets, n=1.0, use=False):
@@ -37,10 +37,10 @@ ONE = {'cat': {10: .69, 14: .59, 19: .45, 20: .37, 24: .354, 30: .227, 35: .191,
 if __name__ == '__main__':
     if sys.argv[1:] == ['weights']:
         for L in (10, 14, 18, 20, 24, 30, 35, 40, 45, 50, 55, 60):
-            st = steps(L, ('S', 'A', 'AP', 'CR', 'HR', 'HA', 'DPS')); g = gear(L, 'cat' if L >= 20 else 'bear'); R = cat_jobs(L, dict({'base': {}}, **{k: dict(stats=plus(g, d), wdps=d.get('wdps', 0)) for k, (d, _) in st.items()})); b = R['base']
+            st = steps(L, ('S', 'A', 'AP', 'CR', 'HR', 'EX', 'HA', 'DPS')); g = gear(L, 'cat' if L >= 20 else 'bear'); R = cat_jobs(L, dict({'base': {}}, **{k: dict(stats=plus(g, d), wdps=d.get('wdps', 0)) for k, (d, _) in st.items()})); b = R['base']
             per = {k: sum(w * pc(x, y) for w, x, y in zip((.5, .3, .2), R[k], b)) / m for k, (_, m) in st.items()}; print('cat L%d, a point of Strength %.3f%% | ' % (L, per['S']) + ' '.join('%s %.2f' % (k, v / per['S']) for k, v in per.items()), flush=True)
         for L in (30, 40, 45, 50, 55, 60):
-            st = steps(L, ('S', 'A', 'T', 'AP', 'CR', 'HR', 'HA', 'DPS', 'ARM', 'DO', 'DE')); g = tank_gear(L); R = bear_jobs(L, dict({'base': {}}, **{k: dict(stats=plus(g, d), wdps=d.get('wdps', 0)) for k, (d, _) in st.items()})); b = R['base']
+            st = steps(L, ('S', 'A', 'T', 'AP', 'CR', 'HR', 'EX', 'HA', 'DPS', 'ARM', 'DO', 'DE')); g = tank_gear(L); R = bear_jobs(L, dict({'base': {}}, **{k: dict(stats=plus(g, d), wdps=d.get('wdps', 0)) for k, (d, _) in st.items()})); b = R['base']
             per = {k: (100 * (threat(R[k]) - threat(b)) / m, 100 * (lasting(R[k]) - lasting(b)) / m) for k, (_, m) in st.items()}; tot = {k: (x + y) / 2 for k, (x, y) in per.items()}
             print('bear L%d, a point of Stamina %.3f%% | ' % (L, tot['T']) + ' '.join('%s %.3f (threat %.3f, life %.3f)' % (k, tot[k] / tot['T'], *per[k]) for k in per), flush=True)
     else:
@@ -58,7 +58,7 @@ if __name__ == '__main__':
             if c and 11 not in c or (i.get('phase') or 1) > 1 or re.search(r'\b(Test|QA|Deprecated|Monster|OLD|Unused|zzOLD)\b', i['name']): return False
             return any(not (next(iter(s)) == 'drop' and ZONE.get(s['drop'].get('zoneId')) in RAID) and not (next(iter(s)) in ('quest', 'soldBy') and s[next(iter(s))].get('faction') == 1) for s in i.get('sources') or [])
         cool = lambda i: max([(e.get('onUse') or {}).get('cooldownMs', 0) for e in i.get('itemEffects') or []] + [0]) / 1000; ready = lambda i, gap: min(1, gap / cool(i)) if cool(i) else 1
-        CODE = {'0': ('S', 1), '1': ('A', 1), '2': ('T', 1), '14': ('AP', 1), '17': ('HR', 10), '18': ('CR', 14), '19': ('HA', 10), '22': ('DE', 1), '25': ('DO', 12), '27': ('ARM', 1), '28': ('ARM', 1)}
+        CODE = {'0': ('S', 1), '1': ('A', 1), '2': ('T', 1), '14': ('AP', 1), '17': ('HR', 10), '18': ('CR', 14), '19': ('HA', 10), '21': ('EX', 10), '22': ('DE', 1), '25': ('DO', 12), '27': ('ARM', 1), '28': ('ARM', 1)}
         def stats(i): 
             s = collections.Counter()
             for k, v in (opt(i).get('stats') or {}).items():
@@ -73,10 +73,11 @@ if __name__ == '__main__':
                 if L < least or not here: continue
                 R = fn(L, dict({'base': {}}, **here), .6, True); b = R['base']
                 for x in here:
-                    i = ALL[int(x)]; v = R[x]
-                    if k == 'cat': got_ = .5 * pc(v[0], b[0]) * ready(i, 22) + .3 * pc(v[1], b[1]) * ready(i, 60) + .2 * pc(v[2], b[2])
-                    else: d = [100 * (p - q) for p, q in zip(v, b)]; r = ready(i, 45); got_ = (threat([d[0] * r, d[1], d[2] * r]) + lasting([0, 0, 0, d[3] * r, d[4]])) / 2 - stats(i)['T'] * at(ONE['bear'], L)
-                    out[k][x].append(got_ / at(ONE[k], L))
+                    i = ALL[int(x)]; v = R[x]; plain = stats(i); sta = plain.pop('T', 0) * at(ONE['bear'], L)
+                    if k == 'cat': f = lambda a, b_: .5 * pc(v[0], b[0]) * a + .3 * pc(v[1], b[1]) * b_ + .2 * pc(v[2], b[2]); whole, used = f(1, 1), f(ready(i, 22), ready(i, 60))
+                    else: d = [100 * (p - q) for p, q in zip(v, b)]; f = lambda r: (threat([d[0] * r, d[1], d[2] * r]) + lasting([0, 0, 0, d[3] * r, d[4]])) / 2; whole, used = f(1) - sta, f(ready(i, 45)) - sta * f(ready(i, 45)) / (f(1) or 1)
+                    p = score(plain, weights(k, L)); whole, used = whole / at(ONE[k], L), used / at(ONE[k], L)    # its plain stats always count; only the rest waits for the cooldown
+                    out[k][x].append(whole if ready(i, 1) == 1 else p + max(0, whole - p) * (used / whole if whole > 0 else 0))
         for L in (22, 28, 34, 40, 46, 52, 58, 60):
             S = {str(i['id']): dict(weapon=i['id']) for i in arms if (L - 6 < req(i) <= L if L < 60 else req(i) > 58)}; own = ALL[weapon(L)]
             for k, fn, least in (('cat', cat_jobs, 20), ('bear', bear_jobs, 40)):

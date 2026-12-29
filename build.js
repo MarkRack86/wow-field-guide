@@ -70,7 +70,7 @@
         differ: ['Most guides rank Intellect low. For you a point is worth three quarters of a point of Strength at 30, and as much as Strength from 35, because Mental Dexterity and Mental Quickness turn it into attack power and spell damage.',
           'One guide skips Maelstrom Weapon while levelling. It’s the best talent in the tree.',
           'Anticipation looks like a tank’s talent. But with Improved Stormstrike each dodge resets Stormstrike, so alone it adds about 2% damage as well.',
-          'Hit rating does almost nothing against enemies of your level once you have Tidal Focus at 45.'] },
+          'Hit rating does almost nothing against enemies of your level once you have Tidal Focus at 45. Expertise is the one to look for: alone, each 1% takes away a dodge and a parry, and that’s about 2% more damage.'] },
       { k: 'resto', n: 'Restoration', role: 'Healing dungeons', plan: 'hv', stat: 'H',
         head: 'Healing opens at 40, with Riptide', road: [], from: 40,
         climb: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 23, 27, 28, 28, 33, 36, 37, 45, 46, 57, 61, 62],
@@ -341,9 +341,9 @@
   var RANGED = { Shaman: 'Totem', Druid: 'Idol' };  /* what goes in the ranged slot, when it isn't a wand */
   var FORM = { cat: 1, bear: 1 };  /* these fight in a form: a weapon's damage a second counts, but not its speed */
   var WNAME = { S: 'Strength', I: 'Intellect', A: 'Agility', T: 'Stamina', P: 'Spirit', AP: 'attack power', SP: 'spell power', H: 'healing', SS: 'shadow damage', SF: 'fire damage', SN: 'nature damage',
-    CR: '1% crit', HR: '1% hit', HA: '1% haste', MP: 'mana per 5 sec', DPS: 'weapon damage a second', WD: 'wand damage a second', DO: '1% dodge', DE: 'Defense', ARM: '10 armour' };
+    CR: '1% crit', HR: '1% hit', HA: '1% haste', MP: 'mana per 5 sec', DPS: 'weapon damage a second', WD: 'wand damage a second', DO: '1% dodge', EX: '1% Expertise', DE: 'Defense', ARM: '10 armour' };
   var TXT = [['S', 'Str'], ['A', 'Agi'], ['T', 'Sta'], ['I', 'Int'], ['P', 'Spi'], ['AP', 'attack power'], ['SP', 'spell power'], ['H', 'healing'], ['SS', 'shadow damage'], ['SF', 'fire damage'],
-    ['SN', 'nature damage'], ['MP', 'mana per 5 sec']], PCT = [['CR', 'crit'], ['HR', 'hit'], ['HA', 'haste']], TANK = [['ARM', 'armour'], ['DE', 'Defense']];
+    ['SN', 'nature damage'], ['MP', 'mana per 5 sec']], PCT = [['CR', 'crit'], ['HR', 'hit'], ['EX', 'Expertise'], ['HA', 'haste']], TANK = [['ARM', 'armour'], ['DE', 'Defense']];
   /* What to call each slot in a sentence: [name, 1 if it's plural]. */
   var NOUN = { TWO: ['weapon'], HEAD: ['helm'], NECK: ['necklace'], SHOULDER: ['shoulders', 1], BACK: ['cloak'], CHEST: ['chest piece'], WRIST: ['bracers', 1], HANDS: ['gloves', 1], WAIST: ['belt'], LEGS: ['leggings', 1], FEET: ['boots', 1],
     FINGER: ['rings', 1], TRINKET: ['trinkets', 1], RANGED: ['wand'] };
@@ -542,7 +542,7 @@
     var order = Object.keys(w).filter(function (k) { return WNAME[k] && val(k) >= 0.1 && k !== 'T' && k !== sp.stat && !(k === 'SP' && sp.k === 'resto') && !(k === 'H'); }).sort(function (a, b) { return val(b) - val(a); });
     h += '<details class="more" data-keep="bb-weights"><summary>What each stat is worth</summary><div class="more-body"><p>' + esc('In points of ' + (sp.k === 'resto' ? 'healing' : WNAME[sp.stat]) + ', at level ' + L + '. One point is about ' + (perPoint(sp.k, L)).toFixed(2) + '% ' + (sp.k === 'bear' ? 'better: half of that is threat, and half is how long you last.' : 'more ' + word(sp.k) + '.')) + '</p><dl class="led">' +
       order.map(function (k) { return '<div><dt>' + esc(WNAME[k].charAt(0).toUpperCase() + WNAME[k].slice(1)) + '</dt><dd>' + (val(k) >= 10 ? Math.round(val(k)) : val(k).toFixed(1)) + '</dd></div>'; }).join('') +
-      '</dl><p class="note">Items with random stats, like “of the Bear”, aren’t here. Score one yourself with these numbers.</p></div></details>';
+      '</dl><p class="note">' + (w.EX ? 'Expertise means enemies dodge and parry fewer of your attacks. ' : '') + 'Items with random stats, like “of the Bear”, aren’t here. Score one yourself with these numbers.</p></div></details>';
     var up = now.filter(function (x) { return x.gain != null && x.gain >= 0.5; }).sort(function (a, b) { return b.gain - a.gain; }), any = now.some(function (x) { return x.gain != null; });
     return row('Gear', up.length ? M.plural(up.length, 'upgrade') + ', up to ' + gain(up[0].gain, sp.k, mineL) : any ? 'Nothing better yet' : 'The best in each slot', h, { h: 3, keep: 'b-gear', id: 'bb-gear' });
   }

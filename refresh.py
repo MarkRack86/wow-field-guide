@@ -70,9 +70,9 @@ STAT_CODE = {'STRENGTH': 'S', 'AGILITY': 'A', 'STAMINA': 'T', 'INTELLECT': 'I', 
              'SPELL_POWER': 'SP', 'SPELL_DAMAGE_DONE': 'SP', 'SPELL_HEALING_DONE': 'H', 'CRIT_RATING': 'CR', 'HIT_RATING': 'HR',
              'HASTE_RATING': 'HA', 'MANA_REGENERATION': 'MP', 'EXTRA_ARMOR': 'ARM', 'BONUS_STAT_FROST_DAMAGE_DONE': 'SR', 'BONUS_STAT_FIRE_DAMAGE_DONE': 'SF',
              'BONUS_STAT_NATURE_DAMAGE_DONE': 'SN', 'BONUS_STAT_SHADOW_DAMAGE_DONE': 'SS', 'BONUS_STAT_ARCANE_DAMAGE_DONE': 'SA',
-             'BONUS_STAT_HOLY_DAMAGE_DONE': 'SH'}
+             'BONUS_STAT_HOLY_DAMAGE_DONE': 'SH', 'DODGE_RATING': 'DO', 'DEFENSE_SKILL_RATING': 'DE', 'DEFENSE_RATING': 'DE', 'DEFENSE': 'DE'}
 # Rating points to 1%, at every level, from Blizzard's own rating table (Fletcher's Gloves' 14 crit rating is 1%).
-RATING = {'CR': 14, 'HR': 10, 'HA': 10}
+RATING = {'CR': 14, 'HR': 10, 'HA': 10, 'DO': 12}
 
 
 def curl(args, timeout=150):

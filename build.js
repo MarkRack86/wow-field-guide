@@ -1,7 +1,7 @@
 /* Build tab: what to do next for your character, then the best talents, rotation, gear, potions and food for its two specs,
    and the class quests, each on a line that opens.
    Talent plans come from the page's tc-data ("lv" is the first spec, "hv" the second). Gear, potions, food and stat weights
-   come from gear-data.js. The rotations, reasons and test results below were worked out on 23 Dec 2026 in WoWSims Forever
+   come from gear-data.js. The rotations, reasons and test results below were worked out from 23 to 29 Dec 2026 in WoWSims Forever
    (https://github.com/wowsims/forever) at levels 11 to 60: see "How the builds were worked out" in CLAUDE.md. */
 (function () {
   'use strict';
@@ -11,9 +11,11 @@
   var esc = M.esc, money = M.money, store = M.store, row = LOOK.row;
 
   /* ---------- The specs ----------
-     head: the headline when there's nothing to do next. road: the stops on the picture, [level, what]. climb: what the plan does at
-     each level in LV (damage a second; for healing, thousands healed from one mana bar in three minutes), from tools/sim/climb.py.
-     why: a talent's reason. swaps: [from, to, heading, text], other ways to spend the points, shown with the talents. rot: [from level, to level, what, how, a shorter name for "Coming up"]. tips: [from, to, heading, text]. */
+     head: the headline when there's nothing to do next (or a function of the level). road: the stops on the picture, [level, what]. climb: what the plan does at
+     each level in LV (damage a second; for healing, thousands healed from one mana bar in three minutes; for the bear, threat a second),
+     from tools/sim/climb.py and druid.py.
+     why: a talent's reason. swaps: [from, to, heading, text], other ways to spend the points, shown with the talents. rot: [from level, to level, what, how, a shorter name for "Coming up"]. tips: [from, to, heading, text].
+     vs: [heading, text], how it compares with other classes in the same job. */
   var LV = [10, 12, 14, 16, 18, 20, 22, 24, 25, 26, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 44, 45, 46, 48, 50, 52, 54, 56, 58, 60];
   var SPECS = {
     Shaman: [
@@ -192,20 +194,121 @@
         ],
         proof: 'Tested with somebody else holding the enemies, one at a time and in packs of two to five. It was compared with Affliction and Destruction at every level. In the latest raid tests (22 Dec) it’s also the best Warlock spec: 1,148 damage a second, against 1,097 for Affliction and 1,080 for Destruction.',
         differ: ['Several guides rank Affliction first for raids. The simulator puts Demonology 5% ahead of it since the December hotfixes.'] }
+    ],
+    Druid: [
+      { k: 'cat', n: 'Feral cat', role: 'Questing', plan: 'lv', stat: 'S',
+        head: function (L) { return L < 20 ? 'A bear until 20, then a cat' : 'Quest as a cat'; }, road: [[16, 'Swipe'], [20, 'Cat Form'], [24, 'Rake'], [30, 'Travel Form'], [40, 'Shifting Power'], [46, 'Naturalist'], [56, 'Nature’s Majesty']],
+        climb: [14, 16, 16, 18, 22, 49, 53, 66, 78, 80, 89, 111, 112, 113, 115, 120, 143, 144, 145, 155, 157, 180, 175, 179, 183, 189, 240, 254, 259, 276, 315, 350, 406],
+        sum: 'From 20, nothing else a Druid can do is as quick alone. Killing an enemy, recovering and running to the next takes a cat 20 to 23 seconds, a caster at least 27 and a bear at least 30.',
+        why: {
+          'Ferocity': 'Claw, Rake, Maul and Swipe cost 5 less energy or rage: 4% more damage as a bear, and 7 to 12% as a cat.',
+          'Feral Swiftness': 'A cat runs 30% faster, which gets you through quests 8 to 9% quicker from level 20. 4% more dodge from the start.',
+          'Thick Hide': 'More armour: about 5% less health lost as a bear, and 2% as a cat.',
+          'Feral Charge': 'Leap to the next enemy: about 5% quicker through quests. In Bear Form it roots the enemy and stops a spell.',
+          'Sharpened Claws': '6% more critical strikes: 7% more damage.',
+          'Savage Fury': 'Claw and Rake hit 10% harder: 7% more damage.',
+          'Predatory Strikes': 'Attack power worth one and a half times your level: 8% more damage.',
+          'Blood Frenzy': 'Critical hits give an extra combo point: 3% more damage now, 9% by 60.',
+          'Leader of the Pack': '3% more critical strikes for you and your group: 4% more damage.',
+          'Natural Instinct': 'Critical hits do more: 2% more damage now, 5% by 60.',
+          'Predatory Discipline': 'Ferocious Bite keeps the energy you have left. It adds little until 40, then about 6%, and it opens Shifting Power.',
+          'Feral Instinct': 'One point, to open Rend and Tear. You’re also a little harder to spot when you prowl.',
+          'Rend and Tear': '15% more damage to anything that’s bleeding, and Rake keeps it bleeding: 9% more in all.',
+          'Shifting Power': 'Turns mana into 40 energy. Alone you have the mana for it in about two fights out of five: 8% more damage.',
+          'Heart of the Wild': 'More Strength as a cat and more Stamina as a bear. It adds only 2% damage, but it opens Naturalist.',
+          'Naturalist': 'Everything you do hits 10% harder. Alone that makes each kill about a seventh shorter, because you start every fight with full energy.',
+          'Genesis': 'Rake and Rip do 10% more: 3% in all. It opens the next row.',
+          'Nature’s Majesty': '4% more critical strikes: 8% more damage.',
+          'Nature’s Reach': '4% more hits: 5% more damage. It takes the place of hit rating on your gear.',
+          'Natural Shapeshifter': 'The last point: Shifting Power and changing form cost 10% less mana.'
+        },
+        rot: [
+          [1, 60, 'Before you set off', function (L) { return 'Mark of the Wild' + (L >= 6 ? ' and Thorns' : '') + (L >= 20 ? ', then Cat Form. Stay in it: you can eat and drink as a cat.' : L >= 10 ? ', then Bear Form. Stay in it: you can eat and drink as a bear.' : '.'); }],
+          [1, 9, 'Moonfire', 'Once on each enemy, from level 4.'],
+          [1, 9, 'Wrath', 'Everything else until Bear Form comes at 10.'],
+          [12, 19, 'Enrage', 'Three seconds before you pull, so you start with some rage.'],
+          [18, 60, 'Faerie Fire', 'On the way in. It costs nothing in a form, and it takes off some of their armour: 3 to 5% more damage.'],
+          [10, 19, 'Maul', 'Your main attack, whenever you have the rage.'],
+          [16, 19, 'Swipe', 'When you have 25 rage to spare.'],
+          [24, 60, 'Rake', 'Keep it on the enemy until it’s nearly dead. Without it you do 9 to 17% less damage.'],
+          [20, 60, 'Rip', function (L) { return L >= 24 ? 'At four combo points, if the enemy will live another 8 seconds. In a long fight it’s 7 to 20% more damage than biting.' : 'At three combo points, if the enemy will live another 4 seconds.'; }],
+          [24, 60, 'Ferocious Bite', 'At four points when Rip isn’t worth it, or at two when the enemy is nearly dead.'],
+          [40, 60, 'Shifting Power', 'At 55 energy or less. On elites and bosses use it every time: 15 to 19% more damage. On ordinary enemies, only while you have mana to spare.'],
+          [20, 60, 'Claw', 'Whenever nothing above is ready. It builds your combo points.']
+        ],
+        tips: [
+          [16, 60, 'Three or more enemies', 'Bear Form and Swipe. It takes longer than killing them one at a time as a cat, but you lose 10 to 35% less health. Against one or two, stay a cat.'],
+          [10, 60, 'Low on health', 'Eat without leaving your form. Healing yourself means leaving it, and going back costs over half your base mana, so heal when you’re down to about half.'],
+          [14, 60, 'In trouble', 'Change to Bear Form and use Bash: while the enemy is stunned, leave the form and heal. Any change of form also frees you from roots and slows.'],
+          [20, 60, 'In a group', 'Get behind the enemy and carry on with Claw. Use Shred only when Clearcasting makes it free.'],
+          [20, 60, 'Your weapon', 'In a form only its damage a second counts, not its speed. Carry whichever two-hander hits hardest.']
+        ],
+        proof: 'Tested alone against one enemy of your level, at every level from 10 to 60: the kill, the run to the next, the healing, eating and drinking, and how big a fight you could win. Two things are my own estimates. One is your attributes below 60: they follow Brakka’s and Dexxis’s, because no Druid of yours has been read yet. The other is Feral Charge, which I count as 1.3 seconds saved on each enemy.',
+        differ: ['Guides often start with Furor, which gives back energy when you change form. Alone you hardly ever change, so it adds nothing. One popular order that starts with it, and leaves Ferocity and Savage Fury to the end, takes 8 to 19% longer on each enemy from level 20.',
+          'Guides say to Shred from behind. With these talents Claw does as much or more even there, because it costs so much less energy.',
+          'Opening from Prowl isn’t worth it on ordinary enemies. Ravage adds 5% at best in a short fight, and you walk to every enemy 30% slower.',
+          'In the original game a form ignored your weapon. Here you hit as hard as your weapon does, so it’s the first slot to keep up.'] },
+      { k: 'bear', n: 'Bear tank', role: 'Tanking dungeons', plan: 'hv', stat: 'T',
+        head: 'Tank dungeons as a bear, from 40', road: [[45, 'Heart of the Wild'], [50, 'Naturalist'], [55, 'Rend and Tear']], from: 40,
+        climb: [33, 42, 45, 51, 59, 66, 68, 77, 103, 108, 173, 227, 233, 224, 234, 263, 314, 316, 318, 321, 325, 361, 390, 388, 408, 421, 447, 502, 536, 579, 623, 692, 865],
+        sum: 'For dungeons only. The 31 points you have at 40 are exactly enough for Lacerate, Primal Bite and all your dodge. Bears tank well: next to a Warrior or Paladin in the same gear, they make a little less threat and need a little more healing.',
+        why: {
+          'Ferocity': 'Swipe, Maul and Primal Bite cost 5 less rage: 14% more threat on a pack, 5% on one enemy.',
+          'Feral Swiftness': '4% more dodge: you last 5% longer.',
+          'Thick Hide': 'More armour: you last 6% longer.',
+          'Feral Instinct': 'Swipe hits 30% harder: 19% more threat on a pack.',
+          'Savage Fury': 'Swipe and Maul hit 10% harder: 7% more threat on a pack. Lacerate needs it too.',
+          'Sharpened Claws': '6% more critical strikes: 7 to 9% more threat.',
+          'Feral Charge': 'Gets you to a loose enemy at once, and stops a spell. The simulator can’t show that, so it’s my call.',
+          'Lacerate': 'Your best button on one enemy: a third more threat, and nearly half as much again on a boss.',
+          'Predatory Strikes': 'Attack power worth one and a half times your level: 4 to 5% more threat.',
+          'Blood Frenzy': 'Every critical hit gives 5 rage: 4 to 5% more threat.',
+          'Leader of the Pack': '3% more critical strikes for the whole group, and 4% more threat for you.',
+          'Natural Reaction': '10% more dodge, and 5 rage each time: you last 13% longer, with 4 to 7% more threat.',
+          'Primal Bite': 'A big bite every 6 seconds: 11% more threat on one enemy or a boss.',
+          'Heart of the Wild': '20% more Stamina as a bear: you last 13% longer.',
+          'Naturalist': 'Everything hits 10% harder: 9 to 10% more threat.',
+          'Rend and Tear': '15% more damage to anything that’s bleeding, and Lacerate keeps it bleeding: 10% more threat on one enemy.',
+          'Natural Instinct': 'Critical hits do more: 2 to 3% more threat.',
+          'Shredding Attacks': 'Lacerate costs 3 less rage: 5 to 6% more threat on one enemy.'
+        },
+        rot: [
+          [10, 60, 'Before the pull', function (L) { return 'Mark of the Wild on everyone and Thorns on you.' + (L >= 12 ? ' Enrage three seconds before you go: about 11% more threat in a short fight.' : '') + (L >= 18 ? ' Pull with Faerie Fire.' : ''); }],
+          [10, 60, 'Demoralizing Roar', 'Early in every fight. It costs 3% of your threat and takes about a fifth off what they do to you.'],
+          [16, 60, 'Packs: Swipe', 'Your main attack on three or more. It hits three of them, so move to another enemy after each one and none gets away.', 'Swipe for packs'],
+          [40, 60, 'Primal Bite', 'Every time it’s ready. On a pack, only when you have rage left after Swipe.'],
+          [40, 60, 'Lacerate', 'Your main attack on one enemy. It stacks to five: carry on after that, because the threat keeps coming.'],
+          [10, 60, 'Maul', function (L) { return L >= 40 ? 'Only above 50 rage. Used sooner it takes the rage from Lacerate, and you lose up to 6% of your threat.' : 'Your main attack on one enemy.'; }]
+        ],
+        tips: [
+          [10, 39, 'Before 40', 'Your questing talents will do for dungeons: just stay in Bear Form. You hold a pack nearly as well as this build would. On one enemy it’s 40 to 46% less threat from level 30, because you have no Lacerate.'],
+          [16, 60, 'Four or more enemies', 'This is where bears have to work. Stay on one target and the fourth enemy gets almost no threat, so the healer pulls it. Change target with every Swipe and all four stay on you.'],
+          [10, 27, 'One gets loose', 'Growl brings it back, every 8 seconds.'],
+          [28, 60, 'Some get loose', 'Growl brings one back, and Feral Charge gets you to it. Challenging Roar brings all of them back for 6 seconds, once in 10 minutes.'],
+          [36, 43, 'In trouble', 'Frenzied Regeneration turns your rage into health for 10 seconds.'],
+          [44, 60, 'In trouble', 'Barkskin takes a fifth off physical damage for 15 seconds, once a minute. Frenzied Regeneration turns your rage into health.']
+        ],
+        proof: 'Tested in dungeon conditions at every level from 40 to 60: one enemy, a pack of three, and a boss. Half the score is threat, and half is how long you’d last without a heal. What Feral Charge and Demoralizing Roar are worth is my own reckoning.',
+        vs: ['Against a Warrior or a Paladin', 'At 60 I put the bear beside the simulator’s own Warrior and Paladin tanks, all in blue dungeon gear of the same level. It makes 5 to 25% less threat than they do on one enemy, but holds three as evenly as the Paladin. Against packs their shields soak up far more: with no healer, the Paladin lasts nearly three times as long. The harder the hits, the closer it gets: it goes down 12 to 22% sooner on a dungeon boss, and outlasts them both on a raid boss. With raid buffs its threat is within 5% of the Warrior’s.'],
+        differ: ['Some guides leave out Natural Reaction and put nine points in Balance. That makes the same threat, but you go down 11 to 12% sooner. Blizzard raised Natural Reaction to 10% dodge on 7 December.',
+          'The simulator’s own bear build differs from this one by two points: it takes Predatory Discipline and Shifting Power, for when you play as a cat. Blood Frenzy in their place is 5% more threat.',
+          'Guides use Maul from about 35 rage. Waiting for 50 leaves more for Lacerate and Primal Bite: about 2% more threat on one enemy.'] }
     ]
   };
   /* Also coming up, by class; [level, what]. */
   var SOON = { Shaman: [[12, 'Fire Nova'], [20, 'Ghost Wolf'], [26, 'Magma Totem'], [32, 'Chain Lightning'], [40, 'mail armour'], [40, 'riding (about 100 gold)'], [40, 'your second spec']],
-    Warlock: [[20, 'the Succubus'], [30, 'the Felhunter'], [40, 'the Felsteed (a free mount)'], [40, 'your second spec']] };
+    Warlock: [[20, 'the Succubus'], [30, 'the Felhunter'], [40, 'the Felsteed (a free mount)'], [40, 'your second spec']],
+    Druid: [[10, 'Bear Form'], [14, 'Bash'], [16, 'Aquatic Form'], [20, 'Cat Form'], [26, 'Dash'], [30, 'Travel Form'], [36, 'Frenzied Regeneration'], [40, 'Dire Bear Form'], [40, 'Innervate'], [40, 'your second spec'], [44, 'Barkskin']] };
   var HANDY = {
     Shaman: ['Astral Recall is a second hearthstone, with a 15-minute cooldown.', 'Totems only work near you, so place them as the fight starts.', 'Improved Ghost Wolf makes Ghost Wolf instant, which speeds up every herb run.',
       'Water Breathing lets you pick Stranglekelp without coming up for air.'],
     Warlock: ['A curse and a bane can be on the same enemy together.', 'Your Enchanting makes your wands, and staves and off-hands only you can use. Your Tailoring makes cloth armour and bags.',
-      'Your Enchanting also turns green items you don’t need into dust and essences. The Cloth & dust tab shows what they fetch.']
+      'Your Enchanting also turns green items you don’t need into dust and essences. The Cloth & dust tab shows what they fetch.'],
+    Druid: ['Teleport: Moonglade comes with the Bear Form quest and has no cooldown. Most of your class quests go there.', 'Travel Form, from 30, is 40% faster than running, anywhere outdoors. It’s instant, so use it for every errand.']
   };
 
   /* ---------- Class quests, Horde side ----------
-     The quest names in “quotes” in a title, and those in `now`, are matched with your quest log. Ticks you make yourself are kept
+     The quest names in “quotes” in a title, and those in `now`, are matched with your quest log; `fin` names a chain's last quests. Ticks you make yourself are kept
      in this browser (wowf-cqdone) under the class and title, so changing a title loses its tick. */
   var CQ = {
     Shaman: [
@@ -221,18 +324,30 @@
       { l: 30, t: 'Felhunter', b: 'Your trainer sends you to Strahad Farsan’s tower in Ratchet. Collect three book pieces in Hillsbrad Foothills, Thousand Needles and the Wetlands, visit Jorah Annison in the Undercity, then summon in Ratchet. You also get a Box of Souls.' },
       { l: 40, t: 'Felsteed', b: 'Zevrost in Orgrimmar or Kaal Soulreaper in the Undercity starts it, then Strahad Farsan in Ratchet teaches Summon Felsteed on the spot: a free mount, with Apprentice Riding.' },
       { l: 60, t: 'Dreadsteed', b: 'A long chain that ends with a ritual in Dire Maul, for an epic summoned mount. It teaches Journeyman Riding when you finish it.' }
+    ],
+    Druid: [
+      { l: 10, t: 'Bear Form', now: ['Heeding the Call', 'Great Bear Spirit', 'Back to Thunder Bluff', 'Body and Heart', 'The Great Ursera Spirit', 'Strength and Mercy'], fin: ['Body and Heart', 'Strength and Mercy'],
+        b: 'Do it as soon as you’re 10. Tauren: Turak Runetotem in Thunder Bluff, the Great Bear Spirit in Moonglade, then a fight at the Moonkin Stone in The Barrens, west of Camp Taurajo. Skyborne: Lotheluum Starbreeze on Zephras Isle, then a bear in a cave on the cliff top.' },
+      { l: 14, t: 'Cure Poison', now: ['Lessons Anew', 'Power over Poison'], fin: ['Power over Poison'], b: 'Turak Runetotem again, by way of Moonglade, the Crossroads and a pool on Dreadmist Peak in The Barrens.' },
+      { l: 16, t: 'Aquatic Form', now: ['A Lesson to Learn', 'Trial of the Lake', 'Trial of the Sea Lion', 'Aquatic Form'], fin: ['Aquatic Form'],
+        b: 'Turak Runetotem sends you to Moonglade, to dive in the lake for a bauble. Then find two halves of a pendant under water, off the coast of Silverpine Forest and in the Sludge Fen in The Barrens. One reward is the Idol of Shifting Tides, which takes 40 mana off every change of form.' },
+      { l: 20, t: 'Cat Form', now: ['The Great Cat Spirit', 'The Great Windborne Cat Spirit', 'To Thunder Bluff'], fin: ['To Thunder Bluff'],
+        b: 'Do it the moment you reach 20. Turak Runetotem sends you to the cat spirit in the south of Moonglade, then for three relics in the Stormrage Barrow Dens. Touch the statue inside, out of any form, and it hides you for five minutes: enough to walk past everything.' },
+      { l: 50, t: 'Class reward from the Sunken Temple', now: ['Bloodpetal Poison', 'A Better Ingredient'], fin: ['A Better Ingredient'], b: 'Torwa Pathfinder in Un’Goro Crater starts it, and it ends inside the temple. Choose the Grizzled Pelt: 17 Strength, 16 Agility and 13 Stamina suit a cat and a bear.' }
     ]
   };
   var SLOTS = [['TWO', 'Weapon'], ['HEAD', 'Head'], ['NECK', 'Neck'], ['SHOULDER', 'Shoulders'], ['BACK', 'Back'], ['CHEST', 'Chest'], ['WRIST', 'Wrists'],
     ['HANDS', 'Hands'], ['WAIST', 'Waist'], ['LEGS', 'Legs'], ['FEET', 'Feet'], ['FINGER', 'Rings'], ['TRINKET', 'Trinkets'], ['RANGED', 'Wand']];
+  var RANGED = { Shaman: 'Totem', Druid: 'Idol' };  /* what goes in the ranged slot, when it isn't a wand */
+  var FORM = { cat: 1, bear: 1 };  /* these fight in a form: a weapon's damage a second counts, but not its speed */
   var WNAME = { S: 'Strength', I: 'Intellect', A: 'Agility', T: 'Stamina', P: 'Spirit', AP: 'attack power', SP: 'spell power', H: 'healing', SS: 'shadow damage', SF: 'fire damage', SN: 'nature damage',
-    CR: '1% crit', HR: '1% hit', HA: '1% haste', MP: 'mana per 5 sec', DPS: 'weapon damage a second', WD: 'wand damage a second' };
+    CR: '1% crit', HR: '1% hit', HA: '1% haste', MP: 'mana per 5 sec', DPS: 'weapon damage a second', WD: 'wand damage a second', DO: '1% dodge', DE: 'Defense', ARM: '10 armour' };
   var TXT = [['S', 'Str'], ['A', 'Agi'], ['T', 'Sta'], ['I', 'Int'], ['P', 'Spi'], ['AP', 'attack power'], ['SP', 'spell power'], ['H', 'healing'], ['SS', 'shadow damage'], ['SF', 'fire damage'],
-    ['SN', 'nature damage'], ['MP', 'mana per 5 sec']], PCT = [['CR', 'crit'], ['HR', 'hit'], ['HA', 'haste']];
+    ['SN', 'nature damage'], ['MP', 'mana per 5 sec']], PCT = [['CR', 'crit'], ['HR', 'hit'], ['HA', 'haste']], TANK = [['ARM', 'armour'], ['DE', 'Defense']];
   /* What to call each slot in a sentence: [name, 1 if it's plural]. */
   var NOUN = { TWO: ['weapon'], HEAD: ['helm'], NECK: ['necklace'], SHOULDER: ['shoulders', 1], BACK: ['cloak'], CHEST: ['chest piece'], WRIST: ['bracers', 1], HANDS: ['gloves', 1], WAIST: ['belt'], LEGS: ['leggings', 1], FEET: ['boots', 1],
     FINGER: ['rings', 1], TRINKET: ['trinkets', 1], RANGED: ['wand'] };
-  var PREP = { 'Before the fight': 1, 'Demon': 1, 'Packs: Rain of Fire': 1 }, SHORT = { 'At 5 Maelstrom stacks: Lightning Bolt': 'Lightning Bolt at 5 stacks', 'Nature’s Swiftness, then Healing Wave': 'Nature’s Swiftness' };
+  var PREP = { 'Before the fight': 1, 'Demon': 1, 'Packs: Rain of Fire': 1, 'Before you set off': 1, 'Enrage': 1, 'Faerie Fire': 1, 'Before the pull': 1, 'Demoralizing Roar': 1, 'Packs: Swipe': 1 }, SHORT = { 'At 5 Maelstrom stacks: Lightning Bolt': 'Lightning Bolt at 5 stacks', 'Nature’s Swiftness, then Healing Wave': 'Nature’s Swiftness' };
   var specK = store.get('wowf-bbspec', ''), viewL = 0;
 
   function cls() { return window.WOWF_CHAR().cls; }
@@ -269,8 +384,10 @@
     if (!r) return 0;
     if (x) return x + (r[3].T || 0) * (w.T || 0);
     if (r[6]) v += r[6] * (slot === 'RANGED' ? w.WD || 0 : w.DPS || 0) + (slot === 'TWO' ? (r[7] || 0) * (w.SPD || 0) : 0);
-    return v + (k === 'enh' && slot === 'TWO' ? (G.xr || {})[id] || 0 : 0);  /* what its speed, procs and uses did in the simulator */
+    return v + (slot === 'TWO' ? extra(k, id) : 0);
   }
+  /* What a weapon's speed, procs and uses did in the simulator (for a Druid, only its procs and uses). */
+  function extra(k, id) { return ((G.xr || {})[k] || {})[id] || 0; }
   function best(k, slot, L, w) {
     var shaman = k === 'enh' || k === 'resto';
     return ((G.pool[k] || {})[slot] || []).filter(function (id) { var r = G.items[id]; return r && r[2] <= L && !(shaman && L < 40 && r[8] === 3); })
@@ -286,7 +403,7 @@
         var st = x[2], v = st && typeof st === 'object' ? sum(st, w, s === 'MAIN_HAND' ? 'TWO' : s) : G.items[x[0]] ? scoreId(x[0], (spec() || {}).k, w, s === 'MAIN_HAND' ? 'TWO' : s) : null;
         var ex = (G.x[(spec() || {}).k] || {})[x[0]];
         if (ex) v = ex + ((st || {}).T || 0) * (w.T || 0);
-        else if (v != null && s === 'MAIN_HAND' && (spec() || {}).k === 'enh' && st && st.SPD) v += (G.xr || {})[x[0]] || 0;
+        else if (v != null && s === 'MAIN_HAND' && st && st.SPD) v += extra((spec() || {}).k, x[0]);
         if (v == null) out.known = false;
         out.items.push({ id: x[0], n: x[1] || 'Item ' + x[0], v: v || 0 }); out.v += v || 0;
       });
@@ -298,7 +415,7 @@
     var b, m, o;
     if (slot === 'FINGER' || slot === 'TRINKET') { b = best(k, slot, L, w); return { set: b.slice(0, 2), rest: b.slice(2, 7) }; }
     b = best(k, slot, L, w);
-    if (slot === 'TWO' && k !== 'enh') {
+    if (slot === 'TWO' && k !== 'enh' && !FORM[k]) {
       m = best(k, 'MAIN', L, w); o = best(k, 'OFF_HAND', L, w);
       var two = b[0] ? b[0].v : 0, duo = (m[0] ? m[0].v : 0) + (o[0] ? o[0].v : 0);
       return duo > two ? { set: [m[0], o[0]].filter(Boolean), rest: b.slice(0, 2).concat(m.slice(1, 3), o.slice(1, 3)) } : { set: b.slice(0, 1), rest: b.slice(1, 4).concat(m.slice(0, 1), o.slice(0, 1)) };
@@ -371,9 +488,10 @@
 
   /* ---------- Gear ---------- */
   function statTxt(id, slot) {  /* a caster's staff or dagger is only as good as its stats, so its damage stays out */
-    var r = G.items[id], s = r[3], out = r[6] && ((spec() || {}).k === 'enh' || slot === 'RANGED') ? [r[6] + ' damage a second' + (r[7] ? ', ' + r[7].toFixed(1) + ' speed' : '')] : [];
+    var r = G.items[id], s = r[3], k = (spec() || {}).k, out = r[6] && (k === 'enh' || FORM[k] || slot === 'RANGED') ? [r[6] + ' damage a second' + (r[7] && !FORM[k] ? ', ' + r[7].toFixed(1) + ' speed' : '')] : [];
     TXT.forEach(function (t) { if (s[t[0]]) out.push('+' + s[t[0]] + ' ' + t[1]); });
-    PCT.forEach(function (t) { if (s[t[0]]) out.push('+' + s[t[0]] + '% ' + t[1]); });
+    PCT.concat(FORM[k] ? [['DO', 'dodge']] : []).forEach(function (t) { if (s[t[0]]) out.push('+' + s[t[0]] + '% ' + t[1]); });
+    if (k === 'bear') TANK.forEach(function (t) { if (s[t[0]]) out.push('+' + s[t[0]] + ' ' + t[1]); });
     return out.join(', ');
   }
   function priceOf(id) { var p = M.gearPrices(), v = p && p.p && p.p[id]; return v > 0 ? v : null; }
@@ -385,13 +503,15 @@
     return '<p class="note">' + esc((r[2] > 1 ? (r[4][0].indexOf('Quest') === 0 ? 'About level ' : 'Level ') + r[2] + ': ' : '') + (st || 'works by its effect')) + '</p>' +
       '<p>' + esc(src) + '.' + (p ? ' <b class="up">' + money(p) + ' on the Auction House now.</b>' : r[5] && M.gearPrices() ? ' None listed right now.' : '') + '</p>';
   }
+  /* A bear's percentages are half threat and half how long it lasts. */
+  function word(k) { return k === 'resto' ? 'healing' : k === 'bear' ? 'better at tanking' : 'damage'; }
   function pctOf(d, k, L) { var p = d * perPoint(k, L); return p >= 0.95 ? Math.round(p) : p.toFixed(1); }
-  function gain(d, k, L) { return d < 0.5 ? '' : '<b class="up">+' + pctOf(d, k, L) + '%</b><span class="vh"> ' + (k === 'resto' ? 'healing' : 'damage') + '</span>'; }
+  function gain(d, k, L) { return d < 0.5 ? '' : '<b class="up">+' + pctOf(d, k, L) + '%</b><span class="vh"> ' + word(k) + '</span>'; }
   function gearRows(sp, L) {
     var w = weights(sp.k, L), mine = L === M.charLevel();
     return SLOTS.filter(function (s) { return s[0] !== 'RANGED' || (cls() === 'Warlock' ? true : best(sp.k, 'RANGED', L, w).length > 0); }).map(function (s) {
       var p = pick(sp.k, s[0], L, w), n = worn(s[0], w), v = p.set.reduce(function (a, x) { return a + x.v; }, 0);
-      var name = s[0] === 'RANGED' && cls() === 'Shaman' ? 'Totem' : s[1];
+      var name = s[0] === 'RANGED' && RANGED[cls()] || s[1];
       return { slot: s[0], name: name, p: p, worn: n, v: v, gain: n.known && mine ? v - n.v : null };
     }).filter(function (x) { return x.p.set.length || x.worn.items.length; });
   }
@@ -418,9 +538,10 @@
       return row('<span class="slot">' + esc(x.name) + '</span>' + M.listAnd(set.map(function (i) { return qname(i.id); })), x.gain != null ? gain(x.gain, sp.k, L) : '', b, { ses: 'g-' + x.slot });
     }).join('') + '</div>';
     /* the weights behind it */
-    var order = Object.keys(w).filter(function (k) { return WNAME[k] && w[k] >= 0.1 && k !== 'T' && k !== sp.stat && !(k === 'SP' && sp.k === 'resto') && !(k === 'H'); }).sort(function (a, b) { return w[b] - w[a]; });
-    h += '<details class="more" data-keep="bb-weights"><summary>What each stat is worth</summary><div class="more-body"><p>' + esc('In points of ' + (sp.k === 'resto' ? 'healing' : WNAME[sp.stat]) + ', at level ' + L + '. One point is about ' + (perPoint(sp.k, L)).toFixed(2) + '% more ' + (sp.k === 'resto' ? 'healing' : 'damage') + '.') + '</p><dl class="led">' +
-      order.map(function (k) { return '<div><dt>' + esc(WNAME[k].charAt(0).toUpperCase() + WNAME[k].slice(1)) + '</dt><dd>' + (w[k] >= 10 ? Math.round(w[k]) : w[k].toFixed(1)) + '</dd></div>'; }).join('') +
+    var val = function (k) { return w[k] * (k === 'ARM' ? 10 : 1); };
+    var order = Object.keys(w).filter(function (k) { return WNAME[k] && val(k) >= 0.1 && k !== 'T' && k !== sp.stat && !(k === 'SP' && sp.k === 'resto') && !(k === 'H'); }).sort(function (a, b) { return val(b) - val(a); });
+    h += '<details class="more" data-keep="bb-weights"><summary>What each stat is worth</summary><div class="more-body"><p>' + esc('In points of ' + (sp.k === 'resto' ? 'healing' : WNAME[sp.stat]) + ', at level ' + L + '. One point is about ' + (perPoint(sp.k, L)).toFixed(2) + '% ' + (sp.k === 'bear' ? 'better: half of that is threat, and half is how long you last.' : 'more ' + word(sp.k) + '.')) + '</p><dl class="led">' +
+      order.map(function (k) { return '<div><dt>' + esc(WNAME[k].charAt(0).toUpperCase() + WNAME[k].slice(1)) + '</dt><dd>' + (val(k) >= 10 ? Math.round(val(k)) : val(k).toFixed(1)) + '</dd></div>'; }).join('') +
       '</dl><p class="note">Items with random stats, like “of the Bear”, aren’t here. Score one yourself with these numbers.</p></div></details>';
     var up = now.filter(function (x) { return x.gain != null && x.gain >= 0.5; }).sort(function (a, b) { return b.gain - a.gain; }), any = now.some(function (x) { return x.gain != null; });
     return row('Gear', up.length ? M.plural(up.length, 'upgrade') + ', up to ' + gain(up[0].gain, sp.k, mineL) : any ? 'Nothing better yet' : 'The best in each slot', h, { h: 3, keep: 'b-gear', id: 'bb-gear' });
@@ -431,7 +552,7 @@
      oil, p a 30-second potion, h health, m mana. For each stat only your strongest elixir or scroll counts, and only one
      elixir's 2% crit; a flask, food, an oil and your totems all add to them. */
   var KTXT = { S: 'Strength', A: 'Agility', I: 'Intellect', P: 'Spirit', T: 'Stamina', AP: 'attack power', SP: 'spell damage and healing', SD: 'spell damage', H: 'healing', SS: 'Shadow damage', SF: 'Fire damage',
-    SN: 'Nature damage', MP: 'mana every 5 seconds', PD: 'damage on every hit', HP: 'health' };
+    SN: 'Nature damage', MP: 'mana every 5 seconds', PD: 'damage on every hit', HP: 'health', ARM: 'armour' };
   var RXBY = {};  /* the recipe that makes an item */
   Object.keys(M.RX).forEach(function (rid) { RXBY[M.RX[rid][2]] = rid; });
   function mixes() { return M.hasProf('Alchemy'); }
@@ -439,7 +560,8 @@
     var w = weights(k, L), o = {};
     ['S', 'A', 'I', 'P', 'AP', 'SP', 'H', 'SS', 'SF', 'SN', 'MP', 'CR'].forEach(function (s) { if (w[s]) o[s] = w[s]; });
     if (k !== 'resto') o.SD = w.SP;
-    if (k === 'enh') o.PD = w.DPS / 3;  /* a swing about every three seconds */
+    if (k === 'enh' || FORM[k]) o.PD = w.DPS / (k === 'enh' ? 3 : k === 'cat' && L >= 20 ? 1 : 2.5);  /* a swing about every three seconds; a cat's every second, a bear's every two and a half */
+    if (k === 'bear') { o.T = w.T; o.HP = w.T / (L >= 45 ? 18 : 15); o.ARM = w.ARM / (L < 40 ? 2.8 : 4.6); }  /* a form multiplies the armour you wear, but not a potion's */
     return o;
   }
   /* A row as you'd drink it: an alchemist's elixirs and flasks are a quarter stronger and last twice as long (Mixology). */
@@ -475,7 +597,7 @@
       return all.filter(function (x) { return x.k === kind && x.c.ok && (!test || test(x)); }).map(function (x) { x.g = worth(x, {}); return x; })
         .sort(function (a, b) { return b.g - a.g || (a.c.min || 0) - (b.c.min || 0); })[0];
     }
-    var oil = sp.k === 'enh' ? null : best('o'), flask = best('k');  /* no oil for Enhancement: it would replace the weapon imbue */
+    var oil = sp.k === 'enh' || FORM[sp.k] ? null : best('o'), flask = best('k');  /* no oil for Enhancement: it would replace the weapon imbue. A form has no use for one */
     if (oil && oil.g * pp >= 0.5) out.keep.push(oil);
     var f = best('f'), mine = best('f', function (x) { return x.c.cook; });
     if (f && f.g > 0) out.food.push(f);
@@ -483,7 +605,7 @@
     var burst = best('p'), top1 = function (kind, s) { return all.filter(function (x) { return x.k === kind && x.st[s] && x.c.ok; }).sort(function (a, b) { return b.st[s] - a.st[s]; })[0]; };
     if (flask && flask.g * pp >= 0.5) out.use.push(flask);
     if (burst && burst.g > 0) out.use.push(burst);
-    ['h:HEAL', 'm:MANA', 'e:HP'].forEach(function (t) { var x = top1(t.slice(0, 1), t.slice(2)); if (x) out.use.push(x); });
+    ['h:HEAL', 'm:MANA', 'e:HP'].forEach(function (t) { var x = top1(t.slice(0, 1), t.slice(2)); if (x && out.keep.indexOf(x) < 0) out.use.push(x); });
     /* A stronger one for your level that nobody is selling. */
     var want = all.filter(function (x) { return (x.k === 'e' || x.k === 's') && !x.c.ok && worth(x, has) * pp >= 0.5; }).sort(function (a, b) { return worth(b, has) - worth(a, has); })[0];
     out.none = want || null;
@@ -529,7 +651,7 @@
   var QD = store.get('wowf-cqdone', {}) || {};
   function cqState(q) {
     var k = (cls() + '-' + q.t).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80), c = chSync(), n = (/“([^”]+)”/.exec(q.t) || [])[1], now = (c && c.qnow) || [], done = (c && c.qdone) || [];
-    var log = now.indexOf(n) >= 0 || (q.now || []).some(function (x) { return now.indexOf(x) >= 0; }) ? 'now' : n && done.indexOf(n) >= 0 ? 'done' : '';
+    var log = now.indexOf(n) >= 0 || (q.now || []).some(function (x) { return now.indexOf(x) >= 0; }) ? 'now' : n && done.indexOf(n) >= 0 || (q.fin || []).some(function (x) { return done.indexOf(x) >= 0; }) ? 'done' : '';
     return { q: q, key: k, log: log, done: QD[k] === true || (QD[k] !== false && log === 'done') };
   }
   function quests() { return (CQ[cls()] || []).map(cqState); }
@@ -604,9 +726,9 @@
   }
   /* The headline: spend a point, change the item that gains most, or wait for the next talent. */
   function headline(sp, S, rows, L) {
-    var word = sp.k === 'resto' ? 'healing' : 'damage', n = S && S.first && S.synced && S.next[0], free = n ? S.points - S.total : 0, out = { h: sp.head, p: sp.sum, facts: [], also: '' };
+    var n = S && S.first && S.synced && S.next[0], free = n ? S.points - S.total : 0, out = { h: txt(sp.head, L), p: sp.sum, facts: [], also: '' };
     var gaps = rows.filter(function (x) { return x.gain != null && x.gain >= 0.5 && x.p.set.length; }).map(getNow).filter(function (o) { return o && o.g >= 0.5; }).sort(function (a, b) { return b.g - a.g; }), g = gaps[0], shown = {};
-    function noun(x) { var t = NOUN[x.slot]; return x.slot === 'RANGED' && cls() === 'Shaman' ? ['totem'] : t; }
+    function noun(x) { return x.slot === 'RANGED' && RANGED[cls()] ? [RANGED[cls()].toLowerCase()] : NOUN[x.slot]; }
     function gearSay() {
       var x = g.x, buy, own = g.id === x.p.set[0].id ? ownMake(x) : '', t = G.items[g.id][0] + from(g.id, g.p) + '.' + own;
       if (g.p) shown[x.slot] = 1;
@@ -617,7 +739,7 @@
     if (free > 0) { out.h = 'Spend ' + (free > 1 ? 'your ' + free + ' talent points' : 'your talent point'); out.p = 'Next in the plan: ' + n.n + ' ' + n.r + '/' + n.max + '.' + (free > 1 && S.next[free - 1] ? ' After ' + free + ' points you’ll have ' + S.next[free - 1].n + ' ' + S.next[free - 1].r + '/' + S.next[free - 1].max + '.' : '') + ' ' + (whyOf(sp, n.n) || ''); }
     else if (g && g.g * perPoint(sp.k, L) >= 2 && (L >= 40 || S && S.first)) {  /* a second spec opens at 40, so its gear can wait */
       var w = noun(g.x), had = g.x.worn.items.length;
-      out.h = (had ? 'Swap your ' : 'Get ' + (w[1] ? '' : 'a ')) + w[0] + ' for ' + pctOf(g.g, sp.k, L) + '% more ' + word; out.p = gearSay();
+      out.h = (had ? 'Swap your ' : 'Get ' + (w[1] ? '' : /^[aeiou]/.test(w[0]) ? 'an ' : 'a ')) + w[0] + (sp.k === 'bear' ? ' to tank ' + pctOf(g.g, sp.k, L) + '% better' : ' for ' + pctOf(g.g, sp.k, L) + '% more ' + word(sp.k)); out.p = gearSay();
     } else if (n) { out.h = 'Next: ' + n.n + ', at level ' + n.lvl; out.p = whyOf(sp, n.n) || sp.sum; }
     if (free > 0 && g) out.facts.push(['+' + pctOf(g.g, sp.k, L) + '%', esc(G.items[g.id][0] + ', your biggest upgrade')]);
     else if (n && out.h.indexOf('Next') !== 0) out.facts.push(['Level ' + n.lvl, esc('Your next talent: ' + n.n)]);
@@ -633,7 +755,7 @@
   }
   /* The road to 60: what the plan does at each level, and the next things that change how you play. */
   function drawRoad(sp, L) {
-    var v = at(sp), a = Math.max(L, sp.from || 1), heal = sp.k === 'resto', unit = heal ? 'thousand healed from one mana bar' : 'damage a second', n = Math.round(v(a));
+    var v = at(sp), a = Math.max(L, sp.from || 1), heal = sp.k === 'resto', unit = heal ? 'thousand healed from one mana bar' : sp.k === 'bear' ? 'threat a second' : 'damage a second', n = Math.round(v(a));
     LOOK.scene(sky, { kind: 'climb', now: a, to: 60, at: v, stops: sp.road, foot: [n + ' ' + unit, '' + Math.round(v(60))],
       say: function (l, x) { var t = x / v(a); return '<b>Level ' + l + '</b><br>About ' + Math.round(x) + ' ' + unit + (l > a ? ',<br>' + (t >= 1.95 ? t.toFixed(1) + ' times' : Math.round((t - 1) * 100) + '% more than') + ' level ' + a : ''); },
       label: 'The road from level ' + a + ' to 60 with this plan: ' + n + ' ' + unit + ' now, ' + Math.round(v(60)) + ' at 60.' + (sp.road.some(function (q) { return q[0] > a; }) ? ' On the way: ' + M.listAnd(sp.road.filter(function (q) { return q[0] > a; }).map(function (q) { return q[1] + ' at ' + q[0]; })) + '.' : '') });
@@ -641,7 +763,7 @@
   function render() {
     var l = specs(), sp = spec(), L = M.charLevel();
     if (!l) {
-      top.innerHTML = '<div class="hero-text"><h1>No build yet</h1><p class="lede">' + esc('This page has builds for Shamans and Warlocks. Ask Claude to work one out for your ' + cls() + '.') + '</p></div>';
+      top.innerHTML = '<div class="hero-text"><h1>No build yet</h1><p class="lede">' + esc('This page has builds for Shamans, Warlocks and Druids. Ask Claude to work one out for your ' + cls() + '.') + '</p></div>';
       root.innerHTML = ''; LOOK.scene(sky, { kind: 'low' });
       return;
     }
@@ -661,8 +783,8 @@
     });
     LOOK.fill(root, LOOK.facts(H.facts) + (also ? '<div class="also">' + also + '</div>' : '') + '<div class="split gap"><h2>' + esc('Your build at ' + L) + '</h2>' +
       LOOK.lines([talentRow(sp, S), rotRow(sp, L), gearRow(sp, gl, show, rows), kitRow(sp, L, kit), questRow(L),
-        row('How it was worked out', '', '<p>' + esc(sp.sum) + '</p><p>' + esc(sp.proof) + '</p><h4>Where it differs from the guides</h4><ul class="dots">' + sp.differ.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
-          '<p class="note">The picture shows ' + (sp.k === 'resto' ? 'how much one mana bar heals in a three-minute fight' : sp.k === 'demo' ? 'damage a second while someone else holds the enemy, averaged over short and long fights' : 'damage a second alone, against one enemy of your level') + ', in ordinary gear for each level. Simulated from 23 to 29 Dec 2026 with <a href="https://github.com/wowsims/forever" target="_blank" rel="noopener">WoWSims Forever</a>, an open simulator that reads its spells and items from Blizzard’s game files (build ' + esc(G.build || '') + '), with the hotfixes up to 22 Dec. I scaled it down to your levels; the project itself only covers level 60, so treat small differences as ties.</p>', { h: 3, keep: 'b-how' })]) + '</div>');
+        row('How it was worked out', '', '<p>' + esc(sp.sum) + '</p><p>' + esc(sp.proof) + '</p>' + (sp.vs ? '<h4>' + esc(sp.vs[0]) + '</h4><p>' + esc(sp.vs[1]) + '</p>' : '') + '<h4>Where it differs from the guides</h4><ul class="dots">' + sp.differ.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
+          '<p class="note">The picture shows ' + (sp.k === 'resto' ? 'how much one mana bar heals in a three-minute fight' : sp.k === 'demo' ? 'damage a second while someone else holds the enemy, averaged over short and long fights' : sp.k === 'bear' ? 'the threat you make each second on one enemy in a dungeon' : 'damage a second alone, against one enemy of your level') + ', in ordinary gear for each level. Simulated from 23 to 29 Dec 2026 with <a href="https://github.com/wowsims/forever" target="_blank" rel="noopener">WoWSims Forever</a>, an open simulator that reads its spells and items from Blizzard’s game files (build ' + esc(G.build || '') + '), with the hotfixes up to 22 Dec. I scaled it down to your levels; the project itself only covers level 60, so treat small differences as ties.</p>', { h: 3, keep: 'b-how' })]) + '</div>');
   }
   panel.addEventListener('change', function (e) {
     var t = e.target;

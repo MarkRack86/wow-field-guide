@@ -1,4 +1,5 @@
-"""The words on roads.html. The numbers come from tools/sim/worth.py and dungeon.py; build.py checks the points against the app's plans.
+"""The words on roads.html. The numbers come from tools/sim/worth.py, dungeon.py and druid.py; build.py checks the points against the app's plans.
+`who` is only a stand-in for a road whose class config/char.json doesn't have: build.py puts in the character's name.
 A stop: (talent, points spent here, first level, last level, job, pictogram, number, unit, what it does, why it's there, options).
 What it does is Blizzard's wording cut short, at the rank you have there; it's shown in bold above the reason."""
 CALL = ('My call', '')
@@ -156,6 +157,86 @@ ROADS = [
             ('Improved Corruption', 'With more Suppression, it would be up to 2% ahead from 44 to 57, then 6% behind at 60.'),
             ('Improved Shadow Bolt', 'The raid classic. This spec casts Searing Pain instead, so it adds nothing.'),
             ('Cataclysm', 'Cheaper fire. Life Tap already covers the mana.'),
+        ]),
+    dict(
+        id='cat', who='Druid', name='Feral cat', cls='Druid', plan='lv', hero='c1',
+        head='Four paws are faster',
+        lede='You start out as a bear. At 20 you learn to be a cat, and from then on you kill, recover and run to the next enemy quicker than anything else a Druid can do.',
+        total='All 51 together, alone at 60: a kill takes 11 seconds instead of 21, and costs you half the health.',
+        trees=[('Feral Combat', 1, 7), ('Restoration', 2, 2), ('Balance', 0, 2)],
+        chapters=[
+            dict(g='c1', sign='10–19', h='A bear, for now', p='Bear Form comes from a quest at 10. You’re slow but hard to kill, and all ten of these points still count once you’re a cat.', stops=[
+                ('Ferocity', 5, 10, 14, 'dam', 'paw-claws', '+4%', 'now, +12% at 60', 'Claw, Rake, Maul and Swipe cost 5 less energy or rage.', 'It’s worth three times as much to a cat, because Claw is most of what you do.', {}),
+                ('Feral Swiftness', 2, 15, 16, 'com', 'paw-fast', '−8%', 'time for each enemy, from 20', 'You run 30% faster as a cat, and dodge 4% more.', 'The dodge is all a bear gets from it. A cat spends nearly as long running as fighting, so nothing else here saves you as much time.', dict(big=1)),
+                ('Thick Hide', 3, 17, 19, 'ali', 'hide', '−5%', 'health lost', 'More armour for every level you have, in any form.', 'As a cat it’s about 2%. It also takes ten points to open the next row, and these are the last three.', {}),
+            ]),
+            dict(g='c2', sign='20–29', h='Now you’re a cat', p='Do the Cat Form quest the moment you reach 20. This is what it changes that day.', fig='styles', stops=[
+                ('Feral Charge', 1, 20, 20, 'com', 'pounce', *CALL, 'Leap behind an enemy up to 25 yards away, every 30 seconds. As a bear you also root it and stop its spell.', 'I count it as 1.3 seconds saved on each enemy: about 5% quicker through a quest.', {}),
+                ('Sharpened Claws', 2, 21, 22, 'dam', 'claw-sharp', '+7%', 'damage', '6% more critical strikes in a form.', 'Blood Frenzy needs it, and pays you a second time for every crit.', {}),
+                ('Savage Fury', 2, 23, 24, 'dam', 'fangs', '+7%', 'damage', 'Claw, Rake, Maul and Swipe hit 10% harder.', 'Between them, Claw and Rake start every fight and fill most of it.', {}),
+                ('Predatory Strikes', 3, 25, 27, 'dam', 'paw-burst', '+8%', 'damage', 'Attack power equal to one and a half times your level.', 'It makes everything hit harder, and it grows every time you level.', {}),
+                ('Blood Frenzy', 2, 28, 29, 'dam', 'pips', '+3%', 'now, +9% at 60', 'A critical hit that builds combo points gives you one more.', 'You reach a full Ferocious Bite sooner. The more you crit, the better it gets.', {}),
+            ]),
+            dict(g='c3', sign='30–40', h='Keep it bleeding', p='Rake leaves a bleed on everything you fight. These points make that count, and find a use for the mana a cat never touches.', stops=[
+                ('Leader of the Pack', 1, 30, 30, 'dam', 'pack', '+4%', 'damage', '3% more critical strikes for you and everyone in your group.', 'A lot for one point, and your groups will thank you.', {}),
+                ('Natural Instinct', 2, 31, 32, 'dam', 'cat-eye', '+2%', 'now, +5% at 60', 'The extra damage from a critical hit goes up by 20%.', 'It builds on every point of crit you have. Your heals get stronger too.', {}),
+                ('Predatory Discipline', 1, 33, 33, 'dam', 'bite-keep', '+0.5%', 'now, +6% from 40', 'Ferocious Bite stops using up the energy you have left.', 'That energy goes on your next Claw. Shifting Power needs it as well.', {}),
+                ('Feral Instinct', 1, 34, 34, 'tol', 'two-eyes', '', '', 'Swipe hits 10% harder, and you’re a little harder to spot when you prowl.', 'The last point it takes to reach Rend and Tear.', dict(small=1)),
+                ('Rend and Tear', 5, 35, 39, 'dam', 'torn', '+9%', 'damage', '15% more damage to anything that’s bleeding.', 'Rake goes on first, so nearly everything after it hits harder.', dict(big=1, fig='bleed')),
+                ('Shifting Power', 1, 40, 40, 'dam', 'mana-bolt', '+8%', 'damage', 'Turns about half your base mana into 40 energy, every 8 seconds.', 'A cat has mana and nothing to spend it on. Alone it pays for this in two fights out of five, so save it for elites and bosses.', dict(big=1, fig='shift')),
+            ]),
+            dict(g='c4', sign='41–60', h='Help from the other two trees', p='What’s left in Feral is for bears, and for a Shred you can’t use alone. Restoration and Balance both have more for a cat, once you’ve paid to get in.', stops=[
+                ('Heart of the Wild', 5, 41, 45, 'tol', 'heart-leaf', '+2%', 'damage', '10% more Strength as a cat, and 20% more Stamina as a bear.', 'Small for a cat, but it’s the way to the next talent. Your bear gets a lot tougher.', {}),
+                ('Naturalist', 5, 46, 50, 'dam', 'leaf-sun', '+16%', 'damage', 'Everything you do hits 10% harder.', 'Alone it’s worth more than 10%, because you start every fight with a full bar of energy, and that goes further too.', dict(big=1, fig='full')),
+                ('Genesis', 5, 51, 55, 'tol', 'sprout', '+3%', 'damage', 'Rake and Rip do 10% more damage.', 'The way in to Balance. It pays a little as you go.', {}),
+                ('Nature’s Majesty', 2, 56, 57, 'dam', 'antlers', '+8%', 'damage', '4% more critical strikes.', 'Each one brings an extra combo point, thanks to Blood Frenzy.', {}),
+                ('Nature’s Reach', 2, 58, 59, 'dam', 'root-reach', '+5%', 'damage', '4% more hits.', 'Enemies of your level make you miss about one swing in twenty. This nearly puts an end to that, so skip hit on your gear.', {}),
+                ('Natural Shapeshifter', 1, 60, 60, 'man', 'shapes', '+2%', 'damage', 'Shifting Power and changing form cost 10% less mana.', 'One point left over, for a few more Shifting Powers.', dict(small=1)),
+            ]),
+        ],
+        passed=[
+            ('Furor', 'It gives back energy when you change form. Alone you stay a cat, so it does nothing. Many guides start with it.'),
+            ('Shredding Attacks', 'Cheaper Shreds. You can only Shred from behind, and an enemy you fight alone faces you.'),
+            ('Natural Reaction', '10% dodge, instead of the points in Balance. By 60 it’s 5% worse: quicker kills save you more than dodging does.'),
+        ]),
+    dict(
+        id='bear', who='Druid', name='Bear tank', cls='Druid', plan='hv', hero='b1',
+        head='Keep every eye on you',
+        lede='This one is for dungeons. A tank has two jobs: make enough threat that nothing turns on your friends, and stay standing. Every point here does one or the other.',
+        total='The first 31, at level 40: three times the threat on one enemy, twice as much on a pack, and you last a quarter longer.',
+        trees=[('Feral Combat', 1, 7), ('Restoration', 2, 2)],
+        chapters=[
+            dict(g='b1', sign='40', h='31 points at once', p='Your second spec opens at 40, with exactly enough points for Lacerate, Primal Bite and all your dodge. Is a bear a good tank? Yes, though it works harder on packs. Here it is at 60, against the other two.', fig='tanks', stops=[
+                'Threat on one enemy',
+                ('Lacerate', 1, 0, 40, 'dam', 'lacerate', '+33%', 'threat, +46% on a boss', 'A new attack: a bleed that stacks five times and makes a lot of threat.', 'Each one hits harder than the last. Keep going after five, because it’s still the best use of your rage.', dict(big=1, fig='stack')),
+                ('Primal Bite', 1, 0, 40, 'dam', 'bear-bite', '+11%', 'threat', 'A big bite every 6 seconds, with a lot of threat.', 'Use it every time it’s ready, before anything else.', {}),
+                ('Sharpened Claws', 2, 0, 40, 'dam', 'claw-sharp', '+9%', 'threat', '6% more critical strikes in a form.', 'Blood Frenzy turns each of them into rage.', {}),
+                ('Predatory Strikes', 3, 0, 40, 'dam', 'paw-burst', '+5%', 'threat', 'Attack power equal to one and a half times your level.', 'Everything hits harder, on one enemy or many.', {}),
+                ('Blood Frenzy', 2, 0, 40, 'dam', 'pips', '+4%', 'threat', 'Every critical hit gives you 5 rage.', 'Rage is what you make threat with.', {}),
+                ('Leader of the Pack', 1, 0, 40, 'dam', 'pack', '+4%', 'threat', '3% more critical strikes for the whole group.', 'Everyone gets it, and Primal Bite needs it.', {}),
+                'Threat on a pack',
+                ('Feral Instinct', 3, 0, 40, 'dam', 'swipe', '+19%', 'threat on a pack', 'Swipe hits 30% harder.', 'On three or more enemies, Swipe is nearly all you do. It hits three at most, so move to another target after each one.', dict(big=1, fig='four')),
+                ('Ferocity', 5, 0, 40, 'dam', 'paw-claws', '+14%', 'threat on a pack', 'Swipe, Maul and Primal Bite cost 5 less rage.', 'A Swipe costs 15 instead of 20, so you can swing it a third more often.', {}),
+                ('Savage Fury', 2, 0, 40, 'dam', 'fangs', '+7%', 'threat on a pack', 'Swipe and Maul hit 10% harder.', 'It does nothing for you on one enemy, but Lacerate needs it.', {}),
+                'Staying on your feet',
+                ('Natural Reaction', 5, 0, 40, 'ali', 'bear-dodge', '+13%', 'longer alive', '10% more dodge, and 5 rage each time you dodge.', 'The only talent that does both jobs at once: that rage is 4 to 7% more threat.', dict(big=1)),
+                ('Thick Hide', 3, 0, 40, 'ali', 'hide', '+6%', 'longer alive', 'More armour for every level you have.', 'You can’t block or parry, so armour has to take the edge off every hit that lands.', {}),
+                ('Feral Swiftness', 2, 0, 40, 'ali', 'paw-fast', '+5%', 'longer alive', '4% more dodge, and a cat that runs 30% faster.', 'You’re here for the dodge. The speed is handy on the way back after a wipe.', {}),
+                'Getting to them',
+                ('Feral Charge', 1, 0, 40, 'com', 'pounce', *CALL, 'Charge an enemy up to 25 yards away, hold it still for 4 seconds and stop its spell.', 'For the one that runs at your healer, and the one that won’t stop casting.', {}),
+            ]),
+            dict(g='b2', sign='41–60', h='Health first, then threat', p='The dungeons after 40 hit harder, so health comes next. After that it’s threat all the way.', stops=[
+                ('Heart of the Wild', 5, 41, 45, 'ali', 'heart-leaf', '+13%', 'longer alive', '20% more Stamina as a bear.', 'Nothing left in the trees does more for your healer.', dict(big=1)),
+                ('Naturalist', 5, 46, 50, 'dam', 'leaf-sun', '+10%', 'threat', 'Everything you do hits 10% harder.', 'It counts everywhere: one enemy, a pack or a boss.', {}),
+                ('Rend and Tear', 5, 51, 55, 'dam', 'torn', '+10%', 'threat on one enemy', '15% more damage to anything that’s bleeding.', 'Lacerate keeps your target bleeding. It does nothing on a pack, so it waits until here.', {}),
+                ('Natural Instinct', 2, 56, 57, 'dam', 'cat-eye', '+2%', 'threat', 'The extra damage from a critical hit goes up by 20%.', 'A little more on everything.', {}),
+                ('Shredding Attacks', 3, 58, 60, 'dam', 'gash-less', '+6%', 'threat on one enemy', 'Lacerate costs 3 less rage.', 'The last three points go on the attack you use most.', {}),
+            ]),
+        ],
+        passed=[
+            ('Nine points in Balance', 'A popular choice in place of Natural Reaction. The threat is the same, but you go down 11 to 12% sooner.'),
+            ('Predatory Discipline and Shifting Power', 'Cat talents. The simulator’s own bear takes them. Blood Frenzy in their place is 5% more threat.'),
+            ('Brutal Impact', 'A longer Bash, more often. It does nothing for your threat or your health.'),
         ]),
 ]
 JOBS = [('dam', 'Damage'), ('man', 'Mana'), ('ali', 'Staying alive'), ('com', 'Comfort'), ('tol', 'Toll')]

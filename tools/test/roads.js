@@ -2,7 +2,7 @@
    reads without script or movement. Serve the folder on 127.0.0.1:8765 first, then: NODE_PATH=$(npm root -g) node tools/test/roads.js */
 const { chromium, devices } = require('playwright');
 (async () => {
-  const b = await chromium.launch(), url = 'http://127.0.0.1:8765/roads.html', IDS = ['enhancement', 'restoration', 'affliction', 'demonology'];
+  const b = await chromium.launch(), url = 'http://127.0.0.1:8765/roads.html', IDS = ['enhancement', 'restoration', 'affliction', 'demonology', 'cat', 'bear'];
   let bad = 0, n = 0;
   const ok = (x, m) => { n++; if (!x) { bad++; console.log('FAIL', m); } };
   for (const w of [320, 360, 390, 430, 700, 919, 1240]) {
@@ -43,13 +43,14 @@ const { chromium, devices } = require('playwright');
   await p.click('#affliction .nd[href="#affliction-wrack"]'); await p.waitForTimeout(300); const y = await p.evaluate(() => { const q = document.getElementById('affliction-wrack').getBoundingClientRect(); return [q.top, innerHeight]; }); ok(y[0] < y[1] && y[0] > -400, 'the tree opens a talent ' + y); const k = await lit('affliction'); ok(k >= 30 && k <= 34, 'the ribbon follows ' + k);
   await p.goBack(); await p.waitForTimeout(300); ok(await hash() === '#affliction', 'back');
   await p.evaluate(() => scrollTo(0, 1e6)); await p.waitForTimeout(200); ok(await lit('affliction') === 51, 'the ribbon is full at the end');
+  await p.click('.tabs a[data-r="bear"]', { trial: false }).catch(() => {}); await p.waitForTimeout(250); ok(await shown('bear'), 'a tab in the second row opens its road'); await p.goBack(); await p.waitForTimeout(300);
   await p.click('#affliction .next'); await p.waitForTimeout(250); ok(await hash() === '#demonology' && await p.evaluate(() => scrollY === 0), 'the next road');
   await p.goto('about:blank'); await p.goto(url + '#enhancement-maelstrom-weapon'); await p.waitForTimeout(500); ok(await p.evaluate(() => { const q = document.getElementById('enhancement-maelstrom-weapon').getBoundingClientRect(); return q.top < innerHeight && q.bottom > 0; }), 'a link to a talent lands on it');
   await p.goto('about:blank'); await p.goto(url + '#nonsense'); await p.waitForTimeout(200); ok(await shown('enhancement'), 'an odd link falls back');
   await p.goto('about:blank'); await p.goto(url + '#demonology'); await p.waitForTimeout(400); ok(await p.evaluate(() => scrollY === 0), 'a road opens at its top');
   await p.click('.home a'); await p.waitForTimeout(1500); ok(/\/(index\.html)?#more$/.test(p.url()) && await p.evaluate(() => !document.getElementById('panel-more').hidden), 'the way back to More ' + p.url());
   await p.click('#more-roads'); await p.waitForTimeout(400); ok(/roads\.html#(enhancement|affliction)$/.test(p.url()), 'More opens it ' + p.url()); await c.close();
-  const c2 = await b.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 800 } }), p2 = await c2.newPage(); await p2.goto(url); ok((await p2.locator('.road:visible').count()) === 4, 'all four roads show without script'); await c2.close();
+  const c2 = await b.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 800 } }), p2 = await c2.newPage(); await p2.goto(url); ok((await p2.locator('.road:visible').count()) === 6, 'all six roads show without script'); await c2.close();
   const c3 = await b.newContext({ reducedMotion: 'reduce', viewport: { width: 390, height: 800 } }), p3 = await c3.newPage(); await p3.goto(url); await p3.waitForTimeout(200); ok(await p3.evaluate(() => document.getAnimations().length) === 0, 'still when movement is off'); await c3.close();
   console.log(bad ? bad + ' of ' + n + ' failed' : 'all ' + n + ' passed'); await b.close(); process.exit(bad ? 1 : 0);
 })();

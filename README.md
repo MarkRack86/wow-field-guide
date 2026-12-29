@@ -1,6 +1,6 @@
 # WoW Forever Field Guide
 
-A companion app for World of Warcraft: Forever, set up for Brakka Keltorra (Orc Shaman, EU Normal, Horde) and his alt Dexxis (Troll Warlock, Tailoring and Enchanting). Three tabs do the work: the best build for each character's two specs, the best use of herbs and potions, and a trading assistant on live Auction House prices. The switch at the top of the page picks the character, and every tab follows it. The talent calculator, skill-up routes, herb zones, zones and dungeons, Legacy planner and patch notes are under **More**, with an illustrated walk through the reasons for every talent.
+A companion app for World of Warcraft: Forever, set up for Brakka Keltorra (Orc Shaman, EU Normal, Horde) and his alts: Dexxis (Troll Warlock, Tailoring and Enchanting) and a Druid. Three tabs do the work: the best build for each character's two specs, the best use of herbs and potions, and a trading assistant on live Auction House prices. The switch at the top of the page picks the character, and every tab follows it. The talent calculator, skill-up routes, herb zones, zones and dungeons, Legacy planner and patch notes are under **More**, with an illustrated walk through the reasons for every talent.
 
 **Live app:** https://markrack86.github.io/wow-field-guide/
 
@@ -12,7 +12,7 @@ A companion app for World of Warcraft: Forever, set up for Brakka Keltorra (Orc 
 - **Data.** `data/latest.json` holds everything the page loads: the prices, the last day of hourly reads and the characters. `data/updates.json` holds the Updates tab's notes. `data/status.json` says how the last refresh went.
 - **Site.** GitHub Pages serves `index.html` and the scripts beside it straight from main. Browsers may keep a file for ten minutes, so `tools/stamp.py` marks the scripts and the stylesheet with a hash of their contents: run it after changing one.
 - **Builds.** The talents, rotations, stat weights, gear scores and potions were worked out in [WoWSims Forever](https://github.com/wowsims/forever) (MIT licence), an open simulator that reads its spells and items from Blizzard's game files. `gear-data.js` is made from its item database, with quest levels from [AllTheThings](https://github.com/ATTWoWAddon/AllTheThings). `tools/sim/README.md` has the method.
-- **Characters.** `config/char.json` names the main character and its alts (`alts`: name, surname, and the class and professions to show until Blizzard has synced the alt). Each refresh reads every one; an alt's sync goes to `data/char/<name>.json` (and `char/<name>` in `data/latest.json`, beside `char/roster`, the list the switch shows). Forever looks characters up by name and surname, and Blizzard lists a character only after a logout. Until then the page uses the level and skills you set with the button beside the characters.
+- **Characters.** `config/char.json` names the main character and its alts (`alts`: name, surname, and the class and professions to show until Blizzard has synced the alt). Each refresh reads every one; an alt's sync goes to `data/char/<name>.json` (and `char/<name>` in `data/latest.json`, beside `char/roster`, the list the switch shows). Forever looks characters up by name and surname, and Blizzard lists a character only after a logout. An alt with no surname isn't looked up. Until then the page uses the level and skills you set with the button beside the characters.
 - **Settings.** What you set stays in your browser: quest ticks, Legacy loadouts and your own talent builds separately for each character, the money to trade with and the price chart for both.
 - **Claude.** Claude's sync task, at about 4.52am and 7.52pm UK time, checks the hourly reads are arriving (and restarts them if not), and each morning adds hotfix notes to `data/updates.json` and the reasons behind big price moves to `data/market-notes.json`. `CLAUDE.md` has the working notes.
 
@@ -37,13 +37,13 @@ A companion app for World of Warcraft: Forever, set up for Brakka Keltorra (Orc 
 | `data/speed/` | Sell-speed samples: what sold between two hourly reads |
 | `data/updates.json`, `data/market-notes.json` | The hotfix and patch notes, and why prices moved, written by Claude's daily check (formats in `CLAUDE.md`); `tools/check_updates.py` and `tools/check_notes.py` check them before they're committed |
 | `tools/build_gear.py`, `tools/weights.py` | Make `gear-data.js`, from WoWSims Forever's item database and the stat weights |
-| `tools/gear_items.json`, `tools/gear_sim.json`, `tools/cooking.json` | The wearable items the refresh reads prices for, what trinkets, totems and two-handers did in the simulator, and the recipe for each food |
+| `tools/gear_items.json`, `tools/gear_sim.json`, `tools/cooking.json` | The wearable items the refresh reads prices for, what trinkets, totems, idols and two-handers did in the simulator, and the recipe for each food |
 | `tools/game_data.py` | Run by the **Look up game data** workflow: prints professions and their recipes, items, or a character's public summary from Blizzard's API, for building the app's tables. It changes nothing |
 | `tools/sim/`, `tools/backtest/` | How the builds and the trading rules were tested |
 | `tools/test/`, `tools/stamp.py` | The page's tests (Playwright), and the script that marks files with a hash of their contents |
 | `config/char.json` | The characters |
 
-Pages dropped on 23 December 2026 (Gold, Today, Class guide, Consumables, Camp, Blueprints, Map, and the other seven classes) are in the repo's history, last seen in commit `a6ac3a4`.
+Pages dropped on 23 December 2026 (Gold, Today, Class guide, Consumables, Camp, Blueprints, Map, and the classes nobody here plays) are in the repo's history, last seen in commit `a6ac3a4`.
 
 ## Run the refresh yourself
 

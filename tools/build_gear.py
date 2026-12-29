@@ -12,7 +12,7 @@ It writes:
                         level from it.
   tools/gear_items.json the items in it that can be sold: the refresh reads their prices, for the "buy now" upgrades.
 Trinkets and totems that work by an effect can't be scored from stats, and neither can a two-hander's speed, procs and
-uses, so tools/gear_sim.json holds what each added in WoWSims at the levels tested (see "How the builds were worked out" in CLAUDE.md).
+uses (or, for a Druid, a weapon's procs), so tools/gear_sim.json holds what each added in WoWSims at the levels tested (see "How the builds were worked out" in CLAUDE.md).
 tools/cooking.json is {"food's item id": recipe id}, from Blizzard's API, so the page can say which foods you can cook.
 """
 import json
@@ -37,7 +37,7 @@ PROF = {1: "Alchemy", 2: "Blacksmithing", 3: "Enchanting", 4: "Engineering", 5: 
         8: "Leatherworking", 9: "Mining", 10: "Skinning", 11: "Tailoring"}
 QUAL = {0: "P", 1: "C", 2: "U", 3: "R", 4: "E"}
 STAT = {"0": "S", "1": "A", "2": "T", "3": "I", "5": "SP", "6": "SA", "7": "SF", "8": "SR", "9": "SH", "10": "SN",
-        "11": "SS", "13": "P", "14": "AP", "31": "MP", "27": "ARM", "28": "ARM"}
+        "11": "SS", "13": "P", "14": "AP", "31": "MP", "27": "ARM", "28": "ARM", "22": "DE"}
 ARMOUR = {1: "HEAD", 2: "NECK", 3: "SHOULDER", 4: "BACK", 5: "CHEST", 6: "WRIST", 7: "HANDS", 8: "WAIST", 9: "LEGS",
           10: "FEET", 11: "FINGER", 12: "TRINKET"}
 RAIDS = {"Hyjal Summit", "The Barrow Deeps", "Onyxia's Lair", "Molten Core", "Blackwing Lair"}
@@ -46,9 +46,13 @@ NOT_HORDE = {"The Stockade", "The Hall of Thanes"}  # inside Stormwind and Ironf
 STANDING = {5: "Friendly", 6: "Honored", 7: "Revered", 8: "Exalted"}
 VENDOR = {"Kelm Hargunth": "Warsong Gulch supply officer, the Barrens", "Rutherford Twing": "Arathi Basin supply officer, Arathi Highlands",
           "Creeg Bothunk": "Darkspear Raiders supply officer, the Barrens"}
-SPECS = {"enh": ("Shaman", 28), "resto": ("Shaman", 28), "aff": ("Warlock", 10), "demo": ("Warlock", 28)}
-OWN = {"Shaman": ("Alchemy", "Herbalism"), "Warlock": ("Tailoring", "Enchanting")}
-CLASS_ID = {"Shaman": 7, "Warlock": 9}
+SPECS = {"enh": ("Shaman", 28), "resto": ("Shaman", 28), "aff": ("Warlock", 10), "demo": ("Warlock", 28),
+         "cat": ("Druid", 10), "bear": ("Druid", 28)}
+OWN = {"Shaman": ("Alchemy", "Herbalism"), "Warlock": ("Tailoring", "Enchanting"), "Druid": ()}  # the Druid's professions aren't known yet
+CLASS_ID = {"Shaman": 7, "Warlock": 9, "Druid": 11}
+# What each class can wear and wield, by the database's numbers: armour (0 none, 1 cloth, 2 leather, 3 mail), two-handers and
+# one-handers (1 axe, 2 dagger, 3 fist, 4 mace, 8 staff, 9 sword), and what goes in the ranged slot (5 wand, 6 idol, 8 totem).
+WEAR = {"Shaman": ((0, 1, 2, 3), (1, 4, 8), (1, 2, 3, 4), 8), "Warlock": ((0, 1), (8,), (2, 9), 5), "Druid": ((0, 1, 2), (4, 8), (2, 3, 4), 6)}
 
 
 def opts(i):
@@ -63,7 +67,7 @@ def stats(i):
             out[STAT[k]] = out.get(STAT[k], 0) + v
     if s.get("4", 0) > s.get("5", 0):
         out["H"] = s["4"] - s.get("5", 0)
-    for k, code, per in (("17", "HR", 10), ("18", "CR", 14), ("19", "HA", 10)):
+    for k, code, per in (("17", "HR", 10), ("18", "CR", 14), ("19", "HA", 10), ("25", "DO", 12)):
         if s.get(k):
             out[code] = round(s[k] / per, 1)
     return {k: v for k, v in out.items() if v}
@@ -175,8 +179,8 @@ def kit():
         if k == "p" and (m := re.fullmatch(r"Restores (\d+) to (\d+) (health|mana)\.", t)):
             k = "h" if m.group(3) == "health" else "m"
             st["HEAL" if k == "h" else "MANA"] = (int(m.group(1)) + int(m.group(2)) + 1) // 2
-        if not set(st) - {"T", "ARM"} or (k == "p" and not set(st) & {"AP", "SD", "H"}) or (k == "f" and c["id"] not in cook):
-            continue  # only armour or Stamina, a potion for another class, or food you can't cook
+        if not st or (k == "s" and not set(st) - {"T", "ARM"}) or (k == "p" and not set(st) & {"AP", "SD", "H"}) or (k == "f" and c["id"] not in cook):
+            continue  # nothing to count, a scroll whose price we don't read, a potion for another class, or food you can't cook
         lvl = (tips["items"].get(str(c["id"])) or {}).get("r") or 1
         out.append([c["id"], name, lvl, k, st, minutes(t)] + ([cook[c["id"]]] if k == "f" else []))
     return sorted(out, key=lambda r: (r[3], r[2], r[0]))
@@ -191,20 +195,21 @@ def slot_for(i, cls):
     c = i.get("classAllowlist") or []
     if BAD.search(i["name"]) or (c and CLASS_ID[cls] not in c) or (i.get("phase") or 1) > 1:
         return None
+    armour, two, one, ranged = WEAR[cls]
     if t in ARMOUR:
         a = i.get("armorType") or 0
-        if t not in (2, 4, 11, 12) and a not in ((0, 1) if cls == "Warlock" else (0, 1, 2, 3)):
+        if t not in (2, 4, 11, 12) and a not in armour:
             return None
         return ARMOUR[t]
     if t == 13:
         w, h = i.get("weaponType"), i.get("handType")
         if h == 4:
-            return "TWO" if w in ((8,) if cls == "Warlock" else (1, 4, 8)) else None
+            return "TWO" if w in two else None
         if h == 3:
             return "OFF_HAND" if w == 5 or (w == 7 and cls == "Shaman") else None
-        return "MAIN" if w in ((2, 9) if cls == "Warlock" else (1, 2, 3, 4)) else None
+        return "MAIN" if w in one else None
     if t == 14:
-        return "RANGED" if i.get("rangedWeaponType") == (5 if cls == "Warlock" else 8) else None
+        return "RANGED" if i.get("rangedWeaponType") == ranged else None
     return None
 
 
@@ -217,7 +222,7 @@ def row_score(i, spec, lvl, slot):
     w = weights(spec, lvl)
     if x:  # tested in the simulator, stats and all: only Stamina is missing from that
         return x + s.get("T", 0) * w.get("T", 0)
-    more = SIMX["enhWeapons"].get(str(i["id"]), 0) if spec == "enh" and slot == "TWO" else 0
+    more = SIMX.get(spec + "Weapons", {}).get(str(i["id"]), 0) if slot in ("TWO", "MAIN") else 0
     return score(s, w) + more
 
 
@@ -227,8 +232,8 @@ def main():
         by = {}
         for i in ITEMS.values():
             slot = slot_for(i, cls)
-            if spec == "enh" and slot in ("MAIN", "OFF_HAND"):
-                continue  # Windfury Weapon wants a two-hander
+            if spec in ("enh", "cat", "bear") and slot in ("MAIN", "OFF_HAND"):
+                continue  # Windfury Weapon wants a two-hander, and in a form one always beats a one-hander with an off hand
             r = req(i) if slot else 99
             if r > 60:
                 continue
@@ -260,7 +265,7 @@ def main():
     x = {sp: {k: v for k, v in SIMX.get(sp, {}).items() if int(k) in items} for sp in SPECS}
     out = {"v": 1, "made": SIMX.get("made"), "build": SIMX.get("build"),
            "w": WEIGHTS, "pct": PER_POINT, "x": x,
-           "xr": {k: v for k, v in SIMX["enhWeapons"].items()}, "items": items, "pool": pool, "kit": kit()}
+           "xr": {sp: {k: v for k, v in SIMX.get(sp + "Weapons", {}).items() if sp == "enh" or int(k) in items} for sp in SPECS if sp + "Weapons" in SIMX}, "items": items, "pool": pool, "kit": kit()}
     txt = ("/* The best gear by slot and level, and what to eat and drink, for the Build tab. Made by tools/build_gear.py from WoWSims Forever's item database\n"
            "   (https://github.com/wowsims/forever, MIT), which is read from Blizzard's game files. Don't edit by hand. */\n"
            "window.WOWF_GEAR = " + json.dumps(out, separators=(",", ":"), ensure_ascii=False) + ";\n")

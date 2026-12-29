@@ -1,0 +1,15 @@
+//go:build tanks
+
+// The simulator's own Paladin and Warrior tanks, to put the bear beside (druid.py tanks). Their packages only load at level 60,
+// so they're built into a program of their own.
+package main
+
+import (
+	paladin "github.com/wowsims/forever/sim/paladin/protection"
+	warrior "github.com/wowsims/forever/sim/warrior/protection"
+)
+
+func init() {
+	paladin.RegisterProtectionPaladin()
+	warrior.RegisterProtectionWarrior()
+}

@@ -1,0 +1,484 @@
+diff --git a/sim/core/base_stats.go b/sim/core/base_stats.go
+index 84584817d..85e6639d8 100644
+--- a/sim/core/base_stats.go
++++ b/sim/core/base_stats.go
+@@ -223,7 +223,57 @@ func dodgePerAgility(class proto.Class) float64 {
+ // No game file ships class base crit: ExtraClassBaseStats carries it from the hand-kept tables in
+ // assets/db_inputs/basestats/, and crit per Agility comes from PlayerExpectedStat.
+ func AddBaseStatsCombo(r proto.Race, c proto.Class) {
+-	BaseStats[BaseStatsKey{Race: r, Class: c}] = ClassBaseStats[c].Add(RaceOffsets[r]).Add(ExtraClassBaseStats[c])
++	BaseStats[BaseStatsKey{Race: r, Class: c}] = levelBase(c, ClassBaseStats[c].Add(RaceOffsets[r]).Add(ExtraClassBaseStats[c]))
++}
++
++// The character's own row at a level: a line from the level it was read at on Blizzard's profile to the level 60 row.
++func levelBase(c proto.Class, top stats.Stats) stats.Stats {
++	L := float64(CharacterLevel)
++	if L >= 60 || (c != proto.Class_ClassShaman && c != proto.Class_ClassWarlock && c != proto.Class_ClassDruid) {
++		return top
++	}
++	if c == proto.Class_ClassDruid {
++		return druidBase(L, top)
++	}
++	low, at := stats.Stats{}, 30.0
++	if c == proto.Class_ClassShaman { // Orc, level 30
++		low[stats.Strength], low[stats.Agility], low[stats.Intellect], low[stats.Stamina], low[stats.Spirit] = 51, 30, 44, 52, 56
++		low[stats.Health], low[stats.Mana] = 335, 665
++	} else { // Troll, level 11
++		at = 11
++		low[stats.Strength], low[stats.Agility], low[stats.Intellect], low[stats.Stamina], low[stats.Spirit] = 24, 26, 29, 27, 34
++		low[stats.Health], low[stats.Mana] = 123, 200
++	}
++	out := top
++	f := (L - at) / (60 - at)
++	for _, st := range []stats.Stat{stats.Strength, stats.Agility, stats.Intellect, stats.Stamina, stats.Spirit, stats.Health, stats.Mana} {
++		out[st] = low[st] + (top[st]-low[st])*f
++	}
++	out[stats.AttackPower] = top[stats.AttackPower] - 2*(60-L)
++	if c == proto.Class_ClassWarlock {
++		out[stats.AttackPower] = top[stats.AttackPower]
++	}
++	return out
++}
++
++// No Druid has been read below 60, so this follows the curve that fits both characters that were (an Orc Shaman at 30 and a
++// Troll Warlock at 11, each within a point or two on every attribute): .594x + .406x^2, where x runs from level 1 to 60. The
++// class's level 1 rows are Classic's: 21, 20, 20, 22 and 22 before the race.
++func druidBase(L float64, top stats.Stats) stats.Stats {
++	x := (L - 1) / 59
++	grow := .594*x + .406*x*x
++	one := stats.Stats{}
++	one[stats.Strength], one[stats.Agility], one[stats.Stamina], one[stats.Intellect], one[stats.Spirit] = 21, 20, 20, 22, 22
++	out := top
++	for _, st := range []stats.Stat{stats.Strength, stats.Agility, stats.Intellect, stats.Stamina, stats.Spirit} {
++		race := top[st] - ClassBaseStats[proto.Class_ClassDruid][st]
++		out[st] = race + one[st] + (ClassBaseStats[proto.Class_ClassDruid][st]-one[st])*grow
++	}
++	hp := .3974*x - .5158*x*x + 1.1184*x*x*x
++	out[stats.Health] = 54 + (top[stats.Health]-54)*hp
++	out[stats.Mana] = 60 + (top[stats.Mana]-60)*(.55*x+.45*x*x)
++	out[stats.AttackPower] = top[stats.AttackPower]
++	return out
+ }
+ 
+ func init() {
+diff --git a/sim/core/base_stats_auto_gen.go b/sim/core/base_stats_auto_gen.go
+index 1e6a1669e..244f29a57 100644
+--- a/sim/core/base_stats_auto_gen.go
++++ b/sim/core/base_stats_auto_gen.go
+@@ -19,8 +19,8 @@ const CritRatingPerCritPercent = 14.000000
+ const HasteRatingPerHastePercent = 10.000000
+ 
+ // ExpectedStat's creature values at the character level
+-const CreatureHealthMaxLevel = 4365.0
+-const CreatureArmorMaxLevel = 3566.0
++var CreatureHealthMaxLevel = CreatureStatsByLevel[CharacterLevel].Health
++var CreatureArmorMaxLevel = CreatureStatsByLevel[CharacterLevel].Armor
+ 
+ // ExpectedStat's creature values by level
+ type CreatureStats struct {
+@@ -92,7 +92,9 @@ var CreatureStatsByLevel = map[int32]CreatureStats{
+ 	62: {Health: 4629.0, Armor: 3677.0, AutoAttackDps: 75.30252838134766, SpellDamage: 3295.0},
+ 	63: {Health: 4763.0, Armor: 3731.0, AutoAttackDps: 76.63372802734375, SpellDamage: 3383.0},
+ }
+-var CritPerAgiMaxLevel = map[proto.Class]float64{
++var CritPerAgiMaxLevel = critByLevel(critPerAgi60, critPerAgi1)
++
++var critPerAgi60 = map[proto.Class]float64{
+ 	proto.Class_ClassUnknown: 0.0,
+ 	proto.Class_ClassWarrior: 0.05000000,
+ 	proto.Class_ClassPaladin: 0.05060000,
+@@ -104,7 +106,9 @@ var CritPerAgiMaxLevel = map[proto.Class]float64{
+ 	proto.Class_ClassWarlock: 0.05000000,
+ 	proto.Class_ClassDruid:   0.05000000,
+ }
+-var CritPerIntMaxLevel = map[proto.Class]float64{
++var CritPerIntMaxLevel = critPerIntAt()
++
++var critPerInt60 = map[proto.Class]float64{
+ 	proto.Class_ClassUnknown: 0.0,
+ 	proto.Class_ClassWarrior: 0.00000000,
+ 	proto.Class_ClassPaladin: 0.01670000,
+@@ -164,3 +168,30 @@ var ExtraClassBaseStats = map[proto.Class]stats.Stats{
+ 		stats.PhysicalCritPercent: 0.9000,
+ 	},
+ }
++
++// Points per 1% at level 1; level 60 comes from the table above, and the points in between lie on a line.
++var critPerAgi1 = map[proto.Class]float64{proto.Class_ClassShaman: 4.6, proto.Class_ClassDruid: 4.6, proto.Class_ClassWarlock: 8.4}
++
++// Intellect per 1% spell crit grows in step with level: 28 at 30 for Brakka and 10 at 11 for Dexxis, against 59 and 61 at 60.
++func critPerIntAt() map[proto.Class]float64 {
++	out := map[proto.Class]float64{}
++	for c, v := range critPerInt60 {
++		out[c] = v
++		if v > 0 && CharacterLevel < 60 {
++			out[c] = v * 60 / float64(CharacterLevel) / 0.95
++		}
++	}
++	return out
++}
++
++func critByLevel(top map[proto.Class]float64, one map[proto.Class]float64) map[proto.Class]float64 {
++	out := map[proto.Class]float64{}
++	for c, v := range top {
++		out[c] = v
++		if o, ok := one[c]; ok && v > 0 {
++			pts := o + (1/v-o)*(float64(CharacterLevel)-1)/59
++			out[c] = 1 / pts
++		}
++	}
++	return out
++}
+diff --git a/sim/core/buffs/debuffs_auto_gen.go b/sim/core/buffs/debuffs_auto_gen.go
+index d1340c3fa..5ba9736c5 100644
+--- a/sim/core/buffs/debuffs_auto_gen.go
++++ b/sim/core/buffs/debuffs_auto_gen.go
+@@ -106,7 +106,7 @@ func NewSpellDataCurseOfRecklessnessAura(unit *core.Unit, isPlayer bool, talentP
+ // Left out: effect 2 A_DISPEL_IMMUNITY(41) misc 6
+ // Left out: effect 3 A_DISPEL_IMMUNITY(41) misc 5
+ var FaerieFireCategory = "MinorArmorReduction"
+-var faerieFireSpell = spelldata.MustFind(9907)
++var faerieFireSpell = learned(770, 778, 9749, 9907)
+ var faerieFireMeta = &Meta{
+ 	Label:    "Faerie Fire",
+ 	Spell:    faerieFireSpell,
+@@ -183,7 +183,7 @@ func NewSpellDataGiftOfArthasAura(unit *core.Unit, isPlayer bool, talentPoints i
+ 
+ // Demoralizing Roar
+ var DemoralizingRoarCategory = "Demoralizing"
+-var demoralizingRoarSpell = spelldata.MustFind(9898)
++var demoralizingRoarSpell = learned(99, 1735, 9490, 9747, 9898)
+ var demoralizingRoarMeta = &Meta{
+ 	Label:    "Demoralizing Roar",
+ 	Spell:    demoralizingRoarSpell,
+diff --git a/sim/core/buffs/meta.go b/sim/core/buffs/meta.go
+index 468c1f2bb..235f1e3b5 100644
+--- a/sim/core/buffs/meta.go
++++ b/sim/core/buffs/meta.go
+@@ -60,6 +60,17 @@ func (m *Meta) Options(talentPoints int32) []spelldata.ParseOpt {
+ 
+ // The first amount the aura applies, in the sim's units: the stat, the multiplier or the pseudo-stat
+ // change it attaches. A damage shield's amount is the damage it deals.
++// Levelling fork: the highest of these ranks the character has learned, or the first.
++func learned(ids ...int32) *spelldata.Spell {
++	best := spelldata.MustFind(ids[0])
++	for _, id := range ids {
++		if s := spelldata.MustFind(id); int32(s.SpellLevel) <= core.CharacterLevel {
++			best = s
++		}
++	}
++	return best
++}
++
+ func (m *Meta) Value(talentPoints int32) float64 {
+ 	for i := range m.Spell.Effects {
+ 		if e := &m.Spell.Effects[i]; e.Aura == dbcenums.A_DAMAGE_SHIELD {
+diff --git a/sim/core/constants.go b/sim/core/constants.go
+index 1e65f1f52..a17b30994 100644
+--- a/sim/core/constants.go
++++ b/sim/core/constants.go
+@@ -1,12 +1,22 @@
+ package core
+ 
+ import (
++	"os"
++	"strconv"
+ 	"time"
+ 
+ 	"github.com/wowsims/forever/sim/core/proto"
+ )
+ 
+-const CharacterLevel = 60
++// Levelling fork: the level comes from SIM_LEVEL.
++var CharacterLevel = simLevel()
++
++func simLevel() int32 {
++	if v, err := strconv.Atoi(os.Getenv("SIM_LEVEL")); err == nil && v >= 1 && v <= 60 {
++		return int32(v)
++	}
++	return 60
++}
+ const MinIlvl = 60
+ const MaxIlvl = 600
+ 
+diff --git a/sim/core/spelldata/ladder.go b/sim/core/spelldata/ladder.go
+index f78e7a94b..77bdc6cf4 100644
+--- a/sim/core/spelldata/ladder.go
++++ b/sim/core/spelldata/ladder.go
+@@ -12,16 +12,23 @@ import (
+ // spell with a curve. Rank 0 is untaken, so the readers below answer 0 there instead of panicking.
+ type Ladder struct {
+ 	ranks []*Spell
++	later []int32 // ranks above the character's level
+ }
+ 
+ // A ladder of one spell per rank, lowest first. Every id has to be in the store: a rank named by typo
+ // has to fail loudly rather than register nothing.
+ func Ranked(ids ...int32) Ladder {
+-	ranks := make([]*Spell, len(ids))
+-	for i, id := range ids {
+-		ranks[i] = MustFind(id)
++	ranks := make([]*Spell, 0, len(ids))
++	var later []int32
++	for _, id := range ids {
++		s := MustFind(id)
++		if len(ranks) > 0 && s.Rank != "" && !s.NoSpellLevels && int32(s.SpellLevel) > core.CharacterLevel {
++			later = append(later, id)
++			continue
++		}
++		ranks = append(ranks, s)
+ 	}
+-	return Ladder{ranks: ranks}
++	return Ladder{ranks: ranks, later: later}
+ }
+ 
+ // A ladder of a trait-tree talent, which is one spell whose per-rank numbers live in a curve. Each
+@@ -80,6 +87,9 @@ func (l Ladder) ByID(id int32) *Spell {
+ 			return s
+ 		}
+ 	}
++	if slices.Contains(l.later, id) {
++		return l.Highest()
++	}
+ 	panic(fmt.Sprintf("spelldata: spell %d is not one of the %d ranks of this ladder", id, len(l.ranks)))
+ }
+ 
+diff --git a/sim/druid/druid.go b/sim/druid/druid.go
+index 5ad436bad..127a51060 100644
+--- a/sim/druid/druid.go
++++ b/sim/druid/druid.go
+@@ -19,6 +19,8 @@ type Druid struct {
+ 
+ 	StartingForm DruidForm
+ 
++	pounceStuns core.AuraArray
++
+ 	CannotShredTarget bool
+ 	// Another raid member keeps a bleed on the target, so Rend and Tear always applies.
+ 	AssumeBleedActive bool
+diff --git a/sim/druid/feralbear/feralbear.go b/sim/druid/feralbear/feralbear.go
+index 56ed787f7..3850ea025 100644
+--- a/sim/druid/feralbear/feralbear.go
++++ b/sim/druid/feralbear/feralbear.go
+@@ -22,7 +22,7 @@ func NewFeralBearDruid(character *core.Character, options *proto.Player) *Guardi
+ 	selfBuffs := druid.SelfBuffs{}
+ 
+ 	bear := &GuardianDruid{
+-		Druid:   druid.New(character, druid.DireBear, selfBuffs, options.TalentsString),
++		Druid:   druid.New(character, startForm(), selfBuffs, options.TalentsString),
+ 		Options: tankOptions.Options,
+ 	}
+ 	bear.AssumeBleedActive = tankOptions.Options.GetAssumeBleedActive()
+@@ -56,6 +56,14 @@ func NewFeralBearDruid(character *core.Character, options *proto.Player) *Guardi
+ 	return bear
+ }
+ 
++// Dire Bear Form is learned at 40.
++func startForm() druid.DruidForm {
++	if core.CharacterLevel < 40 {
++		return druid.Bear
++	}
++	return druid.DireBear
++}
++
+ type GuardianDruid struct {
+ 	*druid.Druid
+ 
+@@ -78,6 +86,10 @@ func (bear *GuardianDruid) Initialize() {
+ func (bear *GuardianDruid) Reset(sim *core.Simulation) {
+ 	bear.Druid.Reset(sim)
+ 	bear.Druid.ClearForm(sim)
+-	bear.DireBearFormAura.Activate(sim)
++	if core.CharacterLevel < 40 {
++		bear.BearFormAura.Activate(sim)
++	} else {
++		bear.DireBearFormAura.Activate(sim)
++	}
+ 	bear.Druid.PseudoStats.Stunned = false
+ }
+diff --git a/sim/druid/ferocious_bite.go b/sim/druid/ferocious_bite.go
+index c0554a9be..39c6252b9 100644
+--- a/sim/druid/ferocious_bite.go
++++ b/sim/druid/ferocious_bite.go
+@@ -7,11 +7,21 @@ import (
+ 
+ // Rank 5 is the last rank the trainer teaches. Rank 6 comes from the Book of Ferocious Bite V.
+ var ferociousBiteTrainerRank = spellData.FerociousBite.Trained().Highest()
+-var ferociousBiteBookRank = spellData.FerociousBite.BookRank()
++var ferociousBiteBookRank = biteBook()
++
++// Below level 60 there is no book rank.
++func biteBook() *spelldata.Spell {
++	if core.CharacterLevel < 60 {
++		return nil
++	}
++	return spellData.FerociousBite.BookRank()
++}
+ 
+ func (druid *Druid) registerFerociousBiteSpell() {
+ 	druid.FerociousBite = druid.registerFerociousBiteRank(ferociousBiteTrainerRank)
+-	druid.registerFerociousBiteRank(ferociousBiteBookRank)
++	if ferociousBiteBookRank != nil {
++		druid.registerFerociousBiteRank(ferociousBiteBookRank)
++	}
+ }
+ 
+ func (druid *Druid) registerFerociousBiteRank(rank *spelldata.Spell) *DruidSpell {
+diff --git a/sim/druid/omen_of_clarity.go b/sim/druid/omen_of_clarity.go
+index 00d2f4801..c0f486e11 100644
+--- a/sim/druid/omen_of_clarity.go
++++ b/sim/druid/omen_of_clarity.go
+@@ -20,6 +20,9 @@ func (druid *Druid) registerOmenOfClarity() {
+ 	// A landed caster-form debuff can roll it without dealing damage.
+ 	trigger.RequireDamageComponent = false
+ 	roll := func(sim *core.Simulation, spell *core.Spell) bool {
++		if core.CharacterLevel < 20 { // learned at 20
++			return false
++		}
+ 		chance := float64(omen.RPPM) * druid.omenSpeed(spell) / 60
+ 		return sim.Proc(druid.ModifiedProcChance(omen.ClassFlags, chance), trigger.Name)
+ 	}
+diff --git a/sim/druid/pounce.go b/sim/druid/pounce.go
+index 9c19d5f3f..be8a1b327 100644
+--- a/sim/druid/pounce.go
++++ b/sim/druid/pounce.go
+@@ -25,11 +25,12 @@ func (druid *Druid) registerPounceSpell() {
+ 	stuns := druid.NewEnemyAuraArray(func(target *core.Unit) *core.Aura {
+ 		return target.RegisterAura(spelldata.AuraConfig(rank, spelldata.Label(rank.Name+" Stun - "+druid.Label)))
+ 	})
++	druid.pounceStuns = stuns
+ 	config := spelldata.SpellConfig(&druid.Unit, rank, spelldata.Melee(core.ProcMaskMeleeMHSpecial))
+ 	// CastRequirement does not enforce ATTR_REQ_STEALTH. These attacks require Prowl;
+ 	// Shadowmeld does not meet that requirement.
+ 	config.ExtraCastCondition = func(_ *core.Simulation, _ *core.Unit) bool {
+-		return druid.ProwlAura.IsActive() && druid.BehindTarget()
++		return druid.ProwlAura.IsActive()
+ 	}
+ 	// No Active Defense (Attributes 0x200000): the cast is never dodged, parried or blocked, but it can
+ 	// miss. The bleed rolls its own miss and dodge.
+diff --git a/sim/druid/ravage.go b/sim/druid/ravage.go
+index cd0b0f56b..2e21c6427 100644
+--- a/sim/druid/ravage.go
++++ b/sim/druid/ravage.go
+@@ -11,7 +11,7 @@ func (druid *Druid) registerRavageSpell() {
+ 	// CastRequirement does not enforce ATTR_REQ_STEALTH. These attacks require Prowl;
+ 	// Shadowmeld does not meet that requirement.
+ 	config.ExtraCastCondition = func(_ *core.Simulation, _ *core.Unit) bool {
+-		return druid.ProwlAura.IsActive() && druid.BehindTarget()
++		return druid.ProwlAura.IsActive()
+ 	}
+ 	// No Active Defense (Attributes 0x200000): it misses or lands, never dodged, parried or blocked.
+ 	config.ApplyEffects = func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
+diff --git a/sim/druid/shred.go b/sim/druid/shred.go
+index c00ba1e2b..757be19e4 100644
+--- a/sim/druid/shred.go
++++ b/sim/druid/shred.go
+@@ -8,8 +8,8 @@ import (
+ func (druid *Druid) registerShredSpell() {
+ 	rank := spellData.Shred.Highest()
+ 	config := spelldata.SpellConfig(&druid.Unit, rank, spelldata.Melee(core.ProcMaskMeleeMHSpecial))
+-	config.ExtraCastCondition = func(_ *core.Simulation, _ *core.Unit) bool {
+-		return druid.BehindTarget()
++	config.ExtraCastCondition = func(_ *core.Simulation, target *core.Unit) bool {
++		return druid.BehindTarget() || druid.pounceStuns != nil && druid.pounceStuns.Get(target).IsActive()
+ 	}
+ 	config.ApplyEffects = func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
+ 		// The flat bonus is the spell's $s1.
+diff --git a/sim/shaman/totems.go b/sim/shaman/totems.go
+index 74698dbb8..74fbc3e38 100644
+--- a/sim/shaman/totems.go
++++ b/sim/shaman/totems.go
+@@ -14,8 +14,16 @@ var windfuryTotemRank = spellData.WindfuryTotem.Highest()
+ 
+ // Strength of Earth's rank 4 and Grace of Air's rank 2 are the last ranks the trainer teaches. The Tablet of
+ // Strength of Earth Totem V and Tablet of Grace of Air Totem III books teach the ranks above them.
+-var strengthOfEarthTotemRanks = []*spelldata.Spell{spellData.StrengthOfEarthTotem.Trained().Highest(), spellData.StrengthOfEarthTotem.BookRank()}
+-var graceOfAirTotemRanks = []*spelldata.Spell{spellData.GraceOfAirTotem.Trained().Highest(), spellData.GraceOfAirTotem.BookRank()}
++var strengthOfEarthTotemRanks = trainedAndBook(spellData.StrengthOfEarthTotem)
++var graceOfAirTotemRanks = trainedAndBook(spellData.GraceOfAirTotem)
++
++// Below level 60 there is no book rank.
++func trainedAndBook(l spelldata.Ladder) []*spelldata.Spell {
++	if core.CharacterLevel < 60 {
++		return []*spelldata.Spell{l.Trained().Highest()}
++	}
++	return []*spelldata.Spell{l.Trained().Highest(), l.BookRank()}
++}
+ 
+ var manaSpringTotemRank = spellData.ManaSpringTotem.Highest()
+ var flametongueTotemRank = spellData.FlametongueTotem.Highest()
+diff --git a/sim/warlock/pets.go b/sim/warlock/pets.go
+index 7cfc784a7..21f8cae0a 100644
+--- a/sim/warlock/pets.go
++++ b/sim/warlock/pets.go
+@@ -46,6 +46,9 @@ type petModel struct {
+ // TODO: The shares are not yet read at 60 (EV-0075, EV-0076).
+ //
+ // Average swing in EV-0075.
++// Levelling fork: a demon's own stats grow with its level.
++var lvlShare = float64(core.CharacterLevel) / 60
++
+ var sayaadSwingAverage = 0.698 * core.CreatureStatsByLevel[core.CharacterLevel].AutoAttackDps * 2
+ 
+ // Average swing in EV-0076.
+@@ -59,15 +62,15 @@ var felhunterSwingAverage = 0.691 * core.CreatureStatsByLevel[core.CharacterLeve
+ var petModels = map[proto.WarlockOptions_Summon]petModel{
+ 	proto.WarlockOptions_Imp: {
+ 		baseStats: stats.Stats{
+-			stats.Strength:  122,
+-			stats.Agility:   35,
+-			stats.Stamina:   86,
+-			stats.Intellect: 264,
+-			stats.Spirit:    260,
++			stats.Strength:  122 * lvlShare,
++			stats.Agility:   35 * lvlShare,
++			stats.Stamina:   86 * lvlShare,
++			stats.Intellect: 264 * lvlShare,
++			stats.Spirit:    260 * lvlShare,
+ 
+ 			stats.Health: 0.359 * core.CreatureHealthMaxLevel,
+ 			stats.Armor:  0.325 * core.CreatureArmorMaxLevel,
+-			stats.Mana:   576,
++			stats.Mana:   576 * lvlShare,
+ 		},
+ 		healthPerStamina:     0,
+ 		manaPerIntellect:     5,
+@@ -79,7 +82,7 @@ var petModels = map[proto.WarlockOptions_Summon]petModel{
+ 		baseStats: meleeDemonStats(1.400 * core.CreatureHealthMaxLevel).Add(stats.Stats{
+ 			stats.Armor: 1.352 * core.CreatureArmorMaxLevel,
+ 			// TODO: 3 × level + 6 as the Sayaad's, read at level 30 only.
+-			stats.AttackPower: 186,
++			stats.AttackPower: float64(3*core.CharacterLevel + 6),
+ 		}),
+ 		healthPerStamina:     0,
+ 		manaPerIntellect:     11.5,
+@@ -95,7 +98,7 @@ var petModels = map[proto.WarlockOptions_Summon]petModel{
+ 		baseStats: meleeDemonStats(0.699 * core.CreatureHealthMaxLevel).Add(stats.Stats{
+ 			stats.Armor: 0.630 * core.CreatureArmorMaxLevel,
+ 			// TODO: 3 × level + 6 (EV-0075), not yet read at 60.
+-			stats.AttackPower: 186,
++			stats.AttackPower: float64(3*core.CharacterLevel + 6),
+ 		}),
+ 		healthPerStamina:     0,
+ 		manaPerIntellect:     11.5,
+@@ -123,14 +126,14 @@ var petModels = map[proto.WarlockOptions_Summon]petModel{
+ // The Voidwalker, Succubus and Felhunter share their level 60 stats and base mana, each with its own base health.
+ func meleeDemonStats(baseHealth float64) stats.Stats {
+ 	return stats.Stats{
+-		stats.Strength:  129,
+-		stats.Agility:   85,
+-		stats.Stamina:   234,
+-		stats.Intellect: 70,
+-		stats.Spirit:    150,
++		stats.Strength:  129 * lvlShare,
++		stats.Agility:   85 * lvlShare,
++		stats.Stamina:   234 * lvlShare,
++		stats.Intellect: 70 * lvlShare,
++		stats.Spirit:    150 * lvlShare,
+ 
+ 		stats.Health: baseHealth,
+-		stats.Mana:   1066,
++		stats.Mana:   1066 * lvlShare,
+ 	}
+ }
+ 

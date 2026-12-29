@@ -1,6 +1,7 @@
 /* The parts every page is made of: lines that open, key figures, and the landscapes at the top. The landscapes are drawn from
    the numbers the pages pass in: the road to 60 on Build (climb), what your herbs are worth on Herbs & potions (peaks), and an
-   item's last week on Trader (trade). The far ridges are only scenery: red rock for a Shaman, green isles for a Warlock.
+   item's last week on Trader (trade). The far ridges are only scenery: red rock for a Shaman, green isles for a Warlock, a fir forest
+   for a Druid.
    Shared as window.WOWF_LOOK. */
 (function () {
   'use strict';
@@ -43,10 +44,23 @@
     isles: { far: 'M0,200V150C40,118 70,112 104,140C128,158 150,150 176,122L204,88L214,83L229,83L239,90L268,126C292,152 320,150 344,134C376,112 412,118 440,144C456,158 470,152 480,150V200Z',
       mid: 'M0,200V172C50,150 96,152 140,170C190,188 236,160 286,162C340,164 372,184 420,176C446,170 466,172 480,172V200Z', palms: [[36, 164, 1.15], [64, 159, 0.85], [296, 164, 1.05], [330, 168, 0.8]] }
   };
+  function land() { return { Warlock: 'isles', Druid: 'wood' }[html.getAttribute('data-cls')] || 'rock'; }
+  /* A fir from its tip down to y1, w wide at the foot, as points for a path. */
+  function fir(c, y0, y1, w) {
+    var h = y1 - y0, n = Math.max(3, Math.min(6, Math.round(h / 15))), l = [[c, y0]], r = [];
+    for (var i = 1; i <= n; i++) { var y = y0 + h * i / n, a = w / 2 * (0.24 + 0.76 * i / n); l.push([c - a, y]); r.push([c + a, y]); if (i < n) { l.push([c - a * 0.5, y - 1.5]); r.push([c + a * 0.5, y - 1.5]); } }
+    return l.concat(r.reverse());
+  }
+  function poly(p) { return 'M' + p.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join('L') + 'Z'; }
+  RIDGE.wood = (function () {
+    var far = 'M0,200V128C26,120 40,96 62,84L70,79L79,86C98,108 112,120 136,124C160,128 176,108 196,84L214,64L222,58L232,66L250,92C268,116 286,126 312,126C336,126 350,110 368,96L378,90L388,97C408,116 430,130 456,130L480,128V200Z', mid = 'M0,200V172C120,166 200,176 300,170C380,166 430,174 480,172V200Z';
+    [[8, 44], [31, 62], [52, 40], [92, 34], [113, 56], [137, 70], [160, 46], [204, 38], [226, 58], [246, 42], [287, 50], [309, 72], [333, 54], [354, 36], [398, 42], [419, 64], [443, 50], [466, 38]].forEach(function (t) { mid += poly(fir(t[0], 176 - t[1], 178, t[1] * 0.52).reverse()); });  /* reversed, to wind the same way as the ground: overlaps fill */
+    return { far: far, mid: mid, palms: [] };
+  })();
   var PALM = 'M0,2C2,-14 1,-26 6,-40M6,-40C-4,-46 -12,-42 -16,-34M6,-40C0,-50 -8,-52 -16,-50M6,-40C10,-52 20,-52 26,-46M6,-40C16,-44 24,-38 26,-30M6,-40C8,-48 8,-54 4,-58';
   function ridges(W, base, size) {
     if (size) return '<g transform="translate(0,' + base + ') scale(' + size + ')">' + ridges(W / size, 0) + '</g>';
-    var r = RIDGE[html.getAttribute('data-cls') === 'Warlock' ? 'isles' : 'rock'], o = '';
+    var r = RIDGE[land()], o = '';
     for (var x = 0, i = 0; x < W; x += 479, i++) {  /* each strip overlaps the last by a pixel, so no join shows */
       o += '<g transform="translate(' + (i % 2 ? x + 480 : x) + ',' + (base - 200) + ')' + (i % 2 ? ' scale(-1,1)' : '') + '"><path class="far" d="' + r.far + '"/>' +
         r.palms.map(function (p) { return '<path class="palm" transform="translate(' + p[0] + ',' + p[1] + ') scale(' + p[2] + ')" d="' + PALM + '"/>'; }).join('') + '<path class="mid" d="' + r.mid + '"/></g>';
@@ -54,18 +68,24 @@
     return o;
   }
   function f1(n) { return n.toFixed(1); }
-  /* Land standing behind a road that climbs: buttes for a Shaman, hills and palms for a Warlock. Each rises above the road where
+  /* Land standing behind a road that climbs: buttes for a Shaman, hills and palms for a Warlock, firs for a Druid. Each rises above the road where
      it stands, and stops short of anything written above it. road(x, x) is the road's highest point between two places, roof(x, x)
      the lowest thing written there. [offset, width, rise], one every 62 pixels, up to where the road gets steep. */
-  var STAND = [[10, 58, 46], [24, 20, 74], [14, 66, 30], [26, 26, 56], [20, 22, 50], [26, 58, 30], [12, 40, 40]], HILL = [[2, 120, 34], [44, 150, 52], [30, 120, 30], [20, 170, 46], [34, 130, 28], [10, 150, 42], [30, 110, 30]];
+  var STAND = [[10, 58, 46], [24, 20, 74], [14, 66, 30], [26, 26, 56], [20, 22, 50], [26, 58, 30], [12, 40, 40]], HILL = [[2, 120, 34], [44, 150, 52], [30, 120, 30], [20, 170, 46], [34, 130, 28], [10, 150, 42], [30, 110, 30]], FIRS = [[14, 34, 58], [30, 40, 78], [10, 30, 46], [34, 38, 70], [18, 32, 52], [40, 42, 84], [22, 30, 48]];
   function stand(W, H, road, roof) {
-    var isle = html.getAttribute('data-cls') === 'Warlock', back = '', front = '';
+    var kind = land(), isle = kind === 'isles', back = '', front = '';
     for (var i = 0; i * 62 < W * 0.76; i++) {
-      var q = (isle ? HILL : STAND)[i % STAND.length], c = i * 62 + q[0], w = q[1], e = isle ? w * 0.22 : w / 2, a = c - e, b = c + e, y0 = road(a, b), top = Math.max(roof(a - 8, b + 8), y0 - q[2]), h = y0 - top;
+      var q = { isles: HILL, wood: FIRS, rock: STAND }[kind][i % STAND.length], c = i * 62 + q[0], w = q[1], e = isle ? w * 0.22 : w / 2, a = c - e, b = c + e, y0 = road(a, b), top = Math.max(roof(a - 8, b + 8), y0 - q[2]), h = y0 - top;
       if (h < 14) continue;
       if (isle) {
         var g = '<path class="' + (i % 2 ? 'mid' : 'far') + '" d="M' + f1(c - w * 0.7) + ',' + H + 'C' + [c - w * 0.42, H - (H - top) * 0.3, c - w * 0.27, top, c, top].map(f1).join(',') + 'C' + [c + w * 0.27, top, c + w * 0.42, H - (H - top) * 0.3, c + w * 0.7, H].map(f1).join(',') + 'Z"/>';
         if (i % 2) back += g; else front += (top - 30 > roof(c - 24, c + 26) ? '<path class="palm" transform="translate(' + f1(c) + ',' + f1(top + 4) + ') scale(.72)" d="' + PALM + '"/>' : '') + g;
+        continue;
+      }
+      if (kind === 'wood') {  /* a tall fir, with a shorter one each side of it standing further back */
+        var on = Math.max(road(a, a), road(b, b)) + 10;
+        front += '<path class="far" d="' + poly(fir(c, top, on, w * Math.min(1, (on - top) / 60))) + '"/>';
+        [[-0.72, 0.62], [0.78, 0.74]].forEach(function (z) { var x = c + z[0] * w, f = Math.max(road(x - 6, x - 6), road(x + 6, x + 6)) + 10, t = Math.max(roof(x - 10, x + 10), f - (on - top) * z[1]); if (f - t > 22) back += '<path class="mid" d="' + poly(fir(x, t, f, (f - t) * 0.52)) + '"/>'; });
         continue;
       }
       var foot = top + (H - top) * 0.62, d = '<path class="' + (i % 2 ? 'far' : 'mid') + '" d="M' + [a - 34, H].map(f1) + 'L' + [a - 5, foot].map(f1) + 'L' + [a, top + 6].map(f1) + 'L' + [a + 4, top + 0.5].map(f1) + 'L' + [b - 7, top].map(f1) + 'L' + [b - 2, top + 7].map(f1) + 'L' + [b + 6, foot].map(f1) + 'L' + [b + 38, H].map(f1) + 'Z"/>';

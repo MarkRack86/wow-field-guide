@@ -1,0 +1,11 @@
+siml 1
+spec feral_bear_druid
+talents "-50230332123110125511-055"
+use "gear_sets/bear.gear.siml"
+use "apls/adaptive.apl.siml"
+
+settings:
+  race tauren
+  in_front_of_target
+  distance_from_target 5
+  tanks player1

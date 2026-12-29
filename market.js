@@ -1217,10 +1217,13 @@
     }
     skBox.hidden = false;
     var set = document.getElementById('mast-set');
-    if (set) set.hidden = false;
-    if (document.getElementById('set-btn')) document.getElementById('set-btn').setAttribute('aria-expanded', 'true');
+    if (set && (CH.profs.length || charLevel() < 2)) {  /* with no skills to fill in, the level you've set is enough */
+      set.hidden = false;
+      if (document.getElementById('set-btn')) document.getElementById('set-btn').setAttribute('aria-expanded', 'true');
+    }
     var hint = document.getElementById('cb-hint');
-    if (hint) hint.textContent = 'Blizzard hasn’t found ' + [CH.name, CH.surname].filter(Boolean).join(' ') + ' yet, so set the level and skills here. They fill in by themselves once it does.';
+    if (hint) hint.textContent = !CH.surname ? 'This ' + (CH.cls || 'character') + ' isn’t linked to one of yours yet, so set the level here. Tell Claude its name, surname and professions, and the rest fills in by itself.' :
+      'Blizzard hasn’t found ' + CH.name + ' ' + CH.surname + ' yet, so set the level and skills here. They fill in by themselves once it does.';
   }
   if (skBox) skBox.addEventListener('change', function (e) {
     var t = e.target, n = t && t.getAttribute('data-prof');

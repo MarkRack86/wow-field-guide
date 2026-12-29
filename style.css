@@ -1,7 +1,7 @@
 /* The field guide's look: a survey map of the road to 60. Each main page opens with the answer in big type and a landscape
    drawn from real numbers, then a few figures, then lines that open for the detail. Bands run edge to edge and there are few
-   boxes. Brakka's land is red rock with the Shaman's blue, Dexxis's is green hills with the Warlock's violet: the class sets
-   the land and the one accent colour. Overpass (SIL Open Font License) sits in fonts/, so the page asks nobody else for it. */
+   boxes. Brakka's land is red rock with the Shaman's blue, Dexxis's is green hills with the Warlock's violet, and a Druid's is a
+   fir forest with orange: the class sets the land and the one accent colour. Overpass (SIL Open Font License) sits in fonts/, so the page asks nobody else for it. */
 @font-face{font-family:Overpass;src:url("fonts/overpass.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{
   color-scheme:light;
@@ -15,6 +15,7 @@
   --font:Overpass,"Segoe UI","Helvetica Neue",Arial,sans-serif;--scale:1;
 }
 :root[data-cls="Warlock"]{--far:#a9cfb0;--mid:#d2e6cb;--accent:#6a45c4;--soft:#ece6fa}
+:root[data-cls="Druid"]{--far:#86adb9;--mid:#bfd6da;--accent:#a84600;--soft:#fbe7d6}
 @media (prefers-color-scheme:dark){
   :root{
     color-scheme:dark;
@@ -27,6 +28,7 @@
     --shadow:0 10px 34px rgba(3,14,22,.5);--lift:0 1px 4px rgba(3,14,22,.35);
   }
   :root[data-cls="Warlock"]{--far:#3f7a66;--mid:#285a56;--accent:#cbb8ff;--on-accent:#251447;--soft:#4a4a7c}
+  :root[data-cls="Druid"]{--far:#4d7c93;--mid:#2b566b;--accent:#ffb37a;--on-accent:#3a1c00;--soft:#5d4a48}
 }
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}

@@ -1,0 +1,11 @@
+siml 1
+spec protection_paladin
+talents "-05302102313501531-50233000201"
+use "gear_sets/default.gear.siml"
+use "apls/default.apl.siml"
+
+settings:
+  race human
+  in_front_of_target
+  distance_from_target 5
+  tanks player1

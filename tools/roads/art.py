@@ -372,7 +372,7 @@ def svg(H, inner, label, cls=''):
 
 # ---------------------------------------------------------------- scenes
 
-G = dict(e1='#8a2b2a', e2='#f2b04e', e3='#262c5e', e4='#0e2a40', r1='#0b5a63', r2='#0c3950', a1='#2c5c37', a2='#0f3f3a', a3='#3a2468', a4='#1c1238', d1='#6d1822', d2='#25101f')
+G = dict(e1='#8a2b2a', e2='#f2b04e', e3='#262c5e', e4='#0e2a40', r1='#0b5a63', r2='#0c3950', a1='#2c5c37', a2='#0f3f3a', a3='#3a2468', a4='#1c1238', d1='#6d1822', d2='#25101f', c1='#7b3a1c', c2='#47622a', c3='#1f3350', c4='#2f6a63', b1='#4a2c1d', b2='#2b2f45')
 
 
 def e1():
@@ -594,4 +594,239 @@ def d2():
     return svg(H, s, 'A volcano pours lava at night while a meteor falls.')
 
 
-SCENES = dict(e1=e1, e2=e2, e3=e3, e4=e4, r1=r1, r2=r2, a1=a1, a2=a2, a3=a3, a4=a4, d1=d1, d2=d2)
+# ---------------------------------------------------------------- the Druid
+
+def closed(ps, k=.16):
+    """A smooth closed outline through the points."""
+    n = len(ps)
+    d = 'M%s %s' % (f(ps[0][0]), f(ps[0][1]))
+    for i in range(n):
+        p0, p1, p2, p3 = ps[i - 1], ps[i], ps[(i + 1) % n], ps[(i + 2) % n]
+        d += 'C%s %s %s %s %s %s' % tuple(f(v) for v in (p1[0] + (p2[0] - p0[0]) * k, p1[1] + (p2[1] - p0[1]) * k, p2[0] - (p3[0] - p1[0]) * k, p2[1] - (p3[1] - p1[1]) * k, p2[0], p2[1]))
+    return d + 'Z'
+
+
+def at(x, y, s, t, *v):
+    """A path written in a figure's own units, placed at x, y and scaled by s."""
+    return t % tuple(f(z) for a, b in zip(v[::2], v[1::2]) for z in (x + a * s, y + b * s))
+
+
+LEAP = [(262, -82), (256, -94), (245, -102), (231, -107), (214, -108), (196, -106), (178, -103), (142, -108), (110, -106), (80, -100), (56, -94), (36, -84), (14, -88), (-12, -100), (-38, -106), (-62, -100), (-78, -84), (-84, -70), (-78, -67), (-69, -79), (-56, -90), (-38, -94), (-14, -87), (6, -74), (16, -62),
+        (4, -48), (-16, -35), (-40, -25), (-60, -17), (-72, -7), (-65, 1), (-46, -2), (-20, -11), (8, -22), (28, -29), (18, -16), (2, -2), (-11, 10), (-6, 17), (9, 13), (30, -2), (50, -20), (68, -39), (92, -48), (122, -52), (152, -54),
+        (174, -45), (198, -29), (224, -16), (246, -12), (254, -19), (246, -27), (224, -34), (206, -46), (200, -56), (222, -51), (248, -44), (270, -44), (275, -53), (262, -60), (238, -64), (222, -69), (238, -71), (254, -72)]
+PROWL = [(272, -52), (268, -64), (257, -73), (243, -78), (226, -78), (208, -84), (190, -98), (174, -102), (156, -92), (128, -84), (96, -82), (66, -86), (42, -90), (22, -84), (6, -72), (-16, -66), (-40, -62), (-62, -50), (-78, -34), (-96, -30), (-108, -38), (-114, -34), (-104, -22), (-82, -22), (-64, -32), (-46, -46), (-18, -52), (2, -52),
+         (2, -38), (-10, -24), (-14, -10), (-22, -1), (-14, 4), (4, 3), (10, -8), (18, -22), (40, -36), (52, -26), (44, -8), (50, 3), (68, 4), (72, -4), (66, -12), (74, -32), (100, -40), (134, -42), (160, -40),
+         (150, -24), (140, -8), (146, 3), (164, 4), (168, -4), (170, -16), (186, -34), (198, -34), (214, -20), (226, -4), (238, 4), (254, 1), (252, -8), (240, -16), (230, -34), (232, -46), (250, -44), (264, -45)]
+
+
+def cat(x, y, s, fill, pose=LEAP, eye='#ffcf5a', turn=0):
+    """A long wild cat of our own, facing right: LEAP at full stretch or PROWL low to the ground."""
+    ear = ((222, -103), (226, -122), (238, -121), (243, -112), (243, -100)), ((200, -104), (202, -121), (213, -122), (220, -113), (221, -104))
+    dx, dy = (0, 0) if pose is LEAP else (4, 28)
+    o = path(closed([(x + a * s, y + b * s) for a, b in pose]), fill)
+    for q in ear:
+        (a, b), (c, d), (e, h), (i, j), (k, m) = [(u + dx, v + dy) for u, v in q]
+        o += path(at(x, y, s, 'M%s %sQ%s %s %s %sQ%s %s %s %sZ', a, b, c, d, e, h, i, j, k, m), fill)
+    o += ell(x + (243 + dx) * s, y + (-89 + dy) * s, 4.4 * s, 3 * s, eye)
+    return g(o, transform='rotate(%s %s %s)' % (turn, f(x + 90 * s), f(y - 60 * s))) if turn else o
+
+
+BEAR = [(286, -78), (280, -92), (262, -100), (248, -112), (243, -126), (233, -129), (226, -120), (214, -124), (196, -138), (172, -150), (148, -150), (122, -140), (94, -138), (62, -142), (34, -136), (12, -118), (2, -92), (-2, -62), (-10, -34), (-12, -12), (-6, 0), (14, 2), (30, -2), (28, -12), (30, -30), (44, -46),
+        (60, -42), (62, -22), (58, -4), (66, 2), (92, 2), (98, -6), (94, -22), (100, -42), (122, -48), (146, -48), (152, -30), (148, -6), (154, 2), (182, 2), (190, -6), (186, -24), (194, -46), (206, -52), (214, -34), (212, -8), (218, 2), (246, 2), (254, -6), (248, -26), (246, -50), (252, -64), (268, -66), (282, -70)]
+
+
+def bear(x, y, s, fill, shade=None, eye='#ffcf5a'):
+    """A bear walking to the right."""
+    d = closed([(x + a * s, y + b * s) for a, b in BEAR])
+    o = path(d, fill)
+    if shade: o += clip('<path d="%s"/>' % d, path(at(x, y, s, 'M%s %sC%s %s %s %s %s %sL%s %sL%s %sZ', -30, -70, 60, -62, 170, -84, 300, -74, 300, 20, -30, 20), shade))
+    return o + ell(x + 262 * s, y - 90 * s, 3.6 * s, 3.2 * s, eye)
+
+
+def bear_front(x, y, s, c='#5a3522', d='#3f2418', lt='#7d4d30', muz='#b78a62', eye='#ffcf5a', claw='#f6e3c0', nose='#1d1216'):
+    """The same bear, much closer and facing you. x is the middle, y the ground."""
+    P = lambda t, *v: at(x, y, s, t, *v)
+    C6 = 'C%s %s %s %s %s %s'
+    o = ell(x, y + 4 * s, 236 * s, 20 * s, '#000', opacity=.28)
+    o += path(P('M%s %s' + C6 * 3 + 'Z', -150, -6, -226, -120, -196, -322, -64, -348, -24, -356, 24, -356, 64, -348, 196, -322, 226, -120, 150, -6), d)
+    body = P('M%s %s' + C6 * 3 + 'L%s %s' + C6 * 2 + 'Z', -176, -8, -208, -110, -184, -262, -84, -292, -40, -304, 40, -304, 84, -292, 184, -262, 208, -110, 176, -8, 64, -8, 70, -70, 44, -98, 0, -98, -44, -98, -70, -70, -64, -8)
+    o += path(body, c) + clip('<path d="%s"/>' % body, path(P('M%s %s' + C6 + 'L%s %sL%s %sZ', 58, -320, 86, -220, 96, -110, 92, 20, 260, 20, 260, -320), d, opacity=.75))
+    for sg in (-1, 1):
+        o += path(P('M%s %s' + C6 * 3 + 'Z', sg * 52, -10, sg * 48, -44, sg * 96, -58, sg * 122, -54, sg * 164, -54, sg * 194, -40, sg * 192, -10, sg * 192, 8, sg * 52, 8, sg * 52, -10), lt if sg < 0 else c)
+        for k in range(4):
+            a = sg * (74 + 30 * k)
+            o += path(P('M%s %sQ%s %s %s %sQ%s %s %s %sZ', a - 10, -22, a - 14, 2, a - 3 * sg, 14, a + 12, 2, a + 10, -22), claw if sg < 0 else '#dcc39b')
+    for sg in (-1, 1):
+        o += circ(x + sg * 66 * s, y - 282 * s, 30 * s, c if sg < 0 else d) + circ(x + sg * 65 * s, y - 279 * s, 16 * s, muz if sg < 0 else '#8d6847')
+    head = P('M%s %s' + C6 * 4 + 'Z', 0, -306, 58, -306, 96, -268, 94, -222, 94, -178, 58, -128, 0, -126, -58, -128, -94, -178, -94, -222, -96, -268, -58, -306, 0, -306)
+    o += path(head, lt) + clip('<path d="%s"/>' % head, path(P('M%s %s' + C6 + 'L%s %sL%s %sZ', 26, -320, 52, -250, 44, -190, 20, -110, 130, -110, 130, -320), c))
+    o += path(P('M%s %s' + C6 * 4 + 'Z', 0, -222, 30, -222, 46, -196, 46, -170, 46, -140, 24, -122, 0, -122, -24, -122, -46, -140, -46, -170, -46, -196, -30, -222, 0, -222), muz) + path(P('M%s %s' + C6 * 2 + 'L%s %sZ', 10, -221, 34, -218, 46, -196, 46, -170, 46, -142, 28, -124, 6, -122, 16, -170), '#96704d')
+    o += path(P('M%s %sQ%s %s %s %sQ%s %s %s %sQ%s %s %s %sZ', -24, -206, 0, -218, 24, -206, 20, -186, 0, -180, -20, -186, -24, -206), nose) + path(P('M%s %sL%s %s', 0, -182, 0, -168), 'none', stroke=nose, stroke_width=f(5 * s), stroke_linecap='round')
+    o += path(P('M%s %sQ%s %s %s %sQ%s %s %s %sQ%s %s %s %sQ%s %s %s %sZ', -32, -160, -16, -168, 0, -164, 16, -168, 32, -160, 22, -134, 0, -132, -22, -134, -32, -160), '#4a1420') + path(P('M%s %sQ%s %s %s %sZ', -12, -135, 0, -150, 12, -135), '#c8505a')
+    for sg in (-1, 1):
+        o += path(P('M%s %sL%s %sL%s %sZ', sg * 26, -162, sg * 20, -144, sg * 13, -165), claw)
+        o += ell(x + sg * 38 * s, y - 232 * s, 17 * s, 13 * s, nose) + circ(x + sg * 37 * s, y - 231 * s, 9.5 * s, eye, **{'class': 'pulse'}) + circ(x + sg * 36 * s, y - 231 * s, 4 * s, nose)
+        o += path(P('M%s %sL%s %sL%s %sL%s %sZ', sg * 14, -238, sg * 60, -260, sg * 62, -248, sg * 16, -226), lt if sg < 0 else c)
+    return o
+
+
+def trunk(x, w, y, c, d, top=-10, seed=1):
+    """The foot of a very big tree, its top out of the picture."""
+    r = random.Random(seed)
+    o = path('M%s %sC%s %s %s %s %s %sL%s %sC%s %s %s %s %s %sZ' % tuple(f(v) for v in (x - w * .42, top, x - w * .46, y * .5, x - w * .5, y * .78, x - w * .86, y, x + w * .86, y, x + w * .5, y * .78, x + w * .46, y * .5, x + w * .42, top)), c)
+    o += path('M%s %sC%s %s %s %s %s %sL%s %sC%s %s %s %s %s %sZ' % tuple(f(v) for v in (x + w * .08, top, x + w * .12, y * .5, x + w * .06, y * .8, x + w * .2, y, x + w * .86, y, x + w * .5, y * .78, x + w * .46, y * .5, x + w * .42, top)), d)
+    for k in range(5):
+        a, b = x + w * r.uniform(-.34, .02), r.uniform(.08, .7) * y
+        o += path('M%s %sq%s %s 0 %s' % tuple(f(v) for v in (a, b, w * .05, y * .06, y * .13)), 'none', stroke=d, stroke_width=f(w * .035), stroke_linecap='round')
+    return o
+
+
+def leaves(seed, y, depth, cols, n=26, r0=34, r1=66):
+    """Foliage along the top edge."""
+    r = random.Random(seed)
+    o = rect(0, -10, W, max(1, y - depth * .4 + 10), cols[0])
+    for k in range(n * 2):
+        o += circ(W * (k % n + .5) / n + r.uniform(-34, 34), y + r.uniform(-1, .5) * depth, r.uniform(r0, r1), cols[0 if k < n else 1 + k % (len(cols) - 1)])
+    return o
+
+
+def fern(x, y, s, c, n=5):
+    return ''.join(path('M%s %sQ%s %s %s %s' % tuple(f(v) for v in (x, y, x + t * 15 * s, y - 40 * s, x + t * 38 * s, y - (52 - abs(t) * 12) * s)), 'none', stroke=c, stroke_width=f(7 * s), stroke_linecap='round') for t in [k - (n - 1) / 2 for k in range(n)])
+
+
+def c1():
+    H = 640
+    s = sky(H, [(0, '#f2b45a'), (.5, '#fbdc92'), (1, '#fdf1c6')])
+    s += circ(940, 300, 170, '#fff6d6', opacity=.45) + circ(940, 300, 118, '#fffaf0')
+    s += ''.join(trunk(a, b, 470, '#e2b066', '#d9a257', seed=k) for k, (a, b) in enumerate(((330, 40), (520, 34), (640, 26), (760, 30), (1120, 34), (1190, 26), (1330, 44)))) + mist(470, 70, '#fdf1c6', .6, 4)
+    s += ''.join(trunk(a, b, 545, '#a8612f', '#8c4b26', seed=k + 20) for k, (a, b) in enumerate(((210, 92), (468, 66), (1262, 78), (1500, 100))))
+    s += leaves(5, 34, 60, ('#c4622a', '#d97f2f', '#eaa23c', '#b4501f'), 24, 30, 60)
+    s += path('M-20 540Q260 512 560 540T1120 532T1620 524V650H-20Z', '#a5582a')
+    s += road([(842, 536), (850, 548), (810, 562), (742, 582), (690, 604), (640, 650)], 14, 210, '#e9bd7a')
+    s += path('M-20 590Q200 566 420 590T640 650H-20Z', '#8b4521') + path('M1620 566Q1360 552 1160 586T960 650H1620Z', '#8b4521')
+    s += rect(866, 540, 250, 42, '#6b3a20', 20) + rect(866, 562, 250, 20, '#54290f', 10) + ell(870, 561, 17, 21, '#d9a066') + ell(870, 561, 10, 13, '#b67b45') + ell(870, 561, 4, 6, '#d9a066')
+    s += bear(424, 604, .86, '#5a2f1c', '#46220f') + cat(800, 520, 1.12, '#2b1a14', LEAP, '#ffd76a', -7)
+    s += ''.join(path('M%d %dh%d' % q, 'none', stroke='#fffaf0', stroke_width=6, stroke_linecap='round', opacity=.85) for q in ((640, 404, 66), (612, 432, 84), (650, 460, 52)))
+    s += trunk(60, 190, 640, '#6b3219', '#4f220f', seed=44) + trunk(1560, 170, 640, '#6b3219', '#4f220f', seed=47)
+    s += fern(330, 628, 1.05, '#b06a26') + fern(1240, 624, 1.1, '#b06a26') + fern(1170, 634, .8, '#8f5320')
+    s += embers(3, 20, 420, 1200, 120, 520, ['#eaa23c', '#d97f2f', '#c4622a'])
+    s += path('M-20 624Q300 606 640 628T1240 618T1620 624V650H-20Z', G['c1'])
+    return svg(H, s, 'A bear ambles along a forest road at dawn. Ahead of it a long black cat leaps a fallen log.', 'hero')
+
+
+def c2():
+    H = 420
+    s = sky(H, [(0, '#8fc9c0'), (.55, '#dcebb2'), (1, '#f7f2c2')])
+    s += circ(812, 190, 124, '#fffbe2') + circ(812, 190, 176, '#fffbe2', opacity=.35)
+    s += ''.join(rect(a, 0, b, 420, '#b7d39a') for a, b in ((300, 22), (430, 16), (560, 24), (1010, 18), (1120, 26), (1260, 16), (1390, 22))) + hills(5, 330, 20, H, '#a9c98a', 2.6)
+    # two great trees with a branch each, and the gap between them
+    s += trunk(330, 150, 420, '#7a5a38', '#5f4329', seed=3) + trunk(1290, 160, 420, '#7a5a38', '#5f4329', seed=6)
+    s += path('M392 262C470 246 540 262 636 246C660 242 668 256 648 262C560 288 470 288 390 306Z', '#6c4d30') + path('M392 286C470 276 560 276 648 262C560 290 470 290 390 306Z', '#533a22')
+    s += path('M1226 306C1140 296 1060 318 968 300C946 296 948 312 968 318C1060 344 1140 336 1226 352Z', '#6c4d30') + path('M1226 334C1140 324 1060 338 968 316C1060 346 1140 338 1226 352Z', '#533a22')
+    for a, b, r_ in ((640, 238, 26), (612, 224, 20), (580, 236, 22), (974, 292, 26), (1004, 280, 20), (1036, 294, 22), (656, 262, 18), (962, 316, 18)):
+        s += circ(a, b, r_, '#5f8d3a' if r_ > 21 else '#86ad47')
+    s += cat(700, 232, 1.06, '#22301a', LEAP, '#ffd76a', 6)
+    s += leaves(9, 6, 44, ('#4d7a33', '#6a9840', '#8db54c', '#3e682c'), 22, 24, 50)
+    s += ''.join(path('M%d 0C%d 60 %d 90 %d %d' % (a, a + 14, a - 12, a + 4, b), 'none', stroke='#4d7a33', stroke_width=5, stroke_linecap='round') for a, b in ((470, 130), (520, 96), (1080, 120), (1140, 156)))
+    s += path('M-20 372Q260 352 600 374T1160 366T1620 372V430H-20Z', '#5f7d34') + fern(560, 398, .9, '#7f9a45') + fern(1060, 398, .8, '#7f9a45') + fern(800, 402, .7, '#7f9a45')
+    s += path('M-20 392Q300 374 640 396T1240 386T1620 392V430H-20Z', G['c2'])
+    return svg(H, s, 'High in the trees, a cat leaps from one branch to the next across the sun.')
+
+
+def c3():
+    H = 420
+    s = sky(H, [(0, '#0c1a33'), (.6, '#2a4c78'), (1, '#7a9fb8')]) + stars(17, 80, 220, '#f2f7ff')
+    s += circ(800, 122, 74, '#eef5ff') + circ(776, 104, 12, '#cfdff0') + circ(826, 146, 17, '#cfdff0') + circ(830, 96, 8, '#cfdff0') + circ(800, 122, 120, '#eef5ff', opacity=.12)
+    def firs(seed, y, h0, h1, c, n):
+        r = random.Random(seed); o = ''
+        for k in range(n):
+            x, h = W * (k + .5) / n + r.uniform(-20, 20), r.uniform(h0, h1); w = h * .42; ps = [(x, y - h)]
+            for j in range(1, 5): ps += [(x + w * .5 * (.3 + .7 * j / 4), y - h + h * j / 4), (x + w * .5 * (.3 + .7 * j / 4) * .5, y - h + h * j / 4 - 2)]
+            o += poly(ps + [(2 * x - a, b) for a, b in ps[::-1]], c)
+        return o
+    s += firs(3, 330, 110, 190, '#3d6288', 26) + mist(320, 50, '#7a9fb8', .4, 6) + firs(8, 356, 90, 170, '#234465', 22)
+    s += path('M-20 346Q260 326 600 350T1160 340T1620 346V430H-20Z', '#1b3854')
+    s += stone(610, 366, 74, 170, '#4c6b8c', '#355272', 4, '#a5f0ff') + stone(1000, 366, 78, 186, '#4c6b8c', '#355272', 9, '#a5f0ff') + stone(500, 372, 60, 116, '#3f5d7e', '#2b4766', 12) + stone(1106, 372, 64, 126, '#3f5d7e', '#2b4766', 15)
+    s += cat(660, 384, 1.1, '#0b1526', PROWL, '#ffd76a')
+    s += ''.join(circ(a, b, 3.4, '#ffd76a', **{'class': 'pulse'}) for a, b in ((352, 338), (366, 338), (1262, 330), (1276, 330), (1200, 352), (1212, 352)))
+    s += fern(560, 398, .9, '#2c4d3f') + fern(1070, 400, 1, '#2c4d3f') + fern(440, 402, .8, '#23403a')
+    s += path('M-20 392Q300 378 640 396T1240 388T1620 392V430H-20Z', G['c3'])
+    return svg(H, s, 'A cat prowls between standing stones in a moonlit clearing. Other eyes shine in the firs.')
+
+
+def c4():
+    H = 420
+    i, d = grad([(0, '#f7c679'), (.42, '#fbe3ae'), (.56, '#8fb6c8'), (1, '#1d3a63')], 1, 0)
+    s = '<defs>%s</defs>' % d + rect(0, 0, W, H, 'url(#%s)' % i)
+    s += g(stars(4, 60, 220, '#ffffff'), transform='translate(860 0) scale(.5 1)') + circ(520, 128, 62, '#fff8e0') + circ(520, 128, 92, '#fff8e0', opacity=.35) + path('M1096 66A54 54 0 1 0 1142 134A46 46 0 1 1 1096 66Z', '#eef5ff')
+    s += hills(6, 288, 9, H, '#86a78c', 2.6) + rect(0, 300, W, 130, '#4f9a97') + rect(800, 300, 800, 130, '#2b6176', opacity=.75)
+    s += ''.join(rect(a, b, c, 5, e, 2, opacity=.7) for a, b, c, e in ((430, 318, 150, '#fff3cf'), (470, 334, 90, '#fff3cf'), (400, 350, 120, '#fff3cf'), (1040, 318, 110, '#d9ecff'), (1080, 334, 70, '#d9ecff'), (1010, 350, 120, '#d9ecff'), (230, 326, 80, '#fff3cf'), (1290, 330, 90, '#d9ecff')))
+    # the tree: one half in the sun, the other under the moon
+    crown = ((800, 116, 104), (706, 150, 78), (894, 150, 78), (640, 196, 56), (960, 196, 56), (760, 74, 66), (846, 72, 66), (800, 178, 96))
+    day = ''.join(circ(a, b, c, '#6d9b3f') for a, b, c in crown); night = ''.join(circ(a, b, c, '#22506a') for a, b, c in crown)
+    s += path('M744 392C780 330 772 250 758 196L842 196C828 250 820 330 856 392C884 402 900 404 930 408H670C700 404 716 402 744 392Z', '#6b4426') + path('M800 196H842C828 250 820 330 856 392C884 402 900 404 930 408H800Z', '#2b2a3a')
+    s += clip('<rect x="500" y="0" width="300" height="420"/>', day + ''.join(circ(a, b, c, '#8fbb50') for a, b, c in ((690, 126, 40), (752, 60, 34), (636, 180, 28), (770, 130, 30)))) + clip('<rect x="800" y="0" width="300" height="420"/>', night + ''.join(circ(a, b, c, '#357391') for a, b, c in ((850, 58, 34), (902, 130, 38), (956, 184, 26), (838, 130, 28))))
+    s += ''.join(circ(a, b, 5, '#ffe08a') for a, b in ((668, 180), (716, 110), (742, 188), (690, 160))) + ''.join(circ(a, b, 4.6, '#bfe9ff', **{'class': 'pulse'}) for a, b in ((932, 176), (884, 108), (858, 186), (912, 148)))
+    s += path('M-20 392Q300 372 640 394T1240 386T1620 392V430H-20Z', G['c4']) + fern(560, 402, .8, '#7fb06a') + fern(1046, 402, .8, '#3c7f8a')
+    return svg(H, s, 'A great tree by a lake, one half in sunlight and the other under the moon.')
+
+
+def torch(x, y, s, side=1):
+    o = circ(x, y - 40 * s, 96 * s, '#ffb347', opacity=.16, **{'class': 'pulse'}) + poly([(x - 9 * s, y - 8 * s), (x + 9 * s, y - 8 * s), (x + 5 * s, y + 66 * s), (x - 5 * s, y + 66 * s)], '#4a2a18') + rect(x - 15 * s, y - 14 * s, 30 * s, 12 * s, '#8b8f98', 3 * s)
+    return o + g(flame(x, y - 10 * s, 70 * s, '#ff7a2f', '#ffb32e', '#fff0b8'), **{'class': 'flick'})
+
+
+def b1():
+    H = 640
+    s = sky(H, [(0, '#2b1712'), (1, '#5a2f1c')])
+    r = random.Random(12)
+    # the wall, course by course
+    for row in range(13):
+        y = -8 + row * 48
+        x = -60 + (row % 2) * 46 - r.uniform(0, 20)
+        while x < W + 40:
+            w = r.uniform(78, 118)
+            s += rect(x + 2, y + 2, w - 4, 44, r.choice(('#6d4a38', '#64432f', '#77523d', '#5d3d2c')), 5)
+            x += w
+    s += rect(0, 0, W, H, '#2b1712', opacity=.28)
+    # the arch and the dark behind it, drawn full size and brought in a little so the torches fit on a phone
+    s += '<g transform="translate(800 640) scale(.84) translate(-800 -640)">'
+    s += path('M430 640V300C430 120 600 34 800 34S1170 120 1170 300V640Z', '#8f6a4f') + path('M488 640V312C488 164 626 92 800 92S1112 164 1112 312V640Z', '#120a0c')
+    for k in range(11):
+        t = math.pi * (1 - (k + .5) / 11) ; t0 = math.pi * (1 - k / 11)
+        a, b = 800 + 312 * math.cos(t0), 312 - 220 * math.sin(t0); c, e = 800 + 370 * math.cos(t0), 300 - 266 * math.sin(t0)
+        if k: s += path('M%s %sL%s %s' % (f(a), f(b), f(c), f(e)), 'none', stroke='#5d3d2c', stroke_width=5)
+    s += ''.join(rect(a, y, 58, 4, '#5d3d2c') for a in (430, 1112) for y in (360, 420, 480, 540, 600)) + poly([(764, 24), (836, 24), (824, 100), (776, 100)], '#b58a66') + path('M786 44Q800 34 814 44L808 78Q800 86 792 78Z', '#5d3d2c')
+    s += ''.join(circ(a, b, 4.2, '#ff5a3c', **{'class': 'pulse'}) for a, b in ((556, 300), (572, 300), (1030, 262), (1046, 262), (620, 214), (634, 214), (1010, 372), (1024, 372), (570, 414), (586, 414)))
+    s += circ(800, 420, 300, '#ffb347', opacity=.1)
+    s += bear_front(800, 612, 1.46) + '</g>'
+    s += torch(446, 330, 1.2) + torch(1154, 330, 1.2)
+    s += path('M-20 612Q300 596 640 618T1240 608T1620 612V650H-20Z', G['b1'])
+    s += ''.join(poly([(a, 622), (a + 18 * z, 622 - 22 * z), (a + 46 * z, 622 - 16 * z), (a + 56 * z, 622)], c) for a, z, c in ((470, 1, '#8f6a4f'), (526, .7, '#77523d'), (1070, 1.1, '#8f6a4f'), (1130, .7, '#77523d')))
+    s += embers(31, 22, 400, 1200, 120, 420, ['#ffb63f', '#ffe08a', '#ff7a2f'])
+    return svg(H, s, 'A great bear fills a stone gateway between two torches. Red eyes wait in the dark behind it.', 'hero')
+
+
+def b2():
+    H = 420
+    s = sky(H, [(0, '#232650'), (.6, '#30345f'), (1, '#4d4f7a')])
+    r = random.Random(6)
+    s += path('M-20 -10H1620V70' + ''.join('L%d %d' % (W - k * 80 - r.uniform(10, 50), 40 + (90 if k % 2 else 0) * r.uniform(.4, 1.1)) for k in range(20)) + 'L-20 60Z', '#12132a')
+    # crystals, and a chasm with a bridge
+    def crystal(x, y, h, c, d, lean=0):
+        return poly([(x - h * .16, y), (x - h * .12 + lean, y - h * .8), (x + lean * 1.2, y - h), (x + h * .13 + lean, y - h * .78), (x + h * .17, y)], c) + poly([(x + h * .02, y), (x + lean * 1.2, y - h), (x + h * .13 + lean, y - h * .78), (x + h * .17, y)], d)
+    s += path('M-20 420V262Q180 236 400 268L560 300L610 420Z', '#2b2d52') + path('M1620 420V250Q1420 230 1210 266L1040 300L990 420Z', '#2b2d52')
+    s += circ(470, 226, 110, '#7be0e6', opacity=.13, **{'class': 'pulse'}) + crystal(452, 282, 116, '#7be0e6', '#3f9fb0', -10) + crystal(494, 290, 74, '#a8f0ee', '#5bbcc6', 14) + crystal(418, 280, 58, '#5bbcc6', '#33829a', -12)
+    s += circ(1140, 226, 110, '#c79bff', opacity=.13, **{'class': 'pulse'}) + crystal(1150, 278, 126, '#c79bff', '#8a63cf', 12) + crystal(1106, 288, 76, '#e0c6ff', '#a881e4', -10) + crystal(1190, 274, 60, '#a881e4', '#7450b8', 12)
+    s += path('M560 300Q800 352 1040 300', 'none', stroke='#0f1020', stroke_width=16) + ''.join(rect(a, 300 + 26 * math.sin(math.pi * (a - 560) / 480) - 5, 22, 15, '#7a5638' if k % 2 else '#6b492e', 3) for k, a in enumerate(range(566, 1030, 26)))
+    s += path('M560 262Q800 318 1040 262', 'none', stroke='#a37d56', stroke_width=5) + ''.join(path('M%d %sV%s' % (a, f(262 + 28 * math.sin(math.pi * (a - 560) / 480)), f(302 + 26 * math.sin(math.pi * (a - 560) / 480))), 'none', stroke='#a37d56', stroke_width=3.4) for a in range(600, 1030, 52)) + rect(552, 248, 14, 60, '#5d4028', 3) + rect(1034, 248, 14, 60, '#5d4028', 3)
+    s += bear(636, 322, .78, '#5a3522', '#432517')
+    # what it is holding: a pack on the far side
+    for a, b, z in ((986, 292, 1), (1040, 282, 1.1), (1086, 294, .9), (1010, 262, .8)):
+        s += path('M%s %sC%s %s %s %s %s %sS%s %s %s %sZ' % tuple(f(v) for v in (a - 24 * z, b + 12, a - 28 * z, b - 44 * z, a - 12 * z, b - 56 * z, a, b - 56 * z, a + 28 * z, b - 44 * z, a + 24 * z, b + 12)), '#0f1020') + ''.join(circ(a + e * z, b - 34 * z, 3.6 * z, '#ff5a3c', **{'class': 'pulse'}) for e in (-8, 6))
+    s += mist(392, 46, '#8d86c8', .22, 9)
+    s += path('M-20 398Q300 382 640 402T1240 394T1620 398V430H-20Z', G['b2'])
+    return svg(H, s, 'Deep underground a bear holds a rope bridge against a pack with red eyes.')
+
+
+SCENES = dict(e1=e1, e2=e2, e3=e3, e4=e4, r1=r1, r2=r2, a1=a1, a2=a2, a3=a3, a4=a4, d1=d1, d2=d2, c1=c1, c2=c2, c3=c3, c4=c4, b1=b1, b2=b2)

@@ -14,6 +14,9 @@ import (
 	"github.com/wowsims/forever/sim/core"
 	"github.com/wowsims/forever/sim/core/proto"
 	"github.com/wowsims/forever/sim/core/stats"
+	"github.com/wowsims/forever/sim/druid/balance"
+	"github.com/wowsims/forever/sim/druid/feralbear"
+	"github.com/wowsims/forever/sim/druid/feralcat"
 	"github.com/wowsims/forever/sim/shaman/elemental"
 	"github.com/wowsims/forever/sim/shaman/enhancement"
 	"github.com/wowsims/forever/sim/siml"
@@ -40,15 +43,23 @@ type job struct {
 	HP      float64            `json:"hp"`
 	Race    string             `json:"race"`
 	Sheet   bool               `json:"sheet"`
+	Elite   float64            `json:"elite"`  // how much harder an elite hits
+	Front   bool               `json:"front"`  // the enemy faces you
+	WDps    float64            `json:"wdps"`   // more weapon damage a second
+	Log     bool               `json:"log"`    // the first fight, line by line
 }
 
 var statIdx = map[string]stats.Stat{"str": stats.Strength, "agi": stats.Agility, "sta": stats.Stamina, "int": stats.Intellect, "spi": stats.Spirit,
-	"ap": stats.AttackPower, "sp": stats.SpellDamage, "shadow": stats.ShadowDamage, "fire": stats.FireDamage, "nature": stats.NatureDamage, "crit": stats.CritRating, "hit": stats.HitRating, "haste": stats.HasteRating, "heal": stats.HealingPower, "mp5": stats.MP5}
+	"ap": stats.AttackPower, "sp": stats.SpellDamage, "shadow": stats.ShadowDamage, "fire": stats.FireDamage, "nature": stats.NatureDamage, "crit": stats.CritRating, "hit": stats.HitRating, "haste": stats.HasteRating, "heal": stats.HealingPower, "mp5": stats.MP5,
+	"armor": stats.Armor, "dodge": stats.DodgeRating, "def": stats.DefenseRating, "health": stats.Health, "arcane": stats.ArcaneDamage}
 
 func main() {
 	elemental.RegisterElementalShaman()
 	enhancement.RegisterEnhancementShaman()
 	warlock.RegisterWarlock()
+	feralcat.RegisterFeralCatDruid()
+	feralbear.RegisterFeralBearDruid()
+	balance.RegisterBalanceDruid()
 	common.RegisterAllEffects()
 	cache := map[string]*siml.File{}
 	load := func(p string) *siml.File {
@@ -124,6 +135,9 @@ func run(j job, cache map[string]*siml.File) string {
 	if j.Race != "" {
 		p.Race = proto.Race(proto.Race_value["Race"+j.Race])
 	}
+	if j.Front {
+		p.InFrontOfTarget = true
+	}
 	if p.Equipment == nil {
 		p.Equipment = &proto.EquipmentSpec{}
 	}
@@ -146,6 +160,10 @@ func run(j job, cache map[string]*siml.File) string {
 		bs[st] += v
 	}
 	p.BonusStats = &proto.UnitStats{Stats: bs.ToProtoArray()}
+	if j.WDps != 0 {
+		p.BonusStats.PseudoStats = make([]float64, len(proto.PseudoStat_name))
+		p.BonusStats.PseudoStats[proto.PseudoStat_PseudoStatMainHandDps] = j.WDps
+	}
 	if j.Imbue != "" {
 		if sh := p.GetEnhancementShaman(); sh != nil {
 			sh.Options.ClassOptions.ImbueMh = proto.ShamanImbue(proto.ShamanImbue_value[j.Imbue])
@@ -158,9 +176,13 @@ func run(j job, cache map[string]*siml.File) string {
 		n = 1
 	}
 	enc := &proto.Encounter{Duration: j.Dur, DurationVariation: j.Dur * 0.1, ExecuteProportion_20: 0.2, ExecuteProportion_35: 0.35}
+	hard := j.Elite
+	if hard == 0 {
+		hard = 1
+	}
 	for k := 0; k < n; k++ {
 		t := &proto.Target{Level: lvl, Stats: stats.Stats{stats.Armor: cs.Armor, stats.Health: cs.Health}.ToProtoArray(), SwingSpeed: 2,
-			MinBaseDamage: cs.AutoAttackDps * 2 * 0.8, DamageSpread: 0.4, TankIndex: -1}
+			MinBaseDamage: cs.AutoAttackDps * 2 * 0.8 * hard, DamageSpread: 0.4, TankIndex: -1}
 		if j.Hits {
 			t.TankIndex = 0
 		}
@@ -174,14 +196,18 @@ func run(j job, cache map[string]*siml.File) string {
 	if it == 0 {
 		it = 1000
 	}
-	res := core.RunRaidSim(&proto.RaidSimRequest{Raid: raid, Encounter: enc, SimOptions: &proto.SimOptions{Iterations: it, RandomSeed: 101}})
+	res := core.RunRaidSim(&proto.RaidSimRequest{Raid: raid, Encounter: enc, SimOptions: &proto.SimOptions{Iterations: it, RandomSeed: 101, DebugFirstIteration: j.Log}})
+	if j.Log {
+		b, _ := json.Marshal(map[string]any{"name": j.Name, "log": res.Logs})
+		return string(b)
+	}
 	o := map[string]any{"name": j.Name}
 	if j.Sheet {
 		cr := core.ComputeStats(&proto.ComputeStatsRequest{Raid: raid, Encounter: enc})
 		f := cr.RaidStats.Parties[0].Players[0].FinalStats
 		v := stats.FromUnitStatsProto(f)
 		o["sheet"] = map[string]float64{"ap": v[stats.AttackPower], "crit": v[stats.PhysicalCritPercent], "scrit": v[stats.SpellCritPercent], "mana": v[stats.Mana],
-			"hp": v[stats.Health], "str": v[stats.Strength], "agi": v[stats.Agility], "int": v[stats.Intellect], "sta": v[stats.Stamina], "spi": v[stats.Spirit], "sp": v[stats.SpellDamage]}
+			"hp": v[stats.Health], "str": v[stats.Strength], "agi": v[stats.Agility], "int": v[stats.Intellect], "sta": v[stats.Stamina], "spi": v[stats.Spirit], "sp": v[stats.SpellDamage], "armor": v[stats.Armor]}
 	}
 	if res.Error != nil {
 		o["error"] = res.Error.Message[:min(len(res.Error.Message), 600)]
@@ -194,6 +220,33 @@ func run(j job, cache map[string]*siml.File) string {
 	o["oom"] = pm.SecondsOomAvg
 	o["dtps"] = pm.Dtps.GetAvg()
 	o["hps"] = pm.Hps.GetAvg()
+	o["tps"] = pm.Threat.GetAvg()
+	o["death"] = pm.ChanceOfDeath
+	o["heal"] = pm.Hps.GetAvg()
+	by := map[int32]float64{}
+	for _, a := range pm.Actions {
+		for _, t := range a.Targets {
+			by[t.UnitIndex] += t.Threat
+		}
+	}
+	var th []float64
+	for _, v := range by {
+		if v > 0 {
+			th = append(th, v/float64(it)/j.Dur)
+		}
+	}
+	sort.Float64s(th)
+	o["threat"] = th
+	rg, rs := 0.0, 0.0
+	for _, r := range pm.Resources {
+		if r.Type == proto.ResourceType_ResourceTypeRage || r.Type == proto.ResourceType_ResourceTypeEnergy {
+			if r.ActualGain > 0 {
+				rg += r.ActualGain
+				rs += r.Gain - r.ActualGain
+			}
+		}
+	}
+	o["power"], o["wasted"] = rg/float64(it), rs/float64(it)
 	gain, spent := 0.0, 0.0
 	for _, r := range pm.Resources {
 		if r.Type == proto.ResourceType_ResourceTypeMana {

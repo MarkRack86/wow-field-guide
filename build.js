@@ -13,34 +13,39 @@
   /* ---------- The specs ----------
      head: the headline when there's nothing to do next. road: the stops on the picture, [level, what]. climb: what the plan does at
      each level in LV (damage a second; for healing, thousands healed from one mana bar in three minutes), from tools/sim/climb.py.
-     why: a talent's reason. rot: [from level, to level, what, how, a shorter name for "Coming up"]. tips: [from, to, heading, text]. */
-  var LV = [10, 12, 14, 16, 18, 20, 22, 24, 25, 26, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60];
+     why: a talent's reason. swaps: [from, to, heading, text], other ways to spend the points, shown with the talents. rot: [from level, to level, what, how, a shorter name for "Coming up"]. tips: [from, to, heading, text]. */
+  var LV = [10, 12, 14, 16, 18, 20, 22, 24, 25, 26, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 44, 45, 46, 48, 50, 52, 54, 56, 58, 60];
   var SPECS = {
     Shaman: [
       { k: 'enh', n: 'Enhancement', role: 'Questing and damage', plan: 'lv', stat: 'S',
-        head: 'A slow weapon and Windfury', road: [[20, 'Ghost Wolf'], [25, 'Stormstrike'], [30, 'Windfury Weapon'], [32, 'Windfury Totem'], [35, 'Maelstrom Weapon'], [40, 'Rage of the Farseer'], [45, 'Tidal Focus'], [48, 'Flurry']],
-        climb: [24, 28, 31, 36, 40, 46, 48, 60, 77, 78, 84, 110, 114, 127, 130, 132, 173, 182, 184, 192, 196, 218, 223, 233, 266, 287, 322, 334, 341, 372, 384, 454],
-        sum: 'A slow two-handed weapon with Windfury Weapon. It is also the strongest Shaman damage spec at 60: 14% ahead of Elemental in raid gear.',
+        head: 'A slow weapon and Windfury', road: [[20, 'Ghost Wolf'], [25, 'Stormstrike'], [30, 'Windfury Weapon'], [32, 'Windfury Totem'], [35, 'Maelstrom Weapon'], [40, 'Rage of the Farseer'], [45, 'Tidal Focus'], [48, 'Mindfulness'], [51, 'Anticipation'], [57, 'Water Shield']],
+        climb: [30, 34, 40, 42, 47, 49, 53, 63, 90, 94, 99, 117, 120, 127, 130, 133, 164, 186, 187, 189, 192, 212, 220, 226, 248, 250, 286, 308, 320, 327, 357, 360, 428],
+        sum: 'A slow two-handed weapon with Windfury Weapon. With the dungeon talents it’s also the strongest Shaman damage spec at 60: 14% ahead of Elemental in raid gear.',
         why: {
           'Thundering Strikes': '5% more critical strikes, on spells and swings.',
           'Mental Dexterity': 'Every point of Intellect gives a point of attack power.',
           'Improved Lightning Shield': 'Lightning Shield is about a tenth of your damage while you’re being hit.',
           'Elemental Weapons': 'A small gain: about 1% with Windfury Weapon, 3% with Rockbiter. It mostly opens the next row.',
-          'Shamanistic Focus': 'Shocks and Lightning Shield cost 45% less.',
+          'Shamanistic Focus': 'Shocks and Lightning Shield cost 45% less. No other talent saves you as much drinking.',
           'Stormstrike': 'Your best button, every 8 seconds.',
           'Improved Ghost Wolf': 'Ghost Wolf is instant and works indoors. It adds no damage, but it saves the most time.',
           'Flurry': 'Faster swings after a critical hit.',
           'Improved Stormstrike': 'Half your mana regeneration keeps going for 15 seconds after each Stormstrike.',
-          'Spirit Weapons': 'You can parry, and you draw less threat in groups.',
+          'Spirit Weapons': 'You can parry: about 8% less health lost on each enemy, and each parry resets Stormstrike. In groups you draw less threat.',
           'Mental Quickness': 'Spell damage equal to 30% of your Intellect. It beats three more points of Flurry by about 2%.',
           'Maelstrom Weapon': 'The biggest gain in the plan: about 12% more damage for all five, with free instant Lightning Bolts. Finish it before anything else.',
           'Rage of the Farseer': '30% faster attacks for 25 seconds, every 3 minutes.',
           'Tidal Focus': '5% more hits with everything. It takes the place of hit rating on your gear.',
-          'Mindfulness': 'Mana keeps coming in while you fight.',
-          'Concussion': 'A little more shock and Lightning Bolt damage.',
-          'Call of Flame': '15% more from Flame Shock and Searing Totem, and Flame Shock lasts 9 seconds longer.',
-          'Elemental Devastation': 'The best place for the last point.'
+          'Mindfulness': 'Mana keeps coming in while you fight, so you stop to drink less.',
+          'Anticipation': '6% more dodge. You lose about 8% less health on each enemy, and each dodge resets Stormstrike.',
+          'Improved Reincarnation': 'You can rise from the dead every 40 minutes instead of every hour, with more health and mana. 4% more health the rest of the time.',
+          'Water Shield': 'For when you’re low on mana: use it instead of Lightning Shield, and your mana lasts at least three times as long.',
+          'Toughness': '6% more Stamina, for the fights that go wrong.'
         },
+        swaps: [
+          [23, 48, 'Next time you respec', 'Swap Elemental Weapons with Anticipation: dodge at 20 to 22, Elemental Weapons at 49 to 51. Each dodge resets Stormstrike, so alone you lose about 8% less health and kill 1 to 2% faster. It’s a small gain, so don’t pay for a respec just for this.'],
+          [49, 60, 'Mostly dungeons at 60?', 'Dodge and health do nothing for you when someone else holds the enemy. Put Concussion 5, Call of Flame 3 and Elemental Devastation 1 in place of Anticipation, Improved Reincarnation, Water Shield and Toughness: up to 6% more damage.']
+        ],
         rot: [
           [1, 60, 'Before the fight', function (L) { return (L >= 8 ? 'Lightning Shield up. ' : '') + (L >= 30 ? 'Windfury Weapon on a weapon slower than about 2.8 seconds a swing; Rockbiter Weapon on a faster one.' : 'Rockbiter Weapon on your weapon.'); }],
           [32, 60, 'Windfury Totem', 'In any fight over 15 seconds: about 10% more damage. It works alongside Windfury Weapon, and helps your group’s melee too.'],
@@ -53,19 +58,21 @@
         ],
         tips: [
           [4, 60, 'Quick kills', 'Skip Flame Shock and the totems. Earth Shock, Stormstrike, Earth Shock.'],
-          [25, 60, 'Low on mana', 'Stop Earth Shock first, below about a third. Stormstrike and Flame Shock give the most damage for their mana.'],
+          [25, 56, 'Low on mana', 'Stop Earth Shock first, below about a third. Stormstrike and Flame Shock give the most damage for their mana.'],
+          [57, 60, 'Low on mana', 'Put up Water Shield instead of Lightning Shield. Each enemy takes about 15% longer, but your mana lasts at least three times as long.'],
           [1, 60, 'Pulling', 'Pull with a shock, not a Lightning Bolt: casting one first lost 4 to 9% damage and cost more mana.'],
           [12, 60, 'Several enemies', 'Fire Nova, and Magma Totem from 26, do most of your damage to packs. Earthbind Totem slows them.'],
           [1, 60, 'In trouble', 'Healing Wave between swings, or Ghost Wolf from 20 to get away.']
         ],
-        proof: 'Tested at every level from 31 to 60. Against this page’s old plan it does up to 4% more damage in the thirties. A popular guide order, which takes Tidal Focus before Maelstrom Weapon, was 7 to 12% behind in the forties.',
+        proof: 'Tested alone against one enemy of your level, at every level from 31 to 60: the kill, the walk to the next, the eating and drinking, and how big a fight you could win. Up to 45, damage talents protect you about as well as dodge would, because enemies die sooner. After that, this order kills as fast as one built only for damage, and by 60 you lose 14% less health on each enemy. A popular guide order, which takes Tidal Focus before Maelstrom Weapon, did 7 to 12% less damage in the forties.',
         differ: ['Most guides rank Intellect low. For you a point is worth three quarters of a point of Strength at 30, and as much as Strength from 35, because Mental Dexterity and Mental Quickness turn it into attack power and spell damage.',
           'One guide skips Maelstrom Weapon while levelling. It’s the best talent in the tree.',
+          'Anticipation looks like a tank’s talent. But with Improved Stormstrike each dodge resets Stormstrike, so alone it adds about 2% damage as well.',
           'Hit rating does almost nothing against enemies of your level once you have Tidal Focus at 45.'] },
       { k: 'resto', n: 'Restoration', role: 'Healing dungeons', plan: 'hv', stat: 'H',
         head: 'Healing opens at 40, with Riptide', road: [], from: 40,
-        climb: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 51, 52, 58, 71, 72, 81, 81, 106, 109, 110],
-        sum: 'That’s when your second spec opens, with 31 points: exactly enough for Riptide. Save the Intellect and healing gear you find on the way.',
+        climb: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 51, 51, 52, 57, 70, 71, 80, 80, 106, 109, 110],
+        sum: 'Your second spec opens at 40 with 31 points: exactly enough for Riptide. Save the Intellect and healing gear you find on the way.',
         why: {
           'Improved Healing Wave': 'Healing Wave is half a second faster.',
           'Mindfulness': 'Half your mana regeneration keeps going while you cast: 30 to 45% more healing over a three-minute fight.',
@@ -95,14 +102,14 @@
         tips: [
           [10, 60, 'Between pulls', 'Drink early. You run out of mana long before you run out of time to cast.']
         ],
-        proof: 'Worked out from Blizzard’s spell numbers: how much each talent adds to the healing one mana bar gives over three minutes. The simulator doesn’t cover healing.',
+        proof: 'Worked out from Blizzard’s spell numbers: how much each talent adds to the healing one mana bar gives over three minutes. The simulator doesn’t cover healing. Healing Focus is there for comfort: it comes at 43, for under 2% less healing until 57.',
         differ: ['One popular order takes Nature’s Swiftness before Healing Way. Healing Way adds more than any other talent, so it comes first here, at 30 to 32.'] }
     ],
     Warlock: [
       { k: 'aff', n: 'Affliction', role: 'Questing', plan: 'lv', stat: 'SP',
-        head: 'Spells tick while your wand works', road: [[14, 'instant Corruption'], [20, 'the Succubus'], [25, 'Nightfall'], [30, 'Siphon Life'], [40, 'Wrack'], [43, 'Soul Siphon']],
-        climb: [17, 18, 27, 28, 36, 46, 47, 58, 60, 61, 65, 75, 75, 76, 76, 79, 82, 84, 91, 99, 100, 120, 131, 148, 164, 187, 203, 210, 225, 256, 282, 321],
-        sum: 'Damage over time while your wand does the rest. The best of the three trees up to level 24, and the easiest on mana all the way.',
+        head: 'Spells tick while your wand works', road: [[14, 'instant Corruption'], [20, 'the Succubus'], [25, 'Nightfall'], [30, 'Siphon Life'], [40, 'Wrack (for elites)'], [46, 'Wrack for every fight'], [53, 'Demonic Embrace']],
+        climb: [16, 17, 25, 27, 34, 36, 37, 48, 49, 50, 52, 61, 61, 62, 62, 64, 66, 67, 74, 82, 82, 84, 84, 95, 97, 138, 148, 163, 172, 190, 213, 228, 258],
+        sum: 'Damage over time while your wand does the rest, so you hardly stop to drink. It’s the best of the three trees up to level 24. From 46, Wrack takes over from the wand.',
         why: {
           'Improved Corruption': 'Corruption gets faster with each point, and instant at level 14.',
           'Suppression': '5% more hits with spells and your wand: the best five points after Improved Corruption.',
@@ -111,41 +118,43 @@
           'Nightfall': 'Free instant Shadow Bolts.',
           'Malevolence': '5% more critical strikes with Shadow spells.',
           'Siphon Life': 'A third damage-over-time spell, which heals you.',
-          'Improved Life Tap': 'More mana for the same health.',
-          'Improved Drains': 'It starts to pay once Wrack and the drains are your filler.',
+          'Grim Reach': 'Start from 36 yards instead of 30, so fewer enemies join in. Nothing else on offer here adds anything yet.',
+          'Improved Life Tap': '20% more mana for the same health.',
           'Shadow Mastery': '10% more Shadow damage.',
-          'Wrack': 'Your new filler at 40: Corruption, Siphon Life and Bane of Agony tick twice as fast while you channel it.',
+          'Wrack': 'Corruption, Siphon Life and Bane of Agony tick twice as fast while you channel it. Keep it for elites until 46.',
           'Soul Siphon': 'Up to 36% more from Wrack with all three on the target.',
-          'Unholy Power': 'Your demon does 10% more.',
-          'Fel Vitality': '15% more mana.',
-          'Improved Shadow Bolt': 'Each Shadow Bolt crit raises your Shadow damage for 12 seconds.',
-          'Demonic Embrace': 'A little more Stamina.'
+          'Fel Concentration': 'Hits rarely cut Wrack or your drains short, so you waste less mana.',
+          'Demonic Embrace': '15% more Stamina: about 10% more health, for you or for Life Tap.',
+          'Improved Voidwalker': 'Your Voidwalker holds enemies better, and its shield is 30% stronger when you sacrifice it.',
+          'Fel Vitality': '15% more mana for you, and 15% more health for your demon.',
+          'Unholy Power': 'Your demon does 2% more, for the last point.'
         },
         rot: [
-          [10, 60, 'Demon', function (L) { return L >= 20 ? 'Voidwalker when you’re alone and want it to hold the enemy. Succubus otherwise: 10 to 20% more damage.' : 'Voidwalker to hold the enemy while you’re alone.'; }],
+          [10, 60, 'Demon', function (L) { return L >= 20 ? 'Voidwalker when you’re alone: it takes the hits, and once you count eating you get through quests as fast as with the Succubus. Succubus in a group: 10 to 20% more damage.' : 'Voidwalker to hold the enemy while you’re alone.'; }],
           [4, 60, 'Corruption', 'First on every enemy that will live 9 seconds.'],
           [8, 60, 'Bane of Agony', 'Straight after. It hits harder the longer it runs, so skip it on enemies that die in under 12 seconds.'],
           [30, 60, 'Siphon Life', 'On enemies that will live 15 seconds.'],
-          [1, 60, 'Immolate', function (L) { return L >= 40 ? 'Skip it now: Wrack is a better use of the time and the mana.' : 'On tougher enemies. It adds about 6% damage, but you use 50 to 100% more mana.'; }],
+          [1, 60, 'Immolate', function (L) { return L >= 40 ? 'Skip it now. On tougher enemies, Wrack is a better use of the time and the mana.' : 'On tougher enemies. It adds about 6% damage, but you use 50 to 100% more mana.'; }],
           [25, 60, 'Shadow Bolt on Shadow Trance', 'Only when Nightfall makes it instant.'],
-          [1, 39, 'Wand', 'Everything else is wand time. It does as much damage as Shadow Bolt for no mana.'],
-          [40, 60, 'Wrack', 'Your filler whenever your damage-over-time spells are up: 20% more damage than the wand at 40, and 60% more by 60.'],
+          [40, 45, 'Wrack', 'On elites and bosses, instead of your wand: 20 to 30% more damage.', 'Wrack (for elites)'],
+          [1, 45, 'Wand', function (L) { return L >= 40 ? 'Everything else is wand time. Wrack does more damage, but it uses nearly half your mana on each enemy, so with the drinking it’s no quicker yet.' : 'Everything else is wand time. It does as much damage as Shadow Bolt for no mana.'; }],
+          [46, 60, 'Wrack', 'Your filler whenever your damage-over-time spells are up. It uses about a third of your mana on each enemy. When you run low, go back to your wand.', 'Wrack for every fight'],
           [6, 60, 'Life Tap', 'Below about 20% mana, while your health is good.']
         ],
         tips: [
           [20, 60, 'Elites and bosses', 'Curse of the Elements too, if the fight lasts over half a minute. A curse and a bane can be up together.'],
-          [10, 39, 'Your wand', 'It’s your most important item until 40. One point of wand damage a second is worth about 4½ spell power.'],
+          [10, 45, 'Your wand', 'It’s your most important item until 46. One point of wand damage a second is worth about 5 spell power.'],
           [4, 60, 'Several enemies', 'Corruption and Bane of Agony on everything your demon holds. Fear one that comes for you, but look first: feared enemies run into others.'],
           [10, 60, 'Soul Shards', 'Drain Soul on an enemy as it dies gives one. Your Healthstone, Soulstone and demons need them.'],
           [12, 60, 'In trouble', 'Health Funnel heals your demon, and Drain Life heals you.']
         ],
-        proof: 'Tested at every level from 11 to 60. It does up to 6% more damage than this page’s old plan.',
-        differ: ['Guides take Improved Drains, Soul Harvest and Fel Concentration in the teens. They add nothing while your wand is your filler.',
+        proof: 'Tested alone against one enemy of your level, at every level from 11 to 60, counting the eating and drinking after each kill. The simulator can’t show how well a Voidwalker holds an enemy, how far you stand, or hits cutting Wrack short, so the talents for those are my judgement. They cost about 1% in a quest fight.',
+        differ: ['Guides take Improved Drains, Soul Harvest and Fel Concentration in the teens. They add nothing while your wand is your filler. Fel Concentration comes at 46 here, when Wrack takes over.',
           'Guides often fill with Shadow Bolt. Up to 40 your wand does as much for no mana.',
           'If you don’t mind drinking, Destruction with Conflagrate does 4 to 12% more damage from 25 to 39, for 30 to 80% more mana.'] },
       { k: 'demo', n: 'Demonology', role: 'Dungeons and raids', plan: 'hv', stat: 'SP',
         head: 'The strongest in a group from 35', road: [[20, 'Demonic Sacrifice'], [25, 'Demonic Brand'], [33, 'Soul Link'], [40, 'Demonic Pact'], [50, 'Aftermath']],
-        climb: [12, 13, 15, 16, 28, 33, 37, 42, 50, 54, 59, 76, 86, 97, 102, 107, 116, 121, 126, 137, 142, 160, 174, 182, 197, 213, 244, 251, 262, 287, 323, 390],
+        climb: [12, 13, 15, 16, 28, 33, 37, 42, 50, 54, 59, 76, 86, 97, 102, 107, 116, 121, 126, 137, 142, 160, 174, 182, 193, 197, 213, 244, 251, 262, 287, 323, 390],
         sum: 'From level 35 it does 15 to 35% more damage to one enemy than Affliction, as long as someone else holds it. Use it as your second spec at 40, or respec around 31 if you mostly run dungeons.',
         why: {
           'Unholy Power': 'Your demon does 10% more.',
@@ -340,6 +349,8 @@
       else h += '<p>You have every point in the plan.</p>';
     } else if (!S.first) { h += '<p>' + esc('Your second spec opens at level 40. ' + (sp.k === 'demo' ? 'Before that it means a respec.' : 'Put all 31 points in at once, in any order the tree allows.')) + '</p>'; val = 'From level 40'; }
     var all = steps(S.runs.map(function (x) { return [x.from === x.to ? '' + x.from : x.from + '–' + x.to, '<b>' + esc(x.n) + '</b> ' + x.r + '/' + x.max, whyOf(sp, x.n) || x.text, mine && x.to < S.L]; }));
+    var sw = (sp.swaps || []).filter(function (x) { return S.L >= x[0] && S.L <= x[1]; });
+    if (sw.length) h += '<dl class="kv">' + sw.map(function (x) { return '<div><dt>' + esc(x[2]) + '</dt><dd>' + esc(x[3]) + '</dd></div>'; }).join('') + '</dl>';
     h += mine ? '<details class="more" data-keep="bb-order"><summary>The full order, 10 to 60</summary><div class="more-body">' + all + '</div></details>' : all;
     return row('Talents', esc(val), h + '<p><button type="button" class="linkish" data-goto="talents">Open the talent trees</button></p>', { h: 3, keep: 'b-talents', id: 'bb-talents' });
   }
@@ -349,7 +360,7 @@
     var on = sp.rot.filter(function (r) { return L >= r[0] && L <= r[1]; }), tips = sp.tips.filter(function (t) { return L >= t[0] && L <= t[1]; }), at = {}, hd = HANDY[cls()];
     sp.rot.map(function (r) { return [r[0], r[4] || r[2]]; }).concat(SOON[cls()] || []).forEach(function (r) { if (r[0] > L && r[0] <= L + 10) (at[r[0]] = at[r[0]] || []).push(r[1]); });
     var h = '<p class="note">Use the first one that’s ready.</p><ol class="pins">' + on.map(function (r) { return '<li><b>' + esc(r[2]) + '</b><span>' + esc(txt(r[3], L)) + '</span></li>'; }).join('') + '</ol>';
-    if (tips.length) h += '<details class="more" data-keep="b-tips"><summary>' + esc(M.listAnd(tips.map(function (t, i) { return i ? t[2].charAt(0).toLowerCase() + t[2].slice(1) : t[2]; }))) + '</summary><div class="more-body"><dl class="kv">' + tips.map(function (t) { return '<div><dt>' + esc(t[2]) + '</dt><dd>' + esc(t[3]) + '</dd></div>'; }).join('') + '</dl></div></details>';
+    if (tips.length) h += '<details class="more" data-keep="b-tips"><summary>' + esc(M.listAnd(tips.map(function (t, i) { return i && !/^Soul/.test(t[2]) ? t[2].charAt(0).toLowerCase() + t[2].slice(1) : t[2]; }))) + '</summary><div class="more-body"><dl class="kv">' + tips.map(function (t) { return '<div><dt>' + esc(t[2]) + '</dt><dd>' + esc(t[3]) + '</dd></div>'; }).join('') + '</dl></div></details>';
     if (Object.keys(at).length || hd) h += '<details class="more" data-keep="b-soon"><summary>Coming up, and handy to know</summary><div class="more-body"><ul class="dots">' + Object.keys(at).map(function (l) { return '<li>' + esc('At ' + l + ': ' + M.listAnd(at[l]) + '.') + '</li>'; }).join('') + (hd || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div></details>';
     var val = on.filter(function (r) { return !PREP[r[2]]; }).slice(0, 3).map(function (r) { return SHORT[r[2]] || r[2]; }).join(', ');
     return row('Rotation', esc(val), h, { h: 3, keep: 'b-rot', id: 'bb-rot' });
@@ -648,7 +659,7 @@
     LOOK.fill(root, LOOK.facts(H.facts) + (also ? '<div class="also">' + also + '</div>' : '') + '<div class="split gap"><h2>' + esc('Your build at ' + L) + '</h2>' +
       LOOK.lines([talentRow(sp, S), rotRow(sp, L), gearRow(sp, gl, show, rows), kitRow(sp, L, kit), questRow(L),
         row('How it was worked out', '', '<p>' + esc(sp.sum) + '</p><p>' + esc(sp.proof) + '</p><h4>Where it differs from the guides</h4><ul class="dots">' + sp.differ.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
-          '<p class="note">The picture shows ' + (sp.k === 'resto' ? 'how much one mana bar heals in a three-minute fight' : 'damage a second against one enemy of your level, averaged over short and long fights') + ', in ordinary gear for each level. Simulated on 23 and 24 Dec 2026 with <a href="https://github.com/wowsims/forever" target="_blank" rel="noopener">WoWSims Forever</a>, an open simulator that reads its spells and items from Blizzard’s game files (build ' + esc(G.build || '') + '), with the hotfixes up to 22 Dec. I scaled it down to your levels; the project itself only covers level 60, so treat small differences as ties.</p>', { h: 3, keep: 'b-how' })]) + '</div>');
+          '<p class="note">The picture shows ' + (sp.k === 'resto' ? 'how much one mana bar heals in a three-minute fight' : sp.k === 'demo' ? 'damage a second while someone else holds the enemy, averaged over short and long fights' : 'damage a second alone, against one enemy of your level') + ', in ordinary gear for each level. Simulated from 23 to 29 Dec 2026 with <a href="https://github.com/wowsims/forever" target="_blank" rel="noopener">WoWSims Forever</a>, an open simulator that reads its spells and items from Blizzard’s game files (build ' + esc(G.build || '') + '), with the hotfixes up to 22 Dec. I scaled it down to your levels; the project itself only covers level 60, so treat small differences as ties.</p>', { h: 3, keep: 'b-how' })]) + '</div>');
   }
   panel.addEventListener('change', function (e) {
     var t = e.target;

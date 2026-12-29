@@ -28,6 +28,9 @@ again after a big hotfix. The page doesn't use them.
 - `wl.py`, `wbeam.py`, `wb2.py`, `ww.py`, `demo3.py`, `cmp.py`: the same for the Warlock's three trees.
 - `weapfit.py`, `weapres.py`, `misc.py`, `misc_wl.py`: every two-hander, trinket, totem and wand, for `tools/gear_sim.json`.
 - `tipcmp.py`: compares every number in the Talents page's text, for all nine classes, with the game's current wording (rounding aside).
+- `solo.py` (Enhancement) and `wsolo.py` (Affliction), 29 Dec: the same talents scored for questing alone, after Mark asked whether the builds
+  went too far for raw damage. They count the kill, the walk to the next enemy, the eating and drinking, and (Enhancement) how big a fight you
+  could win. These decide the two questing plans now; `beam.py` and the others score damage alone, in fights of up to two minutes.
 - `climb.py`: damage a second at each level with the finished plans, for the landscape at the top of the Build tab (`climb` in `build.js`).
 - `heal.py`, `healw.py`: Restoration, worked out from the spell numbers, because the simulator doesn't cover healing.
 

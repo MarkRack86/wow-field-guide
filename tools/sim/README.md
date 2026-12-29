@@ -31,6 +31,9 @@ again after a big hotfix. The page doesn't use them.
 - `solo.py` (Enhancement) and `wsolo.py` (Affliction), 29 Dec: the same talents scored for questing alone, after Mark asked whether the builds
   went too far for raw damage. They count the kill, the walk to the next enemy, the eating and drinking, and (Enhancement) how big a fight you
   could win. These decide the two questing plans now; `beam.py` and the others score damage alone, in fights of up to two minutes.
+- `dungeon.py`, 29 Dec: Demonology for dungeons only, with Soul Fire while Decimation is up, and packs of two to five. It decides that plan now;
+  `demo3.py` and the searches never cast Soul Fire, so they missed what Decimation adds from 48.
+- `worth.py`: what each talent adds when it's taken, for the talent walk-through (`roads.html`).
 - `climb.py`: damage a second at each level with the finished plans, for the landscape at the top of the Build tab (`climb` in `build.js`).
 - `heal.py`, `healw.py`: Restoration, worked out from the spell numbers, because the simulator doesn't cover healing.
 

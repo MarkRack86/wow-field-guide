@@ -38,7 +38,7 @@ const SKIP = '.tablist,svg,.vh,.scroll,.tc-board,.scene';
     if (w === 390 && !scale) {
       await p.evaluate(() => { localStorage.removeItem('wowf-open'); }); await p.reload(); await p.waitForTimeout(1500);
       /* More, the way back, arrow keys, old links */
-      await p.click('#tab-more'); await p.waitForTimeout(80); ok(await count('#more-list .row-go') === (who ? 5 : 6), tag + ' more list');
+      await p.click('#tab-more'); await p.waitForTimeout(80); ok(await count('#more-list .row-go') === (who ? 6 : 7), tag + ' more list'); ok(await p.getAttribute('#more-roads', 'href') === 'roads.html#' + (who ? 'affliction' : 'enhancement'), tag + ' walk-through opens on its road');
       await p.click('#more-list [data-goto="legacy"]'); await p.waitForTimeout(100); ok(await hash() === '#legacy' && await p.evaluate(() => document.getElementById('tab-more').classList.contains('sub-on')), tag + ' legacy opens');
       await p.click('#panel-legacy .crumb'); await p.waitForTimeout(80); ok(await hash() === '#more', tag + ' back to more');
       await p.focus('#tab-more'); await p.keyboard.press('ArrowRight'); ok(await hash() === '#build', tag + ' arrow wraps'); await p.keyboard.press('ArrowLeft'); ok(await hash() === '#more', tag + ' arrow back');

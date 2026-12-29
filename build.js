@@ -27,13 +27,13 @@
           'Improved Lightning Shield': 'Lightning Shield is about a tenth of your damage while you’re being hit.',
           'Elemental Weapons': 'A small gain: about 1% with Windfury Weapon, 3% with Rockbiter. It mostly opens the next row.',
           'Shamanistic Focus': 'Shocks and Lightning Shield cost 45% less. No other talent saves you as much drinking.',
-          'Stormstrike': 'Your best button, every 8 seconds.',
+          'Stormstrike': 'Your best button, every 8 seconds, and the biggest gain in the plan: about 22% more damage for one point.',
           'Improved Ghost Wolf': 'Ghost Wolf is instant and works indoors. It adds no damage, but it saves the most time.',
           'Flurry': 'Faster swings after a critical hit.',
           'Improved Stormstrike': 'Half your mana regeneration keeps going for 15 seconds after each Stormstrike.',
           'Spirit Weapons': 'You can parry: about 8% less health lost on each enemy, and each parry resets Stormstrike. In groups you draw less threat.',
           'Mental Quickness': 'Spell damage equal to 30% of your Intellect. It beats three more points of Flurry by about 2%.',
-          'Maelstrom Weapon': 'The biggest gain in the plan: about 12% more damage for all five, with free instant Lightning Bolts. Finish it before anything else.',
+          'Maelstrom Weapon': 'Free instant Lightning Bolts. All five points add about 6% damage on an ordinary enemy, 12% on an elite and 19% on a boss. Finish it before anything else.',
           'Rage of the Farseer': '30% faster attacks for 25 seconds, every 3 minutes.',
           'Tidal Focus': '5% more hits with everything. It takes the place of hit rating on your gear.',
           'Mindfulness': 'Mana keeps coming in while you fight, so you stop to drink less.',
@@ -71,15 +71,15 @@
           'Hit rating does almost nothing against enemies of your level once you have Tidal Focus at 45.'] },
       { k: 'resto', n: 'Restoration', role: 'Healing dungeons', plan: 'hv', stat: 'H',
         head: 'Healing opens at 40, with Riptide', road: [], from: 40,
-        climb: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 51, 51, 52, 57, 70, 71, 80, 80, 106, 109, 110],
-        sum: 'Your second spec opens at 40 with 31 points: exactly enough for Riptide. Save the Intellect and healing gear you find on the way.',
+        climb: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 23, 27, 28, 28, 33, 36, 37, 45, 46, 57, 61, 62],
+        sum: 'Your second spec, for dungeons only. It opens at 40 with 31 points: exactly enough for Riptide. Save the Intellect and healing gear you find on the way.',
         why: {
           'Improved Healing Wave': 'Healing Wave is half a second faster.',
-          'Mindfulness': 'Half your mana regeneration keeps going while you cast: 30 to 45% more healing over a three-minute fight.',
+          'Mindfulness': 'Half your mana regeneration keeps going while you cast: a fifth to a third more healing from each mana bar.',
           'Tidal Focus': 'Heals cost 10% less.',
           'Water Shield': 'Mana back when you crit or get hit.',
           'Ancestral Healing': 'Your critical heals give the tank up to 25% more armour.',
-          'Mana Tide Totem': 'One point for about a fifth more healing in a long fight, and mana for the whole group.',
+          'Mana Tide Totem': 'One point for 12 to 16% more healing from each mana bar, and mana for the whole group.',
           'Tidal Mastery': '5% more critical heals.',
           'Healing Way': 'The best healing talent there is: 25% more from Healing Wave for three points.',
           'Nature’s Swiftness': 'An instant Healing Wave for emergencies.',
@@ -93,7 +93,7 @@
         rot: [
           [20, 60, 'Before the fight', function (L) { return 'Water Shield up' + (L >= 26 ? ', Mana Spring Totem down.' : ', Healing Stream Totem down.'); }],
           [40, 60, 'Riptide', 'On the tank whenever it’s ready. Nothing heals more for its mana.'],
-          [1, 60, 'Healing Wave', 'Your main heal, at its highest rank. With these talents it heals 25 to 45% more for the same mana than Lesser Healing Wave.'],
+          [1, 60, 'Healing Wave', 'Your main heal, at its highest rank. With these talents it heals about 45% more for the same mana than Lesser Healing Wave.'],
           [40, 60, 'Chain Heal', 'When three people are hurt. Start on someone with Riptide for 50% more.'],
           [20, 60, 'Lesser Healing Wave', 'Only when a Healing Wave would land too late.'],
           [33, 60, 'Nature’s Swiftness, then Healing Wave', 'Your emergency button. Keep it for one.'],
@@ -102,7 +102,7 @@
         tips: [
           [10, 60, 'Between pulls', 'Drink early. You run out of mana long before you run out of time to cast.']
         ],
-        proof: 'Worked out from Blizzard’s spell numbers: how much each talent adds to the healing one mana bar gives over three minutes. The simulator doesn’t cover healing. Healing Focus is there for comfort: it comes at 43, for under 2% less healing until 57.',
+        proof: 'Nothing in this plan was picked for fighting alone. It’s worked out from Blizzard’s spell numbers: how much each talent adds to the healing one mana bar gives over three minutes. The simulator doesn’t cover healing. Healing Focus is there for comfort: it comes at 43, for under 2% less healing until 57.',
         differ: ['One popular order takes Nature’s Swiftness before Healing Way. Healing Way adds more than any other talent, so it comes first here, at 30 to 32.'] }
     ],
     Warlock: [
@@ -115,7 +115,7 @@
           'Suppression': '5% more hits with spells and your wand: the best five points after Improved Corruption.',
           'Improved Bane of Agony': '10% more from Bane of Agony.',
           'Pandemic': 'Damage-over-time crits do double damage.',
-          'Nightfall': 'Free instant Shadow Bolts.',
+          'Nightfall': 'Now and then Corruption makes your next Shadow Bolt instant.',
           'Malevolence': '5% more critical strikes with Shadow spells.',
           'Siphon Life': 'A third damage-over-time spell, which heals you.',
           'Grim Reach': 'Start from 36 yards instead of 30, so fewer enemies join in. Nothing else on offer here adds anything yet.',
@@ -153,30 +153,33 @@
           'Guides often fill with Shadow Bolt. Up to 40 your wand does as much for no mana.',
           'If you don’t mind drinking, Destruction with Conflagrate does 4 to 12% more damage from 25 to 39, for 30 to 80% more mana.'] },
       { k: 'demo', n: 'Demonology', role: 'Dungeons and raids', plan: 'hv', stat: 'SP',
-        head: 'The strongest in a group from 35', road: [[20, 'Demonic Sacrifice'], [25, 'Demonic Brand'], [33, 'Soul Link'], [40, 'Demonic Pact'], [50, 'Aftermath']],
-        climb: [12, 13, 15, 16, 28, 33, 37, 42, 50, 54, 59, 76, 86, 97, 102, 107, 116, 121, 126, 137, 142, 160, 174, 182, 193, 197, 213, 244, 251, 262, 287, 323, 390],
-        sum: 'From level 35 it does 15 to 35% more damage to one enemy than Affliction, as long as someone else holds it. Use it as your second spec at 40, or respec around 31 if you mostly run dungeons.',
+        head: 'The strongest in a group from 35', road: [[20, 'Demonic Sacrifice'], [25, 'Demonic Brand'], [33, 'Soul Link'], [40, 'Demonic Pact'], [48, 'Soul Fire']],
+        climb: [12, 13, 15, 16, 28, 33, 37, 41, 50, 54, 60, 77, 88, 99, 104, 109, 118, 123, 128, 139, 144, 162, 177, 185, 197, 201, 231, 261, 269, 280, 308, 343, 413],
+        sum: 'For dungeons only. From level 35 it does 20 to 55% more damage to one enemy than Affliction, as long as someone else holds it. Use it as your second spec at 40, or respec around 31 if you mostly run dungeons.',
         why: {
           'Unholy Power': 'Your demon does 10% more.',
           'Improved Imp': 'Firebolt hits 30% harder.',
           'Fel Vitality': '15% more mana for you and your demon.',
           'Demonic Sacrifice': 'Leads to Soul Link now, and matters for its own sake at 40.',
           'Demonic Energies': 'Life Tap feeds your demon too.',
-          'Demonic Embrace': 'More Stamina, on the way to the next row.',
+          'Demonic Embrace': 'A little more health, which is what Life Tap spends.',
+          'Decimation': 'Searing Pain does 6% more. From 48, once an enemy is below 35% health, Soul Fire is quick and costs no Soul Shard.',
           'Demonic Brand': 'Searing Pain marks the enemy, and your Imp’s next six hits do extra damage.',
           'Demonic Knowledge': 'Spell damage equal to your level, for you and your demon.',
           'Soul Link': '3% more damage, and your demon takes 30% of the damage you take.',
           'Master Demonologist': '10% more Fire damage with the Imp out.',
           'Demonic Pact': 'Sacrifice the Succubus for 15% more Fire damage and keep the Imp out as well.',
           'Suppression': 'Two points for 2% more hits.',
-          'Bane': 'Immolate is half a second faster.',
+          'Bane': 'Immolate is half a second faster, and from 48 Soul Fire is two seconds faster.',
           'Aftermath': 'Immolate hits 50% harder at the start.',
           'Ruin': 'Your Fire crits do double damage.',
-          'Agonizing Flames': '10% more Searing Pain crits and damage.'
+          'Agonizing Flames': '10% more damage from every fire spell, and 10% more Searing Pain crits.'
         },
         rot: [
           [10, 60, 'Demon', function (L) { return L >= 40 ? 'Summon the Succubus, use Demonic Sacrifice, then summon the Imp: 15% more Fire damage and the Imp together.' : 'Imp. It stays at range, and Blood Pact helps your group.'; }],
+          [20, 60, 'Packs: Rain of Fire', 'On three or more enemies, once the tank has them. On four it does about 70% more damage than burning them down one at a time.', 'Rain of Fire for packs'],
           [26, 60, 'Searing Pain', 'It puts Demonic Brand on the enemy for 10 seconds. Never let it drop.'],
+          [48, 60, 'Soul Fire', 'Once the enemy is below 35% health, Searing Pain sets off Decimation. Cast Soul Fire each time it’s ready: it takes 2.4 seconds then, and costs no Soul Shard.', 'Soul Fire without a Soul Shard'],
           [4, 60, 'Corruption', 'Keep it up.'],
           [8, 60, 'Bane of Agony', 'Keep it up in fights over 12 seconds.'],
           [10, 60, 'Immolate', 'Keep it up.'],
@@ -187,7 +190,7 @@
           [20, 60, 'Bosses', 'Curse of the Elements as well: up to 8% more damage in fights over half a minute.'],
           [30, 60, 'Alone', 'Stay Affliction for questing. With a Voidwalker out this build loses its lead.']
         ],
-        proof: 'Tested against Affliction and Destruction at every level. In the latest raid tests (22 Dec) it’s also the best Warlock spec: 1,148 damage a second, against 1,097 for Affliction and 1,080 for Destruction.',
+        proof: 'Tested with somebody else holding the enemies, one at a time and in packs of two to five. It was compared with Affliction and Destruction at every level. In the latest raid tests (22 Dec) it’s also the best Warlock spec: 1,148 damage a second, against 1,097 for Affliction and 1,080 for Destruction.',
         differ: ['Several guides rank Affliction first for raids. The simulator puts Demonology 5% ahead of it since the December hotfixes.'] }
     ]
   };
@@ -229,7 +232,7 @@
   /* What to call each slot in a sentence: [name, 1 if it's plural]. */
   var NOUN = { TWO: ['weapon'], HEAD: ['helm'], NECK: ['necklace'], SHOULDER: ['shoulders', 1], BACK: ['cloak'], CHEST: ['chest piece'], WRIST: ['bracers', 1], HANDS: ['gloves', 1], WAIST: ['belt'], LEGS: ['leggings', 1], FEET: ['boots', 1],
     FINGER: ['rings', 1], TRINKET: ['trinkets', 1], RANGED: ['wand'] };
-  var PREP = { 'Before the fight': 1, 'Demon': 1 }, SHORT = { 'At 5 Maelstrom stacks: Lightning Bolt': 'Lightning Bolt at 5 stacks', 'Nature’s Swiftness, then Healing Wave': 'Nature’s Swiftness' };
+  var PREP = { 'Before the fight': 1, 'Demon': 1, 'Packs: Rain of Fire': 1 }, SHORT = { 'At 5 Maelstrom stacks: Lightning Bolt': 'Lightning Bolt at 5 stacks', 'Nature’s Swiftness, then Healing Wave': 'Nature’s Swiftness' };
   var specK = store.get('wowf-bbspec', ''), viewL = 0;
 
   function cls() { return window.WOWF_CHAR().cls; }

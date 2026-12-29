@@ -1,0 +1,237 @@
+/* Four illustrated roads from level 10 to 60. One palette in both themes: every chapter is its own flat ground, taken from its
+   landscape. Stones are talent points, coloured by the job they do. Lettering is National Park, after routed trail signs. */
+:root{color-scheme:dark;--ink:#17131c;--ivory:#fff4e3;--wood:#6f4228;--wood2:#4d2b1b;
+  --dam:#ffb020;--man:#4aa0ff;--ali:#7fe08a;--com:#ff86c2;--tol:#ddd6ca;--vio:#c79bff;--ali2:#7fe08a;
+  --t:var(--ivory);--t2:#fbe6cf;--tk:rgba(255,244,227,.18);--tw:64px;--g:#8a2b2a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:112px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--ivory);font:450 17px/1.48 "National Park","Trebuchet MS","Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+h1{font-size:clamp(38px,6.4vw,64px);line-height:1.02;font-weight:800;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(27px,3.6vw,40px);line-height:1.08;font-weight:800;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px}
+.in{max-width:1120px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.dam{--job:var(--dam)}.man{--job:var(--man)}.ali{--job:var(--ali)}.com{--job:var(--com)}.tol{--job:var(--tol)}
+
+/* the way back to the app, the four tabs, and the road so far */
+.home{background:var(--ink)}
+.home a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-weight:700;color:#d9cdbf;text-decoration:none}
+.home a::before{content:"";width:9px;height:9px;margin-right:8px;border-left:2.500px solid currentColor;border-bottom:2.500px solid currentColor;transform:rotate(45deg)}
+.nav{position:sticky;top:0;z-index:9;background:var(--ink)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1120px;margin-inline:auto}
+.tabs a{display:block;padding:8px 2px 9px;text-align:center;text-decoration:none;font-size:clamp(13.5px,3.7vw,18px);line-height:1.2;font-weight:700;color:#d9cdbf}
+.tabs span{display:block;font-size:13px;font-weight:500;color:#b5a99d}
+.tabs a[aria-current]{background:var(--c);color:#fff}.tabs a[aria-current] span{color:#ffeeda}
+.tabs a:focus-visible{outline-offset:-4px}
+.rib{display:grid;grid-template-columns:repeat(51,minmax(0,1fr));gap:1px;height:9px;padding:0 1px 1px;background:var(--ink)}
+.rib i{background:var(--job);opacity:.3}
+.rib i.on{opacity:1}
+.rb[hidden]{display:none}
+
+/* landscapes */
+.sc{background:var(--g);overflow:hidden}
+.sc svg{display:block;width:100%;height:clamp(200px,30vw,400px)}
+.top .sc svg{height:310px;height:clamp(270px,41svh,360px)}
+.road,.ch{background:var(--g);color:var(--t)}
+.top{padding-bottom:8px}
+.intro{display:grid;gap:26px;padding-top:4px}
+.lede{margin-top:12px;font-size:clamp(18px,2vw,21px);line-height:1.42;max-width:34em}
+
+/* the talent trees */
+.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-items:start}
+.tree h3{font-size:16px;font-weight:700;margin:0 0 6px}
+.tree .gr{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(var(--n),clamp(43px,11.6vw,58px));place-items:center}
+.tree .gr>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tree .gr>svg path{stroke:var(--t);stroke-opacity:.6;stroke-width:3;vector-effect:non-scaling-stroke}
+.nd{position:relative;width:clamp(30px,8.7vw,46px);aspect-ratio:1;border-radius:50%;background:var(--ink);border:3px solid var(--job);color:var(--ivory);display:grid;place-items:center;text-decoration:none}
+.nd svg{width:74%;height:74%;display:block}
+.nd i{position:absolute;right:-5px;bottom:-6px;min-width:18px;height:18px;border-radius:9px;background:var(--job);color:var(--ink);font:800 13px/18px "National Park",sans-serif;text-align:center}
+.nd.off{width:9px;border:0;background:var(--t);opacity:.28}
+.side{display:grid;gap:14px}
+.key{display:grid;gap:5px;font-size:16px;line-height:1.3;margin-top:2px}
+.key li{display:grid;grid-template-columns:18px 26px minmax(0,1fr);align-items:baseline;gap:0 4px}
+.key b{font-weight:800;text-align:right;font-variant-numeric:tabular-nums;margin-right:3px}
+.dot{width:16px;height:14px;border-radius:7px;background:var(--job);box-shadow:0 2px 0 rgba(0,0,0,.35);align-self:center}
+.dot.tol{background:var(--ink);box-shadow:inset 0 0 0 3px var(--tol)}
+.tot{grid-column:1/-1;margin-top:20px;font-weight:700;font-size:19px;line-height:1.35;max-width:32em}
+.how{grid-column:1/-1;margin:8px 0 14px;max-width:34em}
+
+/* the road */
+.way{position:relative}
+.stop,.hdr,.grp,.pic{display:grid;grid-template-columns:var(--tw) minmax(0,1fr);column-gap:13px;position:relative}
+.tr{position:relative;grid-row:1/span 2;grid-column:1;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;gap:5px;padding-block:9px}
+.rd{position:absolute;inset:0;width:100%;height:100%}
+.rd path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:butt}
+.ed{stroke:var(--edge);stroke-width:41px}.su{stroke:var(--road);stroke-width:33px}
+.st{position:relative;width:34px;height:27px;border-radius:15px 17px 14px 16px;background:var(--job);color:var(--ink);font-weight:800;font-size:15px;line-height:27px;text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 4px 0 rgba(23,19,28,.62),inset 0 -3px 0 rgba(23,19,28,.16);transform:translateX(calc(var(--tw)*.19*var(--x)))}
+.st:nth-of-type(even){border-radius:17px 14px 16px 14px}
+.st.tol{background:var(--ink);color:var(--tol);box-shadow:0 4px 0 rgba(23,19,28,.62),inset 0 0 0 3px var(--tol)}
+.once .st{width:26px;height:20px}
+.bd{padding-block:13px 14px;grid-column:2}
+.hd{display:flex;gap:12px;align-items:center}
+.med{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);border:4px solid var(--job);color:var(--ivory);display:grid;place-items:center}
+.med svg{width:76%;height:76%;display:block}
+.stop h3,.stop h4{font-size:21px;line-height:1.12;font-weight:800;text-wrap:balance}
+.num{line-height:1.25;margin-top:3px;font-weight:600;color:var(--t2)}
+.num b{font-size:21px;font-weight:800;color:var(--t);font-variant-numeric:tabular-nums}
+.num.call b{font-size:16px;font-weight:700;border:2px dashed var(--t2);border-radius:99px;padding:1px 9px 2px}
+.why{margin-top:9px;max-width:36em}
+.big .med{width:82px;height:82px;border-width:5px}
+.big h3,.big h4{font-size:26px}
+.big .num b{font-size:36px;line-height:1;letter-spacing:-.01em}
+.small .med{width:42px;height:42px;border-width:3px}
+.small h3{font-size:18px}
+.here{display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:700}
+.here svg{width:26px;height:26px;flex:none}
+.grp h3{grid-column:2;padding:20px 0 4px;font-size:18px;font-weight:700;color:var(--t2)}
+.grp .tr,.pic .tr{grid-row:1}
+.pic .fg{padding-block:16px 14px}
+/* a round start under the marker, a round end after the last stone, and between chapters the road runs on */
+.way::before{content:"";position:absolute;left:calc(var(--tw)/2 - 20.500px);top:-20px;width:41px;height:41px;border-radius:50%;background:radial-gradient(circle,var(--road) 16px,var(--edge) 17px)}
+.way:not(.end) li:last-child .bd{padding-bottom:44px}
+.way.end::after{content:"";position:absolute;left:calc(var(--tw)/2 - 20.500px);bottom:-20px;width:41px;height:41px;border-radius:50%;background:radial-gradient(circle,var(--road) 16px,var(--edge) 17px)}
+.way.end li{z-index:1}
+
+/* the head of a chapter: a trail marker, then what it's about */
+.hdr{padding-top:4px}
+.hb p{margin-top:8px;max-width:34em}
+.mk{justify-content:flex-start;padding:0}
+.mk::after{content:"";position:relative;z-index:1;width:10px;flex:1;min-height:30px;background:linear-gradient(90deg,var(--wood) 60%,var(--wood2) 60%);margin-top:-6px}
+.plate{position:relative;z-index:1;width:calc(var(--tw) + 2px);padding:9px 0 10px;text-align:center;background:var(--wood);color:var(--ivory);font-weight:800;font-size:17px;line-height:1.1;border-radius:6px 8px 7px 9px;box-shadow:inset 0 0 0 2px rgba(255,244,227,.28),0 4px 0 var(--wood2)}
+
+/* pictures that explain */
+.fg{grid-column:2;padding-bottom:22px;display:grid;gap:18px;align-content:start}
+figcaption{font-weight:700;font-size:16px;line-height:1.3;margin-bottom:9px;color:var(--t)}
+.fg svg{display:block;width:100%;height:auto;overflow:visible}
+.nt{font-size:15.5px;line-height:1.4;margin-top:9px;color:var(--t2)}
+.b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;font-size:16px;line-height:1.3;margin-bottom:9px}
+.b b{font-weight:800;font-variant-numeric:tabular-nums}
+.b i{grid-column:1/-1;height:15px;border-radius:3px 8px 8px 3px;background:linear-gradient(var(--c),var(--c)) 0/var(--w) 100% no-repeat,var(--tk);position:relative}
+.b i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:0 8px 8px 0;box-shadow:inset 0 -4px 0 rgba(23,19,28,.2)}
+.stairs .sr,.lv,.orbs{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr)}
+.stairs .sr{display:grid;gap:6px;height:112px;border-bottom:3px solid var(--t)}
+.sr>div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;font-weight:700;font-size:15px;line-height:1.2}
+.sr i{order:2;width:100%;background:var(--c);border-radius:6px 6px 0 0;box-shadow:inset -7px 0 0 rgba(23,19,28,.18)}
+.sr .s5 span{font-size:16px;font-weight:800;white-space:nowrap}
+.sr .s5 i{height:0!important}
+.lv{display:grid;gap:6px;text-align:center;font-weight:700;font-size:16px;padding-top:5px}
+.orbs{display:grid;gap:6px;padding-top:9px}
+.orbs span{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;max-width:44px;margin-inline:auto}
+.orbs b{width:12px;height:12px;border-radius:50%;background:#dff4ff;box-shadow:0 0 0 2px #7ec8ff}
+.d{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin-bottom:10px;font-size:16px;line-height:1.3}
+.d b{font-weight:800}
+.d i{grid-column:1/-1;height:15px;position:relative;background:var(--tk);border-radius:4px}
+.d i::before{content:"";position:absolute;top:0;bottom:0;left:var(--l);width:var(--w);background:var(--ali)}
+.d.bad i::before{background:repeating-linear-gradient(120deg,var(--tol) 0 5px,rgba(221,214,202,.35) 5px 9px)}
+.d i::after{content:"";position:absolute;top:-3px;bottom:-3px;left:calc(50% - 1.5px);width:3px;background:var(--t);border-radius:2px}
+.jars{max-width:340px}
+.lanes{max-width:440px}
+.p{display:grid;grid-template-columns:38px minmax(0,1fr);gap:0 8px;margin-bottom:6px}
+.p em{grid-row:1/span 2;align-self:center;font-style:normal;font-weight:800;font-size:23px}
+.p .b{margin-bottom:4px}
+.p .b i{height:12px}
+.p .win{font-weight:800}
+.hits .row{display:flex;align-items:center;gap:8px;--job:var(--dam)}
+.hits .med{width:56px;height:56px;border-width:4px}
+.hits .ar{width:24px;flex:none}
+.hits .fl{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;max-width:240px}
+.pact{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;text-align:center;align-items:center;max-width:420px}
+.pact b{display:block;font-size:18px;font-weight:800;line-height:1.2}
+.pact p{font-size:15.5px;line-height:1.3;color:var(--t2)}
+.pact>i{font-style:normal;font-weight:800;font-size:34px;padding-bottom:46px}
+.pact>div{align-self:start}
+
+/* roads not taken, and the way on */
+.past{padding:44px 0 40px}
+.planks{display:grid;gap:18px;margin-top:18px}
+.planks b{display:inline-block;background:var(--wood);color:var(--ivory);font-weight:800;font-size:18px;line-height:1.2;padding:9px 30px 10px 14px;clip-path:polygon(0 0,calc(100% - 17px) 0,100% 50%,calc(100% - 17px) 100%,0 100%);filter:none}
+.planks li:nth-child(even) b{padding:9px 14px 10px 30px;clip-path:polygon(17px 0,100% 0,100% 100%,17px 100%,0 50%)}
+.planks p{margin-top:7px;max-width:34em}
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 14px;margin-top:34px;padding:14px 18px 15px;background:var(--ivory);color:var(--ink);text-decoration:none;border-radius:10px 12px 11px 9px;box-shadow:0 5px 0 rgba(0,0,0,.4);max-width:480px}
+.next span{font-size:16px;font-weight:600;color:#5d4a45}
+.next b{grid-row:2;font-size:23px;font-weight:800;line-height:1.15}
+.next svg{grid-row:1/span 2;grid-column:2;width:34px}
+.next:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.foot{background:var(--ink);padding:36px 0 56px;color:#eadfd2}
+.foot h2{color:var(--ivory)}
+.cols{display:grid;gap:14px;margin-top:14px}
+.src{margin-top:20px;font-size:16px;color:#cabfb3;max-width:46em}
+
+@media(max-width:379px){
+  :root{--tw:56px}
+  .tabs a{font-size:13px;letter-spacing:-.01em}
+  .big .med{width:64px;height:64px;border-width:4px}
+  .big h3,.big h4{font-size:22px}
+  .big .num b{font-size:31px}
+  .plate{font-size:15.500px}
+}
+@media(max-width:349px){
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}html{scroll-padding-top:190px}
+  .big .med,.med{width:46px;height:46px}
+  .stairs .sr>div,.stairs .sr .s5 span{font-size:13px}
+  .big h3,.big h4,.stop h3,.stop h4{font-size:19px}
+}
+/* wider screens: the road runs down the middle */
+@media(min-width:620px){
+  :root{--tw:92px}
+  .stop,.hdr,.grp,.pic{column-gap:22px}
+  .way::before,.way.end::after{width:52px;height:52px;left:calc(var(--tw)/2 - 26px);background:radial-gradient(circle,var(--road) 20.500px,var(--edge) 21.500px)}
+  .way::before{top:-26px}.way.end::after{bottom:-26px}
+  .st{width:42px;height:32px;line-height:32px;font-size:17px;border-radius:18px 20px 17px 19px}
+  .ed{stroke-width:52px}.su{stroke-width:42px}
+  .plate{font-size:22px}
+  .map{gap:0 40px;max-width:620px}
+}
+@media(min-width:920px){
+  .top .sc svg{height:clamp(400px,37vw,600px)}
+  .intro{grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:56px;padding-block:10px 26px}
+  :root{--tw:120px}
+  .stop,.hdr,.grp,.pic{grid-template-columns:minmax(0,1fr) var(--tw) minmax(0,1fr);column-gap:34px;align-items:center}
+  .way::before,.way.end::after{left:calc(50% - 26px)}
+  .tr{grid-column:2;grid-row:1;align-self:stretch}
+  .stop .bd,.hb,.grp h3{grid-column:3;grid-row:1}
+  .stop .fg,.pic .fg{grid-column:1;grid-row:1;padding:20px 0}
+  .pic .fg{grid-column:3;max-width:440px}
+  .stop:nth-child(even) .bd{grid-column:1}
+  .stop:nth-child(even) .fg{grid-column:3}
+  .stop:nth-child(even):not(.big) .bd{justify-self:end}
+  .hdr{align-items:start;padding-top:10px}
+  .bd{max-width:440px}
+  .planks{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+  .cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
+  .past h2{margin-top:10px}
+}
+
+/* small movements, only while they're on screen */
+.sc:not(.live) *,.fg:not(.live) *{animation-play-state:paused!important}
+.flick{transform-box:fill-box;transform-origin:50% 100%;animation:flick .9s ease-in-out infinite alternate}
+.flash{animation:flash 7s linear infinite}
+.flash2{animation:flash 5.3s linear 1.9s infinite}
+.pulse{animation:pulse 3.6s ease-in-out infinite alternate}
+.spin{transform-box:view-box;transform-origin:800px 372px;animation:spin 22s linear infinite}
+.turn{animation:turn 3.4s ease-in-out infinite alternate}
+.turn:nth-of-type(3n){animation-direction:alternate-reverse}
+.fall{animation:fall 1.7s linear infinite}
+.drift{animation:drift 5s ease-in infinite}
+.dash{stroke-dasharray:11 10;animation:dash 1.3s linear infinite}
+.slosh{animation:slosh 3.8s ease-in-out infinite alternate}
+.play{animation:play 8s linear infinite}
+.tk{transform-box:fill-box;transform-origin:50% 50%;animation:tk 8s linear infinite;animation-delay:calc(var(--t) - 8s)}
+.fl svg{animation:hit 2.4s ease-in-out infinite;animation-delay:var(--t);transform-origin:50% 100%}
+@keyframes flick{from{transform:scale(1,.94)}to{transform:scale(.95,1.06)}}
+@keyframes flash{0%,3%,6%{opacity:1}1.5%,4.5%{opacity:.15}8%,100%{opacity:1}60%{opacity:.75}}
+@keyframes pulse{from{opacity:var(--o,.5)}to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes turn{from{transform:translateX(-7px)}to{transform:translateX(7px)}}
+@keyframes fall{from{transform:translateY(-34px)}to{transform:translateY(40px)}}
+@keyframes drift{0%{transform:none;opacity:0}20%{opacity:1}100%{transform:translate(14px,-70px);opacity:0}}
+@keyframes dash{to{stroke-dashoffset:-21}}
+@keyframes slosh{from{transform:translateX(-9px)}to{transform:translateX(9px)}}
+@keyframes play{from{transform:none}to{transform:translateX(308px)}}
+@keyframes tk{0%{transform:scale(1.75)}7%,100%{transform:none}}
+@keyframes hit{0%,60%,100%{transform:none}12%{transform:scale(1.18)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.play{display:none}}

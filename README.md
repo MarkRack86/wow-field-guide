@@ -1,6 +1,6 @@
 # WoW Forever Field Guide
 
-A companion app for World of Warcraft: Forever, set up for Brakka Keltorra (Orc Shaman, EU Normal, Horde) and his alt Dexxis (Troll Warlock, Tailoring and Enchanting). Three tabs do the work: the best build for each character's two specs, the best use of herbs and potions, and a trading assistant on live Auction House prices. The switch at the top of the page picks the character, and every tab follows it. The talent calculator, skill-up routes, herb zones, zones and dungeons, Legacy planner and patch notes are under **More**.
+A companion app for World of Warcraft: Forever, set up for Brakka Keltorra (Orc Shaman, EU Normal, Horde) and his alt Dexxis (Troll Warlock, Tailoring and Enchanting). Three tabs do the work: the best build for each character's two specs, the best use of herbs and potions, and a trading assistant on live Auction House prices. The switch at the top of the page picks the character, and every tab follows it. The talent calculator, skill-up routes, herb zones, zones and dungeons, Legacy planner and patch notes are under **More**, with an illustrated walk through the reasons for every talent.
 
 **Live app:** https://markrack86.github.io/wow-field-guide/
 
@@ -26,6 +26,7 @@ A companion app for World of Warcraft: Forever, set up for Brakka Keltorra (Orc 
 | `build.js`, `gear-data.js` | The Build tab, and its table of gear, potions, food and stat weights (made by `tools/build_gear.py`) |
 | `trade.js` | The Herbs & potions and Trader tabs |
 | `legacy.js` | The Legacy planner |
+| `roads.html`, `tools/roads/` | The talent walk-through under More, and what it's made from (typeface: National Park, SIL Open Font License) |
 | `refresh.py` | The refresh script (Python 3 standard library plus `curl`) |
 | `tools/ci_refresh.py` | What the workflow runs: refresh, file the results, commit; with `--hourly`, again at five to each hour for about five hours, then the next run takes over |
 | `tools/build_latest.py` | Rebuilds `data/latest.json` |

@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-28T05:03:00Z",
+  "checked": "2026-12-29T05:16:00Z",
   "entries": [
     {
       "date": "2026-12-27",
@@ -15,7 +15,7 @@
           ]
         },
         {
-          "note": "Players were still reporting it on Blizzard's American forums early on Mon 28 Dec, and Blizzard hadn't replied there. Its hotfix list hasn't changed since Fri 18 Dec, and ForeverChanges, the fan site that reads the game files, has found nothing new since Wed 23 Dec."
+          "note": "Players were still reporting it on Blizzard's American and European forums on Mon 28 Dec, and Blizzard hadn't replied in either. On the American forums, one player said the pet is in their collection after all. They opened a box on one character, got the error when they opened another on a second character, and think the pet is shared across the account. Nobody else has confirmed this. Blizzard's hotfix list hasn't changed since Fri 18 Dec, and ForeverChanges, the fan site that reads the game files, has found nothing new since Wed 23 Dec."
         }
       ]
     },
@@ -129,8 +129,8 @@
         {
           "heading": "Food and drink",
           "items": [
-            "24 foods and drinks now restore 25% more mana. The health they give doesn't change.",
-            "Morning Glory Dew now restores 611 mana, up from 489. Blessed Sunfruit Juice and Bottled Alterac Spring Water restore 919 over 30 seconds, up from 735.",
+            "Reputation drinks, battleground rations and foods that restore mana now restore 25% more mana. Ordinary drinks got the same boost on Tue 1 Dec. The health they give doesn't change.",
+            "Blessed Sunfruit Juice and Bottled Alterac Spring Water now restore 919 mana over 30 seconds, up from 735.",
             "Food that restores health and mana together gives more mana too. Enriched Manna Biscuit and Essence Mango restore 919, up from 735. Iron Rations restore 689, up from 551, and Field Rations 459, up from 367.",
             "Fishing: Raw Sagefish now restores 94 mana, up from 75, and Raw Greater Sagefish 263, up from 210."
           ]

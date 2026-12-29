@@ -79,7 +79,8 @@ a{color:inherit}
 .num{line-height:1.25;margin-top:3px;font-weight:600;color:var(--t2)}
 .num b{font-size:21px;font-weight:800;color:var(--t);font-variant-numeric:tabular-nums}
 .num.call b{font-size:16px;font-weight:700;border:2px dashed var(--t2);border-radius:99px;padding:1px 9px 2px}
-.why{margin-top:9px;max-width:36em}
+.does{margin-top:9px;max-width:34em;font-weight:680;line-height:1.36}
+.why{margin-top:5px;max-width:36em}
 .big .med{width:82px;height:82px;border-width:5px}
 .big h3,.big h4{font-size:26px}
 .big .num b{font-size:36px;line-height:1;letter-spacing:-.01em}

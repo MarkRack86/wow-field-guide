@@ -21,6 +21,7 @@ const { chromium, devices } = require('playwright');
           if (e.textContent.trim() && parseFloat(s.fontSize) < 13) out.push('small text: ' + e.textContent.slice(0, 30));
         }
         for (const e of document.querySelectorAll('.tabs a')) if (e.scrollWidth > e.clientWidth) out.push('tab ' + e.textContent);
+        for (const s of road.querySelectorAll('.stop')) for (const k of ['.does', '.why']) { const t = s.querySelector(k); if (!t || t.textContent.trim().length < 8) out.push('no ' + k + ' on ' + s.id); }
         if (road.querySelectorAll('.st').length !== 51) out.push('stones ' + road.querySelectorAll('.st').length);
         for (const s of road.querySelectorAll('.stop')) { const t = s.querySelector('.tr'); if (t.scrollHeight > t.clientHeight + 1) out.push('stones spill: ' + s.id); }
         if ([...document.querySelectorAll('.road')].filter(x => !x.hidden).length !== 1) out.push('more than one road');

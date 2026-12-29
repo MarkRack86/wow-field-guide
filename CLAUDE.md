@@ -59,7 +59,7 @@ Mark asked for the builds to be worked out from Blizzard's numbers, not copied f
 
 ## The talent walk-through: `roads.html`
 
-Mark asked on 29 Dec to be talked through the reason for every talent, as visually as possible, and wanted the result under More. It's one page with four roads, one for each plan: a stone for every point, coloured by its job, with the reason for each talent and what it adds. It opens on the road of the character you came from.
+Mark asked on 29 Dec to be talked through the reason for every talent, as visually as possible, and wanted the result under More. It's one page with four roads, one for each plan: a stone for every point, coloured by its job. Each talent has what it adds, what it does in bold (Mark asked for that on every one), and why it's there. It opens on the road of the character you came from.
 
 - It's made by `python3 tools/roads/build.py`, so don't edit `roads.html` by hand. The words and numbers are in `content.py`, the pictures that explain in `build.py`, the landscapes in `art.py`, the pictograms in `glyphs.py`. All the drawings are our own: no Blizzard art. The lettering is National Park (SIL Open Font License), in `fonts/`.
 - **When a plan changes, change `content.py` too.** `build.py` stops if a talent, a level or a count differs from the plans in `index.html`. The numbers come from `tools/sim/worth.py` (`dungeon.py` for Demonology): the plan with a talent against the plan without it. A talent the simulator can't show says "My call".

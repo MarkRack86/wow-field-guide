@@ -180,7 +180,7 @@ def road_svg(d, cls=''):
 
 
 def stop(r, s, k, seen, lvl):
-    n, pts, a, z, job, g, num, unit, why, o = s
+    n, pts, a, z, job, g, num, unit, does, why, o = s
     sid = '%s-%s' % (r['id'], slug(n))
     if sid in seen: sid += '-%d' % z
     seen.append(sid)
@@ -192,8 +192,8 @@ def stop(r, s, k, seen, lvl):
     where = '%d point%s, %s. %s.' % (pts, '' if pts == 1 else 's', 'at level 40' if not a else 'level %d' % a if a == z else 'levels %d to %d' % (a, z), 'Healing' if job == 'dam' and r['id'] == 'restoration' else NM[job])
     fig = '<div class="fg">%s</div>' % FIG[o['fig']]() if o.get('fig') else ''
     here = '<p class="here"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22V3" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><path d="M7 3L21 7.500L7 12Z" fill="#e2482f"/></svg>%s</p>' % E(o['here']) if SINGLE and o.get('here') else ''
-    return '<li class="%s" id="%s" data-a="%d" data-z="%d" style="--job:var(--%s)"><div class="tr" aria-hidden="true">%s%s</div><div class="bd"><div class="hd">%s<div><h%d>%s</h%d>%s</div></div><p class="vh">%s</p><p class="why">%s</p>%s</div>%s</li>' % (
-        cls, sid, a or 10, z, job, road_svg(d), st, med(g), lvl, E(n), lvl, nm, where, E(why), here, fig)
+    return '<li class="%s" id="%s" data-a="%d" data-z="%d" style="--job:var(--%s)"><div class="tr" aria-hidden="true">%s%s</div><div class="bd"><div class="hd">%s<div><h%d>%s</h%d>%s</div></div><p class="vh">%s</p><p class="does">%s</p><p class="why">%s</p>%s</div>%s</li>' % (
+        cls, sid, a or 10, z, job, road_svg(d), st, med(g), lvl, E(n), lvl, nm, where, E(does), E(why), here, fig)
 
 
 def tree(r, name, t, rows, first):
@@ -252,7 +252,7 @@ def page_road(r, nxt):
     h += '<article class="road" id="%s" style="%s" aria-label="%s, %s"%s>' % (r['id'], style(first), r['who'], r['name'], '' if SINGLE else ' data-read="%s"' % READ[r['who']])
     h += '<header class="top"><div class="sc">%s</div><div class="in intro"><div><h1>%s</h1><p class="lede">%s</p></div>' % (art.SCENES[r['hero']](), E(r['head']), E(r['lede']))
     trees = [tree(r, n, t, rows, k == 0) for k, (n, t, rows) in enumerate(r['trees'])]
-    h += '<div class="map" role="group" aria-label="The talent trees. Pick a talent to read why it is there.">%s<div class="side">%s%s</div><p class="tot">%s</p><p class="how">On the road below, each stone is one point, coloured by its job. <b>My call</b> marks a choice the simulator can’t measure.</p></div></div></header>' % (trees[0], ''.join(trees[1:]), key, E(r['total']))
+    h += '<div class="map" role="group" aria-label="The talent trees. Pick a talent to read why it is there.">%s<div class="side">%s%s</div><p class="tot">%s</p><p class="how">On the road below, each stone is one point, coloured by its job. <b>Bold text</b> says what the talent does, and the text under it why it’s there. <b>My call</b> marks a choice the simulator can’t measure.</p></div></div></header>' % (trees[0], ''.join(trees[1:]), key, E(r['total']))
     for ci, ch in enumerate(r['chapters']):
         h += '<section class="ch" style="%s">' % style(ch['g'])
         if ci: h += '<div class="sc">%s</div>' % art.SCENES[ch['g']]()

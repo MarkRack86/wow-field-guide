@@ -1,10 +1,10 @@
 {
  "refresh": {
-  "at": "2026-12-29T17:55:12Z",
+  "at": "2026-12-29T17:55:38Z",
   "ok": true,
   "date": "2026-12-29",
   "snapshot": "2026-12-29T17:14:53Z",
-  "new": true,
+  "new": false,
   "items": 894,
   "of": 947,
   "character": "synced",
@@ -15,10 +15,8 @@
   "notes": []
  },
  "speed": {
-  "at": "2026-12-29T17:55:11Z",
-  "ok": true,
-  "id": "2026-12-29T17",
-  "units": 112831,
-  "minutes": 60
+  "at": "2026-12-29T17:55:37Z",
+  "ok": false,
+  "reason": "no new snapshot since the last run"
  }
 }

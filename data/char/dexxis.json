@@ -1,21 +1,21 @@
 {
   "name": "Dexxis",
   "surname": "Zultano",
-  "level": 12,
+  "level": 13,
   "race": "Troll",
   "cls": "Warlock",
   "faction": "Horde",
   "ruleset": "Normal",
   "guild": null,
-  "xp": 1192,
+  "xp": 6555,
   "ilvl": null,
-  "login": 1798668479000,
-  "at": "2026-12-30T22:55:04Z",
+  "login": 1798674843000,
+  "at": "2026-12-30T23:55:04Z",
   "profs": [
     [
       "Tailoring",
-      65,
-      75,
+      83,
+      150,
       [
         6577,
         6578,
@@ -37,11 +37,13 @@
         2370,
         2371,
         2372,
+        2373,
         2378,
         2379,
         2380,
         2381,
         2383,
+        3973,
         4001,
         4002,
         4708,
@@ -50,22 +52,28 @@
         4304,
         52648,
         55424,
-        55366
+        55366,
+        55367
       ]
     ],
-    ["Enchanting",25,75,[7999,13137,7316,4289,4290,4291,4293,4297,52649,54213,54214]],
-    ["Cooking",15,75,[8616,1535,1537,4353,4354,4786,52640]],
+    [
+      "Enchanting",
+      50,
+      150,
+      [7999,13137,7316,4289,4290,4291,4292,4293,4297,4300,4301,52649,54213,54214]
+    ],
+    ["Cooking",15,75,[8616,1535,1536,1537,4353,4354,4786,52640]],
     ["Fishing",1,75,[4344]],
-    ["First Aid",64,150,[1838,1839,52641,54191,54192]]
+    ["First Aid",70,150,[1838,1839,52641,54191,54192]]
   ],
   "reps": [
     ["Thunder Bluff","Friendly",193,6000],
     ["Orgrimmar","Friendly",1303,6000],
     ["Darkspear Trolls","Friendly",2253,6000],
-    ["Argent Dawn","Neutral",350,3000],
-    ["Undercity","Neutral",2885,3000]
+    ["Argent Dawn","Neutral",650,3000],
+    ["Undercity","Friendly",485,6000]
   ],
-  "talents": [["Affliction",2,[["Improved Corruption",2]]]],
+  "talents": [["Affliction",4,[["Improved Corruption",4]]]],
   "qdone": [
     "A New Plague",
     "A Peon's Burden",
@@ -89,7 +97,10 @@
     "Lazy Peons",
     "Patience",
     "Prompt Potion Runner",
+    "Proof of Demise",
     "Proving Allegiance",
+    "Rear Guard Patrol",
+    "Remnants of War",
     "Report to Sen'jin Village",
     "Return the Book",
     "Return to the Magistrate",
@@ -104,6 +115,7 @@
     "The Argent Emissary",
     "The Binding",
     "The Chill of Death",
+    "The Cult of the Damned",
     "The Great Outdoors",
     "The Haunted Mills",
     "The Last Element",
@@ -111,30 +123,27 @@
     "The Mills Overrun",
     "The Prodigal Lich",
     "The Prodigal Lich Returns",
+    "Tomb Weed",
     "Vile Familiars",
     "WANTED: Maggot Eye",
     "Wayward Weapons",
     "Your Place in the World"
   ],
   "qnow": [
-    "A New Plague",
     "At War With The Scarlet Crusade",
+    "Bandarion Keep",
     "Delivery to Silverpine Forest",
-    "Proof of Demise",
     "Rear Guard Patrol",
-    "Remnants of War",
-    "The Cult of the Damned",
-    "The Family Crypt",
-    "Tomb Weed"
+    "The Family Crypt"
   ],
   "gear": {
-    "CHEST": [[2578,"Barbaric Linen Vest",{"T":2,"SP":2,"ARM":26}]],
+    "CHEST": [[2582,"Green Woolen Vest",{"SP":4,"P":4,"ARM":30}]],
     "WAIST": [[7026,"Linen Belt",{"ARM":9}]],
-    "LEGS": [[281283,"Patchwing Pants",{"I":2,"ARM":18}]],
-    "FEET": [[2569,"Linen Boots",{"T":2,"ARM":17}]],
-    "WRIST": [[3323,"Ghostly Bracers",{"I":1,"ARM":8}]],
-    "HANDS": [[4307,"Heavy Linen Gloves",{"SP":1,"ARM":12}]],
-    "BACK": [[2580,"Reinforced Linen Cape",{"SP":1,"ARM":11}]],
+    "LEGS": [[4309,"Handstitched Linen Britches",{"I":2,"SP":2,"ARM":23}]],
+    "FEET": [[4312,"Soft-soled Linen Boots",{"T":2,"SP":2,"ARM":20}]],
+    "WRIST": [[4308,"Green Linen Bracers",{"P":1,"ARM":10}]],
+    "HANDS": [[4310,"Heavy Woolen Gloves",{"I":2,"SP":2,"ARM":19}]],
+    "BACK": [[2584,"Woolen Cape",{"SP":1,"P":1,"ARM":15}]],
     "MAIN_HAND": [[767,"Long Bo Staff",{"DPS":4.2,"SPD":2.5}]],
     "RANGED": [[11287,"Lesser Magic Wand",{"SP":1,"DPS":11.3}]]
   }

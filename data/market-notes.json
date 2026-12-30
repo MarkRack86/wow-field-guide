@@ -1,6 +1,69 @@
 {
-  "checked": "2026-12-29T05:18:00Z",
+  "checked": "2026-12-30T05:13:00Z",
   "notes": [
+    {
+      "ids": [12364],
+      "date": "2026-12-30",
+      "text": "Blizzard’s 11 Dec hotfixes took it out of Damaged Undermine Supply Crates, which players buy with Tarnished Undermine Reals earned in endgame dungeons. Its notes up to 18 Dec don’t mention it again, and nor do the unlisted changes reported since 21 Dec. This guide has tracked it only since Sat 12 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [250375],
+      "date": "2026-12-30",
+      "text": "It teaches an elixir that has lasted 1 hour instead of 30 minutes since Blizzard’s 11 Dec hotfixes. Blizzard doesn’t name the elixirs, but Icy Veins lists this one. No hotfix has changed the recipe since: Blizzard’s notes up to 18 Dec don’t mention it, and nor do the unlisted changes reported since 21 Dec.",
+      "source": "Icy Veins",
+      "url": "https://www.icy-veins.com/wow-forever/news/consumable-economy-changing-in-future-forever-hotfix/"
+    },
+    {
+      "ids": [6275],
+      "date": "2026-12-30",
+      "text": "It teaches Greater Adept’s Robe, which a Journeyman Craftsman’s Writ asks for. Since Blizzard’s 8 Dec hotfixes that writ is a one-time quest that pays up to 1 gold, up from 50 silver. No hotfix has changed the pattern itself. This guide has tracked it only since Sat 12 Dec.",
+      "source": "RankedBoost",
+      "url": "https://rankedboost.com/world-of-warcraft/forever/recipes/pattern-greater-adepts-robe/"
+    },
+    {
+      "ids": [10559],
+      "date": "2026-12-30",
+      "text": "Expert Waylaid Crates of parts, from level 20, can be filled with 5 of them. You hand crates in for Merchant’s Favor, the currency for Forever’s new recipes. No hotfix has changed the tube lately: Blizzard’s notes from 5 Nov to 18 Dec don’t mention it, and nor do the unlisted changes reported since 21 Dec.",
+      "source": "wow.gg",
+      "url": "https://wow.gg/guides/merchants-favor"
+    },
+    {
+      "ids": [5774],
+      "date": "2026-12-30",
+      "text": "Blizzard’s 11 Nov hotfixes made the Green Silk Pack it teaches take 5 bolts of silk, up from 4, and gave it 12 slots. No hotfix has changed it since: Blizzard’s notes up to 18 Dec don’t mention it again, and nor do the unlisted changes reported since 21 Dec. This guide has tracked it only since Sat 12 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [3726],
+      "date": "2026-12-30",
+      "text": "Blizzard’s 1 Dec hotfixes made food heal 25% more, and no hotfix has changed it since: Blizzard’s notes up to 18 Dec don’t name it, and nor do the unlisted changes reported since 21 Dec. This guide has tracked it only since Wed 23 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [13858, 249232, 7059, 277012, 4308, 17035, 2324],
+      "date": "2026-12-30",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 5 Nov to 18 Dec don’t mention it, and nor do the unlisted changes reported since 21 Dec. This guide has tracked it only since Sat 12 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [4314, 3012],
+      "date": "2026-12-30",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 5 Nov to 18 Dec don’t mention it, and nor do the unlisted changes reported since 21 Dec. This guide has tracked it only since Wed 23 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [7067, 2313, 5051, 250947, 6522, 6358, 250932],
+      "date": "2026-12-30",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 5 Nov to 18 Dec don’t mention it, and nor do the unlisted changes reported since 21 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
     {
       "ids": [5766],
       "date": "2026-12-29",
@@ -1027,13 +1090,6 @@
       "ids": [9303, 250334, 13465, 2775, 6370, 13423, 4364],
       "date": "2026-11-30",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 25 Nov notes, doesn’t mention it, and nor do the unlisted changes reported up to 30 Nov.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-25-2026"
-    },
-    {
-      "ids": [13493, 13499, 11177, 13926, 9154, 18294, 2313, 250331, 250353, 250944, 4246, 5997, 4470, 4357, 5996, 6373, 8949],
-      "date": "2026-11-29",
-      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 25 Nov notes, doesn’t mention it, and nor do the unlisted changes reported up to 29 Nov.",
       "source": "Blizzard",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-25-2026"
     }

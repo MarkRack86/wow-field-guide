@@ -1,6 +1,24 @@
 {
-  "checked": "2026-12-30T05:11:00Z",
+  "checked": "2026-12-30T07:12:00Z",
   "entries": [
+    {
+      "date": "2026-12-28",
+      "label": "Mon 28 Dec",
+      "state": "new",
+      "title": "A sixth Winter Veil present, new to Forever, holds a toy",
+      "blocks": [
+        {
+          "items": [
+            "Warcraft Tavern says each character can open up to six presents, depending on level, until the Feast of Winter Veil ends on Sat 2 Jan.",
+            "One of them is new to Forever: the Winter Veil Gift. It holds a toy, the Festive Mystery Gift. The site doesn't say what level it needs or what the toy does.",
+            "The entry for Fri 25 Dec below lists the other presents."
+          ]
+        },
+        {
+          "note": "Warcraft Tavern, a fan news site, posted this on Mon 28 Dec. Blizzard hasn't listed the presents. ForeverChanges, the fan site that reads the game files, says the event ends at 6am realm time on Sat 2 Jan."
+        }
+      ]
+    },
     {
       "date": "2026-12-27",
       "label": "Sun 27 Dec",

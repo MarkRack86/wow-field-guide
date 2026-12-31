@@ -16,7 +16,7 @@ const SKIP = '.tablist,svg,.vh,.scroll,.tc-board,.scene';
     const D = who === 'druid', tag = (who || 'brakka') + ' ' + w + (scale ? ' large text' : ''), hash = () => p.evaluate(() => location.hash), go = t => p.evaluate(t => window.wowfGo(t), t), txt = s => p.evaluate(s => (document.querySelector(s) || {}).innerText || '', s), count = s => p.$$eval(s, l => l.filter(x => x.offsetParent).length);
     ok(await hash() === '#build', tag + ' starts on Build');
     const vis = await p.$$eval('.tab', t => t.filter(x => x.offsetParent).map(x => x.textContent.trim()));
-    ok(vis.join() === (D ? 'Build,Trader,More' : ['Build', who ? 'Cloth & dust' : 'Herbs & potions', 'Trader', 'More'].join()), tag + ' tabs ' + vis);  /* the Druid's professions aren't known yet, so it has nothing to sell or make */
+    ok(vis.join() === (D ? 'Build,Trader,Updates,More' : ['Build', who ? 'Cloth & dust' : 'Herbs & potions', 'Trader', 'Updates', 'More'].join()), tag + ' tabs ' + vis); if (!scale && w !== 320) ok(await p.$eval('.tablist', t => t.scrollWidth <= t.clientWidth + 1), tag + ' every tab in view');  /* the Druid's professions aren't known yet, so it has nothing to sell or make */
     ok(await p.evaluate(() => document.documentElement.getAttribute('data-cls')) === (D ? 'Druid' : who ? 'Warlock' : 'Shaman'), tag + ' its own land'); ok(await p.evaluate(() => document.fonts.check('16px Overpass')), tag + ' typeface');
     for (const t of ['build', 'stock', 'trade', 'more', 'talents', 'skillup', 'herbs', 'world', 'legacy', 'updates']) {
       const there = await p.evaluate(t => { const i = [...document.querySelectorAll('[role=tab]')].findIndex(x => x.dataset.token === t); if (i < 0) return false; window.wowfGo(t); return true; }, t);
@@ -38,7 +38,7 @@ const SKIP = '.tablist,svg,.vh,.scroll,.tc-board,.scene';
     if (w === 390 && !scale) {
       await p.evaluate(() => { localStorage.removeItem('wowf-open'); }); await p.reload(); await p.waitForTimeout(1500);
       /* More, the way back, arrow keys, old links */
-      await p.click('#tab-more'); await p.waitForTimeout(80); ok(await count('#more-list .row-go') === (who ? 6 : 7), tag + ' more list'); ok(await p.getAttribute('#more-roads', 'href') === 'roads.html#' + (D ? 'cat' : who ? 'affliction' : 'enhancement'), tag + ' walk-through opens on its road');
+      await p.click('#tab-more'); await p.waitForTimeout(80); ok(await count('#more-list .row-go') === (who ? 5 : 6), tag + ' more list'); ok(await p.getAttribute('#more-roads', 'href') === 'roads.html#' + (D ? 'cat' : who ? 'affliction' : 'enhancement'), tag + ' walk-through opens on its road');
       await p.click('#more-list [data-goto="legacy"]'); await p.waitForTimeout(100); ok(await hash() === '#legacy' && await p.evaluate(() => document.getElementById('tab-more').classList.contains('sub-on')), tag + ' legacy opens');
       await p.click('#panel-legacy .crumb'); await p.waitForTimeout(80); ok(await hash() === '#more', tag + ' back to more');
       await p.focus('#tab-more'); await p.keyboard.press('ArrowRight'); ok(await hash() === '#build', tag + ' arrow wraps'); await p.keyboard.press('ArrowLeft'); ok(await hash() === '#more', tag + ' arrow back');
@@ -75,9 +75,9 @@ const SKIP = '.tablist,svg,.vh,.scroll,.tc-board,.scene';
       if (!D) await p.click('[data-mat][open] .row-body > p > [data-item]'); await p.waitForTimeout(500); ok(await hash() === '#trade' && await count('#mk-legend li') <= 2, tag + ' chart from a line'); const c0 = await count('#mk-legend li');
       await p.fill('#mk-add', 'mageweave clo'); await p.click('#mk-add-form button'); await p.waitForTimeout(150); ok(await count('#mk-legend li') === c0 + 1 && /Mageweave Cloth added/.test(await p.textContent('#mk-add-msg')), tag + ' add to chart ' + await p.textContent('#mk-add-msg'));
       await p.click('[data-unchart] >> nth=0'); await p.waitForTimeout(100); ok(await count('#mk-legend li') === c0, tag + ' take off'); await p.click('input[name=mkmode] >> nth=1', { force: true }); await p.waitForTimeout(80); ok(/100/.test(await p.textContent('#mk-chart-note')), tag + ' rebased'); await p.click('input[name=mkmode] >> nth=0', { force: true });
-      /* Trader: the money, a trade, the landscape's reading */
+      /* Trader: the money, a trade, when the prices are from, a day's prices on the chart */
       await go('trade'); ok(/\d/.test(await txt('#tr-top h1')) && await count('[data-trade]') > 0, tag + ' trades: ' + await txt('#tr-top h1')); await p.click('[data-trade] > summary >> nth=0'); await p.waitForTimeout(80); ok(/Price chart/.test(await txt('[data-trade][open]')), tag + ' a trade opens');
-      await p.evaluate(() => window.scrollTo(0, 0)); const bx = await (await p.$('#tr-scene')).boundingBox(); await p.mouse.move(bx.x + 60, bx.y + 60); await p.waitForTimeout(60); ok(await count('#tr-scene .tip') === 1, tag + ' price on the landscape');
+      ok(/^Updated .*\d(am|pm)\. (Next update about \d|The next update is late)/.test(await txt('#tr-at')), tag + ' updated: ' + await txt('#tr-at')); await p.evaluate(() => window.scrollTo(0, 0)); const bx = await (await p.$('#tr-scene .bar, #tr-scene .bar-on')).boundingBox(); await p.mouse.move(bx.x + 3, bx.y + 3); await p.waitForTimeout(60); ok(/ to /.test(await txt('#tr-scene .tip')), tag + ' a day on the chart: ' + await txt('#tr-scene .tip'));
       await p.fill('#tr-gold', '0.2'); await p.keyboard.press('Tab'); await p.waitForTimeout(200); ok(await p.evaluate(() => window.WOWF_TRADE.trades(2000).every(x => x.buy * x.units <= 1001 && x.profit > 0)), tag + ' within the budget'); await p.fill('#tr-gold', '5'); await p.keyboard.press('Tab');
       /* the level, text size, Skill-up, Talents, Legacy, Updates */
       await go('build'); ok(!D || await count('#mast-set') === 0, tag + ' settings closed once the level is set'); await p.click('#set-btn'); ok(await count('#mast-set') === 1 && /Prices/.test(await txt('#fresh-body')), tag + ' settings: ' + await txt('#fresh-body')); const was = +(/\d+/.exec(await txt('#bb-root h2')) || [0])[0]; await p.click('#lvl-up'); await p.waitForTimeout(150); ok(new RegExp('at ' + (was + 1)).test(await txt('#bb-root h2')), tag + ' level up from ' + was); await p.click('#lvl-down');
@@ -87,7 +87,7 @@ const SKIP = '.tablist,svg,.vh,.scroll,.tc-board,.scene';
       if (!D) await p.click('#tc-sync-on', { force: true }); await p.waitForTimeout(80); await p.click('#tc-match'); await p.waitForTimeout(80); ok(/On plan/.test(await txt('#tc-vs-title')), tag + ' match plan'); await p.click('#tc-undo'); if (!D) await p.click('#tc-sync-on', { force: true });
       await go('legacy'); await p.click('#lg-trees [data-d="-1"][aria-disabled="false"] >> nth=0'); await p.waitForTimeout(60); ok(/15 of 16/.test(await txt('#lg-used')), tag + ' legacy point'); await p.click('#lg-reset');
       await go('updates'); const u0 = await count('#upd-list > .row'); await p.click('#upd-older'); ok(await count('#upd-list > .row') > u0, tag + ' older notes');
-      await go('trade'); await p.evaluate(() => window.scrollTo(0, 0)); await p.click('#cb-who-opts label >> nth=' + (who ? 0 : 1)); await p.waitForTimeout(2100); ok(await txt('#tab-stock') === (who ? 'Herbs & potions' : 'Cloth & dust'), tag + ' switched');
+      await go('trade'); await p.evaluate(() => window.scrollTo(0, 0)); await p.click('#cb-who-opts label >> nth=' + (who ? 0 : 1)); await p.waitForTimeout(2100); ok(await p.textContent('#tab-stock') === (who ? 'Herbs & potions' : 'Cloth & dust'), tag + ' switched');
       ok(!errs.length, tag + ' errors after ' + errs.join('; '));
     }
     await ctx.close();

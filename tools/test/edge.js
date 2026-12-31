@@ -1,7 +1,7 @@
 /* The less usual visits: a first visit, back after a while, an alt Blizzard hasn't found, an alt of another class, no data, a
    page left open, no trades, and what a screen reader needs. Run it like page.js. */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
-const RAW = fs.readFileSync(path.join(__dirname, '../../data/latest.json'), 'utf8'), DOCS = JSON.parse(RAW).docs, LAST = Object.keys(DOCS).filter(k => /^prices/.test(k)).sort().pop();
+const BASE = process.env.BASE || 'http://127.0.0.1:8765/index.html', RAW = fs.readFileSync(path.join(__dirname, '../../data/latest.json'), 'utf8'), DOCS = JSON.parse(RAW).docs, LAST = Object.keys(DOCS).filter(k => /^prices/.test(k)).sort().pop();
 let fails = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fails++; console.log('FAIL', m); } else if (process.env.SHOW) console.log('ok', m); };
 (async () => {
   const b = await chromium.launch();
@@ -10,7 +10,7 @@ let fails = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fails++; console.log
     p.serve = edit; await p.route('**/data/latest.json', r => { const e = p.serve; if (e === 'fail') return r.fulfill({ status: 500, body: '' }); let d = JSON.parse(RAW); if (e) d = e(d) || d; r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(d) }); });
     if (opt && opt.clock) await p.clock.install({ time: opt.clock });
     await p.addInitScript(([who, store]) => { if (!localStorage.getItem('init')) { localStorage.setItem('init', '1'); if (who !== null) localStorage.setItem('wowf-who', JSON.stringify(who)); Object.keys(store || {}).forEach(k => localStorage.setItem(k, JSON.stringify(store[k]))); } }, [who, store]);
-    await p.goto('http://127.0.0.1:8765/index.html'); if (opt && opt.clock) await p.clock.runFor(3000); await p.waitForTimeout(1400); return p;
+    await p.goto(BASE); if (opt && opt.clock) await p.clock.runFor(3000); await p.waitForTimeout(1400); return p;
   }
   const txt = (p, s) => p.evaluate(s => (document.querySelector(s) || {}).innerText || '', s), go = (p, t) => p.evaluate(t => window.wowfGo(t), t);
   const all = async (p, tag) => {
@@ -40,12 +40,12 @@ let fails = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fails++; console.log
   /* no data */
   p = await page('', null, 'fail'); await p.waitForTimeout(400); ok(/couldn’t load/.test(await txt(p, '#late-note')), 'no data: ' + await txt(p, '#late-note')); await go(p, 'trade'); ok(/couldn’t load/.test(await txt(p, '#tr-top')), 'no data: trader'); await all(p, 'no data'); await p.context().close();
   /* no money, so no trades; and old prices */
-  p = await page('', { 'wowf-gold': 1 }, d => { d.docs[LAST].at = new Date(Date.now() - 6 * 36e5).toISOString(); }); await go(p, 'trade'); ok(/Nothing worth trading/.test(await txt(p, '#tr-top h1')), 'no trades: ' + await txt(p, '#tr-top h1')); ok(/late/.test(await txt(p, '#late-note')), 'late prices: ' + await txt(p, '#late-note')); await all(p, 'no trades'); await p.context().close();
-  /* no daily lows and highs, as an older refresh writes it: the Trader's landscape uses each day's price instead */
-  p = await page('', null, d => { delete d.docs['range/days']; }); await go(p, 'trade'); ok(await p.evaluate(() => document.querySelectorAll('#tr-scene svg path').length > 3), 'no daily ranges: landscape'); await all(p, 'no daily ranges'); await p.context().close();
+  p = await page('', { 'wowf-gold': 1 }, d => { d.docs[LAST].at = d.docs[LAST].snap = new Date(Date.now() - 6 * 36e5).toISOString(); }); await go(p, 'trade'); ok(/Nothing worth trading/.test(await txt(p, '#tr-top h1')), 'no trades: ' + await txt(p, '#tr-top h1')); ok(/late/.test(await txt(p, '#late-note')), 'late prices: ' + await txt(p, '#late-note')); await all(p, 'no trades'); await p.context().close();
+  /* no daily lows and highs, as an older refresh writes it: the Trader's chart has each day's price instead */
+  p = await page('', null, d => { delete d.docs['range/days']; }); await go(p, 'trade'); ok(await p.evaluate(() => document.querySelectorAll('#tr-scene circle.bar, #tr-scene circle.bar-on').length > 4) && /Each dot/.test(await txt(p, '.fig')), 'no daily ranges: chart'); await all(p, 'no daily ranges'); await p.context().close();
   /* the page left open: new data after the hour */
   const t0 = new Date(Date.parse(DOCS[LAST].at) + 20 * 6e4), t1 = new Date(t0.getTime() + 35 * 6e4); p = await page('', null, null, { clock: t0 }); const f0 = await p.textContent('#fresh-body');
-  p.serve = d => { d.built = 'later'; d.docs[LAST].at = t1.toISOString(); d.docs['char/current'].level = lvl + 1; d.docs['char/current'].at = t1.toISOString(); }; await p.clock.runFor(46 * 6e4); await p.waitForTimeout(800); await p.clock.runFor(1000); const f1 = await p.textContent('#fresh-body');
+  p.serve = d => { d.built = 'later'; d.docs[LAST].at = d.docs[LAST].snap = t1.toISOString(); d.docs['char/current'].level = lvl + 1; d.docs['char/current'].at = t1.toISOString(); }; await p.clock.runFor(46 * 6e4); await p.waitForTimeout(800); await p.clock.runFor(1000); const f1 = await p.textContent('#fresh-body');
   ok(f0 !== f1 && f1.indexOf(String(t1.getMinutes()).padStart(2, '0') + (t1.getHours() < 12 ? 'am' : 'pm')) > 0, 'stays fresh: ' + f0 + ' -> ' + f1); ok(new RegExp('at ' + (lvl + 1)).test(await txt(p, '#bb-root h2')), 'level follows: ' + await txt(p, '#bb-root h2')); ok(!p.errs.length, 'open page errors ' + p.errs);
   /* names, labels and links */
   const a = await p.evaluate(() => { for (let i = 0; i < 3; i++) document.querySelectorAll('details:not([open])').forEach(d => d.open = true); const ids = {}, by = s => [...document.querySelectorAll(s)]; by('[id]').forEach(e => { ids[e.id] = (ids[e.id] || 0) + 1; });

@@ -1,6 +1,6 @@
 /* The parts every page is made of: lines that open, key figures, and the landscapes at the top. The landscapes are drawn from
-   the numbers the pages pass in: the road to 60 on Build (climb), what your herbs are worth on Herbs & potions (peaks), and an
-   item's last week on Trader (trade). The far ridges are only scenery: red rock for a Shaman, green isles for a Warlock, a fir forest
+   the numbers the pages pass in: the road to 60 on Build (climb) and what your herbs are worth on Herbs & potions (peaks). Trader has a
+   plain chart instead: the item's last week, a bar a day, and the trade beside it (trade). The far ridges are only scenery: red rock for a Shaman, green isles for a Warlock, a fir forest
    for a Druid.
    Shared as window.WOWF_LOOK. */
 (function () {
@@ -111,6 +111,11 @@
   function text(x, y, s, o) { o = o || {}; return '<text' + (o.cls ? ' class="' + o.cls + '"' : '') + ' x="' + f1(x) + '" y="' + f1(y) + '"' + (o.end ? ' text-anchor="end"' : o.mid ? ' text-anchor="middle"' : '') + '>' + s + '</text>'; }
   /* Rough width of a label, for keeping labels apart. */
   function wide(s, k) { return s.length * 6.9 * k; }
+  /* A label's real width, in pixels. */
+  var pen = null;
+  function tw(s, px, weight) {
+    try { pen = pen || document.createElement('canvas').getContext('2d'); pen.font = weight + ' ' + px + 'px Overpass, "Segoe UI", "Helvetica Neue", Arial, sans-serif'; return pen.measureText(s).width; } catch (e) { return String(s).length * px * 0.56; }
+  }
 
   var KINDS = {
     /* The road from your level to 60. data: [[level, value], ...]; stops: [[level, name], ...]; say(level, value): what a tap shows. */
@@ -158,18 +163,57 @@
       });
       return { H: H, g: g };
     },
-    /* An item's last days, and the trade. days: [[low, high], ...], oldest first (or [price, price]); buy, sell: prices; now, list: their labels. */
+    /* One trade, against the item's last week. days: [[low, high, name], ...], oldest first and today last. Each is a bar from the
+       day's lowest price to its highest, green where it's at or over the selling price (not when plain). buy, sell: prices; now, list:
+       what to call them, [words, price]; gain: what each one makes, [amount, words, shorter words]; top: where the scale stops (a bar
+       that goes on past it gets a point); one: the data has a single price a day. */
     trade: function (s, W, k) {
-      var H = 206 + 30 * k, pad = Math.max(20, (W - 992) / 2 + 20), x1 = W - pad, xn = pad + (x1 - pad) * (W < 560 ? 0.62 : 0.74), base = H - 26 * k, n = s.days.length, r = 7;
-      var hi = Math.max.apply(null, s.days.map(function (d) { return d[1]; }).concat([s.sell])), cap = Math.min(hi, s.sell * 3.2), Y = function (v) { return base - Math.min(v, cap) / cap * (base - 46 * k); }, X = function (i) { return n > 1 ? pad + i / (n - 1) * (xn - pad) : xn; };
-      var hs = s.days.map(function (d, i) { return [X(i), Y(d[1])]; }), ls = s.days.map(function (d, i) { return [X(i), Y(d[0])]; });
-      hs[n - 1][1] = Math.min(hs[n - 1][1], Y(s.buy)); ls[n - 1][1] = Y(s.buy);
-      var yb = Y(s.buy), ys = Y(s.sell), end = x1 - 10, g = ridges(W, H - 8);
-      g += '<path class="back" d="' + area(hs.concat([[xn + (x1 - xn) * 0.55, Math.max(yb, hs[n - 1][1]) + (base - yb) * 0.4], [x1, base - 4]]), W, H) + '"/><path class="land" d="' + area(ls.concat([[xn + (x1 - xn) * 0.6, yb + (base - yb) * 0.55], [x1, base]]), W, H) + '"/>';
-      g += '<path class="mark" d="M' + f1(pad) + ',' + f1(ys) + 'H' + f1(end - r - 3) + '"/>';
-      g += '<path class="route" d="M' + f1(xn) + ',' + f1(yb) + 'C' + [xn + (end - xn) * 0.55, yb, end - (end - xn) * 0.35, ys, end, ys].map(f1).join(',') + '"/><circle class="pin" cx="' + f1(xn) + '" cy="' + f1(yb) + '" r="' + r + '"/><circle class="stop" cx="' + f1(end) + '" cy="' + f1(ys) + '" r="' + r + '"/>';
-      g += text(x1, ys - 13 * k, esc(s.list), { cls: 'strong', end: 1 }) + (yb + 24 * k > base + 3 ? text(xn - 12, yb + 4.5 * k, esc(s.now), { cls: 'strong', end: 1 }) : text(xn, yb + 24 * k, esc(s.now), { cls: 'strong', mid: 1 })) + (s.reach ? text(pad, ys - 9 * k, esc(s.reach)) : '') + text(pad, H - 6 * k, esc(s.from), { cls: 'soft' }) + text(xn, H - 6 * k, 'Today', { cls: 'soft', mid: 1 });
-      return { H: H, g: g, near: s.say ? function (x) { if (x > xn + 14) return null; var i = Math.max(0, Math.min(n - 1, Math.round((x - pad) / ((xn - pad) || 1) * (n - 1)))); return { x: X(i), y: Y(s.days[i][1]), t: s.say(i) }; } : null };
+      var pad = Math.max(20, (W - 992) / 2 + 20), wideish = W >= 640, n = s.days.length, all = s.days.map(function (d) { return d[0]; }).concat([s.buy, s.sell]), lo = Math.min.apply(null, all), cap = s.top, P = wideish ? 190 : 168, line = 15.5 * k, y0 = lo - (cap - lo) * 0.08;
+      /* the words on the right: on a wide screen each is one line. The cost's go under its line, so the scale leaves them room */
+      var sellT = wideish ? [s.list.join(' ')] : s.list, buyT = wideish ? [s.now.join(' ')] : s.now, x9 = W - pad, room = (buyT.length * line + 9 * k) / P;
+      if ((s.buy - y0) / (cap - y0) < room) y0 = (s.buy - room * cap) / (1 - room);
+      var step = 1, raw = (cap - y0) / 3.4;
+      while (step * 10 <= raw) step *= 10;
+      step *= raw / step >= 5 ? 5 : raw / step >= 2 ? 2 : 1;
+      var grid = [];
+      for (var g0 = Math.max(1, Math.ceil(y0 / step)) * step; g0 <= cap; g0 += step) if ((g0 - y0) / (cap - y0) * P > 9 * k) grid.push([g0, s.money(g0)]);  /* no label down in the ground */
+      var gut = Math.max.apply(null, grid.map(function (g) { return tw(g[1], 12 * k, 400); }).concat([0])) + 10;
+      var R = 17 + Math.max.apply(null, sellT.concat(buyT).map(function (t) { return tw(t, 13 * k, 800); }).concat([tw(s.gain[0], 15 * k, 800), tw(wideish ? s.gain[1] : s.gain[2], 13 * k, 400)]));
+      var xr = x9 - R, x0 = pad + gut, col = (xr - x0) / n, bw = Math.max(5, Math.min(30, col * 0.62)), over = (cap - s.sell) / (cap - y0) * P, headroom = Math.max(6, sellT.length * line + 9 * k - over);
+      var base = headroom + P, H = base + 30 * k, Y = function (v) { return base - (Math.min(v, cap) - y0) / (cap - y0) * P; }, X = function (i) { return x0 + (i + 0.5) * col; }, ys = Y(s.sell), yb = Y(s.buy), g = '';
+      grid.forEach(function (q) { g += '<path class="grid" d="M' + f1(x0) + ',' + f1(Y(q[0])) + 'H' + f1(xr) + '"/>' + text(pad, Y(q[0]) + 4 * k, esc(q[1]), { cls: 'soft tick' }); });
+      s.days.forEach(function (d, i) {
+        var x = X(i), a = Y(d[0]), b = Y(d[1]), open = d[1] > cap, r = Math.min(4, bw / 2), up = !s.plain;
+        if (s.one) {
+          var c = up && d[1] >= s.sell ? 'bar-on' : 'bar', q = Math.min(5.5, bw / 2);
+          g += open ? '<path class="' + c + '" d="M' + f1(x) + ',' + f1(b - 2) + 'L' + f1(x + q * 1.15) + ',' + f1(b + q * 1.8) + 'H' + f1(x - q * 1.15) + 'Z"/>' : '<circle class="' + c + '" cx="' + f1(x) + '" cy="' + f1(b) + '" r="' + f1(q) + '"/>';
+          return;
+        }
+        if (a - b < 5) { a = Math.min(base - 1, (a + b) / 2 + 2.5); b = a - 5; }
+        var box = function (cls, top, foot, tip, round) {  /* tip: the bar goes on over the top of the scale. round: its foot is the day's lowest price */
+          var l = x - bw / 2, e = x + bw / 2, t = tip ? 'L' + f1(l) + ',' + f1(top + bw * 0.42) + 'L' + f1(x) + ',' + f1(top) + 'L' + f1(e) + ',' + f1(top + bw * 0.42) : 'V' + f1(top + r) + 'Q' + f1(l) + ',' + f1(top) + ' ' + f1(l + r) + ',' + f1(top) + 'H' + f1(e - r) + 'Q' + f1(e) + ',' + f1(top) + ' ' + f1(e) + ',' + f1(top + r);
+          return '<path class="' + cls + '" d="M' + f1(l) + ',' + f1(round ? foot - r : foot) + t + 'V' + f1(round ? foot - r : foot) + (round ? 'Q' + f1(e) + ',' + f1(foot) + ' ' + f1(e - r) + ',' + f1(foot) + 'H' + f1(l + r) + 'Q' + f1(l) + ',' + f1(foot) + ' ' + f1(l) + ',' + f1(foot - r) : '') + 'Z"/>';
+        };
+        if (!up || d[1] < s.sell) g += box('bar', b, a, open, true);
+        else if (d[0] >= s.sell) g += box('bar-on', b, a, open, true);
+        else g += box('bar', b, a, open, true) + box('bar-on', Math.min(b, ys - 3), ys, open, false);
+      });
+      g += '<path class="land" d="M0,' + H + 'V' + f1(base) + 'H' + W + 'V' + H + 'Z"/>';
+      /* the days' names, counted back from today so that none touch */
+      var every = 1, nameW = Math.max.apply(null, s.days.slice(0, -1).map(function (d) { return tw(d[2], 12 * k, 400); }).concat([0])) + 3, last = s.days[n - 1][2];
+      while (every < n && every * col < nameW) every++;
+      s.days.forEach(function (d, i) { if (i < n - 1 && (n - 1 - i) % every === 0) g += text(X(i), base + 19 * k, esc(d[2]), { cls: 'soft tick', mid: 1 }); });
+      g += text(Math.max(X(n - 1) - tw(last, 13 * k, 800) / 2, X(n - 1 - every) + nameW / 2 + 4), base + 19 * k, esc(last), { cls: 'strong tick' });
+      /* the trade: what it costs now, the price to sell at, and what's left in between */
+      var ax = xr + 5, tx = xr + 17, gap = yb - ys;
+      g += '<path class="sell-l" d="M' + f1(x0) + ',' + f1(ys) + 'H' + f1(x9) + '"/><path class="buy-l" d="M' + f1(X(n - 1)) + ',' + f1(yb) + 'H' + f1(x9) + '"/><circle class="dot" cx="' + f1(X(n - 1)) + '" cy="' + f1(yb) + '" r="6"/>';
+      if (gap > 16) g += '<path class="gain" d="M' + f1(ax) + ',' + f1(yb - 3) + 'V' + f1(ys + 9) + 'M' + f1(ax - 4.5) + ',' + f1(ys + 10.5) + 'L' + f1(ax) + ',' + f1(ys + 4.5) + 'L' + f1(ax + 4.5) + ',' + f1(ys + 10.5) + '"/>';
+      sellT.forEach(function (t, i) { g += text(tx, ys - 7 * k - (sellT.length - 1 - i) * line, esc(t), { cls: 'strong' }); });
+      buyT.forEach(function (t, i) { g += text(tx, yb + 15 * k + i * line, esc(t), { cls: 'strong' }); });
+      var words = wideish ? s.gain[1] : s.gain[2], mid = (ys + yb) / 2;
+      if (gap >= 38 * k) g += text(tx, mid - 1 * k, esc(s.gain[0]), { cls: 'made' }) + text(tx, mid + 14 * k, esc(words), { cls: 'soft' });
+      else if (gap >= 20 * k) g += text(tx, mid + 5 * k, esc(s.gain[0]), { cls: 'made' });
+      return { H: H, g: g, near: function (x) { if (x < x0 - 4 || x > xr + 4) return null; var i = Math.max(0, Math.min(n - 1, Math.floor((x - x0) / col))); return { x: X(i), y: Y(s.days[i][1]), t: s.say(i) }; } };
     },
     /* Only scenery, under the title of the other pages. */
     low: function (s, W) { return { H: 84, g: ridges(W, 84, 0.56) + '<path class="land" d="M0,84V78C' + [W * 0.25, 70, W * 0.4, 82, W * 0.62, 77].map(f1).join(',') + 'C' + [W * 0.8, 73, W * 0.9, 78, W, 75].map(f1).join(',') + 'V84Z"/>' }; }
@@ -194,7 +238,7 @@
   function hide(el) { var g = el.querySelector('.read'), t = el.querySelector('.tip'); if (g) g.setAttribute('visibility', 'hidden'); if (t) t.hidden = true; }
   var ro = null;
   try { ro = new ResizeObserver(function (l) { l.forEach(function (x) { if (x.target.clientWidth && x.target.clientWidth !== x.target.__w) draw(x.target); }); }); } catch (e) {}
-  /* Put a landscape in el, or change the one there. spec.kind: climb, peaks, trade or low; spec.label describes it for a screen reader. */
+  /* Put a landscape (or the Trader's figure) in el, or change the one there. spec.kind: climb, peaks, trade or low; spec.label describes it for a screen reader. */
   function scene(el, spec) {
     if (!el) return;
     var first = !el.__scene;

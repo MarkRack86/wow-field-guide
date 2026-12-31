@@ -1020,9 +1020,12 @@
     if (new Date(n.getTime() - 864e5).toDateString() === d.toDateString()) return 'yesterday ' + hm;
     return wdFmt.format(d) + ' ' + hm;
   }
+  /* When the prices here are from: the time of Blizzard's snapshot. It takes one an hour, and the page has it about five minutes later. */
+  function pricesAt() { var d = latest(), t = d ? Date.parse(d.snap || d.at || d.d + 'T04:00:00Z') : NaN; return isNaN(t) ? null : t; }
+  function nextPrices() { var t = pricesAt(); return t == null ? null : t + 65 * 6e4; }
   function hotfixAt() { var p = $('#panel-updates'), t = Date.parse(p && p.getAttribute('data-checked') || ''); return isNaN(t) ? null : t; }
   function renderFresh() {
-    var d = days.length ? days[days.length - 1] : null, nowT = Date.now(), parts = [];
+    var nowT = Date.now(), parts = [];
     function part(label, t, maxH, tab) {
       if (t == null || isNaN(t)) return '<button type="button" class="fr" data-goto="' + tab + '">' + label + ' <span class="fr-t">not yet</span></button>';
       var late = nowT - t > maxH * 36e5;
@@ -1030,15 +1033,15 @@
         ' <span class="fr-t">' + esc(when(t)) + (late ? ', late' : '') + '</span></button>';
     }
     if (!loaded) parts.push('<span class="fr">Prices <span class="fr-t">loading</span></span>');
-    else parts.push(part('Prices', d ? Date.parse(d.at || (d.d + 'T04:00:00Z')) : null, 3, 'trade'));
+    else parts.push(part('Prices', pricesAt(), 3, 'trade'));
     if (CH || loaded) parts.push(part(CH && CH.name ? esc(CH.name) : 'Character', CH && CH.at && !CH.stub ? Date.parse(CH.at) : null, 3, 'build'));
     parts.push(part('Hotfixes', hotfixAt(), 30, 'updates'));
     var h = parts.join('');
     if (h !== lastFresh) { lastFresh = h; freshEl.innerHTML = h; }
     /* Late prices are worth saying on every page; the rest waits behind the button beside the characters. */
-    var pt = d ? Date.parse(d.at || (d.d + 'T04:00:00Z')) : NaN, old = loaded && !(nowT - pt <= 3 * 36e5);
+    var pt = pricesAt(), old = loaded && !(pt != null && nowT - pt <= 3 * 36e5);
     lateEl.hidden = !old;
-    if (old) lateEl.textContent = isNaN(pt) ? 'Prices couldn’t load. Try again in a while.' : 'These prices are from ' + when(pt) + ': the hourly read is late.';
+    if (old) lateEl.textContent = pt == null ? 'Prices couldn’t load. Try again in a while.' : 'These prices are from ' + when(pt) + ': the hourly read is late.';
   }
   setInterval(renderFresh, 60000);
 
@@ -1093,7 +1096,7 @@
     esc: esc, plural: plural, listAnd: listAnd, nm: nm, money: money, parseMoney: parseMoney, median: median, store: store, when: when,
     ch: function () { return CH; }, who: WHO, charLevel: charLevel, hasProf: hasProf, myProfs: myProfs,
     profSkill: profSkill, herbSkill: herbSkill, curFor: curFor, rankHint: rankHint, myMats: myMats, makeWord: makeWord,
-    isLoaded: function () { return loaded; }, latest: latest, tracked: tracked, now: now, usual: usual, change: change, pos: pos, posHtml: posHtml, range: range, spanDays: spanDays, dayLabel: dayLabel, thin: thin,
+    isLoaded: function () { return loaded; }, latest: latest, pricesAt: pricesAt, nextPrices: nextPrices, tracked: tracked, now: now, usual: usual, change: change, pos: pos, posHtml: posHtml, range: range, spanDays: spanDays, dayLabel: dayLabel, thin: thin,
     sellNet: sellNet, safeNet: safeNet, safeOut: safeOut, bestOut: bestOut, unitCost: unitCost, rate: rate, rateText: rateText,
     book: function (id) { var b = BOOK[id]; return Array.isArray(b) ? b : null; }, gearPrices: function () { return GEARP; },
     deals: deals, bigMoves: bigMoves, supplyText: supplyText, whyHtml: whyHtml, note: function (id) { var a = NOTES[id]; return a && a[0] || null; },
@@ -1145,7 +1148,7 @@
   function takePrices(docs) {
     days = Object.keys(docs).filter(function (k) { return /^prices\/\d{4}-\d{2}-\d{2}$/.test(k); }).sort().map(function (k) {
       var v = docs[k] || {};
-      return { d: String(v.d || k.slice(7)), at: typeof v.at === 'string' ? v.at : '', src: v.src, m: v.m && typeof v.m === 'object' ? v.m : {} };
+      return { d: String(v.d || k.slice(7)), at: typeof v.at === 'string' ? v.at : '', snap: typeof v.snap === 'string' ? v.snap : '', src: v.src, m: v.m && typeof v.m === 'object' ? v.m : {} };
     }).filter(function (d) { return d.src === 'blizzard'; });
     FIRSTDAY = null;
     SPD = Object.keys(docs).filter(function (k) { return k.indexOf('speed/') === 0; }).sort().slice(-24)
@@ -1247,9 +1250,12 @@
     });
   }
   load().then(null, function () { loaded = true; renderAll(); });
-  /* Prices are read every hour. When you come back to a page that has been open a while, fetch them again. */
-  function reload() { if (Date.now() - FETCHED >= 10 * 6e4) load().then(null, function () {}); }
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') reload(); });
-  window.addEventListener('pageshow', function (e) { if (e.persisted) reload(); });
-  setInterval(function () { if (document.visibilityState === 'visible') reload(); }, 15 * 6e4);
+  /* Fetch the data again once this copy is so many minutes old. When new prices are due, look every two minutes until they come. */
+  function reload(age) {
+    var next = nextPrices(), over = next ? Date.now() - next : -1;
+    if (Date.now() - FETCHED >= (over >= 0 && over < 30 * 6e4 ? 2 : age) * 6e4) load().then(null, function () {});
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') reload(10); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) reload(10); });
+  setInterval(function () { if (document.visibilityState === 'visible') reload(15); }, 6e4);
 })();

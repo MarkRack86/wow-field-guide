@@ -86,11 +86,12 @@ b,strong{font-weight:700}
 .fr.late,.fr.late .fr-t{color:var(--bad)}
 .late-note{margin-top:.5rem;font-size:.9375rem;font-weight:700;color:var(--bad)}
 .tabbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;margin-bottom:-1px;padding-bottom:1px}
-.tb-row{display:flex;align-items:stretch;justify-content:space-between;gap:.5rem}
-.tablist{position:relative;display:flex;gap:1.25rem;flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+.tb-row{display:flex;align-items:stretch;justify-content:space-between;gap:.5rem;container-type:inline-size}
+.tablist{position:relative;display:flex;gap:clamp(.7rem,calc((100cqi - 16.7rem) / 4),1.25rem);flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
 .tablist::-webkit-scrollbar{display:none}
 .tab{appearance:none;flex:none;border:0;border-bottom:3px solid transparent;background:none;padding:.95rem 0 .6rem;min-height:2.9rem;font-weight:700;font-size:.9375rem;line-height:1.2;color:var(--ink-2);white-space:nowrap;cursor:pointer}
 .tab:hover{color:var(--ink)}
+@container (max-width:26rem){.tab-x{display:none}}
 .tab[aria-selected="true"],.tab.sub-on{color:var(--ink);border-bottom-color:var(--accent)}
 .tab:focus-visible{outline-offset:-3px}
 .tablist.fade-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 2rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 2rem),transparent)}
@@ -123,11 +124,19 @@ b,strong{font-weight:700}
 .scene .strong{font-weight:800}
 .scene .soft{fill:var(--ink-2)}
 .scene .far{fill:var(--far)}.scene .mid{fill:var(--mid)}.scene .land{fill:var(--ground)}
-.scene .back{fill:var(--mid);fill:color-mix(in srgb,var(--ground) 55%,var(--mid))}
 .scene .palm{fill:none;stroke:var(--far);stroke-width:3;stroke-linecap:round}
 .scene .route{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .scene .lead{stroke:var(--ink-2);stroke-width:1;stroke-dasharray:2 3}
-.scene .mark{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 5}
+/* Trader's chart: a bar a day, green where it's at or over the selling price */
+.scene .grid{stroke:var(--ink);stroke-width:1;opacity:.14}
+.scene .tick{font-size:.75rem}
+.scene .bar{fill:var(--edge)}.scene .bar-on{fill:var(--good)}
+.scene .sell-l,.scene .gain{fill:none;stroke:var(--good);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.scene .buy-l{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}
+.scene .made{font-size:.9375rem;font-weight:800;fill:var(--good)}
+.fig{display:grid;gap:.15rem;margin-top:.35rem}
+.fig b{font-weight:800}
+.fig .note{color:var(--ink)}
 .scene .stop{fill:var(--ground);stroke:var(--accent);stroke-width:2.5}
 .scene .pin{fill:var(--accent)}
 .scene .pin-n{fill:var(--on-accent);font-weight:800}
@@ -219,7 +228,8 @@ a.row-go{color:inherit;text-decoration:none}
 .who .seg{display:inline-grid;grid-auto-columns:auto;max-width:none;padding:3px}
 .who .seg-box{display:block;min-height:0;padding:.6rem 1rem .42rem;white-space:nowrap;font-weight:700}
 .who .seg-box small{font-size:.9375rem;font-weight:400;margin-left:.35rem}
-@container (max-width:15.5rem){.who .seg-box small{display:none}}
+@container (max-width:19.5rem){.who .seg-box{padding-inline:.7rem}}
+@container (max-width:18rem){.who .seg-box small{display:none}}
 .hero>.wrap{container-type:inline-size}
 @container (max-width:15rem){.hero .seg-box{font-size:.8125rem;padding-inline:.3rem}}
 .chip{display:inline-block;padding:.28em .7em .1em;border-radius:99px;background:var(--field);color:var(--ink);font-size:.8125rem;font-weight:700;line-height:1.5;white-space:nowrap}

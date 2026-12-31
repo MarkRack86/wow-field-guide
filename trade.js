@@ -124,7 +124,7 @@
   function names(l, n) { return M.listAnd(l.slice(0, n || 3).map(function (x) { return nm(x.id); }).concat(l.length > (n || 3) ? [(l.length - (n || 3)) + ' more'] : [])); }
   function renderStock() {
     var tab = $('tab-stock'), crumb = tabName();
-    if (tab && tab.textContent !== crumb) tab.textContent = crumb;
+    if (tab && tab.textContent !== crumb) tab.innerHTML = esc(crumb).replace(/ &amp; .*/, '<span class="tab-x">$&</span>');  /* just the first word on a phone */
     if (!M.isLoaded() || !M.latest()) { topBox.innerHTML = '<h1>' + esc(crumb) + '</h1><p class="lede">' + (M.isLoaded() ? 'Prices couldn’t load. Try opening the page again later.' : 'Waiting for prices…') + '</p>'; sBox.innerHTML = ''; LOOK.scene($('sk-scene'), { kind: 'low' }); return; }
     var word = herbTab() ? 'herb' : 'material', words = word + 's', mp = M.myProfs();
     var rows = Object.keys(M.myMats()).map(Number).map(useOf).filter(function (x) { return x.act !== 'none'; }).sort(function (a, b) { return b.best - a.best; });
@@ -152,7 +152,7 @@
     /* The lists */
     function group(key, title, l) { return l.length ? row(esc(title), '' + l.length, '<div class="sub">' + l.map(makeRow).join('') + '</div>', { keep: key, h: 3 }) : ''; }
     var top = sAll ? rows : rows.slice(0, 8), moves = ch && ch.moves.length ? '<div class="also">' + note(esc('Since ' + M.when(ch.at) + ': ' + M.listAnd(ch.moves.slice(0, 3).map(function (m) { return nm(m.id) + (m.c > 0 ? ' up ' : ' down ') + Math.round(Math.abs(m.c) * 100) + '%'; })) + '.')) + '</div>' : '';
-    var h = LOOK.facts(fs) + moves + (rows.length ? '<div class="split gap"><div class="stack"><h2>' + esc('Your ' + words) + '</h2>' + note(esc('The best use of each, at ' + M.when(M.latest().at) + '’s prices.')) + '</div><div class="stack">' + LOOK.lines(top.map(matRow)) +
+    var h = LOOK.facts(fs) + moves + (rows.length ? '<div class="split gap"><div class="stack"><h2>' + esc('Your ' + words) + '</h2>' + note(esc('The best use of each, at ' + M.when(M.pricesAt()) + '’s prices.')) + '</div><div class="stack">' + LOOK.lines(top.map(matRow)) +
       (rows.length > 8 ? '<p><button type="button" class="btn quiet" id="sk-all" aria-expanded="' + sAll + '">' + (sAll ? 'Show the top 8' : 'Show all ' + rows.length) + '</button></p>' : '') + '</div></div>' : '');
     h += '<div class="split gap"><div class="stack"><h2>Worth making</h2>' + note(esc('Profit on top of what the ' + words + ' would sell for.')) + '</div><div class="stack">' +
       LOOK.lines(go.length ? go.slice(0, 5).map(makeRow) : ['<div class="plainrow">' + esc('Nothing you know is worth making today: sell the ' + words + ' instead.') + '</div>']) +
@@ -283,9 +283,9 @@
       var cost = 0, miss = false, d = perDay(r[2]), o = M.safeOut(r[2]);
       r[4].forEach(function (x) { var c = M.unitCost(x[0], 1); if (c == null || (M.VBUY[x[0]] == null && M.thin(x[0]))) miss = true; else cost += c * x[1]; });
       if (miss || o == null || !cost || (d != null && d < 20 && o > (M.SELL[r[2]] || 0))) return;
-      var pr = o * r[3] - cost, units = Math.max(1, Math.min(40, Math.floor((d || 20) / 2 / r[3])));
+      var pr = o * r[3] - cost, units = Math.max(1, Math.min(40, Math.floor((d || 20) / 2 / r[3]))), sv = o <= (M.SELL[r[2]] || 0);  /* sv: a vendor pays as much as the Auction House */
       if (gold) units = Math.min(units, Math.floor(gold / cost));
-      if (units >= 1 && pr / cost >= 0.15 && pr >= 25) out.push({ k: 'craft', id: r[2], rid: rid, buy: cost, sell: o / CUT, units: units, profit: pr * units, back: pr / cost, p: 0.85, day: d });
+      if (units >= 1 && pr / cost >= 0.15 && pr >= 25) out.push({ k: 'craft', id: r[2], rid: rid, sv: sv, buy: cost, sell: sv ? o : o / CUT, units: units, profit: pr * units, back: pr / cost, p: sv ? 0.95 : 0.85, day: d });
     });
     /* 6. Three lesser essences make a greater one, and back */
     PAIRS.forEach(function (p) {
@@ -304,14 +304,18 @@
     var seen = {};
     return out.filter(function (x) { if (seen[x.id]) return false; seen[x.id] = 1; return true; });
   }
+  /* How many one craft or conversion makes, so the cost and the profit can be told for each. */
+  function makes(x) { return (x.k === 'craft' ? (M.RX[x.rid] || [])[3] : x.k === 'conv' && x.give) || 1; }
   /* A trade in a few words: under its name in the list, and as the headline for the first. */
   function short(x) {
-    var a = money(Math.round(x.buy)), b = money(Math.round(x.sell));
-    return { flip: 'Buy at ' + a + ', sell at ' + b, deal: 'Bargain: buy at ' + a + ', sell at ' + b, vend: 'Buy at ' + a + ', a vendor pays ' + b, shop: 'A vendor sells it for ' + a + ', sell at ' + b, craft: 'Craft it for ' + a + ', sell at ' + b, conv: 'Convert for ' + a + ', sell at ' + b }[x.k];
+    var a = money(Math.round(x.buy / makes(x))), b = money(Math.round(x.sell));
+    if (x.sv) return 'Craft it for ' + a + ', a vendor pays ' + b;
+    return { flip: 'Buy at ' + a + ', sell at ' + b, deal: 'Bargain: buy at ' + a + ', sell at ' + b, vend: 'Buy at ' + a + ', a vendor pays ' + b, shop: 'A vendor sells it for ' + a + ', sell at ' + b, craft: 'Craft it for ' + a + ', sell at ' + b, conv: 'Convert for ' + a + ' each, sell at ' + b }[x.k];
   }
   function head(x) {
-    var a = money(Math.round(x.buy)), b = money(Math.round(x.sell)), n = nm(x.id);
-    return { flip: 'Buy ' + n + ' at ' + a + ', sell at ' + b, deal: 'Grab ' + n + ' at ' + a + ', sell at ' + b, vend: 'Buy ' + n + ' at ' + a + ', sell to a vendor for ' + b, shop: 'Buy ' + n + ' from a vendor for ' + a + ', sell at ' + b, craft: 'Craft ' + n + ' for ' + a + ', sell at ' + b, conv: 'Convert to ' + n + ' for ' + a + ', sell at ' + b }[x.k];
+    var a = money(Math.round(x.buy / makes(x))), b = money(Math.round(x.sell)), n = nm(x.id);
+    if (x.sv) return 'Craft ' + n + ' for ' + a + ', sell to a vendor for ' + b;
+    return { flip: 'Buy ' + n + ' at ' + a + ', sell at ' + b, deal: 'Grab ' + n + ' at ' + a + ', sell at ' + b, vend: 'Buy ' + n + ' at ' + a + ', sell to a vendor for ' + b, shop: 'Buy ' + n + ' from a vendor for ' + a + ', sell at ' + b, craft: 'Craft ' + n + ' for ' + a + ', sell at ' + b, conv: 'Convert to ' + n + ' for ' + a + ' each, sell at ' + b }[x.k];
   }
   function howTo(x) {
     var u = n0(x.units), one = x.units === 1;
@@ -319,14 +323,14 @@
     if (x.k === 'deal') return 'Buy ' + (one ? 'the one' : 'the ' + u) + ' listed at ' + money(x.buy) + ' and list ' + (one ? 'it' : 'them') + ' at about ' + money(Math.round(x.sell)) + '. Be quick: more than half of these are gone within the hour.';
     if (x.k === 'vend') return 'Buy ' + (one ? 'the one' : 'the ' + u) + ' listed at ' + money(x.buy) + ' and sell ' + (one ? 'it' : 'them') + ' to any vendor for ' + money(x.sell) + ' each. No waiting and no risk.';
     if (x.k === 'shop') return 'A vendor sells it for ' + money(x.buy) + '. Buy up to ' + u + ' and list them at ' + money(x.sell) + '.';
-    if (x.k === 'craft') return 'Buy the reagents for ' + money(Math.round(x.buy)) + ' a craft, make ' + u + ', and sell ' + (M.RX[x.rid][3] > 1 ? 'each ' : 'them ') + 'at about ' + money(Math.round(x.sell)) + '.';
+    if (x.k === 'craft') return 'Buy the reagents for ' + money(Math.round(x.buy)) + ' a craft, make ' + u + ', and sell ' + (makes(x) > 1 ? 'each ' : 'them ') + (x.sv ? 'to any vendor for ' : 'at about ') + money(Math.round(x.sell)) + '.';
     return 'Buy ' + n0(x.units * x.take) + ' ' + nm(x.from) + ' at about ' + money(Math.round(x.buy / x.take)) + ' each, turn ' + (x.take > 1 ? 'every three into one' : 'each into three') + ' ' + nm(x.id) + ' (use the item: no skill needed), and list ' + (x.give > 1 ? 'them' : 'those') + ' at ' + money(Math.round(x.sell)) + '.';
   }
   /* What a trade costs, how often ones like it worked, and how fast the item sells: [label, value] pairs. */
   function odds10(x) {
     var d = perDay(x.id), q = (now(x.id) || {}).qty, l = [['Return on ' + money(Math.round(x.buy * x.units)), '+' + Math.round(x.back * 100) + '%']];
     if (x.k === 'deal') l.push(['Still there an hour later', '4 in 10']);
-    else if (x.k !== 'vend') l.push(['Trades like it made money', Math.round(x.p * 10) + ' in 10']);
+    else if (x.k !== 'vend' && !x.sv) l.push(['Trades like it made money', Math.round(x.p * 10) + ' in 10']);
     if (x.r) l.push(['Full price within two days', Math.round(x.r * 10) + ' in 10']);
     if (d != null) l.push(['Sell a day', n0(d >= 100 ? Math.round(d / 10) * 10 : d)]);
     if (q != null) l.push(['Listed now', n0(q)]);
@@ -361,28 +365,45 @@
   function pc(v) { var r = Math.round(Math.abs(v) * 100); return r ? (v > 0 ? '+' : '−') + r + '%' : 'level'; }
   var gold = store.get('wowf-gold', 50000), tAll = false;
   if (typeof gold !== 'number' || gold < 0) gold = 50000;
-  /* The picture for the first trade: the item's last week, today's price, and the price to list at. */
-  function drawTrade(x) {
+  /* The chart for the first trade: the item's last week, a bar a day, with today's cost, the price to sell at and the profit. */
+  function figure(x) {
     var d = x ? M.spanDays(x.id).slice(-8) : [];  /* the week the target price comes from, and today */
-    if (!x || d.length < 4) { LOOK.scene($('tr-scene'), { kind: 'low' }); return; }
-    var full = d.slice(0, -1).slice(-7), hit = full.filter(function (q) { return q.hi >= x.sell; }).length, one = d.every(function (q) { return q.lo === q.hi; }), lab = M.dayLabel(d[0].d).replace(/^\w+,? /, '');
-    LOOK.scene($('tr-scene'), { kind: 'trade', days: d.map(function (q) { return [q.lo, q.hi]; }), buy: x.buy, sell: x.sell, now: money(Math.round(x.buy)), list: money(Math.round(x.sell)), from: lab,
-      reach: !one && hit ? 'Reached on ' + hit + ' of the last ' + full.length + ' days' : '', say: function (i) { var q = d[i]; return '<b>' + esc(M.dayLabel(q.d)) + '</b><br>' + (q.lo === q.hi ? money(q.hi) : money(q.lo) + ' to ' + money(q.hi)); },
-      label: nm(x.id) + ' since ' + lab + ': ' + money(Math.round(x.buy)) + ' today, to sell at ' + money(Math.round(x.sell)) + (hit ? ', a price it reached on ' + hit + ' of the last ' + full.length + ' days' : '') + '.' });
+    if (!x || d.length < 4) return null;
+    var full = d.slice(0, -1), n = full.length, hit = full.filter(function (q) { return q.hi >= x.sell; }).length, one = d.every(function (q) { return q.lo === q.hi; }), vend = x.k === 'vend' || x.sv, buy = x.buy / makes(x);
+    var a = money(Math.round(buy)), b = money(Math.round(x.sell)), each = '+' + money(Math.round(x.profit / x.units / makes(x)));
+    /* A spike would flatten the rest, so the scale stops a little over the selling price. */
+    var lo = Math.min.apply(null, d.map(function (q) { return q.lo; }).concat([buy, x.sell])), hi = Math.max.apply(null, d.map(function (q) { return q.hi; }).concat([x.sell])), top = Math.min(hi, x.sell + Math.max(x.sell - lo, x.sell * 0.2) * 0.62);
+    return {
+      title: vend ? 'A vendor pays ' + b + ' on any day' : hit === n ? 'It reached ' + b + ' on every one of the last ' + n + ' days' : hit ? 'It reached ' + b + ' on ' + hit + ' of the last ' + n + ' days' : d[n].hi >= x.sell ? 'Today is the first time in a week it’s reached ' + b : 'It hasn’t reached ' + b + ' in the last ' + n + ' days',
+      key: (one ? 'Each dot is a day’s price.' : 'Each bar is a day, from its lowest price to its highest.') + (hi > top ? ' A pointed one went higher still.' : ''),
+      kind: 'trade', days: d.map(function (q, i) { return [q.lo, q.hi, i === d.length - 1 ? 'Today' : M.dayLabel(q.d).slice(0, 3)]; }), top: top, one: one, plain: vend, buy: buy, sell: x.sell, money: money,
+      now: [{ craft: 'Make at', conv: 'Convert at' }[x.k] || 'Buy at', a], list: [vend ? 'Vendor pays' : 'Sell at', b], gain: [each, vend ? 'each, with no cut' : 'each, after the 5% cut', vend ? 'each' : 'after the cut'],
+      say: function (i) { var q = d[i]; return '<b>' + esc(M.dayLabel(q.d)) + '</b><br>' + (q.lo === q.hi ? money(q.hi) : money(q.lo) + ' to ' + money(q.hi)); },
+      label: nm(x.id) + ': its lowest and highest price on each of the last ' + n + ' days, and today. ' + (vend ? 'It costs ' + a + ', and a vendor pays ' + b : 'It costs ' + a + ' now, to sell at ' + b) + ': ' + each.slice(1) + ' profit on each one' + (vend ? '.' : ' after the Auction House’s cut.')
+    };
   }
+  function drawTrade(f) { LOOK.scene($('tr-scene'), f || { kind: 'low' }); }
+  /* When these prices are from, and when to look again. */
+  function fresh() {
+    var t = M.pricesAt(), next = M.nextPrices(), five = 5 * 6e4;
+    return t == null ? '' : 'Updated ' + M.when(t) + '. ' + (Date.now() - next > 15 * 6e4 ? 'The next update is late.' : 'Next update about ' + M.when(Math.round(next / five) * five) + '.');
+  }
+  setInterval(function () { var e = $('tr-at'); if (e && e.textContent !== fresh()) e.textContent = fresh(); }, 6e4);
   function renderTrade() {
     var up = $('tr-top'), mBar = $('tr-market');
     if (!M.isLoaded() || !M.latest()) { up.innerHTML = '<h1>Trader</h1><p class="lede">' + (M.isLoaded() ? 'Prices couldn’t load. Try opening the page again later.' : 'Waiting for prices…') + '</p>'; drawTrade(null); return; }
-    var list = trades(gold), x = list[0], rest = (tAll ? list.slice(0, 30) : list.slice(0, 6)).slice(1), mk = markets(), at = M.latest().at, old = Date.now() - Date.parse(at) > 2.5 * 36e5;
+    var list = trades(gold), x = list[0], fig = figure(x), rest = (tAll ? list.slice(0, 30) : list.slice(0, 6)).slice(1), mk = markets(), at = M.pricesAt(), old = Date.now() - at > 2.5 * 36e5;
     up.innerHTML = x ? '<h1>' + esc(head(x)) + '</h1><p class="lede">' + esc(x.k === 'flip' ? 'Buy ' + n0(x.units) + ' for ' + money(Math.round(x.buy * x.units)) + ' and list ' + (x.units === 1 ? 'it' : 'them all') + '. ' + Math.round(x.r * 10) + '\u00a0in\u00a010 trades like this got the full price within two days.' : howTo(x)) + '</p>' :
       '<h1>Nothing worth trading right now</h1><p class="lede">' + esc(gold < 5000 ? 'Nothing pays with that much money. Try a little more, or sell what you’ve picked first.' : 'Nothing passes the tests. That’s normal in the morning, when prices are high: look again after 9pm.') + '</p>';
-    drawTrade(x);
+    up.innerHTML += '<p class="note" id="tr-at">' + esc(fresh()) + '</p>';
+    if (fig) up.innerHTML += '<div class="fig"><p><b>' + esc(fig.title) + '</b></p><p class="note">' + esc(fig.key) + '</p></div>';
+    drawTrade(fig);
     var h = '', d = x ? perDay(x.id) : null;
     if (x) {
-      h += LOOK.facts([['+' + money(Math.round(x.profit)), esc('Profit after the 5% cut, on ' + money(Math.round(x.buy * x.units)))], x.k === 'vend' ? ['No risk', 'A vendor always buys'] : x.k === 'deal' ? ['4 in 10', 'Are still there an hour later'] : [Math.round(x.p * 10) + ' in 10', 'Trades like this made money'], d != null ? [n0(d >= 100 ? Math.round(d / 10) * 10 : d), esc('Sell a day, with ' + n0((now(x.id) || {}).qty || 0) + ' listed')] : null].filter(Boolean));
+      h += LOOK.facts([['+' + money(Math.round(x.profit)), esc('Profit after the 5% cut, on ' + money(Math.round(x.buy * x.units)))], x.k === 'vend' || x.sv ? ['No risk', 'A vendor always buys'] : x.k === 'deal' ? ['4 in 10', 'Are still there an hour later'] : [Math.round(x.p * 10) + ' in 10', 'Trades like this made money'], d != null ? [n0(d >= 100 ? Math.round(d / 10) * 10 : d), esc('Sell a day, with ' + n0((now(x.id) || {}).qty || 0) + ' listed')] : null].filter(Boolean));
       h += '<div class="also"><p>' + (old ? '<b>Check these in game first.</b> The prices are from ' + esc(M.when(at)) + '.' : timeNow()) + '</p>' + whyFold(x, 'data-keep="t-why"') + chartLink(x) + '</div>';
     }
-    if (rest.length) h += '<div class="split gap"><div class="stack"><h2>More trades</h2>' + note(esc('At ' + M.when(at) + '’s prices. The order weighs profit against how often trades like it worked.')) + '</div><div class="stack">' + LOOK.lines(rest.map(tradeRow)) +
+    if (rest.length) h += '<div class="split gap"><div class="stack"><h2>More trades</h2>' + note(esc('The order weighs profit against how often trades like it worked.')) + '</div><div class="stack">' + LOOK.lines(rest.map(tradeRow)) +
       (list.length > 6 ? '<p><button type="button" class="btn quiet" id="tr-all" aria-expanded="' + tAll + '">' + (tAll ? 'Show the best 6' : 'Show ' + Math.min(30, list.length)) + '</button></p>' : '') + '</div></div>';
     LOOK.fill(tBox, h);
     var mv = M.bigMoves().slice(0, 12), big = Math.max.apply(null, mk.map(function (m) { return Math.abs(m.med); }).concat([0.15]));
@@ -406,6 +427,7 @@
       'The house keeps 5% of each sale. Use your own faction’s house: the neutral one took 15% in Classic.',
       'Price green and blue items, Scarce herbs and Herb Seeds before you sell any to a vendor, and don’t wear an item you mean to sell: once worn it can’t be traded.',
       'Mister Graphed in Riverglades sells rare materials, Black Lotus and Arcane Crystal included, at fixed prices, which caps what they can fetch.',
+      'Blizzard publishes its prices once an hour, and this page has them about five minutes later.',
       'The prices here are the average of the cheapest 20 listed. How fast things sell is worked out from what vanished between two hourly reads, so treat it as a rough guide.'
     ]), { keep: 'tr-ah', h: 3 }),
       row('How trades are picked', '8 in 10 made money', p(esc('Each selling price is one the item’s cheapest listing reached on most of the last seven days, not a guess. No trade uses more than half your money, so you can run at least two at once.')) + p(esc('I tested the rules on this page’s own hourly prices from 12 November to 23 December: 843 items, 927 reads.')) + dots([
@@ -435,7 +457,7 @@
   function later() { clearTimeout(soon); soon = setTimeout(function () { renderStock(); renderTrade(); }, 40); }
   ['wowf:prices', 'wowf:char-changed'].forEach(function (e) { document.addEventListener(e, later); });
   renderStock(); renderTrade(); renderMore();
-  window.WOWF_TRADE = { trades: trades, useOf: useOf, makeOf: makeOf, odds: odds, openRecipe: openRecipe };
+  window.WOWF_TRADE = { trades: trades, figure: figure, useOf: useOf, makeOf: makeOf, odds: odds, openRecipe: openRecipe };
   window.WOWF_SEARCH = window.WOWF_SEARCH || [];
   window.WOWF_SEARCH.push(function () {
     luFill();

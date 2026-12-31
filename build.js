@@ -180,6 +180,12 @@
     return out;
   }
   function steps(l) { return '<ol class="steps">' + l.map(function (x) { return '<li' + (x[3] ? ' class="done"' : '') + '><span class="lv">' + esc(x[0]) + '</span><span>' + x[1] + '<span class="note">' + esc(x[2]) + '</span></span></li>'; }).join('') + '</ol>'; }
+  /* The Talents line: how you're doing against the plan. It goes to the road at the foot of the page. */
+  function talentLine(S) {
+    if (!S || !ROAD) return '';
+    var free = S.points - S.total, val = !S.first ? (S.L < 40 ? 'From level 40' : '') : !S.synced ? '' : !S.next.length ? 'All done' : free > 0 ? M.plural(free, 'point') + ' to spend' : (S.extra.length ? 'Off plan' : 'On plan') + ', next at ' + S.next[0].lvl;
+    return LOOK.go('Talents', esc(val || 'Your road to 60'), 'data-goto="build" data-at="#bb-road-h" id="bb-talents"');
+  }
   /* Where you are on the road to 60, in words. The road itself is drawn by road.js. */
   function roadSay(sp, S) {
     var free = S.points - S.total, h = '';
@@ -507,7 +513,7 @@
       if (t && t.go) also += '<p class="note"><b>' + esc(p[0]) + ':</b> ' + esc(t.t.charAt(0).toLowerCase() + t.t.slice(1)) + '</p>';
     });
     LOOK.fill(root, LOOK.facts(H.facts) + (also ? '<div class="also">' + also + '</div>' : '') + '<div class="split gap"><h2>' + esc('Your build at ' + L) + '</h2>' +
-      LOOK.lines([rotRow(sp, L), gearRow(sp, gl, show, rows), kitRow(sp, L, kit), questRow(L),
+      LOOK.lines([talentLine(S), rotRow(sp, L), gearRow(sp, gl, show, rows), kitRow(sp, L, kit), questRow(L),
         row('How it was worked out', '', '<p>' + esc(sp.sum) + '</p><p>' + esc(sp.proof) + '</p>' + (sp.vs ? '<h4>' + esc(sp.vs[0]) + '</h4><p>' + esc(sp.vs[1]) + '</p>' : '') + '<h4>Where it differs from the guides</h4><ul class="dots">' + sp.differ.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
           '<p class="note">The picture shows ' + (sp.k === 'resto' ? 'how much one mana bar heals in a three-minute fight' : sp.k === 'demo' ? 'damage a second while someone else holds the enemy, averaged over short and long fights' : sp.k === 'bear' ? 'the threat you make each second on one enemy in a dungeon' : 'damage a second alone, against one enemy of your level') + ', in ordinary gear for each level. Simulated from 23 to 31 Dec 2026 with <a href="https://github.com/wowsims/forever" target="_blank" rel="noopener">WoWSims Forever</a>, an open simulator that reads its spells and items from Blizzard’s game files (build ' + esc(G.build || '') + '), with the hotfixes up to 22 Dec. I scaled it down to your levels; the project itself only covers level 60, so treat small differences as ties.</p>', { h: 3, keep: 'b-how' })]) + '</div>');
     if (ROAD) ROAD.show({ id: sp.id, lede: sp.road.lede, say: S ? roadSay(sp, S) : '', now: L >= (sp.from || 10) ? L : 0, mine: S && S.first && S.synced && !S.extra.length ? S.total : null });

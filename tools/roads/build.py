@@ -298,7 +298,7 @@ def jobs_of(r):
 
 def style(g):
     a, b, dark = ROADC[g]
-    return '--g:%s;--road:%s;--edge:%s%s' % (art.G[g], a, b, ';--t:#2a1210;--t2:#54301a;--tk:rgba(42,18,16,.2);--ali2:#14532d' if dark else '')
+    return '--g:%s;--road:%s;--edge:%s%s' % (art.G[g], a, b, ';--t:#2a1210;--t2:#54301a;--tk:rgba(42,18,16,.2);--box:rgba(255,244,227,.34);--ali2:#14532d' if dark else '')
 
 
 def ribbon(r):

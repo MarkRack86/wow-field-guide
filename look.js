@@ -181,7 +181,7 @@
       var R = 17 + Math.max.apply(null, sellT.concat(buyT).map(function (t) { return tw(t, 13 * k, 800); }).concat([tw(s.gain[0], 15 * k, 800), tw(wideish ? s.gain[1] : s.gain[2], 13 * k, 400)]));
       var xr = x9 - R, x0 = pad + gut, col = (xr - x0) / n, bw = Math.max(5, Math.min(30, col * 0.62)), over = (cap - s.sell) / (cap - y0) * P, headroom = Math.max(6, sellT.length * line + 9 * k - over);
       var base = headroom + P, H = base + 30 * k, Y = function (v) { return base - (Math.min(v, cap) - y0) / (cap - y0) * P; }, X = function (i) { return x0 + (i + 0.5) * col; }, ys = Y(s.sell), yb = Y(s.buy), g = '';
-      grid.forEach(function (q) { g += '<path class="grid" d="M' + f1(x0) + ',' + f1(Y(q[0])) + 'H' + f1(xr) + '"/>' + text(pad, Y(q[0]) + 4 * k, esc(q[1]), { cls: 'soft tick' }); });
+      grid.forEach(function (q) { g += '<path class="grid" d="M' + f1(x0) + ',' + f1(Y(q[0])) + 'H' + f1(xr) + '"/>' + text(pad, Y(q[0]) + 4 * k, esc(q[1]), { cls: 'tick' }); });
       s.days.forEach(function (d, i) {
         var x = X(i), a = Y(d[0]), b = Y(d[1]), open = d[1] > cap, r = Math.min(4, bw / 2), up = !s.plain;
         if (s.one) {
@@ -190,13 +190,13 @@
           return;
         }
         if (a - b < 5) { a = Math.min(base - 1, (a + b) / 2 + 2.5); b = a - 5; }
-        var box = function (cls, top, foot, tip, round) {  /* tip: the bar goes on over the top of the scale. round: its foot is the day's lowest price */
-          var l = x - bw / 2, e = x + bw / 2, t = tip ? 'L' + f1(l) + ',' + f1(top + bw * 0.42) + 'L' + f1(x) + ',' + f1(top) + 'L' + f1(e) + ',' + f1(top + bw * 0.42) : 'V' + f1(top + r) + 'Q' + f1(l) + ',' + f1(top) + ' ' + f1(l + r) + ',' + f1(top) + 'H' + f1(e - r) + 'Q' + f1(e) + ',' + f1(top) + ' ' + f1(e) + ',' + f1(top + r);
+        var box = function (cls, top, foot, tip, round) {  /* tip: 1 when the bar goes on over the top of the scale, 2 when it goes on over the line. round: its foot is the day's lowest price */
+          var l = x - bw / 2, e = x + bw / 2, t = tip === 2 ? 'V' + f1(top) + 'H' + f1(e) : tip ? 'L' + f1(l) + ',' + f1(top + bw * 0.42) + 'L' + f1(x) + ',' + f1(top) + 'L' + f1(e) + ',' + f1(top + bw * 0.42) : 'V' + f1(top + r) + 'Q' + f1(l) + ',' + f1(top) + ' ' + f1(l + r) + ',' + f1(top) + 'H' + f1(e - r) + 'Q' + f1(e) + ',' + f1(top) + ' ' + f1(e) + ',' + f1(top + r);
           return '<path class="' + cls + '" d="M' + f1(l) + ',' + f1(round ? foot - r : foot) + t + 'V' + f1(round ? foot - r : foot) + (round ? 'Q' + f1(e) + ',' + f1(foot) + ' ' + f1(e - r) + ',' + f1(foot) + 'H' + f1(l + r) + 'Q' + f1(l) + ',' + f1(foot) + ' ' + f1(l) + ',' + f1(foot - r) : '') + 'Z"/>';
         };
         if (!up || d[1] < s.sell) g += box('bar', b, a, open, true);
         else if (d[0] >= s.sell) g += box('bar-on', b, a, open, true);
-        else g += box('bar', b, a, open, true) + box('bar-on', Math.min(b, ys - 3), ys, open, false);
+        else g += box('bar', ys + 3, Math.max(a, ys + 8), 2, true) + box('bar-on', Math.min(b, ys - 3), ys, open, false);
       });
       g += '<path class="land" d="M0,' + H + 'V' + f1(base) + 'H' + W + 'V' + H + 'Z"/>';
       /* the days' names, counted back from today so that none touch */
@@ -211,7 +211,7 @@
       sellT.forEach(function (t, i) { g += text(tx, ys - 7 * k - (sellT.length - 1 - i) * line, esc(t), { cls: 'strong' }); });
       buyT.forEach(function (t, i) { g += text(tx, yb + 15 * k + i * line, esc(t), { cls: 'strong' }); });
       var words = wideish ? s.gain[1] : s.gain[2], mid = (ys + yb) / 2;
-      if (gap >= 38 * k) g += text(tx, mid - 1 * k, esc(s.gain[0]), { cls: 'made' }) + text(tx, mid + 14 * k, esc(words), { cls: 'soft' });
+      if (gap >= 38 * k) g += text(tx, mid - 1 * k, esc(s.gain[0]), { cls: 'made' }) + text(tx, mid + 14 * k, esc(words));
       else if (gap >= 20 * k) g += text(tx, mid + 5 * k, esc(s.gain[0]), { cls: 'made' });
       return { H: H, g: g, near: function (x) { if (x < x0 - 4 || x > xr + 4) return null; var i = Math.max(0, Math.min(n - 1, Math.floor((x - x0) / col))); return { x: X(i), y: Y(s.days[i][1]), t: s.say(i) }; } };
     },

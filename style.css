@@ -130,10 +130,11 @@ b,strong{font-weight:700}
 /* Trader's chart: a bar a day, green where it's at or over the selling price */
 .scene .grid{stroke:var(--ink);stroke-width:1;opacity:.14}
 .scene .tick{font-size:.75rem}
-.scene .bar{fill:var(--edge)}.scene .bar-on{fill:var(--good)}
+.scene .bar{fill:#778080}.scene .bar-on{fill:var(--good)}
+@media (prefers-color-scheme:dark){.scene .bar{fill:#adc3ce}}
 .scene .sell-l,.scene .gain{fill:none;stroke:var(--good);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .scene .buy-l{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}
-.scene .made{font-size:.9375rem;font-weight:800;fill:var(--good)}
+.scene .made{font-size:.9375rem;font-weight:800}
 .fig{display:grid;gap:.15rem;margin-top:.35rem}
 .fig b{font-weight:800}
 .fig .note{color:var(--ink)}

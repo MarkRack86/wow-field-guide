@@ -14,8 +14,11 @@ Each run:
 
 Nothing here prints or saves the keys. data/status.json is public, so it only holds short, checked messages.
 
-Reads happen at five to every hour, day and night. With --hourly, a run reads, then waits and reads again at five to
-each hour for about RUN_MINUTES, and then says "handoff" so the workflow starts the next run, which carries on (GitHub
+Reads happen every hour, day and night, about a minute after Blizzard takes its hourly Auction House snapshot (it can be read
+within seconds). The minute it's taken at moves when Blizzard's servers restart (it has been 37 past, 2 past and a quarter
+past), so each read is timed from the last snapshot, and waits up to PATIENCE_MINUTES for the next one if it's late: it asks
+"anything newer?" every RETRY_SECONDS, which costs next to nothing. tools/test/clock.py tries it all out. With --hourly, a run reads, waits and reads again
+for about RUN_MINUTES, and then says "handoff" so the workflow starts the next run, which carries on (GitHub
 stops a job after 6 hours). A run started that way, or by GitHub's own schedule (a backup that restarts the chain if
 it ever stops), passes --if-stale: it skips its first read when prices were read under STALE_MINUTES ago. A run
 started by a push (Claude's nudge to config/refresh-request, or a change to the refresh) reads straight away.
@@ -47,11 +50,13 @@ HOURLY = "--hourly" in sys.argv
 PARTIAL = ("Character", "Quest log", "Non-commodity")
 UK = ZoneInfo("Europe/London")
 KEEP_HOURS, STALE_MINUTES, KEEP_RANGE = 48, 40, 14
-# With --hourly, the next read is at this minute past the hour, and at least GAP_MINUTES after the last read.
-READ_MINUTE, GAP_MINUTES = 55, 30
-# One run reads for about this long, then hands over to the next run. Its last read starts at least FINISH_MINUTES
-# before the end, so the run ends well inside the workflow's timeout (355 minutes; GitHub's limit is 360).
-RUN_MINUTES, FINISH_MINUTES = 320, 5
+# With --hourly, the next read starts LAG_MINUTES after Blizzard's next snapshot is due. If it isn't out, the run asks again every
+# RETRY_SECONDS for up to PATIENCE_MINUTES, then reads anyway (the characters may have changed). It also reads when Blizzard
+# doesn't say BLIND_TRIES times in a row. With no snapshot saved here, the read is at READ_MINUTE past the hour.
+LAG_MINUTES, RETRY_SECONDS, PATIENCE_MINUTES, BLIND_TRIES, READ_MINUTE = 1, 30, 50, 6, 20
+# One run reads for about this long, then hands over to the next run. Its last read is due at least FINISH_MINUTES before
+# the end, so the run ends inside the workflow's timeout (355 minutes; GitHub's limit is 360) even if that snapshot is late.
+RUN_MINUTES, FINISH_MINUTES = 330, 55
 
 
 def path(*parts):
@@ -83,6 +88,16 @@ def last_saved():
     best = None
     for p in sorted(glob.glob(path("data", "prices", "*.json")))[-2:]:
         t = parse((load(p) or {}).get("at", ""))
+        if t and (best is None or t > best):
+            best = t
+    return best
+
+
+def last_snapshot():
+    """When Blizzard took the newest snapshot saved here."""
+    best = None
+    for p in sorted(glob.glob(path("data", "prices", "*.json")))[-2:]:
+        t = parse((load(p) or {}).get("snap") or "")
         if t and (best is None or t > best):
             best = t
     return best
@@ -297,14 +312,36 @@ def read_once(env):
         return False
 
 
-def next_read(after):
-    """With --hourly: the first five to the hour at least GAP_MINUTES after the last read and at least a minute from
-    now. after is the last read's time (or now, when there's none)."""
-    t = max(after + datetime.timedelta(minutes=GAP_MINUTES), utcnow() + datetime.timedelta(minutes=1))
-    nxt = t.replace(minute=READ_MINUTE, second=0, microsecond=0)
-    while nxt < t:
+def next_read(snap):
+    """With --hourly: LAG_MINUTES after Blizzard's next snapshot is due, an hour or more after the last one (snap), and at
+    least a minute from now."""
+    soon = utcnow() + datetime.timedelta(minutes=1)
+    if snap:
+        nxt = snap + datetime.timedelta(hours=1, minutes=LAG_MINUTES)
+    else:
+        nxt = soon.replace(minute=READ_MINUTE, second=0, microsecond=0)
+    while nxt < soon:
         nxt += datetime.timedelta(hours=1)
     return nxt
+
+
+def wait_for_snapshot(snap, until):
+    """Wait until Blizzard has a newer snapshot than snap, but no longer than until. Returns True
+    once it's out, and False when it isn't, or when Blizzard won't say."""
+    rf, tok, blind = refresh_module(), None, 0
+    while True:
+        try:
+            tok = tok or rf.token()
+            newest = parse(rf.peek(tok, iso(snap) if snap else None) or "")
+        except (Exception, SystemExit) as e:  # no login just now: ask again
+            newest = None
+            print("Couldn't ask for the snapshot's time: " + safe(str(e) or type(e).__name__, 120), flush=True)
+        if newest and (not snap or newest > snap):
+            return True
+        blind = 0 if newest else blind + 1
+        if blind >= BLIND_TRIES or utcnow() + datetime.timedelta(seconds=RETRY_SECONDS) > until:
+            return False
+        time.sleep(RETRY_SECONDS)
 
 
 def main():
@@ -318,11 +355,11 @@ def main():
         return 1
     ok, last = True, last_saved()
     if IF_STALE and last and start - last < datetime.timedelta(minutes=STALE_MINUTES):
-        print("Prices were read %d minutes ago, so the first read waits for the next hour." % ((start - last).total_seconds() // 60), flush=True)
+        print("Prices were read %d minutes ago, so the first read waits for the next snapshot." % ((start - last).total_seconds() // 60), flush=True)
     else:
-        ok, last = read_once(env), utcnow()
+        ok = read_once(env)
     while HOURLY:
-        nxt = next_read(last or utcnow())
+        nxt = next_read(last_snapshot())
         if nxt + datetime.timedelta(minutes=FINISH_MINUTES) > start + datetime.timedelta(minutes=RUN_MINUTES):
             print("This run has done its share. The next run carries on from the read at %s UK time." % nxt.astimezone(UK).strftime("%H:%M"), flush=True)
             github_output("handoff", "yes")
@@ -332,7 +369,14 @@ def main():
         # Pick up anything pushed meanwhile (settings, Claude's notes). If this fails, the next commit retries.
         if USE_GIT and git("pull", "-q", "--rebase", "origin", "main", check=False).returncode:
             git("rebase", "--abort", check=False)
-        ok, last = read_once(env), utcnow()
+        snap = last_snapshot()
+        out = wait_for_snapshot(snap, nxt + datetime.timedelta(minutes=PATIENCE_MINUTES))
+        if not out:
+            print("No sign of Blizzard's next snapshot, so this reads what there is.", flush=True)
+        ok = read_once(env)
+        if out and last_snapshot() == snap:  # the headers were ahead of the listings, or the read failed: once more
+            time.sleep(2 * RETRY_SECONDS)
+            ok = read_once(env)
     return 0 if ok else 1
 
 

@@ -45,7 +45,7 @@ jobs:
           key: auctions-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: auctions-
 
-      - name: Refresh prices, character and sell speed at five to every hour
+      - name: Refresh prices, characters and sell speed after each of Blizzard's hourly snapshots
         id: refresh
         env:
           BNET_ID: ${{ secrets.BNET_ID }}

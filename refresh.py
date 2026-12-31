@@ -6,7 +6,7 @@ usage: refresh.py <out_dir> [char.json]
 env: BNET_ID and BNET_SECRET
 """
 import json, os, subprocess, sys, time, datetime
-from email.utils import parsedate_to_datetime
+from email.utils import format_datetime, parsedate_to_datetime
 from zoneinfo import ZoneInfo
 
 # The items whose prices are read: what both characters gather, make, eat and drink, and what the Trader watches.
@@ -128,6 +128,28 @@ def get(tok, path, ns, tries=3, timeout=150, hdr=None):
         time.sleep(3 * (i + 1))
     raise RuntimeError(path + ': ' + err)
 
+def snap_time(lm):
+    """A Last-Modified header as a UTC time like 2026-12-31T14:15:49Z, or None."""
+    try:
+        return parsedate_to_datetime(lm).astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ') if lm else None
+    except (TypeError, ValueError):
+        return None
+
+def peek(tok, since=None):
+    """When Blizzard took its newest Auction House snapshot, or None if it won't say. With since (a time like snap_time's), it only
+    asks whether there's a newer one, which costs next to nothing: the answer is since itself when there isn't. (HEAD gives a 404.)"""
+    hf = '/tmp/wowf_peek_%d.txt' % os.getpid()
+    ask = ['-H', 'If-Modified-Since: ' + format_datetime(datetime.datetime.fromisoformat(since.replace('Z', '+00:00')), usegmt=True)] if since else []
+    try:
+        code = curl(['-H', 'Authorization: Bearer ' + tok, '-D', hf, '-o', os.devnull, '-w', '%{http_code}'] + ask +
+                    [API + '/data/wow/ruleset/%d/auctions/%d/commodities?namespace=dynamic-forever-eu&locale=en_GB' % (RULESET, DEFAULT_HOUSE)], 60)
+        return since if code == '304' else snap_time(last_modified(hf)) if code == '200' else None
+    except RuntimeError:
+        return None
+    finally:
+        if os.path.exists(hf):
+            os.remove(hf)
+
 def utcnow():
     t = os.environ.get('WOWF_NOW')  # tests only: pretend it's this UTC time
     return datetime.datetime.fromisoformat(t.replace('Z', '+00:00')) if t else datetime.datetime.now(datetime.timezone.utc)
@@ -195,11 +217,8 @@ def main():
     if len(m) < 40 or len(com) < 100:
         raise SystemExit('Too few items priced (%d, %d commodities); the auction house data looks wrong.' % (len(m), len(com)))
     at = utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')
-    lm, snap = hdr.get('last-modified'), None
-    try:
-        snap = parsedate_to_datetime(lm).astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ') if lm else None
-    except (TypeError, ValueError):
-        lm = None
+    lm = hdr.get('last-modified')
+    snap = snap_time(lm)
     doc = {'d': D, 'at': at, 'src': 'blizzard', 'house': house, 'm': m}
     if snap:
         doc = {'d': D, 'at': at, 'snap': snap, 'src': 'blizzard', 'house': house, 'm': m}  # snap: when Blizzard took it

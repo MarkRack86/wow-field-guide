@@ -13,12 +13,15 @@ Its inputs arrive as environment variables:
          public summary (level, race, class, faction, professions and skill, talent points per tree), or CHAR-MISSING.
   PATHS  raw API paths for exploring, separated by spaces, each as namespace:path
          (e.g. "static:/data/wow/profession/index"). Prints RAW lines (cut at 4,000 characters).
+  WATCH  minutes to watch for the next Auction House snapshot. Asks for the headers alone every 15 seconds and prints a
+         CLOCK line when anything changes: the time, how each way of asking answered, and when the snapshot was taken.
 It never prints the keys or the token.
 """
 import json
 import os
 import re
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -97,8 +100,34 @@ def item_row(d):
     }
 
 
+def watch(tok, minutes):
+    """When does a new snapshot come out? Asks two light ways: the headers alone (HEAD), and "only if it's newer" (If-Modified-Since)."""
+    url = refresh.API + "/data/wow/ruleset/%d/auctions/%d/commodities?namespace=dynamic-forever-eu&locale=en_GB" % (refresh.RULESET, refresh.DEFAULT_HOUSE)
+    auth, hf, seen, lm = ["-H", "Authorization: Bearer " + tok], "/tmp/wowf_watch.txt", None, None
+    end = time.time() + 60 * min(25, float(minutes))
+    while time.time() < end:
+        row = []
+        for how in (["-I"], ["-H", "If-Modified-Since: " + lm] if lm else []):
+            open(hf, "w").close()
+            t0 = time.time()
+            try:
+                code = refresh.curl(auth + how + ["-D", hf, "-o", "/dev/null", "-w", "%{http_code} %{size_download}", url], 60)
+            except RuntimeError as e:
+                code = "error " + str(e)[:60]
+            row.append((code, refresh.last_modified(hf), round(time.time() - t0, 1)))
+        now = [(r[0].split(" ")[0], r[1]) for r in row]
+        if now != seen:
+            out("CLOCK", {"at": time.strftime("%H:%M:%S", time.gmtime()), "head": row[0], "newer": row[1]})
+            seen = now
+        lm = lm or row[0][1] or row[1][1]
+        time.sleep(15)
+    out("CLOCK", {"at": time.strftime("%H:%M:%S", time.gmtime()), "done": True})
+
+
 def main():
     tok = refresh.token()
+    if os.environ.get("WATCH", "").strip():
+        watch(tok, os.environ["WATCH"])
     pool = ThreadPoolExecutor(max_workers=8)
 
     for spec in os.environ.get("PATHS", "").split():

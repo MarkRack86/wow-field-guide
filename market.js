@@ -1020,9 +1020,9 @@
     if (new Date(n.getTime() - 864e5).toDateString() === d.toDateString()) return 'yesterday ' + hm;
     return wdFmt.format(d) + ' ' + hm;
   }
-  /* When the prices here are from: the time of Blizzard's snapshot. It takes one an hour, and the page has it about five minutes later. */
+  /* When the prices here are from: the time of Blizzard's snapshot. It takes one an hour, and the page has it two or three minutes later. */
   function pricesAt() { var d = latest(), t = d ? Date.parse(d.snap || d.at || d.d + 'T04:00:00Z') : NaN; return isNaN(t) ? null : t; }
-  function nextPrices() { var t = pricesAt(); return t == null ? null : t + 65 * 6e4; }
+  function nextPrices() { var t = pricesAt(); return t == null ? null : t + 63 * 6e4; }
   function hotfixAt() { var p = $('#panel-updates'), t = Date.parse(p && p.getAttribute('data-checked') || ''); return isNaN(t) ? null : t; }
   function renderFresh() {
     var nowT = Date.now(), parts = [];

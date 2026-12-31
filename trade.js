@@ -400,7 +400,7 @@
     drawTrade(fig);
     var h = '', d = x ? perDay(x.id) : null;
     if (x) {
-      h += LOOK.facts([['+' + money(Math.round(x.profit)), esc('Profit after the 5% cut, on ' + money(Math.round(x.buy * x.units)))], x.k === 'vend' || x.sv ? ['No risk', 'A vendor always buys'] : x.k === 'deal' ? ['4 in 10', 'Are still there an hour later'] : [Math.round(x.p * 10) + ' in 10', 'Trades like this made money'], d != null ? [n0(d >= 100 ? Math.round(d / 10) * 10 : d), esc('Sell a day, with ' + n0((now(x.id) || {}).qty || 0) + ' listed')] : null].filter(Boolean));
+      h += LOOK.facts([['+' + money(Math.round(x.profit)), esc((x.k === 'vend' || x.sv ? 'Profit on ' : 'Profit after the 5% cut, on ') + money(Math.round(x.buy * x.units)))], x.k === 'vend' || x.sv ? ['No risk', 'A vendor always buys'] : x.k === 'deal' ? ['4 in 10', 'Are still there an hour later'] : [Math.round(x.p * 10) + ' in 10', 'Trades like this made money'], d != null ? [n0(d >= 100 ? Math.round(d / 10) * 10 : d), esc('Sell a day, with ' + n0((now(x.id) || {}).qty || 0) + ' listed')] : null].filter(Boolean));
       h += '<div class="also"><p>' + (old ? '<b>Check these in game first.</b> The prices are from ' + esc(M.when(at)) + '.' : timeNow()) + '</p>' + whyFold(x, 'data-keep="t-why"') + chartLink(x) + '</div>';
     }
     if (rest.length) h += '<div class="split gap"><div class="stack"><h2>More trades</h2>' + note(esc('The order weighs profit against how often trades like it worked.')) + '</div><div class="stack">' + LOOK.lines(rest.map(tradeRow)) +
@@ -427,7 +427,7 @@
       'The house keeps 5% of each sale. Use your own faction’s house: the neutral one took 15% in Classic.',
       'Price green and blue items, Scarce herbs and Herb Seeds before you sell any to a vendor, and don’t wear an item you mean to sell: once worn it can’t be traded.',
       'Mister Graphed in Riverglades sells rare materials, Black Lotus and Arcane Crystal included, at fixed prices, which caps what they can fetch.',
-      'Blizzard publishes its prices once an hour, and this page has them about five minutes later.',
+      'Blizzard publishes its prices once an hour, and this page has them a few minutes later.',
       'The prices here are the average of the cheapest 20 listed. How fast things sell is worked out from what vanished between two hourly reads, so treat it as a rough guide.'
     ]), { keep: 'tr-ah', h: 3 }),
       row('How trades are picked', '8 in 10 made money', p(esc('Each selling price is one the item’s cheapest listing reached on most of the last seven days, not a guess. No trade uses more than half your money, so you can run at least two at once.')) + p(esc('I tested the rules on this page’s own hourly prices from 12 November to 23 December: 843 items, 927 reads.')) + dots([

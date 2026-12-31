@@ -1,10 +1,10 @@
 {
-  "checked": "2026-12-30T07:12:00Z",
+  "checked": "2026-12-31T05:14:00Z",
   "entries": [
     {
       "date": "2026-12-28",
       "label": "Mon 28 Dec",
-      "state": "new",
+      "state": "",
       "title": "A sixth Winter Veil present, new to Forever, holds a toy",
       "blocks": [
         {
@@ -33,7 +33,7 @@
           ]
         },
         {
-          "note": "Players were still reporting it on Blizzard's American forums on Tue 29 Dec. Blizzard hasn't replied there or on its European forums. On the American forums, one player said the pet is in their collection after all. They opened a box on one character, got the error when they opened another on a second character, and think the pet is shared across the account. Nobody else has confirmed this. Blizzard's hotfix list hasn't changed since Fri 18 Dec, and fan sites that read the game files list nothing newer than Wed 23 Dec."
+          "note": "Players were still reporting it on Blizzard's American forums on Thu 31 Dec, and on its European forums on Wed 30 Dec. Blizzard hasn't replied on either. On the American forums, one player said the pet is in their collection after all. They opened a box on one character, got the error when they opened another on a second character, and think the pet is shared across the account. But on Wed 30 Dec another player said they don't have the pet on any character, so that can't explain every case. Blizzard's hotfix list hasn't changed since Fri 18 Dec, and fan sites that read the game files list nothing newer than Wed 23 Dec."
         }
       ]
     },

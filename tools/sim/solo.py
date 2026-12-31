@@ -12,7 +12,7 @@ from weights import *
 from beam import ok
 
 MOB={}   # level: (health, damage a second), from the simulator's table of Blizzard's creature values
-for m in re.finditer(r'(\d+): \{Health: ([\d.]+), Armor: ([\d.]+), AutoAttackDps: ([\d.]+)',open(D+'wsfL/sim/core/base_stats_auto_gen.go').read()): MOB[int(m[1])]=(float(m[2]),float(m[4]))
+for m in re.finditer(r'(\d+): \{Health: ([\d.]+), Armor: ([\d.]+), AutoAttackDps: ([\d.]+)',open(D+'wsfD/sim/core/base_stats_auto_gen.go').read()): MOB[int(m[1])]=(float(m[2]),float(m[4]))
 ARM={10:180,15:300,20:430,25:580,30:750,32:800,35:900,40:1500,45:1900,50:2250,55:2600,60:2950}   # leather, then mail from 40
 DRINK={10:35,15:44,25:62,35:83,45:122}; FOOD={10:22,15:30,25:40,35:58,45:90}   # mana and health a second, with December's 25% rise
 HEAL=[(1,39,.7,5,1.5,25),(6,71,1,11,2,45),(12,131,1.5,17,2.5,80),(18,256,2.3,23,3,155),(24,342,2.7,29,3,200),(32,484,3.3,37,3,265),(40,685,3.9,45,3,340),(48,972,4.7,53,3,440),(56,1344,5.5,61,3,560)]
@@ -43,7 +43,7 @@ def quest(L,sets,n=8000,dur=None):
             for ws in ((0,1) if t.get('Water Shield') else (0,)):
                 key=(bool(t.get('Maelstrom Weapon')),ws)
                 if key not in fs: p,pp=shieldrot(L,*key); fs[key]=shaman('solo_%d_%d_%d.json'%(L,key[0],ws),L,p,pp,imb)
-                J.append(dict(name='%s|%d'%(k,ws),file=fs[key],talents=tstr('Shaman',{a:b for a,b in t.items() if b}),stats=gear(L),weapon=weap(L),dur=T0,iters=n if dur or step else 800,hits=True,sheet=True))
+                J.append(dict(name='%s|%d'%(k,ws),file=fs[key],talents=tstr('Shaman',{a:b for a,b in t.items() if b}),stats=gear(L),weapon=weap(L),dur=T0,iters=n if dur or step else 800,hits=True,sheet=True,front=True))
         out={}
         for r in run(L,J):
             if 'error' in r: print(r['name'],r['error'][:200]); continue

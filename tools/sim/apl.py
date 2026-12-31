@@ -39,7 +39,7 @@ def shaman(path,L,plist,prep=(),imbue='WindfuryWeapon',race='RaceOrc'):
     json.dump(d,open(path,'w')); return path
 def run(L,jobs,fork=True):
     e=dict(os.environ,SIM_LEVEL=str(L)); inp='\n'.join(json.dumps(j) for j in jobs)
-    r=subprocess.run([D+'bin/'+('lvl' if fork else 'lvl60')],input=inp,capture_output=True,text=True,env=e)
+    r=subprocess.run([D+'bin/lvld'],input=inp,capture_output=True,text=True,env=e)
     if r.returncode: print(r.stderr[-1500:])
     return [json.loads(x) for x in r.stdout.splitlines() if x.startswith('{')]
 import sys; sys.path.insert(0,'/home/claude/wowf/v20'); import tc

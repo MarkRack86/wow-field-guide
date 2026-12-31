@@ -2,22 +2,21 @@
 
 The Build tab's talents, rotations, stat weights and gear scores come from [WoWSims Forever](https://github.com/wowsims/forever)
 (MIT licence), an open simulator whose spells and items are read from Blizzard's game files. It only covers level 60, so
-`levelling.patch` lets it run at any level. These are the working scripts from 23 to 29 Dec 2026, kept so the tests can be run
+`levelling.patch` lets it run at any level. These are the working scripts from 23 to 31 Dec 2026, kept so the tests can be run
 again after a big hotfix. The page doesn't use them.
 
 ## Setting it up
 
-1. Clone the simulator twice: `wsf` (untouched) and `wsfL` (patched). The tests used commit `4286fef`, game build 1.60.1.71619.
-2. In `wsfL`: `git apply levelling.patch`, copy `lvl_main.go.txt` to `cmd/lvl/main.go`, generate the protobuf code (`make proto`), then
-   `go build -tags with_db -o ../bin/lvl ./cmd/lvl` (and the same binary as `../bin/lvlw`). In `wsf`, copy `dump_main.go.txt` to
-   `cmd/dump/main.go` and run it on `sim/shaman/spell_data_auto_gen.go` and the Warlock one, to get `shaman_spells.txt` and `warlock_spells.txt`:
-   every rank's level, cost and damage.
-3. For the Druid, clone it a third time as `wsfD`, at commit `af82f56` (its Druid was still changing in late December), and `git apply druid.patch`,
-   which has everything in `levelling.patch` as well. Copy `lvl_main.go.txt` to `cmd/lvl/main.go` and `lvl_tanks.go.txt` to `cmd/lvl/tanks.go`, make the
-   protobuf code, then `go build -tags with_db -o ../bin/lvld ./cmd/lvl` and `go build -tags with_db,tanks -o ../bin/tanks60 ./cmd/lvl`. The second one
-   adds the simulator's own Warrior and Paladin tanks, which only load at level 60. Run `cmd/dump` on `sim/druid/spell_data_auto_gen.go` to get
-   `druid_spells.txt`. `lvld` gives the Shaman and the Warlock exactly the same numbers as the older copies do, so next time one copy will do for all three.
+1. Clone the simulator as `wsfD`, at commit `af82f56` (game build 1.60.1.71619), and `git apply druid.patch`. One copy does for all three classes:
+   it gives the Shaman and the Warlock exactly the numbers they had from the older copy (commit `4286fef` with `levelling.patch`, which
+   `druid.patch` includes).
+2. Copy `lvl_main.go.txt` to `cmd/lvl/main.go` and `lvl_tanks.go.txt` to `cmd/lvl/tanks.go`, make the protobuf code (`make proto`), then
+   `go build -tags with_db -o ../bin/lvld ./cmd/lvl` and `go build -tags with_db,tanks -o ../bin/tanks60 ./cmd/lvl`. The second one adds the simulator's
+   own Warrior and Paladin tanks, which only load at level 60.
+3. Copy `dump_main.go.txt` to `cmd/dump/main.go` and run it on `sim/shaman/spell_data_auto_gen.go`, the Warlock's and the Druid's, to get
+   `shaman_spells.txt`, `warlock_spells.txt` and `druid_spells.txt`: every rank's level, cost and damage.
 4. The scripts expect all of it under `/home/claude/wowf/sim` (change `D` in `apl.py`), and read the talent trees from this repo's `index.html`.
+   Run them from a folder of their own: they write their rotations where they stand.
 
 ## What the patch changes
 
@@ -33,8 +32,8 @@ again after a big hotfix. The page doesn't use them.
 
 - `enh.py`, `beam.py`, `local60.py`, `recheck.py`: Enhancement talent orders. `beam.py` tries every next point at each level and keeps the
   best ten sets. Each set is scored on fights of 12, 25 and 120 seconds (40/30/30).
-- The Shaman's tests stood behind the enemy. On 29 Dec the two orders were run again with it facing him, as it does alone: kills take 3 to 6% longer,
-  and the comparison between them doesn't change. The Druid's tests all have the enemy facing it (`front` in a job).
+- The searches stood the Shaman behind the enemy. Since 31 Dec `solo.py`, and so `worth.py` and `climb.py`, have it facing him, as it does alone (`front`
+  in a job): kills take 3 to 6% longer, and the order of the talents doesn't change. The Druid's tests all have the enemy facing it.
 - `rotgrid.py`, `imbue.py`: rotations and weapon imbues. `weights.py`: what each stat is worth.
 - `wl.py`, `wbeam.py`, `wb2.py`, `ww.py`, `demo3.py`, `cmp.py`: the same for the Warlock's three trees.
 - `weapfit.py`, `weapres.py`, `misc.py`, `misc_wl.py`: every two-hander, trinket, totem and wand, for `tools/gear_sim.json`.
@@ -44,8 +43,8 @@ again after a big hotfix. The page doesn't use them.
   could win. These decide the two questing plans now; `beam.py` and the others score damage alone, in fights of up to two minutes.
 - `dungeon.py`, 29 Dec: Demonology for dungeons only, with Soul Fire while Decimation is up, and packs of two to five. It decides that plan now;
   `demo3.py` and the searches never cast Soul Fire, so they missed what Decimation adds from 48.
-- `worth.py`: what each talent adds when it's taken, for the talent walk-through (`roads.html`).
-- `climb.py`: damage a second at each level with the finished plans, for the landscape at the top of the Build tab (`climb` in `build.js`).
+- `worth.py`: what each talent adds when it's taken, for the road to 60 (`plans.js`).
+- `climb.py`: damage a second at each level with the finished plans, for the landscape at the top of the Build tab (`climb` in `plans.js`).
 - `druid.py`, 29 Dec: both of the Druid's plans. The cat is scored like `solo.py`, alone, as a bear up to 19. The bear is for dungeons only: half
   threat (one enemy, a boss, a pack of three) and half how long it lasts without a heal. Its docstring lists what else it does, such as `tanks`,
   the bear beside a Warrior and a Paladin (their set-ups are in `tanks/`), and `guides`, two published levelling orders against ours.

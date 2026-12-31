@@ -1,0 +1,53 @@
+/* What's different about a road at the foot of the Build tab (roads/<id>.html): the app's own typeface and width, and chapters
+   that open. */
+:host{display:block;background:var(--ink);color:var(--ivory);font:400 1.0625rem/1.5 Overpass,"Segoe UI","Helvetica Neue",Arial,sans-serif;--tl:var(--ivory)}
+h3,h4,h5,p,ul,ol{margin:0}
+button{font:inherit;color:inherit}
+.in{max-width:62rem;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
+
+/* the stones, and what their colours stand for */
+.tally{padding:18px 0 16px}
+.tally .in{display:grid;gap:11px}
+.tally .rib{height:18px;padding:0;gap:2px;margin-bottom:3px}
+.rib i{border-radius:3px;opacity:.36}
+.tally p{max-width:36em}
+.tally .key{display:flex;flex-wrap:wrap;gap:3px 18px;font-size:.9375rem}
+.key li{display:inline-flex;align-items:center;gap:6px}
+.key b{margin:0;text-align:left}
+.key .dot:not(.tol){box-shadow:none}
+.tally .nt{margin:0;font-size:.9375rem;color:#d9cdbf}
+
+/* a chapter: its land, a sign with the levels, and what it's about */
+summary{display:block;list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline-offset:-4px;border-radius:0}
+.ch .sc{display:block}
+.ch .sc svg{height:clamp(108px,20vw,250px)}
+.cap{position:relative;display:grid;grid-template-columns:minmax(0,1fr);padding-block:0 18px}
+.cap .plate{place-self:start;width:auto;min-width:64px;padding:9px 12px 6px;font-size:1.0625rem;margin:-24px 0 14px}
+.ti{display:grid;gap:3px;padding-right:34px;position:relative}
+.ti h3{font-size:clamp(1.25rem,1.1rem + .8vw,1.625rem);font-weight:800;line-height:1.18;text-wrap:balance}
+.state{font-weight:700;line-height:1.35}
+.state:empty{display:none}
+.names{color:var(--t2);font-size:.9375rem;line-height:1.45}
+.ti::after{content:"";position:absolute;right:6px;top:.55rem;width:10px;height:10px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+details[open]>summary .ti::after{transform:translateY(5px) rotate(-135deg)}
+details[open]>summary .names{display:none}
+.say{max-width:36em;padding-bottom:30px}
+.st{padding-top:1px}
+.ch>.in{padding-bottom:30px}
+.shut{appearance:none;display:block;margin:0;padding:12px 22px 9px;border:2px solid currentColor;border-radius:99px;background:none;font-weight:700;cursor:pointer}
+.past{padding:0}
+.past .cap{border-top:2px solid var(--tk);padding-top:18px}
+.past .planks{margin:6px 0 4px}
+.planks b{padding-top:11px;padding-bottom:7px}
+.stop.found .bd{outline:3px solid var(--t);outline-offset:6px;border-radius:8px}
+.fight summary{display:list-item;list-style:revert;padding:14px 18px 11px}
+.fight li::before{line-height:27px}
+.hdr,.mk{display:none}
+/* wider screens: the sign stands beside the words */
+@media(min-width:620px){
+  .cap{grid-template-columns:auto minmax(0,1fr);gap:0 24px;padding-block:16px 24px}
+  .cap .plate{min-width:92px;font-size:1.375rem;margin:-34px 0 0;padding:13px 14px 9px}
+  .past .cap{grid-template-columns:minmax(0,1fr)}
+}

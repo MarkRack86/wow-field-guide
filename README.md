@@ -23,10 +23,12 @@ A companion app for World of Warcraft: Forever, set up for Brakka Keltorra (Orc 
 | `index.html` | The page: the tabs, the talent calculator, zones and dungeons, timers, search and patch notes |
 | `style.css`, `look.js`, `fonts/` | The look: every style, the lines that open and the landscapes, and the typeface (Overpass, SIL Open Font License) |
 | `market.js` | Loads the data and holds the item, recipe, route and herb tables; draws the price chart, Skill-up and Herb zones |
-| `build.js`, `gear-data.js` | The Build tab, and its table of gear, potions, food and stat weights (made by `tools/build_gear.py`) |
+| `plans.js` | Every spec: its headline, rotation, tips, test results and its road to 60, talent by talent |
+| `build.js`, `gear-data.js` | The Build tab, drawn from `plans.js`, and its table of gear, potions, food and stat weights (made by `tools/build_gear.py`) |
+| `road.js`, `roads/` | The road to 60 at the foot of the Build tab, one file for each spec |
 | `trade.js` | The Herbs & potions and Trader tabs |
 | `legacy.js` | The Legacy planner |
-| `roads.html`, `tools/roads/` | The talent walk-through under More, and what it's made from (typeface: National Park, SIL Open Font License) |
+| `roads.html`, `tools/roads/` | The talent walk-through under More, and the script and art that make it and `roads/` from `plans.js` (typeface: National Park, SIL Open Font License) |
 | `refresh.py` | The refresh script (Python 3 standard library plus `curl`) |
 | `tools/ci_refresh.py` | What the workflow runs: refresh, file the results, commit; with `--hourly`, again after each of Blizzard's hourly snapshots for about five hours, then the next run takes over |
 | `tools/build_latest.py` | Rebuilds `data/latest.json` |

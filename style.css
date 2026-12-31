@@ -165,6 +165,11 @@ b,strong{font-weight:700}
 .also{margin-top:1.25rem;display:grid;gap:.5rem}
 .split{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
 @media (min-width:56rem){.split{grid-template-columns:15rem minmax(0,1fr);gap:3.5rem;align-items:start}}
+/* the road to 60 at the foot of Build: words on the page's own ground, then the road from edge to edge */
+.to60>.wrap{padding-bottom:1.5rem}
+.to60 .stack{gap:.75rem;max-width:46rem}
+.to60>.wrap.stack{max-width:62rem}
+.also-go{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem}
 .lines{background:var(--panel);border-radius:20px}
 .lines>*+*{border-top:1px solid var(--line)}
 .row>summary,.row-go{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) .75rem;gap:.85rem;align-items:center;width:100%;padding:1rem 1.15rem .85rem 1.25rem;border-radius:20px;text-align:left}

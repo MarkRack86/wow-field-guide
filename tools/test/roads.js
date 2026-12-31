@@ -1,17 +1,23 @@
-/* Checks the talent walk-through (roads.html): it fits at seven widths, every point has a stone, its links and flags work, and it
-   reads without script or movement. Serve the folder on 127.0.0.1:8765 first, then: NODE_PATH=$(npm root -g) node tools/test/roads.js */
-const { chromium, devices } = require('playwright');
+/* Checks the talent walk-through (roads.html): it's up to date with plans.js, it fits at seven widths, every point has a stone, its
+   links and flags work, and it reads without script or movement. page.js checks the road on the Build tab. Serve the folder on 127.0.0.1:8765 first, then: NODE_PATH=$(npm root -g) node tools/test/roads.js */
+const { chromium, devices } = require('playwright'), path = require('path'), ROOT = path.join(__dirname, '../..');
+global.window = {}; require(path.join(ROOT, 'plans.js')); const PLANS = Object.values(window.WOWF_PLANS).flat();
 (async () => {
-  const b = await chromium.launch(), url = 'http://127.0.0.1:8765/roads.html', IDS = ['enhancement', 'restoration', 'affliction', 'demonology', 'cat', 'bear'];
+  const b = await chromium.launch(), url = (process.env.BASE || 'http://127.0.0.1:8765/index.html').replace('index.html', 'roads.html'), HOME = url.replace('roads.html', ''), IDS = ['enhancement', 'restoration', 'affliction', 'demonology', 'cat', 'bear'];
   let bad = 0, n = 0;
   const ok = (x, m) => { n++; if (!x) { bad++; console.log('FAIL', m); } };
+  /* made from plans.js as it is now, with the same rotation at the end of each stretch as Build has at that level */
+  try { require('child_process').execFileSync('python3', [path.join(ROOT, 'tools/roads/build.py'), '--check'], { stdio: 'pipe', env: Object.assign({}, process.env, { PYTHONDONTWRITEBYTECODE: '1' }) }); ok(true); } catch (e) { ok(false, String(e.stderr || e).trim()); }
+  { const c = await b.newContext(), p = await c.newPage(); await p.goto(url);
+    for (const q of PLANS) { const got = await p.$$eval('#' + q.id + ' .fight', l => l.map(f => [...f.querySelectorAll('li')].map(x => x.textContent).join('|'))), want = q.road.chapters.map(h => q.rot.filter(x => x[0] <= h.to && h.to <= x[1]).map(x => x[2] + ' ' + x[3]).join('|')); ok(got.length === want.length && got.every((g, i) => g && g === want[i]), 'the rotation on ' + q.id); }
+    await c.close(); }
   for (const w of [320, 360, 390, 430, 700, 919, 1240]) {
     const c = await b.newContext({ viewport: { width: w, height: 800 } }), p = await c.newPage(), errs = [], out = [];
-    p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text())); p.on('request', r => { if (!/^(http:\/\/127\.0\.0\.1:8765|data:)/.test(r.url())) out.push(r.url()); });
+    p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text())); p.on('request', r => { if (!r.url().startsWith(HOME) && !r.url().startsWith('data:')) out.push(r.url()); });
     for (const r of IDS) {
       await p.goto('about:blank'); await p.goto(url + '#' + r); await p.waitForTimeout(150);
       const o = await p.evaluate(r => {
-        const W = document.documentElement.clientWidth, out = [], road = document.getElementById(r), vis = e => e.getClientRects().length;
+        const W = document.documentElement.clientWidth, out = [], road = document.getElementById(r), vis = e => e.getClientRects().length; road.querySelectorAll('details').forEach(d => { d.open = true; });
         if (document.documentElement.scrollWidth > W) out.push('scrolls sideways ' + document.documentElement.scrollWidth);
         for (const e of road.querySelectorAll('h1,h2,h3,h4,p,b,span,figcaption,li,a')) {
           if (!vis(e) || e.closest('.sc') || e.classList.contains('vh')) continue;

@@ -43,7 +43,7 @@ def wg(L): return WG[max([x for x in WG if x<=L] or [11])]
 def wand(L): return WANDS[max([x for x in WANDS if x<=L] or [11])]
 def wrun(L,jobs):
     e=dict(os.environ,SIM_LEVEL=str(L)); inp='\n'.join(json.dumps(j) for j in jobs)
-    r=subprocess.run([D+'bin/lvlw'],input=inp,capture_output=True,text=True,env=e)
+    r=subprocess.run([D+'bin/lvld'],input=inp,capture_output=True,text=True,env=e)
     if r.returncode: print(r.stderr[-2500:])
     return [json.loads(x) for x in r.stdout.splitlines() if x.startswith('{')]
 def J(name,L,f,tal,dur=25,iters=1500,**kw):

@@ -1,300 +1,18 @@
-/* Build tab: what to do next for your character, then the best talents, rotation, gear, potions and food for its two specs,
-   and the class quests, each on a line that opens.
-   Talent plans come from the page's tc-data ("lv" is the first spec, "hv" the second). Gear, potions, food and stat weights
-   come from gear-data.js. The rotations, reasons and test results below were worked out from 23 to 29 Dec 2026 in WoWSims Forever
-   (https://github.com/wowsims/forever) at levels 11 to 60: see "How the builds were worked out" in CLAUDE.md. */
+/* Build tab: what to do next for your character, then the best rotation, gear, potions and food for its two specs, and the class
+   quests, each on a line that opens. Under those comes the spec's road to 60, talent by talent (road.js draws it).
+   Talent plans come from the page's tc-data ("lv" is the first spec, "hv" the second), everything else about a spec from
+   plans.js, and gear, potions, food and stat weights from gear-data.js. The numbers were worked out from 23 to 31 Dec 2026 in
+   WoWSims Forever (https://github.com/wowsims/forever) at levels 11 to 60: see "How the builds were worked out" in CLAUDE.md. */
 (function () {
   'use strict';
   var root = document.getElementById('bb-root'), top = document.getElementById('bb-top'), sky = document.getElementById('bb-scene'), panel = document.getElementById('panel-best');
-  var M = window.WOWF_M, G = window.WOWF_GEAR, DB = window.WOWF_DB, LOOK = window.WOWF_LOOK;
-  if (!root || !top || !M || !G || !DB || !LOOK) return;
+  var M = window.WOWF_M, G = window.WOWF_GEAR, DB = window.WOWF_DB, LOOK = window.WOWF_LOOK, ROAD = window.WOWF_ROAD;
+  if (!root || !top || !M || !G || !DB || !LOOK || !window.WOWF_PLANS) return;
   var esc = M.esc, money = M.money, store = M.store, row = LOOK.row;
 
-  /* ---------- The specs ----------
-     head: the headline when there's nothing to do next (or a function of the level). road: the stops on the picture, [level, what]. climb: what the plan does at
-     each level in LV (damage a second; for healing, thousands healed from one mana bar in three minutes; for the bear, threat a second),
-     from tools/sim/climb.py and druid.py.
-     why: a talent's reason. swaps: [from, to, heading, text], other ways to spend the points, shown with the talents. rot: [from level, to level, what, how, a shorter name for "Coming up"]. tips: [from, to, heading, text].
-     vs: [heading, text], how it compares with other classes in the same job. */
+  /* ---------- The specs: every plan, its rotation and its road are in plans.js ---------- */
   var LV = [10, 12, 14, 16, 18, 20, 22, 24, 25, 26, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 44, 45, 46, 48, 50, 52, 54, 56, 58, 60];
-  var SPECS = {
-    Shaman: [
-      { k: 'enh', n: 'Enhancement', role: 'Questing and damage', plan: 'lv', stat: 'S',
-        head: 'A slow weapon and Windfury', road: [[20, 'Ghost Wolf'], [25, 'Stormstrike'], [30, 'Windfury Weapon'], [32, 'Windfury Totem'], [35, 'Maelstrom Weapon'], [40, 'Rage of the Farseer'], [45, 'Tidal Focus'], [48, 'Mindfulness'], [51, 'Anticipation'], [57, 'Water Shield']],
-        climb: [30, 34, 40, 42, 47, 49, 53, 63, 90, 94, 99, 117, 120, 127, 130, 133, 164, 186, 187, 189, 192, 212, 220, 226, 248, 250, 286, 308, 320, 327, 357, 360, 428],
-        sum: 'A slow two-handed weapon with Windfury Weapon. With the dungeon talents it’s also the strongest Shaman damage spec at 60: 14% ahead of Elemental in raid gear.',
-        why: {
-          'Thundering Strikes': '5% more critical strikes, on spells and swings.',
-          'Mental Dexterity': 'Every point of Intellect gives a point of attack power.',
-          'Improved Lightning Shield': 'Lightning Shield is about a tenth of your damage while you’re being hit.',
-          'Elemental Weapons': 'A small gain: about 1% with Windfury Weapon, 3% with Rockbiter. It mostly opens the next row.',
-          'Shamanistic Focus': 'Shocks and Lightning Shield cost 45% less. No other talent saves you as much drinking.',
-          'Stormstrike': 'Your best button, every 8 seconds, and the biggest gain in the plan: about 22% more damage for one point.',
-          'Improved Ghost Wolf': 'Ghost Wolf is instant and works indoors. It adds no damage, but it saves the most time.',
-          'Flurry': 'Faster swings after a critical hit.',
-          'Improved Stormstrike': 'Half your mana regeneration keeps going for 15 seconds after each Stormstrike.',
-          'Spirit Weapons': 'You can parry: about 8% less health lost on each enemy, and each parry resets Stormstrike. In groups you draw less threat.',
-          'Mental Quickness': 'Spell damage equal to 30% of your Intellect. It beats three more points of Flurry by about 2%.',
-          'Maelstrom Weapon': 'Free instant Lightning Bolts. All five points add about 6% damage on an ordinary enemy, 12% on an elite and 19% on a boss. Finish it before anything else.',
-          'Rage of the Farseer': '30% faster attacks for 25 seconds, every 3 minutes.',
-          'Tidal Focus': '5% more hits with everything. It takes the place of hit rating on your gear.',
-          'Mindfulness': 'Mana keeps coming in while you fight, so you stop to drink less.',
-          'Anticipation': '6% more dodge. You lose about 8% less health on each enemy, and each dodge resets Stormstrike.',
-          'Improved Reincarnation': 'You can rise from the dead every 40 minutes instead of every hour, with more health and mana. 4% more health the rest of the time.',
-          'Water Shield': 'For when you’re low on mana: use it instead of Lightning Shield, and your mana lasts at least three times as long.',
-          'Toughness': '6% more Stamina, for the fights that go wrong.'
-        },
-        swaps: [
-          [23, 48, 'Next time you respec', 'Swap Elemental Weapons with Anticipation: dodge at 20 to 22, Elemental Weapons at 49 to 51. Each dodge resets Stormstrike, so alone you lose about 8% less health and kill 1 to 2% faster. It’s a small gain, so don’t pay for a respec just for this.'],
-          [49, 60, 'Mostly dungeons at 60?', 'Dodge and health do nothing for you when someone else holds the enemy. Put Concussion 5, Call of Flame 3 and Elemental Devastation 1 in place of Anticipation, Improved Reincarnation, Water Shield and Toughness: up to 6% more damage.']
-        ],
-        rot: [
-          [1, 60, 'Before the fight', function (L) { return (L >= 8 ? 'Lightning Shield up. ' : '') + (L >= 30 ? 'Windfury Weapon on a weapon slower than about 2.8 seconds a swing; Rockbiter Weapon on a faster one.' : 'Rockbiter Weapon on your weapon.'); }],
-          [32, 60, 'Windfury Totem', 'In any fight over 15 seconds: about 10% more damage. It works alongside Windfury Weapon, and helps your group’s melee too.'],
-          [35, 60, 'At 5 Maelstrom stacks: Lightning Bolt', 'It’s instant and nearly free. Wait for all five: casting at 3 or 4 did 3 to 10% less damage in long fights.', 'free Lightning Bolts from Maelstrom Weapon'],
-          [10, 60, 'Flame Shock', 'First, if the enemy will live 9 seconds or more. Put it back when it runs out.'],
-          [25, 60, 'Stormstrike', 'Every time it’s ready.'],
-          [4, 60, 'Earth Shock', function (L) { return 'Every other time your shocks are ready' + (L >= 25 ? ', best straight after Stormstrike, which adds 20% to it.' : '.'); }],
-          [10, 60, 'Searing Totem', 'In fights over 15 seconds: about 4% more damage. Strength of Earth Totem adds only 1 or 2%, so keep it for groups.'],
-          [40, 60, 'Rage of the Farseer', 'On elites and bosses, whenever it’s ready.']
-        ],
-        tips: [
-          [4, 60, 'Quick kills', 'Skip Flame Shock and the totems. Earth Shock, Stormstrike, Earth Shock.'],
-          [25, 56, 'Low on mana', 'Stop Earth Shock first, below about a third. Stormstrike and Flame Shock give the most damage for their mana.'],
-          [57, 60, 'Low on mana', 'Put up Water Shield instead of Lightning Shield. Each enemy takes about 15% longer, but your mana lasts at least three times as long.'],
-          [1, 60, 'Pulling', 'Pull with a shock, not a Lightning Bolt: casting one first lost 4 to 9% damage and cost more mana.'],
-          [12, 60, 'Several enemies', 'Fire Nova, and Magma Totem from 26, do most of your damage to packs. Earthbind Totem slows them.'],
-          [1, 60, 'In trouble', 'Healing Wave between swings, or Ghost Wolf from 20 to get away.']
-        ],
-        proof: 'Tested alone against one enemy of your level, at every level from 31 to 60: the kill, the walk to the next, the eating and drinking, and how big a fight you could win. Up to 45, damage talents protect you about as well as dodge would, because enemies die sooner. After that, this order kills as fast as one built only for damage, and by 60 you lose 14% less health on each enemy. A popular guide order, which takes Tidal Focus before Maelstrom Weapon, did 7 to 12% less damage in the forties.',
-        differ: ['Most guides rank Intellect low. For you a point is worth three quarters of a point of Strength at 30, and as much as Strength from 35, because Mental Dexterity and Mental Quickness turn it into attack power and spell damage.',
-          'One guide skips Maelstrom Weapon while levelling. It’s the best talent in the tree.',
-          'Anticipation looks like a tank’s talent. But with Improved Stormstrike each dodge resets Stormstrike, so alone it adds about 2% damage as well.',
-          'Hit rating does almost nothing against enemies of your level once you have Tidal Focus at 45. Expertise is the one to look for: alone, each 1% takes away a dodge and a parry, and that’s about 2% more damage.'] },
-      { k: 'resto', n: 'Restoration', role: 'Healing dungeons', plan: 'hv', stat: 'H',
-        head: 'Healing opens at 40, with Riptide', road: [], from: 40,
-        climb: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 23, 27, 28, 28, 33, 36, 37, 45, 46, 57, 61, 62],
-        sum: 'Your second spec, for dungeons only. It opens at 40 with 31 points: exactly enough for Riptide. Save the Intellect and healing gear you find on the way.',
-        why: {
-          'Improved Healing Wave': 'Healing Wave is half a second faster.',
-          'Mindfulness': 'Half your mana regeneration keeps going while you cast: a fifth to a third more healing from each mana bar.',
-          'Tidal Focus': 'Heals cost 10% less.',
-          'Water Shield': 'Mana back when you crit or get hit.',
-          'Ancestral Healing': 'Your critical heals give the tank up to 25% more armour.',
-          'Mana Tide Totem': 'One point for 12 to 16% more healing from each mana bar, and mana for the whole group.',
-          'Tidal Mastery': '5% more critical heals.',
-          'Healing Way': 'The best healing talent there is: 25% more from Healing Wave for three points.',
-          'Nature’s Swiftness': 'An instant Healing Wave for emergencies.',
-          'Purification': '10% more healing, and Healing Wave and Chain Heal are half a second faster.',
-          'Riptide': 'Your best heal for its mana, and Chain Heal does 50% more on that target.',
-          'Thundering Strikes': '5% more critical heals.',
-          'Ancestral Knowledge': '10% more Intellect.',
-          'Restorative Totems': 'Better Mana Spring and Healing Stream totems for the group.',
-          'Healing Focus': 'Being hit rarely slows your heals.'
-        },
-        rot: [
-          [20, 60, 'Before the fight', function (L) { return 'Water Shield up' + (L >= 26 ? ', Mana Spring Totem down.' : ', Healing Stream Totem down.'); }],
-          [40, 60, 'Riptide', 'On the tank whenever it’s ready. Nothing heals more for its mana.'],
-          [1, 60, 'Healing Wave', 'Your main heal, at its highest rank. With these talents it heals about 45% more for the same mana than Lesser Healing Wave.'],
-          [40, 60, 'Chain Heal', 'When three people are hurt. Start on someone with Riptide for 50% more.'],
-          [20, 60, 'Lesser Healing Wave', 'Only when a Healing Wave would land too late.'],
-          [33, 60, 'Nature’s Swiftness, then Healing Wave', 'Your emergency button. Keep it for one.'],
-          [25, 60, 'Mana Tide Totem', 'At about half mana, not when you’re empty.']
-        ],
-        tips: [
-          [10, 60, 'Between pulls', 'Drink early. You run out of mana long before you run out of time to cast.']
-        ],
-        proof: 'Nothing in this plan was picked for fighting alone. It’s worked out from Blizzard’s spell numbers: how much each talent adds to the healing one mana bar gives over three minutes. The simulator doesn’t cover healing. Healing Focus is there for comfort: it comes at 43, for under 2% less healing until 57.',
-        differ: ['One popular order takes Nature’s Swiftness before Healing Way. Healing Way adds more than any other talent, so it comes first here, at 30 to 32.'] }
-    ],
-    Warlock: [
-      { k: 'aff', n: 'Affliction', role: 'Questing', plan: 'lv', stat: 'SP',
-        head: 'Spells tick while your wand works', road: [[14, 'instant Corruption'], [20, 'the Succubus'], [25, 'Nightfall'], [30, 'Siphon Life'], [40, 'Wrack (for elites)'], [46, 'Wrack for every fight'], [53, 'Demonic Embrace']],
-        climb: [16, 17, 25, 27, 34, 36, 37, 48, 49, 50, 52, 61, 61, 62, 62, 64, 66, 67, 74, 82, 82, 84, 84, 95, 97, 138, 148, 163, 172, 190, 213, 228, 258],
-        sum: 'Damage over time while your wand does the rest, so you hardly stop to drink. It’s the best of the three trees up to level 24. From 46, Wrack takes over from the wand.',
-        why: {
-          'Improved Corruption': 'Corruption gets faster with each point, and instant at level 14.',
-          'Suppression': '5% more hits with spells and your wand: the best five points after Improved Corruption.',
-          'Improved Bane of Agony': '10% more from Bane of Agony.',
-          'Pandemic': 'Damage-over-time crits do double damage.',
-          'Nightfall': 'Now and then Corruption makes your next Shadow Bolt instant.',
-          'Malevolence': '5% more critical strikes with Shadow spells.',
-          'Siphon Life': 'A third damage-over-time spell, which heals you.',
-          'Grim Reach': 'Start from 36 yards instead of 30, so fewer enemies join in. Nothing else on offer here adds anything yet.',
-          'Improved Life Tap': '20% more mana for the same health.',
-          'Shadow Mastery': '10% more Shadow damage.',
-          'Wrack': 'Corruption, Siphon Life and Bane of Agony tick twice as fast while you channel it. Keep it for elites until 46.',
-          'Soul Siphon': 'Up to 36% more from Wrack with all three on the target.',
-          'Fel Concentration': 'Hits rarely cut Wrack or your drains short, so you waste less mana.',
-          'Demonic Embrace': '15% more Stamina: about 10% more health, for you or for Life Tap.',
-          'Improved Voidwalker': 'Your Voidwalker holds enemies better, and its shield is 30% stronger when you sacrifice it.',
-          'Fel Vitality': '15% more mana for you, and 15% more health for your demon.',
-          'Unholy Power': 'Your demon does 2% more, for the last point.'
-        },
-        rot: [
-          [10, 60, 'Demon', function (L) { return L >= 20 ? 'Voidwalker when you’re alone: it takes the hits, and once you count eating you get through quests as fast as with the Succubus. Succubus in a group: 10 to 20% more damage.' : 'Voidwalker to hold the enemy while you’re alone.'; }],
-          [4, 60, 'Corruption', 'First on every enemy that will live 9 seconds.'],
-          [8, 60, 'Bane of Agony', 'Straight after. It hits harder the longer it runs, so skip it on enemies that die in under 12 seconds.'],
-          [30, 60, 'Siphon Life', 'On enemies that will live 15 seconds.'],
-          [1, 60, 'Immolate', function (L) { return L >= 40 ? 'Skip it now. On tougher enemies, Wrack is a better use of the time and the mana.' : 'On tougher enemies. It adds about 6% damage, but you use 50 to 100% more mana.'; }],
-          [25, 60, 'Shadow Bolt on Shadow Trance', 'Only when Nightfall makes it instant.'],
-          [40, 45, 'Wrack', 'On elites and bosses, instead of your wand: 20 to 30% more damage.', 'Wrack (for elites)'],
-          [1, 45, 'Wand', function (L) { return L >= 40 ? 'Everything else is wand time. Wrack does more damage, but it uses nearly half your mana on each enemy, so with the drinking it’s no quicker yet.' : 'Everything else is wand time. It does as much damage as Shadow Bolt for no mana.'; }],
-          [46, 60, 'Wrack', 'Your filler whenever your damage-over-time spells are up. It uses about a third of your mana on each enemy. When you run low, go back to your wand.', 'Wrack for every fight'],
-          [6, 60, 'Life Tap', 'Below about 20% mana, while your health is good.']
-        ],
-        tips: [
-          [20, 60, 'Elites and bosses', 'Curse of the Elements too, if the fight lasts over half a minute. A curse and a bane can be up together.'],
-          [10, 45, 'Your wand', 'It’s your most important item until 46. One point of wand damage a second is worth about 5 spell power.'],
-          [4, 60, 'Several enemies', 'Corruption and Bane of Agony on everything your demon holds. Fear one that comes for you, but look first: feared enemies run into others.'],
-          [10, 60, 'Soul Shards', 'Drain Soul on an enemy as it dies gives one. Your Healthstone, Soulstone and demons need them.'],
-          [12, 60, 'In trouble', 'Health Funnel heals your demon, and Drain Life heals you.']
-        ],
-        proof: 'Tested alone against one enemy of your level, at every level from 11 to 60, counting the eating and drinking after each kill. The simulator can’t show how well a Voidwalker holds an enemy, how far you stand, or hits cutting Wrack short, so the talents for those are my judgement. They cost about 1% in a quest fight.',
-        differ: ['Guides take Improved Drains, Soul Harvest and Fel Concentration in the teens. They add nothing while your wand is your filler. Fel Concentration comes at 46 here, when Wrack takes over.',
-          'Guides often fill with Shadow Bolt. Up to 40 your wand does as much for no mana.',
-          'If you don’t mind drinking, Destruction with Conflagrate does 4 to 12% more damage from 25 to 39, for 30 to 80% more mana.'] },
-      { k: 'demo', n: 'Demonology', role: 'Dungeons and raids', plan: 'hv', stat: 'SP',
-        head: 'The strongest in a group from 35', road: [[20, 'Demonic Sacrifice'], [25, 'Demonic Brand'], [33, 'Soul Link'], [40, 'Demonic Pact'], [48, 'Soul Fire']],
-        climb: [12, 13, 15, 16, 28, 33, 37, 41, 50, 54, 60, 77, 88, 99, 104, 109, 118, 123, 128, 139, 144, 162, 177, 185, 197, 201, 231, 261, 269, 280, 308, 343, 413],
-        sum: 'For dungeons only. From level 35 it does 20 to 55% more damage to one enemy than Affliction, as long as someone else holds it. Use it as your second spec at 40, or respec around 31 if you mostly run dungeons.',
-        why: {
-          'Unholy Power': 'Your demon does 10% more.',
-          'Improved Imp': 'Firebolt hits 30% harder.',
-          'Fel Vitality': '15% more mana for you and your demon.',
-          'Demonic Sacrifice': 'Leads to Soul Link now, and matters for its own sake at 40.',
-          'Demonic Energies': 'Life Tap feeds your demon too.',
-          'Demonic Embrace': 'A little more health, which is what Life Tap spends.',
-          'Decimation': 'Searing Pain does 6% more. From 48, once an enemy is below 35% health, Soul Fire is quick and costs no Soul Shard.',
-          'Demonic Brand': 'Searing Pain marks the enemy, and your Imp’s next six hits do extra damage.',
-          'Demonic Knowledge': 'Spell damage equal to your level, for you and your demon.',
-          'Soul Link': '3% more damage, and your demon takes 30% of the damage you take.',
-          'Master Demonologist': '10% more Fire damage with the Imp out.',
-          'Demonic Pact': 'Sacrifice the Succubus for 15% more Fire damage and keep the Imp out as well.',
-          'Suppression': 'Two points for 2% more hits.',
-          'Bane': 'Immolate is half a second faster, and from 48 Soul Fire is two seconds faster.',
-          'Aftermath': 'Immolate hits 50% harder at the start.',
-          'Ruin': 'Your Fire crits do double damage.',
-          'Agonizing Flames': '10% more damage from every fire spell, and 10% more Searing Pain crits.'
-        },
-        rot: [
-          [10, 60, 'Demon', function (L) { return L >= 40 ? 'Summon the Succubus, use Demonic Sacrifice, then summon the Imp: 15% more Fire damage and the Imp together.' : 'Imp. It stays at range, and Blood Pact helps your group.'; }],
-          [20, 60, 'Packs: Rain of Fire', 'On three or more enemies, once the tank has them. On four it does about 70% more damage than burning them down one at a time.', 'Rain of Fire for packs'],
-          [26, 60, 'Searing Pain', 'It puts Demonic Brand on the enemy for 10 seconds. Never let it drop.'],
-          [48, 60, 'Soul Fire', 'Once the enemy is below 35% health, Searing Pain sets off Decimation. Cast Soul Fire each time it’s ready: it takes 2.4 seconds then, and costs no Soul Shard.', 'Soul Fire without a Soul Shard'],
-          [4, 60, 'Corruption', 'Keep it up.'],
-          [8, 60, 'Bane of Agony', 'Keep it up in fights over 12 seconds.'],
-          [10, 60, 'Immolate', 'Keep it up.'],
-          [1, 60, 'Searing Pain again', 'It’s your filler, and Demonic Brand halves its threat.'],
-          [6, 60, 'Life Tap', 'Early and often: this spec burns mana.']
-        ],
-        tips: [
-          [20, 60, 'Bosses', 'Curse of the Elements as well: up to 8% more damage in fights over half a minute.'],
-          [30, 60, 'Alone', 'Stay Affliction for questing. With a Voidwalker out this build loses its lead.']
-        ],
-        proof: 'Tested with somebody else holding the enemies, one at a time and in packs of two to five. It was compared with Affliction and Destruction at every level. In the latest raid tests (22 Dec) it’s also the best Warlock spec: 1,148 damage a second, against 1,097 for Affliction and 1,080 for Destruction.',
-        differ: ['Several guides rank Affliction first for raids. The simulator puts Demonology 5% ahead of it since the December hotfixes.'] }
-    ],
-    Druid: [
-      { k: 'cat', n: 'Feral cat', role: 'Questing', plan: 'lv', stat: 'S',
-        head: function (L) { return L < 20 ? 'A bear until 20, then a cat' : 'Quest as a cat'; }, road: [[16, 'Swipe'], [20, 'Cat Form'], [24, 'Rake'], [30, 'Travel Form'], [40, 'Shifting Power'], [46, 'Naturalist'], [56, 'Nature’s Majesty']],
-        climb: [14, 16, 16, 18, 22, 49, 53, 66, 78, 80, 89, 111, 112, 113, 115, 120, 143, 144, 145, 155, 157, 180, 175, 179, 183, 189, 240, 254, 259, 276, 315, 350, 406],
-        sum: 'From 20, nothing else a Druid can do is as quick alone. Killing an enemy, recovering and running to the next takes a cat 20 to 23 seconds, a caster at least 27 and a bear at least 30.',
-        why: {
-          'Ferocity': 'Claw, Rake, Maul and Swipe cost 5 less energy or rage: 4% more damage as a bear, and 7 to 12% as a cat.',
-          'Feral Swiftness': 'A cat runs 30% faster, which gets you through quests 8 to 9% quicker from level 20. 4% more dodge from the start.',
-          'Thick Hide': 'More armour: about 5% less health lost as a bear, and 2% as a cat.',
-          'Feral Charge': 'Leap to the next enemy: about 5% quicker through quests. In Bear Form it roots the enemy and stops a spell.',
-          'Sharpened Claws': '6% more critical strikes: 7% more damage.',
-          'Savage Fury': 'Claw and Rake hit 10% harder: 7% more damage.',
-          'Predatory Strikes': 'Attack power worth one and a half times your level: 8% more damage.',
-          'Blood Frenzy': 'Critical hits give an extra combo point: 3% more damage now, 9% by 60.',
-          'Leader of the Pack': '3% more critical strikes for you and your group: 4% more damage.',
-          'Natural Instinct': 'Critical hits do more: 2% more damage now, 5% by 60.',
-          'Predatory Discipline': 'Ferocious Bite keeps the energy you have left. It adds little until 40, then about 6%, and it opens Shifting Power.',
-          'Feral Instinct': 'One point, to open Rend and Tear. You’re also a little harder to spot when you prowl.',
-          'Rend and Tear': '15% more damage to anything that’s bleeding, and Rake keeps it bleeding: 9% more in all.',
-          'Shifting Power': 'Turns mana into 40 energy. Alone you have the mana for it in about two fights out of five: 8% more damage.',
-          'Heart of the Wild': 'More Strength as a cat and more Stamina as a bear. It adds only 2% damage, but it opens Naturalist.',
-          'Naturalist': 'Everything you do hits 10% harder. Alone that makes each kill about a seventh shorter, because you start every fight with full energy.',
-          'Genesis': 'Rake and Rip do 10% more: 3% in all. It opens the next row.',
-          'Nature’s Majesty': '4% more critical strikes: 8% more damage.',
-          'Nature’s Reach': '4% more hits: 5% more damage. It takes the place of hit rating on your gear.',
-          'Natural Shapeshifter': 'The last point: Shifting Power and changing form cost 10% less mana.'
-        },
-        rot: [
-          [1, 60, 'Before you set off', function (L) { return 'Mark of the Wild' + (L >= 6 ? ' and Thorns' : '') + (L >= 20 ? ', then Cat Form. Stay in it: you can eat and drink as a cat.' : L >= 10 ? ', then Bear Form. Stay in it: you can eat and drink as a bear.' : '.'); }],
-          [1, 9, 'Moonfire', 'Once on each enemy, from level 4.'],
-          [1, 9, 'Wrath', 'Everything else until Bear Form comes at 10.'],
-          [12, 19, 'Enrage', 'Three seconds before you pull, so you start with some rage.'],
-          [18, 60, 'Faerie Fire', 'On the way in. It costs nothing in a form, and it takes off some of their armour: 3 to 5% more damage.'],
-          [10, 19, 'Maul', 'Your main attack, whenever you have the rage.'],
-          [16, 19, 'Swipe', 'When you have 25 rage to spare.'],
-          [24, 60, 'Rake', 'Keep it on the enemy until it’s nearly dead. Without it you do 9 to 17% less damage.'],
-          [20, 60, 'Rip', function (L) { return L >= 24 ? 'At four combo points, if the enemy will live another 8 seconds. In a long fight it’s 7 to 20% more damage than biting.' : 'At three combo points, if the enemy will live another 4 seconds.'; }],
-          [24, 60, 'Ferocious Bite', 'At four points when Rip isn’t worth it, or at two when the enemy is nearly dead.'],
-          [40, 60, 'Shifting Power', 'At 55 energy or less. On elites and bosses use it every time: 15 to 19% more damage. On ordinary enemies, only while you have mana to spare.'],
-          [20, 60, 'Claw', 'Whenever nothing above is ready. It builds your combo points.']
-        ],
-        tips: [
-          [16, 60, 'Three or more enemies', 'Bear Form and Swipe. It takes longer than killing them one at a time as a cat, but you lose 10 to 35% less health. Against one or two, stay a cat.'],
-          [10, 60, 'Low on health', 'Eat without leaving your form. Healing yourself means leaving it, and going back costs over half your base mana, so heal when you’re down to about half.'],
-          [14, 60, 'In trouble', 'Change to Bear Form and use Bash: while the enemy is stunned, leave the form and heal. Any change of form also frees you from roots and slows.'],
-          [20, 60, 'In a group', 'Get behind the enemy and carry on with Claw. Use Shred only when Clearcasting makes it free.'],
-          [20, 60, 'Your weapon', 'In a form only its damage a second counts, not its speed. Carry whichever two-hander hits hardest.']
-        ],
-        proof: 'Tested alone against one enemy of your level, at every level from 10 to 60: the kill, the run to the next, the healing, eating and drinking, and how big a fight you could win. Two things are my own estimates. One is your attributes below 60: they follow Brakka’s and Dexxis’s, because no Druid of yours has been read yet. The other is Feral Charge, which I count as 1.3 seconds saved on each enemy.',
-        differ: ['Guides often start with Furor, which gives back energy when you change form. Alone you hardly ever change, so it adds nothing. One popular order that starts with it, and leaves Ferocity and Savage Fury to the end, takes 8 to 19% longer on each enemy from level 20.',
-          'Guides say to Shred from behind. With these talents Claw does as much or more even there, because it costs so much less energy.',
-          'Opening from Prowl isn’t worth it on ordinary enemies. Ravage adds 5% at best in a short fight, and you walk to every enemy 30% slower.',
-          'In the original game a form ignored your weapon. Here you hit as hard as your weapon does, so it’s the first slot to keep up.'] },
-      { k: 'bear', n: 'Bear tank', role: 'Tanking dungeons', plan: 'hv', stat: 'T',
-        head: 'Tank dungeons as a bear, from 40', road: [[45, 'Heart of the Wild'], [50, 'Naturalist'], [55, 'Rend and Tear']], from: 40,
-        climb: [33, 42, 45, 51, 59, 66, 68, 77, 103, 108, 173, 227, 233, 224, 234, 263, 314, 316, 318, 321, 325, 361, 390, 388, 408, 421, 447, 502, 536, 579, 623, 692, 865],
-        sum: 'For dungeons only. The 31 points you have at 40 are exactly enough for Lacerate, Primal Bite and all your dodge. Bears tank well: next to a Warrior or Paladin in the same gear, they make a little less threat and need a little more healing.',
-        why: {
-          'Ferocity': 'Swipe, Maul and Primal Bite cost 5 less rage: 14% more threat on a pack, 5% on one enemy.',
-          'Feral Swiftness': '4% more dodge: you last 5% longer.',
-          'Thick Hide': 'More armour: you last 6% longer.',
-          'Feral Instinct': 'Swipe hits 30% harder: 19% more threat on a pack.',
-          'Savage Fury': 'Swipe and Maul hit 10% harder: 7% more threat on a pack. Lacerate needs it too.',
-          'Sharpened Claws': '6% more critical strikes: 7 to 9% more threat.',
-          'Feral Charge': 'Gets you to a loose enemy at once, and stops a spell. The simulator can’t show that, so it’s my call.',
-          'Lacerate': 'Your best button on one enemy: a third more threat, and nearly half as much again on a boss.',
-          'Predatory Strikes': 'Attack power worth one and a half times your level: 4 to 5% more threat.',
-          'Blood Frenzy': 'Every critical hit gives 5 rage: 4 to 5% more threat.',
-          'Leader of the Pack': '3% more critical strikes for the whole group, and 4% more threat for you.',
-          'Natural Reaction': '10% more dodge, and 5 rage each time: you last 13% longer, with 4 to 7% more threat.',
-          'Primal Bite': 'A big bite every 6 seconds: 11% more threat on one enemy or a boss.',
-          'Heart of the Wild': '20% more Stamina as a bear: you last 13% longer.',
-          'Naturalist': 'Everything hits 10% harder: 9 to 10% more threat.',
-          'Rend and Tear': '15% more damage to anything that’s bleeding, and Lacerate keeps it bleeding: 10% more threat on one enemy.',
-          'Natural Instinct': 'Critical hits do more: 2 to 3% more threat.',
-          'Shredding Attacks': 'Lacerate costs 3 less rage: 5 to 6% more threat on one enemy.'
-        },
-        rot: [
-          [10, 60, 'Before the pull', function (L) { return 'Mark of the Wild on everyone and Thorns on you.' + (L >= 12 ? ' Enrage three seconds before you go: about 11% more threat in a short fight.' : '') + (L >= 18 ? ' Pull with Faerie Fire.' : ''); }],
-          [10, 60, 'Demoralizing Roar', 'Early in every fight. It costs 3% of your threat and takes about a fifth off what they do to you.'],
-          [16, 60, 'Packs: Swipe', 'Your main attack on three or more. It hits three of them, so move to another enemy after each one and none gets away.', 'Swipe for packs'],
-          [40, 60, 'Primal Bite', 'Every time it’s ready. On a pack, only when you have rage left after Swipe.'],
-          [40, 60, 'Lacerate', 'Your main attack on one enemy. It stacks to five: carry on after that, because the threat keeps coming.'],
-          [10, 60, 'Maul', function (L) { return L >= 40 ? 'Only above 50 rage. Used sooner it takes the rage from Lacerate, and you lose up to 6% of your threat.' : 'Your main attack on one enemy.'; }]
-        ],
-        tips: [
-          [10, 39, 'Before 40', 'Your questing talents will do for dungeons: just stay in Bear Form. You hold a pack nearly as well as this build would. On one enemy it’s 40 to 46% less threat from level 30, because you have no Lacerate.'],
-          [16, 60, 'Four or more enemies', 'This is where bears have to work. Stay on one target and the fourth enemy gets almost no threat, so the healer pulls it. Change target with every Swipe and all four stay on you.'],
-          [10, 27, 'One gets loose', 'Growl brings it back, every 8 seconds.'],
-          [28, 60, 'Some get loose', 'Growl brings one back, and Feral Charge gets you to it. Challenging Roar brings all of them back for 6 seconds, once in 10 minutes.'],
-          [36, 43, 'In trouble', 'Frenzied Regeneration turns your rage into health for 10 seconds.'],
-          [44, 60, 'In trouble', 'Barkskin takes a fifth off physical damage for 15 seconds, once a minute. Frenzied Regeneration turns your rage into health.']
-        ],
-        proof: 'Tested in dungeon conditions at every level from 40 to 60: one enemy, a pack of three, and a boss. Half the score is threat, and half is how long you’d last without a heal. What Feral Charge and Demoralizing Roar are worth is my own reckoning.',
-        vs: ['Against a Warrior or a Paladin', 'At 60 I put the bear beside the simulator’s own Warrior and Paladin tanks, all in blue dungeon gear of the same level. It makes 5 to 25% less threat than they do on one enemy, but holds three as evenly as the Paladin. Against packs their shields soak up far more: with no healer, the Paladin lasts nearly three times as long. The harder the hits, the closer it gets: it goes down 12 to 22% sooner on a dungeon boss, and outlasts them both on a raid boss. With raid buffs its threat is within 5% of the Warrior’s.'],
-        differ: ['Some guides leave out Natural Reaction and put nine points in Balance. That makes the same threat, but you go down 11 to 12% sooner. Blizzard raised Natural Reaction to 10% dodge on 7 December.',
-          'The simulator’s own bear build differs from this one by two points: it takes Predatory Discipline and Shifting Power, for when you play as a cat. Blood Frenzy in their place is 5% more threat.',
-          'Guides use Maul from about 35 rage. Waiting for 50 leaves more for Lacerate and Primal Bite: about 2% more threat on one enemy.'] }
-    ]
-  };
+  var SPECS = window.WOWF_PLANS;
   /* Also coming up, by class; [level, what]. */
   var SOON = { Shaman: [[12, 'Fire Nova'], [20, 'Ghost Wolf'], [26, 'Magma Totem'], [32, 'Chain Lightning'], [40, 'mail armour'], [40, 'riding (about 100 gold)'], [40, 'your second spec']],
     Warlock: [[20, 'the Succubus'], [30, 'the Felhunter'], [40, 'the Felsteed (a free mount)'], [40, 'your second spec']],
@@ -354,7 +72,8 @@
   function specs() { return SPECS[cls()] || null; }
   function spec() { var l = specs(); if (!l) return null; for (var i = 0; i < l.length; i++) if (l[i].k === specK) return l[i]; return l[0]; }
   function chSync() { var c = M.ch(); return c && !c.stub && c.cls === cls() ? c : null; }
-  function txt(v, L) { return typeof v === 'function' ? v(L) : v; }
+  /* The headline when there's nothing to do next: one for every level, or [from, to, headline] for each stretch. */
+  function headAt(sp, L) { return typeof sp.head === 'string' ? sp.head : sp.head.filter(function (h) { return L >= h[0] && L <= h[1]; }).concat(sp.head.slice(-1))[0][2]; }
 
   /* ---------- Weights: what a stat is worth at a level, between the levels tested ---------- */
   function lerp(t, L) {
@@ -447,39 +166,44 @@
     });
     return out;
   }
-  function whyOf(sp, n) { return sp.why[n] || sp.why[n.replace(/'/g, '’')] || ''; }
+  /* What a talent does, at the rank you'd be buying: the words are the road's (plans.js). */
+  function doesOf(sp, n, r) {
+    var name = n.replace(/'/g, '’'), left = r || 1, hit = null;
+    sp.road.chapters.forEach(function (c) {
+      c.stops.forEach(function (x) { if (typeof x !== 'string' && left > 0 && (x[0] === name || x[0].split(' and ').indexOf(name) >= 0)) { hit = x; left -= x[1]; } });
+    });
+    return hit ? hit[8] : '';
+  }
   function group(next) {
     var out = [];
     next.forEach(function (x) { var l = out[out.length - 1]; if (l && l.n === x.n) { l.to = x.lvl; l.r = x.r; } else out.push({ n: x.n, from: x.lvl, to: x.lvl, r: x.r, max: x.max, text: x.text }); });
     return out;
   }
   function steps(l) { return '<ol class="steps">' + l.map(function (x) { return '<li' + (x[3] ? ' class="done"' : '') + '><span class="lv">' + esc(x[0]) + '</span><span>' + x[1] + '<span class="note">' + esc(x[2]) + '</span></span></li>'; }).join('') + '</ol>'; }
-  function talentRow(sp, S) {
-    if (!S) return '';
-    var h = '', val = 'Levels 10 to 60', free = S.points - S.total, mine = S.first && S.synced;
-    if (mine) {
-      if (S.extra.length) h += '<p>' + esc('You have ' + M.listAnd(S.extra) + ' that the plan takes later or not at all. That’s fine to keep: the list below carries on from where you are.') + '</p>';
-      else h += '<p>' + esc('Your ' + M.plural(S.total, 'point') + (S.total === 1 ? ' matches' : ' match') + ' the plan.' + (free > 0 ? ' You have ' + M.plural(free, 'point') + ' to spend now.' : '')) + '</p>';
-      val = free > 0 && S.next.length ? M.plural(free, 'point') + ' to spend' : S.next.length ? (S.extra.length ? 'Off plan' : 'On plan') + ', next at ' + S.next[0].lvl : 'All done';
+  /* Where you are on the road to 60, in words. The road itself is drawn by road.js. */
+  function roadSay(sp, S) {
+    var free = S.points - S.total, h = '';
+    if (!S.first) return '<p>' + (S.L < 40 ? 'Your second spec opens at level 40. Put all 31 points in at once, in any order the tree allows.' : 'Put the first 31 points in at once, in any order the tree allows. From 41 the road shows the order.') + '</p>';
+    if (!S.synced) return '';
+    if (S.extra.length) {
+      h = '<p>' + esc('You have ' + M.listAnd(S.extra) + ' that the plan takes later or not at all. That’s fine to keep.' + (S.next.length ? ' From where you are, take these next:' : '')) + '</p>';
       if (S.next.length) h += steps(group(S.next).slice(0, 5).map(function (x) {
         var now = x.from - 9 <= S.points;
         if (now && x.to - 9 > S.points) now = false, x.lab = 'Up to ' + x.to;
-        return [now ? 'Now' : x.lab || (x.from === x.to ? 'At ' + x.from : x.from + '–' + x.to), '<b>' + esc(x.n) + '</b> ' + x.r + '/' + x.max, whyOf(sp, x.n) || x.text];
+        return [now ? 'Now' : x.lab || (x.from === x.to ? 'At ' + x.from : x.from + '–' + x.to), '<b>' + esc(x.n) + '</b> ' + x.r + '/' + x.max, doesOf(sp, x.n, x.r) || x.text];
       }));
-      else h += '<p>You have every point in the plan.</p>';
-    } else if (!S.first) { h += '<p>' + esc('Your second spec opens at level 40. ' + (sp.k === 'demo' ? 'Before that it means a respec.' : 'Put all 31 points in at once, in any order the tree allows.')) + '</p>'; val = 'From level 40'; }
-    var all = steps(S.runs.map(function (x) { return [x.from === x.to ? '' + x.from : x.from + '–' + x.to, '<b>' + esc(x.n) + '</b> ' + x.r + '/' + x.max, whyOf(sp, x.n) || x.text, mine && x.to < S.L]; }));
-    var sw = (sp.swaps || []).filter(function (x) { return S.L >= x[0] && S.L <= x[1]; });
-    if (sw.length) h += '<dl class="kv">' + sw.map(function (x) { return '<div><dt>' + esc(x[2]) + '</dt><dd>' + esc(x[3]) + '</dd></div>'; }).join('') + '</dl>';
-    h += mine ? '<details class="more" data-keep="bb-order"><summary>The full order, 10 to 60</summary><div class="more-body">' + all + '</div></details>' : all;
-    return row('Talents', esc(val), h + '<p><button type="button" class="linkish" data-goto="talents">Open the talent trees</button></p>', { h: 3, keep: 'b-talents', id: 'bb-talents' });
+      return h;
+    }
+    return '<p>' + esc('Your ' + M.plural(S.total, 'point') + (S.total === 1 ? ' matches' : ' match') + ' the plan. ' + (!S.next.length ? 'That’s every point in it.' : free > 0 ? 'You have ' + M.plural(free, 'point') + ' to spend now: ' + S.next[0].n + ' is next.' : 'Next is ' + S.next[0].n + ', at level ' + S.next[0].lvl + '.')) + '</p>';
   }
 
   /* ---------- Rotation ---------- */
   function rotRow(sp, L) {
-    var on = sp.rot.filter(function (r) { return L >= r[0] && L <= r[1]; }), tips = sp.tips.filter(function (t) { return L >= t[0] && L <= t[1]; }), at = {}, hd = HANDY[cls()];
-    sp.rot.map(function (r) { return [r[0], r[4] || r[2]]; }).concat(SOON[cls()] || []).forEach(function (r) { if (r[0] > L && r[0] <= L + 10) (at[r[0]] = at[r[0]] || []).push(r[1]); });
-    var h = '<p class="note">Use the first one that’s ready.</p><ol class="pins">' + on.map(function (r) { return '<li><b>' + esc(r[2]) + '</b><span>' + esc(txt(r[3], L)) + '</span></li>'; }).join('') + '</ol>';
+    var A = Math.max(L, Math.min.apply(null, sp.rot.map(function (r) { return r[0]; }))), on = sp.rot.filter(function (r) { return A >= r[0] && A <= r[1]; }), tips = sp.tips.filter(function (t) { return A >= t[0] && A <= t[1]; }), at = {}, hd = HANDY[cls()], name = {};
+    on.forEach(function (r) { name[r[2]] = 1; });
+    /* what's coming: a new attack, or a change with a short name of its own */
+    sp.rot.filter(function (r) { return r[4] || !name[r[2]]; }).map(function (r) { return [r[0], r[4] || r[2]]; }).concat(SOON[cls()] || []).forEach(function (r) { if (r[0] > L && r[0] <= L + 10 && (!at[r[0]] || at[r[0]].indexOf(r[1]) < 0)) (at[r[0]] = at[r[0]] || []).push(r[1]); });
+    var h = '<p class="note">' + (A > L ? 'From level ' + A + ', when this spec opens. ' : '') + 'Use the first one that’s ready.</p><ol class="pins">' + on.map(function (r) { return '<li><b>' + esc(r[2]) + '</b><span>' + esc(r[3]) + '</span></li>'; }).join('') + '</ol>';
     if (tips.length) h += '<details class="more" data-keep="b-tips"><summary>' + esc(M.listAnd(tips.map(function (t, i) { return i && !/^Soul/.test(t[2]) ? t[2].charAt(0).toLowerCase() + t[2].slice(1) : t[2]; }))) + '</summary><div class="more-body"><dl class="kv">' + tips.map(function (t) { return '<div><dt>' + esc(t[2]) + '</dt><dd>' + esc(t[3]) + '</dd></div>'; }).join('') + '</dl></div></details>';
     if (Object.keys(at).length || hd) h += '<details class="more" data-keep="b-soon"><summary>Coming up, and handy to know</summary><div class="more-body"><ul class="dots">' + Object.keys(at).map(function (l) { return '<li>' + esc('At ' + l + ': ' + M.listAnd(at[l]) + '.') + '</li>'; }).join('') + (hd || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div></details>';
     var val = on.filter(function (r) { return !PREP[r[2]]; }).slice(0, 3).map(function (r) { return SHORT[r[2]] || r[2]; }).join(', ');
@@ -726,7 +450,7 @@
   }
   /* The headline: spend a point, change the item that gains most, or wait for the next talent. */
   function headline(sp, S, rows, L) {
-    var n = S && S.first && S.synced && S.next[0], free = n ? S.points - S.total : 0, out = { h: txt(sp.head, L), p: sp.sum, facts: [], also: '' };
+    var n = S && S.first && S.synced && S.next[0], free = n ? S.points - S.total : 0, out = { h: headAt(sp, L), p: sp.sum, facts: [], also: '' };
     var gaps = rows.filter(function (x) { return x.gain != null && x.gain >= 0.5 && x.p.set.length; }).map(getNow).filter(function (o) { return o && o.g >= 0.5; }).sort(function (a, b) { return b.g - a.g; }), g = gaps[0], shown = {};
     function noun(x) { return x.slot === 'RANGED' && RANGED[cls()] ? [RANGED[cls()].toLowerCase()] : NOUN[x.slot]; }
     function gearSay() {
@@ -736,11 +460,11 @@
       if (buy) t += ' Or buy ' + G.items[buy.id][0] + (buy.slot === x.name ? '' : ' (' + buy.slot.toLowerCase() + ')') + ' for ' + money(buy.p) + ' today: +' + pctOf(buy.g, sp.k, L) + '%.';
       return t;
     }
-    if (free > 0) { out.h = 'Spend ' + (free > 1 ? 'your ' + free + ' talent points' : 'your talent point'); out.p = 'Next in the plan: ' + n.n + ' ' + n.r + '/' + n.max + '.' + (free > 1 && S.next[free - 1] ? ' After ' + free + ' points you’ll have ' + S.next[free - 1].n + ' ' + S.next[free - 1].r + '/' + S.next[free - 1].max + '.' : '') + ' ' + (whyOf(sp, n.n) || ''); }
+    if (free > 0) { out.h = 'Spend ' + (free > 1 ? 'your ' + free + ' talent points' : 'your talent point'); out.p = 'Next in the plan: ' + n.n + ' ' + n.r + '/' + n.max + '.' + (free > 1 && S.next[free - 1] ? ' After ' + free + ' points you’ll have ' + S.next[free - 1].n + ' ' + S.next[free - 1].r + '/' + S.next[free - 1].max + '.' : '') + ' ' + doesOf(sp, n.n, n.r); }
     else if (g && g.g * perPoint(sp.k, L) >= 2 && (L >= 40 || S && S.first)) {  /* a second spec opens at 40, so its gear can wait */
       var w = noun(g.x), had = g.x.worn.items.length;
       out.h = (had ? 'Swap your ' : 'Get ' + (w[1] ? '' : /^[aeiou]/.test(w[0]) ? 'an ' : 'a ')) + w[0] + (sp.k === 'bear' ? ' to tank ' + pctOf(g.g, sp.k, L) + '% better' : ' for ' + pctOf(g.g, sp.k, L) + '% more ' + word(sp.k)); out.p = gearSay();
-    } else if (n) { out.h = 'Next: ' + n.n + ', at level ' + n.lvl; out.p = whyOf(sp, n.n) || sp.sum; }
+    } else if (n) { out.h = 'Next: ' + n.n + ', at level ' + n.lvl; out.p = doesOf(sp, n.n, n.r) || sp.sum; }
     if (free > 0 && g) out.facts.push(['+' + pctOf(g.g, sp.k, L) + '%', esc(G.items[g.id][0] + ', your biggest upgrade')]);
     else if (n && out.h.indexOf('Next') !== 0) out.facts.push(['Level ' + n.lvl, esc('Your next talent: ' + n.n)]);
     else if (S && !S.first && L < 40) out.facts.push(['Level 40', 'When your second spec opens']);
@@ -756,15 +480,16 @@
   /* The road to 60: what the plan does at each level, and the next things that change how you play. */
   function drawRoad(sp, L) {
     var v = at(sp), a = Math.max(L, sp.from || 1), heal = sp.k === 'resto', unit = heal ? 'thousand healed from one mana bar' : sp.k === 'bear' ? 'threat a second' : 'damage a second', n = Math.round(v(a));
-    LOOK.scene(sky, { kind: 'climb', now: a, to: 60, at: v, stops: sp.road, foot: [n + ' ' + unit, '' + Math.round(v(60))],
+    LOOK.scene(sky, { kind: 'climb', now: a, to: 60, at: v, stops: sp.marks, foot: [n + ' ' + unit, '' + Math.round(v(60))],
       say: function (l, x) { var t = x / v(a); return '<b>Level ' + l + '</b><br>About ' + Math.round(x) + ' ' + unit + (l > a ? ',<br>' + (t >= 1.95 ? t.toFixed(1) + ' times' : Math.round((t - 1) * 100) + '% more than') + ' level ' + a : ''); },
-      label: 'The road from level ' + a + ' to 60 with this plan: ' + n + ' ' + unit + ' now, ' + Math.round(v(60)) + ' at 60.' + (sp.road.some(function (q) { return q[0] > a; }) ? ' On the way: ' + M.listAnd(sp.road.filter(function (q) { return q[0] > a; }).map(function (q) { return q[1] + ' at ' + q[0]; })) + '.' : '') });
+      label: 'The road from level ' + a + ' to 60 with this plan: ' + n + ' ' + unit + ' now, ' + Math.round(v(60)) + ' at 60.' + (sp.marks.some(function (q) { return q[0] > a; }) ? ' On the way: ' + M.listAnd(sp.marks.filter(function (q) { return q[0] > a; }).map(function (q) { return q[1] + ' at ' + q[0]; })) + '.' : '') });
   }
   function render() {
     var l = specs(), sp = spec(), L = M.charLevel();
     if (!l) {
       top.innerHTML = '<div class="hero-text"><h1>No build yet</h1><p class="lede">' + esc('This page has builds for Shamans, Warlocks and Druids. Ask Claude to work one out for your ' + cls() + '.') + '</p></div>';
       root.innerHTML = ''; LOOK.scene(sky, { kind: 'low' });
+      if (ROAD) ROAD.show(null);
       return;
     }
     var gl = viewL && viewL >= 1 ? viewL : L, S = talentState(sp), rows = gearRows(sp, L), show = gl === L ? rows : gearRows(sp, gl), H = headline(sp, S, rows, L), kit = M.isLoaded() && M.latest() ? kitFor(sp, L) : null, ks = kit && kitSum(sp, L, kit);
@@ -782,9 +507,10 @@
       if (t && t.go) also += '<p class="note"><b>' + esc(p[0]) + ':</b> ' + esc(t.t.charAt(0).toLowerCase() + t.t.slice(1)) + '</p>';
     });
     LOOK.fill(root, LOOK.facts(H.facts) + (also ? '<div class="also">' + also + '</div>' : '') + '<div class="split gap"><h2>' + esc('Your build at ' + L) + '</h2>' +
-      LOOK.lines([talentRow(sp, S), rotRow(sp, L), gearRow(sp, gl, show, rows), kitRow(sp, L, kit), questRow(L),
+      LOOK.lines([rotRow(sp, L), gearRow(sp, gl, show, rows), kitRow(sp, L, kit), questRow(L),
         row('How it was worked out', '', '<p>' + esc(sp.sum) + '</p><p>' + esc(sp.proof) + '</p>' + (sp.vs ? '<h4>' + esc(sp.vs[0]) + '</h4><p>' + esc(sp.vs[1]) + '</p>' : '') + '<h4>Where it differs from the guides</h4><ul class="dots">' + sp.differ.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
-          '<p class="note">The picture shows ' + (sp.k === 'resto' ? 'how much one mana bar heals in a three-minute fight' : sp.k === 'demo' ? 'damage a second while someone else holds the enemy, averaged over short and long fights' : sp.k === 'bear' ? 'the threat you make each second on one enemy in a dungeon' : 'damage a second alone, against one enemy of your level') + ', in ordinary gear for each level. Simulated from 23 to 29 Dec 2026 with <a href="https://github.com/wowsims/forever" target="_blank" rel="noopener">WoWSims Forever</a>, an open simulator that reads its spells and items from Blizzard’s game files (build ' + esc(G.build || '') + '), with the hotfixes up to 22 Dec. I scaled it down to your levels; the project itself only covers level 60, so treat small differences as ties.</p>', { h: 3, keep: 'b-how' })]) + '</div>');
+          '<p class="note">The picture shows ' + (sp.k === 'resto' ? 'how much one mana bar heals in a three-minute fight' : sp.k === 'demo' ? 'damage a second while someone else holds the enemy, averaged over short and long fights' : sp.k === 'bear' ? 'the threat you make each second on one enemy in a dungeon' : 'damage a second alone, against one enemy of your level') + ', in ordinary gear for each level. Simulated from 23 to 31 Dec 2026 with <a href="https://github.com/wowsims/forever" target="_blank" rel="noopener">WoWSims Forever</a>, an open simulator that reads its spells and items from Blizzard’s game files (build ' + esc(G.build || '') + '), with the hotfixes up to 22 Dec. I scaled it down to your levels; the project itself only covers level 60, so treat small differences as ties.</p>', { h: 3, keep: 'b-how' })]) + '</div>');
+    if (ROAD) ROAD.show({ id: sp.id, lede: sp.road.lede, say: S ? roadSay(sp, S) : '', now: L >= (sp.from || 10) ? L : 0, mine: S && S.first && S.synced && !S.extra.length ? S.total : null });
   }
   panel.addEventListener('change', function (e) {
     var t = e.target;
@@ -817,6 +543,13 @@
     });
     var go = function (sel) { return function () { window.wowfGo('build', document.querySelector(sel)); }; };
     quests().forEach(function (x) { out.push({ t: x.q.t, k: 'Class quest', s: 'level ' + x.q.l + (x.done ? ', done' : ''), go: go('[data-cq="' + x.key + '"]') }); });
+    if (ROAD) l.forEach(function (sp) {  /* each talent on the road, after the same talent's place in the trees */
+      var had = {};
+      sp.road.chapters.forEach(function (c) { c.stops.forEach(function (x) {
+        if (typeof x === 'string' || had[x[0]]) return; had[x[0]] = 1;
+        out.push({ t: x[0], k: 'Road to 60', s: 'why it’s in the ' + sp.n + ' plan', w: 0.3, go: function () { if (spec().k !== sp.k) { specK = sp.k; store.set('wowf-bbspec', specK); render(); } window.wowfGo('build'); ROAD.find(sp.id, x[0]); } });
+      }); });
+    });
     out.push({ t: 'Potions, elixirs and food', k: 'Build', s: 'what to drink and eat at your level', go: go('#bb-kit') });
     return out;
   });

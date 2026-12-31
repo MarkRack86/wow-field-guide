@@ -1,11 +1,15 @@
-"""The talent walk-through under More: python3 tools/roads/build.py writes roads.html, and stops if its points don't match the
-plans in index.html. The words are in content.py, the landscapes in art.py and the pictograms in glyphs.py (all drawn here).
-python3 tools/roads/build.py --single FILE writes a copy that stands alone: its typeface inside, no way back to the app, and
-the characters where they were when it was made."""
-import base64, collections, html, json, math, os, re, sys
+"""The roads to 60, talent by talent. python3 tools/roads/build.py writes roads.html, the walk-through under More, and roads/<id>.html,
+the road at the foot of the Build tab (road.js puts it there). Both come from plans.js, which Build reads too, so the talents,
+the rotation and the numbers are the same everywhere. It stops if the points don't match the plans in index.html. The
+landscapes are in art.py, the pictograms in glyphs.py and the pictures that explain below (all drawn here). It needs node.
+  --check        change nothing, and say whether the pages are up to date
+  --single FILE  a copy of the walk-through that stands alone: its typeface inside, no way back to the app, and the
+                 characters where they were at Blizzard's last read"""
+import base64, collections, html, json, math, os, re, subprocess, sys
 import art
-from content import ROADS, JOBS
 from glyphs import GL
+
+JOBS = [('dam', 'Damage'), ('man', 'Mana'), ('ali', 'Staying alive'), ('com', 'Comfort'), ('tol', 'Toll')]
 
 E = lambda s: html.escape(s, quote=True)
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -18,7 +22,8 @@ WHO, READ = {'Shaman': CHARS['name']}, {CHARS['name']: 'data/char/current.json'}
 for a in CHARS['alts']:
     WHO[a['cls']] = a['name']
     if a.get('surname'): READ[a['name']] = 'data/char/%s.json' % ''.join(c for c in a['name'].lower() if c.isalnum())
-for r in ROADS: r['who'] = WHO.get(r['cls'], r['who'])
+PLANS = json.loads(subprocess.run(['node', '-e', 'global.window = {}; require(process.argv[1]); process.stdout.write(JSON.stringify(window.WOWF_PLANS))', os.path.join(ROOT, 'plans.js')], capture_output=True, text=True, check=True).stdout)
+ROADS = [dict(p['road'], id=p['id'], cls=c, who=WHO.get(c, c), name=p['n'], plan=p['plan'], rot=p['rot']) for c, l in PLANS.items() for p in l]
 TC = json.loads(re.search(r'<script[^>]*id="tc-data"[^>]*>(.*?)</script>', SRC, re.S).group(1))['data']
 NM = dict(JOBS)
 # ground: (road, road's edge, text)
@@ -54,7 +59,7 @@ def bars(cap, rows, top=None, note=''):
 
 
 def f_focus():
-    return bars('Mana for one enemy, at level 30', [('Without it', 464, '464', 'var(--tol)'), ('With it', 267, '267', 'var(--man)')])
+    return bars('Mana for one enemy, at level 30', [('Without it', 490, '490', 'var(--tol)'), ('With it', 283, '283', 'var(--man)')])
 
 
 def f_loop():
@@ -74,8 +79,8 @@ def f_loop():
 def f_charge():
     steps = ''.join('<div class="s%d"><i style="height:%d%%"></i><span>%s</span></div>' % (k, 100 - 20 * k, ('%.1f s' % (2.5 - .5 * k)) if k < 5 else 'Free') for k in range(1, 6))
     used.add('spiral')
-    s = '<figure class="stairs" style="--c:var(--dam)"><figcaption>Lightning Bolt’s cast time, by charges</figcaption><div class="sr">%s</div><div class="orbs" aria-hidden="true">%s</div></figure>' % (steps, ''.join('<span>%s</span>' % ('<b></b>' * k) for k in range(1, 6)))
-    return s + bars('What all five points add', [('An ordinary enemy', 5.9, '+6%', 'var(--dam)'), ('An elite, 25 seconds', 11.5, '+12%', 'var(--dam)'), ('A boss, two minutes', 19.2, '+19%', 'var(--dam)')])
+    s = '<figure class="stairs" style="--c:var(--dam)"><figcaption>Lightning Bolt’s cast time, by stacks</figcaption><div class="sr">%s</div><div class="orbs" aria-hidden="true">%s</div></figure>' % (steps, ''.join('<span>%s</span>' % ('<b></b>' * k) for k in range(1, 6)))
+    return s + bars('What all five points add', [('An ordinary enemy', 5, '+5%', 'var(--dam)'), ('An elite, 25 seconds', 11, '+11%', 'var(--dam)'), ('A boss, two minutes', 19.2, '+19%', 'var(--dam)')])
 
 
 def f_cast():
@@ -231,6 +236,15 @@ def road_svg(d, cls=''):
     return '<svg class="rd%s" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="ed" d="%s"/><path class="su" d="%s"/></svg>' % (cls, p, p)
 
 
+def here_of(r):
+    """[level, words] for the flag on a page that stands alone: where the character was at Blizzard's last read."""
+    try:
+        c = json.load(open(os.path.join(ROOT, READ[r['who']]), encoding='utf-8'))
+        return c['level'], '%s is here: level %d.' % (c['name'], c['level'])
+    except (KeyError, OSError, ValueError):
+        return 0, ''
+
+
 def stop(r, s, k, seen, lvl):
     n, pts, a, z, job, g, num, unit, does, why, o = s
     sid = '%s-%s' % (r['id'], slug(n))
@@ -243,9 +257,10 @@ def stop(r, s, k, seen, lvl):
     nm = '<p class="num%s">%s</p>' % (' call' if call else '', ('<b>%s</b>%s' % (E(num), ' ' + E(unit) if unit else ''))) if num else ''
     where = '%d point%s, %s. %s.' % (pts, '' if pts == 1 else 's', 'at level 40' if not a else 'level %d' % a if a == z else 'levels %d to %d' % (a, z), WORD.get(r['id'], {}).get(job, NM[job]))
     fig = '<div class="fg">%s</div>' % FIG[o['fig']]() if o.get('fig') else ''
-    here = '<p class="here"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22V3" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><path d="M7 3L21 7.500L7 12Z" fill="#e2482f"/></svg>%s</p>' % E(o['here']) if SINGLE and o.get('here') else ''
-    return '<li class="%s" id="%s" data-a="%d" data-z="%d" style="--job:var(--%s)"><div class="tr" aria-hidden="true">%s%s</div><div class="bd"><div class="hd">%s<div><h%d>%s</h%d>%s</div></div><p class="vh">%s</p><p class="does">%s</p><p class="why">%s</p>%s</div>%s</li>' % (
-        cls, sid, a or 10, z, job, road_svg(d), st, med(g), lvl, E(n), lvl, nm, where, E(does), E(why), here, fig)
+    at, words = here_of(r) if SINGLE else (0, '')
+    here = '<p class="here"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22V3" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><path d="M7 3L21 7.500L7 12Z" fill="#e2482f"/></svg>%s</p>' % E(words) if a and a <= at <= z else ''
+    return '<li class="%s" id="%s" data-n="%s" data-a="%d" data-z="%d" style="--job:var(--%s)"><div class="tr" aria-hidden="true">%s%s</div><div class="bd"><div class="hd">%s<div><h%d>%s</h%d>%s</div></div><p class="vh">%s</p><p class="does">%s</p><p class="why">%s</p>%s</div>%s</li>' % (
+        cls, sid, E(n), a or 10, z, job, road_svg(d), st, med(g), lvl, E(n), lvl, nm, where, E(does), E(why), here, fig)
 
 
 def tree(r, name, t, rows, first):
@@ -294,37 +309,82 @@ def ribbon(r):
     return '<div class="rib" aria-hidden="true">%s</div>' % ''.join('<i class="%s"></i>' % c for c in cells)
 
 
-def page_road(r, nxt):
+def fight(r, L):
+    """The rotation at a level, in the same words as the Build tab's."""
+    on = [x for x in r['rot'] if x[0] <= L <= x[1]]
+    return '<details class="fight"><summary>How you fight at %d</summary><p>Use the first one that’s ready.</p><ol>%s</ol></details>' % (L, ''.join('<li><b>%s</b> %s</li>' % (E(x[2]), E(x[3])) for x in on))
+
+
+def sign(ch):
+    return 'At 40' if ch['from'] == ch['to'] else '%d–%d' % (ch['from'], ch['to'])
+
+
+def way(r, ch, seen, lvl):
+    """The stops of one chapter."""
+    grouped = any(isinstance(s, str) for s in ch['stops'])
+    h = '<ol class="way">%s' % ('<li class="pic"><div class="tr" aria-hidden="true">%s</div><div class="fg">%s</div></li>' % (road_svg(19), FIG[ch['fig']]()) if ch.get('fig') else '')
+    k = 0
+    for s in ch['stops']:
+        if isinstance(s, str):
+            h += '<li class="grp"><div class="tr" aria-hidden="true">%s</div><h%d>%s</h%d></li>' % (road_svg(0), lvl, E(s), lvl)
+        else:
+            h += stop(r, s, k, seen, lvl + 1 if grouped else lvl)
+            k += 1
+    return h + '</ol>'
+
+
+def key(r):
     c = jobs_of(r)
     nm = dict(NM, **WORD.get(r['id'], {}))
     note = dict(tol='Toll: opens the next row')
-    key = '<ul class="key">%s</ul>' % ''.join('<li><i class="dot %s"></i><b>%d</b> %s</li>' % (j, c[j], note.get(j, nm[j])) for j in NM if c[j])
+    return '<ul class="key">%s</ul>' % ''.join('<li><i class="dot %s"></i><b>%d</b> %s</li>' % (j, c[j], note.get(j, nm[j])) for j in NM if c[j])
+
+
+def page_road(r, nxt):
     first = r['chapters'][0]['g']
     seen, h = [], ''
     h += '<article class="road" id="%s" style="%s" aria-label="%s, %s"%s>' % (r['id'], style(first), r['who'], r['name'], '' if SINGLE or r['who'] not in READ else ' data-read="%s"' % READ[r['who']])
     h += '<header class="top"><div class="sc">%s</div><div class="in intro"><div><h1>%s</h1><p class="lede">%s</p></div>' % (art.SCENES[r['hero']](), E(r['head']), E(r['lede']))
     trees = [tree(r, n, t, rows, k == 0) for k, (n, t, rows) in enumerate(r['trees'])]
-    h += '<div class="map" role="group" aria-label="The talent trees. Pick a talent to read why it is there.">%s<div class="side">%s%s</div><p class="tot">%s</p><p class="how">On the road below, each stone is one point, coloured by its job. <b>Bold text</b> says what the talent does, and the text under it why it’s there. <b>My call</b> marks a choice the simulator can’t measure.</p></div></div></header>' % (trees[0], ''.join(trees[1:]), key, E(r['total']))
+    h += '<div class="map" role="group" aria-label="The talent trees. Pick a talent to read why it is there.">%s<div class="side">%s%s</div><p class="tot">%s</p><p class="how">On the road below, each stone is one point, coloured by its job. <b>Bold text</b> says what the talent does, and the text under it why it’s there. <b>My call</b> marks a choice the simulator can’t measure.</p></div></div></header>' % (trees[0], ''.join(trees[1:]), key(r), E(r['total']))
     for ci, ch in enumerate(r['chapters']):
         h += '<section class="ch" style="%s">' % style(ch['g'])
         if ci: h += '<div class="sc">%s</div>' % art.SCENES[ch['g']]()
-        grouped = any(isinstance(s, str) for s in ch['stops'])
-        h += '<div class="in"><div class="hdr"><div class="tr mk"><span class="plate">%s</span></div><div class="hb"><h2>%s</h2><p>%s</p></div></div><ol class="way%s">%s' % (ch['sign'] if ch['sign'] != '40' else 'At 40', E(ch['h']), E(ch['p']), ' end' if ch is r['chapters'][-1] else '', '<li class="pic"><div class="tr" aria-hidden="true">%s</div><div class="fg">%s</div></li>' % (road_svg(19), FIG[ch['fig']]()) if ch.get('fig') else '')
-        k = 0
-        for s in ch['stops']:
-            if isinstance(s, str):
-                h += '<li class="grp"><div class="tr" aria-hidden="true">%s</div><h3>%s</h3></li>' % (road_svg(0), E(s))
-            else:
-                h += stop(r, s, k, seen, 4 if grouped else 3)
-                k += 1
-        h += '</ol></div></section>'
+        h += '<div class="in"><div class="hdr"><div class="tr mk"><span class="plate">%s</span></div><div class="hb"><h2>%s</h2><p>%s</p></div></div>%s%s</div></section>' % (sign(ch), E(ch['h']), E(ch['p']), way(r, ch, seen, 3), fight(r, ch['to']))
     last = r['chapters'][-1]['g']
     h += '<section class="ch past" style="%s"><div class="in"><h2>Roads not taken</h2><ul class="planks">%s</ul><a class="next" href="#%s"><span>%s</span><b>%s, %s</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H19M12 5l8 7l-8 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></section></article>' % (
         style(last), ''.join('<li><b>%s</b><p>%s</p></li>' % (E(a), E(b)) for a, b in r['passed']), nxt['id'], 'Next road' if nxt is not ROADS[0] else 'Back to the first road', nxt['who'], nxt['name'])
     return h
 
 
+def defs():
+    return '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>%s</defs></svg>' % ''.join('<symbol id="g-%s" viewBox="0 0 48 48">%s</symbol>' % (n, GL[n]) for n in sorted(used))
+
+
+def rem(css):
+    """The app sets the text size on the page's root, so type is in rem there: 17px at the ordinary size is 1.0625rem."""
+    return re.sub(r'(font(?:-size)?:)([^;}]*)', lambda m: m[1] + re.sub(r'(\d+(?:\.\d+)?)px', lambda x: '%grem' % (float(x[1]) / 16), m[2]), css)
+
+
+def fragment(r):
+    """The road at the foot of the Build tab: the stones in a row, then a band for each chapter, which opens. road.js puts it in
+    the page, in a tree of its own (a shadow root), so its styles and the app's never meet."""
+    used.clear()
+    seen, h = [], '<div class="tally"><div class="in">%s%s<p>%s</p><p class="nt">Each stone is a point, coloured by its job. <b>My call</b> marks a choice the simulator can’t measure.</p></div></div>' % (ribbon(r), key(r), E(r['total']))
+    for ch in r['chapters']:
+        names = []
+        for s in ch['stops']:
+            if not isinstance(s, str) and s[0] not in names: names.append(s[0])
+        scene = re.sub(r' role="img" aria-label="[^"]*"', ' aria-hidden="true"', art.SCENES[ch['g']]())
+        h += '<details class="ch" style="%s" data-a="%d" data-z="%d"><summary><span class="sc">%s</span><span class="in cap"><span class="plate">%s</span><span class="ti"><h3>%s</h3><b class="state"></b><span class="names">%s</span></span></span></summary><div class="in"><p class="say">%s</p>%s%s<button type="button" class="shut">Close %s</button></div></details>' % (
+            style(ch['g']), ch['from'], ch['to'], scene, sign(ch), E(ch['h']), E(', '.join(names)), E(ch['p']), way(r, ch, seen, 4), fight(r, ch['to']), sign(ch) if ch['from'] < ch['to'] else 'level %d' % ch['to'])
+    h += '<details class="ch past" style="%s"><summary><span class="in cap"><span class="ti"><h3>Roads not taken</h3><span class="names">%s</span></span></span></summary><div class="in"><ul class="planks">%s</ul></div></details>' % (
+        style(r['chapters'][-1]['g']), E(', '.join(a for a, b in r['passed'])), ''.join('<li><b>%s</b><p>%s</p></li>' % (E(a), E(b)) for a, b in r['passed']))
+    return '<style>\n%s\n%s</style>%s%s' % (rem(CSS).replace(':root{', ':host{').replace('"National Park"', 'Overpass'), BUILDCSS, defs(), h)
+
+
 CSS = open(os.path.join(HERE, 'roads.css'), encoding='utf-8').read()
+BUILDCSS = open(os.path.join(HERE, 'build.css'), encoding='utf-8').read()
 JS = open(os.path.join(HERE, 'roads.js'), encoding='utf-8').read()
 
 
@@ -352,11 +412,10 @@ def build():
     nav = '<nav class="nav" aria-label="The six plans"><div class="tabs">%s</div></nav><div class="ribs">%s</div>' % (''.join('<a href="#%s" data-r="%s" style="--c:%s;--k:%d;--l:%d"><span>%s</span> %s</a>' % (r['id'], r['id'], tab[r['id']], i // 2 + 1, i % 2 + 1, r['who'], r['name']) for i, r in enumerate(ROADS)), ''.join('<div class="rb" data-r="%s">%s</div>' % (r['id'], ribbon(r)) for r in ROADS))
     foot = '''<footer class="foot"><div class="in"><h2>Where the numbers come from</h2>
 <div class="cols"><p>Each number compares the plan with and without that talent, at the level you finish it. The talents Brakka already has were measured at 30, and the first 31 points of a second spec at 40.</p>
-<p>Enhancement and Affliction were tested alone, against one enemy of your level. Demonology had somebody else holding the enemy, averaged over a short fight and a two-minute one. Restoration comes from Blizzard’s spell numbers over a three-minute fight, because the simulator doesn’t cover healing.</p>
+<p>Enhancement and Affliction were tested alone, against one enemy of your level that’s facing you. Demonology had somebody else holding the enemy, averaged over a short fight and a two-minute one. Restoration comes from Blizzard’s spell numbers over a three-minute fight, because the simulator doesn’t cover healing.</p>
 <p>The cat was tested alone too, as a bear up to 19. The bear was tested in a dungeon, on one enemy, a pack of three and a boss: its numbers are threat, or how long it lasts without a healer. A Druid’s own attributes below 60 are an estimate, because I haven’t seen one of yours yet.</p>
 <p><b>My call</b> means the simulator can’t show it, so it’s judgement. That covers threat, range, travel and interrupted spells. Treat anything under 1% as a tie.</p></div>
-<p class="src">Tested from 23 to 29 December 2026 in <a href="https://github.com/wowsims/forever">WoWSims Forever</a>, which reads its spells from Blizzard’s game files, with the hotfixes up to 22 December.</p></div></footer>'''
-    sym = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>%s</defs></svg>' % ''.join('<symbol id="g-%s" viewBox="0 0 48 48">%s</symbol>' % (n, GL[n]) for n in sorted(used))
+<p class="src">Tested from 23 to 31 December 2026 in <a href="https://github.com/wowsims/forever">WoWSims Forever</a>, which reads its spells from Blizzard’s game files, with the hotfixes up to 22 December.</p></div></footer>'''
     font = 'fonts/national-park.woff2'
     if SINGLE: font = 'data:font/woff2;base64,' + base64.b64encode(open(os.path.join(ROOT, font), 'rb').read()).decode()
     extra = '' if SINGLE else '<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#17131c">\n'
@@ -369,11 +428,18 @@ def build():
 @font-face{font-family:"National Park";src:url(%s) format("woff2");font-weight:200 800;font-display:swap}
 %s</style></head><body>
 ''' % (extra, font, CSS)
-    out = head + sym + home + nav + '<main>' + roads + '</main>' + foot + '<script>\n' + JS + '</script></body></html>'
-    open(SINGLE or os.path.join(ROOT, 'roads.html'), 'w', encoding='utf-8').write(out)
+    out = head + defs() + home + nav + '<main>' + roads + '</main>' + foot + '<script>\n' + JS + '</script></body></html>'
     return out
 
 
 if __name__ == '__main__':
-    o = build()
-    print('%.0f KB' % (len(o.encode()) / 1024), len(used), 'pictograms')
+    pages = {SINGLE or os.path.join(ROOT, 'roads.html'): build()}
+    if not SINGLE: pages.update({os.path.join(ROOT, 'roads', r['id'] + '.html'): fragment(r) for r in ROADS})
+    old = [f for f, t in pages.items() if not os.path.exists(f) or open(f, encoding='utf-8').read() != t]
+    if '--check' in sys.argv:
+        if old: sys.exit('Out of date: %s. Run python3 tools/roads/build.py' % ', '.join(os.path.basename(f) for f in old))
+        sys.exit(print('The roads are up to date.'))
+    for f in old:
+        os.makedirs(os.path.dirname(os.path.abspath(f)), exist_ok=True)
+        open(f, 'w', encoding='utf-8').write(pages[f])
+    print('; '.join('%s %.0f KB' % (os.path.basename(f), len(t.encode()) / 1024) for f, t in pages.items()))

@@ -1,5 +1,5 @@
 """What each talent adds when it's taken: the plan with it against the plan without it, and nothing in its place. The numbers on
-the talent walk-through (roads.html, tools/roads/content.py) come from here. Talents up to 30 in the Enhancement plan are measured
+the road to 60 (plans.js) come from here. Talents up to 30 in the Enhancement plan are measured
 at 30, and the first 31 points of a second spec at 40, when it opens.
 
   python3 worth.py [enh|aff|demo|resto]
@@ -29,7 +29,7 @@ if 'enh' in what:
         t=upto(seq,L); R=solo.quest(L,dict({'plan':t},**{n:less(t,n,r) for n,r in b}),24000); p=R['plan']; net=lambda q:q['spent']-q['gain']
         for n,r in b: q=R[n]; print('enh L%d %-26s %d: damage %+.1f%%, health lost %+.1f%%, mana a kill %+.0f%%, health %+.1f%%'%(L,n,r,pc(p['dps'],q['dps']),pc(p['lost']/p['hp'],q['lost']/q['hp']),pc(net(p),net(q)),pc(p['hp'],q['hp'])),flush=True)
         if L==39:
-            f={k:solo.shaman('worth_%d.json'%bool(k),L,*solo.rot(L,mw=bool(k))) for k in (0,1)}; J=[dict(name='%d|%d'%(k,d),file=f[k],talents=solo.tstr('Shaman',t if k else less(t,'Maelstrom Weapon',5)),stats=solo.gear(L),weapon=solo.weap(L),dur=d,iters=n,hits=True) for k in (0,1) for d,n in ((25,8000),(120,2500))]
+            f={k:solo.shaman('worth_%d.json'%bool(k),L,*solo.rot(L,mw=bool(k))) for k in (0,1)}; J=[dict(name='%d|%d'%(k,d),file=f[k],talents=solo.tstr('Shaman',t if k else less(t,'Maelstrom Weapon',5)),stats=solo.gear(L),weapon=solo.weap(L),dur=d,iters=n,hits=True,front=d<60) for k in (0,1) for d,n in ((25,8000),(120,2500))]
             Q={r['name']:r['dps'] for r in solo.run(L,J)}; print('    Maelstrom Weapon on an elite (25 seconds) %+.1f%%, on a boss (two minutes) %+.1f%%'%(pc(Q['1|25'],Q['0|25']),pc(Q['1|120'],Q['0|120'])),flush=True)
 if 'aff' in what:
     seq=plan('Warlock','lv')

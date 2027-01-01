@@ -1,6 +1,27 @@
 {
-  "checked": "2026-12-31T05:15:00Z",
+  "checked": "2027-01-01T05:10:00Z",
   "notes": [
+    {
+      "ids": [7971, 11144],
+      "date": "2027-01-01",
+      "text": "Enchanters need one of each for every Runed Truesilver Rod, one of their tools. No hotfix has changed either lately: Blizzard’s hotfix notes from 5 Nov to 18 Dec don’t mention them, and nor do the unlisted changes reported since 21 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [10044, 249234, 4323, 4321, 10048, 4317, 14489, 14227],
+      "date": "2027-01-01",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 5 Nov to 18 Dec don’t mention it, and nor do the unlisted changes reported since 21 Dec. This guide has tracked it only since Sat 12 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [249424],
+      "date": "2027-01-01",
+      "text": "A herb new to Forever that herbalists sometimes find on nodes from Liferoot to Purple Lotus, from skill 150. It goes into Magenta Dye. No hotfix has changed it lately: Blizzard’s hotfix notes from 5 Nov to 18 Dec don’t mention it, and nor do the unlisted changes reported since 21 Dec.",
+      "source": "Warcraft Wiki",
+      "url": "https://warcraft.wiki.gg/wiki/Rosecap"
+    },
     {
       "ids": [19056, 4351, 14143, 254119, 10019, 10036, 4353, 14474, 4319, 7084, 6786, 4312, 17034, 4346, 2598],
       "date": "2026-12-31",
@@ -1099,13 +1120,6 @@
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 1 Dec notes, doesn’t mention it, and nor do the unlisted changes reported up to 2 Dec.",
       "source": "Blizzard",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026"
-    },
-    {
-      "ids": [13468, 13463, 250354, 9179, 250342, 250340],
-      "date": "2026-12-01",
-      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 25 Nov notes, doesn’t mention it, and nor do the unlisted changes reported up to 1 Dec.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-25-2026"
     }
   ]
 }

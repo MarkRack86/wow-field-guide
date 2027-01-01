@@ -1,6 +1,24 @@
 {
-  "checked": "2026-12-31T05:14:00Z",
+  "checked": "2027-01-01T05:10:00Z",
   "entries": [
+    {
+      "date": "2027-01-01",
+      "label": "Fri 1 Jan",
+      "state": "new",
+      "title": "Winter Veil ends at 6am realm time on Sat 2 Jan, so today is the last day to open its presents",
+      "blocks": [
+        {
+          "items": [
+            "The Feast of Winter Veil ends at 6am realm time on Sat 2 Jan. Open your presents under the tree in the Valley of Strength in Orgrimmar before then.",
+            "Each character can open one of each present, and some need a certain level. The entries for Fri 25 Dec and Mon 28 Dec below say what's inside.",
+            "The Green Helper Box, one of the four pets in the level 20 present, still can't be learned. Players say the other three work, and are keeping the green one in the bank until it's fixed."
+          ]
+        },
+        {
+          "note": "ForeverChanges, the fan site that reads the game files, gives the end as 6am realm time on Sat 2 Jan. Blizzard hasn't confirmed the time. Players were still reporting the Green Helper Box on Blizzard's forums on Thu 31 Dec, and Blizzard hasn't replied. Nothing else is new: Blizzard's hotfix list still ends at Fri 18 Dec, and ForeverChanges lists nothing newer than Wed 23 Dec."
+        }
+      ]
+    },
     {
       "date": "2026-12-28",
       "label": "Mon 28 Dec",

@@ -1,10 +1,30 @@
 {
-  "checked": "2027-01-01T05:10:00Z",
+  "checked": "2027-01-02T05:10:00Z",
   "entries": [
+    {
+      "date": "2027-01-02",
+      "label": "Sat 2 Jan",
+      "state": "new",
+      "title": "The Darkmoon Faire is in Elwynn Forest for a week from Mon 4 Jan",
+      "blocks": [
+        {
+          "items": [
+            "The Faire sets up south of Goldshire in Elwynn Forest, which is Alliance land.",
+            "From Orgrimmar, take the zeppelin to Grom'gol Base Camp in Stranglethorn Vale, then travel north through Duskwood.",
+            "Sayge, the fortune teller, gives a fortune that lasts 2 hours. Pick the first answer twice for 10% more damage. Dying ends it, and you wait four hours for the next one.",
+            "None of its ticket hand-ins use Herbalism, Alchemy, Tailoring or Enchanting.",
+            "Fan sites expect it in Mulgore, near Thunder Bluff, from Mon 8 Feb."
+          ]
+        },
+        {
+          "note": "Blizzard hasn't posted the dates. Fan sites agree that the Faire opens on Mon 4 Jan, but some say it closes on Sun 10 Jan and some on Mon 11 Jan, so check the in-game calendar. Nothing else is new: Blizzard's hotfix list still ends at Fri 18 Dec, and ForeverChanges lists nothing newer than Wed 23 Dec."
+        }
+      ]
+    },
     {
       "date": "2027-01-01",
       "label": "Fri 1 Jan",
-      "state": "new",
+      "state": "",
       "title": "Winter Veil ends at 6am realm time on Sat 2 Jan, so today is the last day to open its presents",
       "blocks": [
         {
@@ -15,7 +35,7 @@
           ]
         },
         {
-          "note": "ForeverChanges, the fan site that reads the game files, gives the end as 6am realm time on Sat 2 Jan. Blizzard hasn't confirmed the time. Players were still reporting the Green Helper Box on Blizzard's forums on Thu 31 Dec, and Blizzard hasn't replied. Nothing else is new: Blizzard's hotfix list still ends at Fri 18 Dec, and ForeverChanges lists nothing newer than Wed 23 Dec."
+          "note": "ForeverChanges, the fan site that reads the game files, gives the end as 6am realm time on Sat 2 Jan. Blizzard hasn't confirmed the time. Players were still reporting the Green Helper Box on Blizzard's forums on Fri 1 Jan, and Blizzard hasn't replied. Nothing else is new: Blizzard's hotfix list still ends at Fri 18 Dec, and ForeverChanges lists nothing newer than Wed 23 Dec."
         }
       ]
     },
@@ -51,7 +71,7 @@
           ]
         },
         {
-          "note": "Players were still reporting it on Blizzard's American forums on Thu 31 Dec, and on its European forums on Wed 30 Dec. Blizzard hasn't replied on either. On the American forums, one player said the pet is in their collection after all. They opened a box on one character, got the error when they opened another on a second character, and think the pet is shared across the account. But on Wed 30 Dec another player said they don't have the pet on any character, so that can't explain every case. Blizzard's hotfix list hasn't changed since Fri 18 Dec, and fan sites that read the game files list nothing newer than Wed 23 Dec."
+          "note": "Players were still reporting it on Blizzard's American forums on Fri 1 Jan, and on its European forums on Wed 30 Dec. Blizzard hasn't replied on either. On the American forums, one player said the pet is in their collection after all. They opened a box on one character, got the error when they opened another on a second character, and think the pet is shared across the account. But on Wed 30 Dec another player said they don't have the pet on any character, so that can't explain every case. Blizzard's hotfix list hasn't changed since Fri 18 Dec, and fan sites that read the game files list nothing newer than Wed 23 Dec."
         }
       ]
     },

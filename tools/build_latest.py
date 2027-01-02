@@ -9,7 +9,8 @@ the price being what the cheapest 20 cost each. "range/recent" is {"days": n, "m
 price the cheapest listing reached on nine of the last ten days or so (the 10th percentile of the last seven full days'
 highs), and the usual day's high and low. The Trader tab sells at the target: see "The Trader's rules" in CLAUDE.md.
 "range/days" is {"d": [days, oldest first], "m": {"<item id>": [low, high, low, high, ...]}}: each day's range, with null for a
-day without a price, for the items cheap enough today to be worth a trade. The picture at the top of the Trader is drawn from it.
+day without a price, for the items that could be worth a trade: cheap enough today, or made by a recipe or sold by a vendor and
+selling every day. The Trader's charts are drawn from it.
 
 Usage: python3 tools/build_latest.py [repo folder]
 """
@@ -17,6 +18,7 @@ import datetime
 import glob
 import json
 import os
+import re
 import sys
 
 PRICE_DAYS, SPEED_SAMPLES, HOURLY_SPAN = 60, 24, datetime.timedelta(hours=24, minutes=30)
@@ -101,11 +103,28 @@ def ranges(root):
     return {"days": len(files), "m": {k: out[k] for k in sorted(out, key=int)}} if out else None
 
 
-def range_days(root, recent, today):
-    """Each day's range for the items whose target is well above today's price: the ones the Trader may put first."""
+def made_or_sold(root, docs):
+    """What the recipes in market.js make and what vendors sell, when ten or more sold in the samples kept. Never worth stopping
+    the refresh for: without it, those charts show a dot for each day instead of a bar."""
+    try:
+        with open(os.path.join(root, "market.js"), encoding="utf-8") as f:
+            js = f.read()
+        rx, shop = (json.loads(re.search(r"\n  var %s = (\{.*\});\n" % name, js).group(1)) for name in ("RX", "VBUY"))
+        ids, sold = {str(r[2]) for r in rx.values()} | set(shop), {}
+        for d in (v for k, v in docs.items() if k.startswith("speed/")):
+            for k, n in d["u"].items():
+                sold[k] = sold.get(k, 0) + n
+        return {k for k in ids if sold.get(k, 0) >= 10}
+    except Exception as e:  # noqa: BLE001
+        print("No list of crafts and vendor goods: %s" % type(e).__name__)
+        return set()
+
+
+def range_days(root, recent, today, also=()):
+    """Each day's range for the items whose target is well above today's price, and for those in also: the ones the Trader may show."""
     files = [load(p) for p in sorted(glob.glob(os.path.join(root, "data", "range", "*.json")))]
     price = {k: v[3] if isinstance(v, list) and len(v) > 3 else None for k, v in ((today or {}).get("m") or {}).items()}
-    pick = [k for k, v in ((recent or {}).get("m") or {}).items() if price.get(k) and v[0] * .95 / price[k] >= 1.1]
+    pick = [k for k, v in ((recent or {}).get("m") or {}).items() if price.get(k) and (v[0] * .95 / price[k] >= 1.1 or k in also)]
     if not files or not pick:
         return None
     return {"d": [f["d"] for f in files], "m": {k: [x for f in files for x in (f["m"].get(k) or [None, None])] for k in pick}}
@@ -124,7 +143,7 @@ def build(root):
     if recent:
         docs["range/recent"] = recent
         newest = max((k for k in docs if k.startswith("prices/")), default="")
-        days = range_days(root, recent, docs.get(newest))
+        days = range_days(root, recent, docs.get(newest), made_or_sold(root, docs))
         if days:
             docs["range/days"] = days
     for name in ("book", "gear"):

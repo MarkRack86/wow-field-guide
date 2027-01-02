@@ -11,7 +11,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=eb0deded">
+<link rel="stylesheet" href="style.css?v=a88a10fe">
 <script>
 /* Before anything is drawn: your character's class sets the land and the accent colour, and your text size applies. */
 (function () {
@@ -1609,6 +1609,7 @@
       if (now >= s + 7 * 864e5) { m++; if (m > 11) { m = 0; y++; } s = dmfStart(y, m); }
       return { s: s, e: s + 7 * 864e5 };
     }
+    window.WOWF_DMF = dmfWindow;  /* for the Trader */
     var CONFIRMED_DMF = Date.UTC(2026, 10, 9, 3, 0, 0);
     var RAIDS = Date.UTC(2027, 1, 4, 23, 0, 0);  /* Hardcore opens: Thu 4 Feb 2027, 11pm UK time */
     function dhm(ms) { ms = Math.max(0, ms); return { d: Math.floor(ms / 864e5), h: Math.floor((ms % 864e5) / 36e5), m: Math.floor((ms % 36e5) / 6e4) }; }
@@ -1835,12 +1836,12 @@
 
 })();
 </script>
-<script src="market.js?v=3c8839ce"></script>
+<script src="market.js?v=f83e6f53"></script>
 <script src="gear-data.js?v=444acbee"></script>
 <script src="plans.js?v=43955c48"></script>
 <script src="road.js?v=81d4ed3e"></script>
 <script src="build.js?v=2f7303b1"></script>
-<script src="trade.js?v=e224a7e8"></script>
+<script src="trade.js?v=1ce4e0a8"></script>
 <script src="legacy.js?v=5ac45b5e"></script>
 </body>
 </html>

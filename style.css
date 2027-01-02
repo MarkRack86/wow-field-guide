@@ -10,6 +10,7 @@
   --accent:#0a5fbf;--on-accent:#ffffff;--soft:#e1ecfa;--good:#1f7440;--bad:#b3261e;--warm:#8a5300;
   --sell:#dcefe0;--on-sell:#17542c;--craft:#dbe8f9;--on-craft:#0c4688;--vend:#f7e5c3;--on-vend:#6b4100;
   --bar:#d5ddd9;--bar-on:#3a8cae;--rare:#0a5fbf;--epic:#7d2fb5;--unc:#1f7440;
+  --c3:#2370cd;--c2:#6aabf1;--c1:#b6d5f8;--c0:#e6e3dc;--d1:#f7cdb0;--d2:#ee9a62;--d3:#c8500f;
   --s0:#2a78d6;--s1:#eb6834;--s2:#1baf7a;--s3:#eda100;--s4:#e87ba4;--s5:#008300;
   --shadow:0 10px 34px rgba(29,36,38,.15);--lift:0 1px 4px rgba(29,36,38,.16);
   --font:Overpass,"Segoe UI","Helvetica Neue",Arial,sans-serif;--scale:1;
@@ -24,6 +25,7 @@
     --accent:#8fd0ff;--on-accent:#06263d;--soft:#2b5b76;--good:#8fe0ae;--bad:#ffb4a8;--warm:#ffd27a;
     --sell:#1f5c4b;--on-sell:#c8f5d6;--craft:#285c86;--on-craft:#d5ebff;--vend:#66512b;--on-vend:#ffe4ac;
     --bar:#3a6476;--bar-on:#6fc0e0;--rare:#8fd0ff;--epic:#dcb8ff;--unc:#8fe0ae;
+    --c3:#6fb4ff;--c2:#4286c9;--c1:#2f6590;--c0:#44616d;--d1:#7f5c48;--d2:#c27a4c;--d3:#ffa566;
     --s0:#5fb0ff;--s1:#f58a55;--s2:#2fc99a;--s3:#e6ad2e;--s4:#f3a0c4;--s5:#8fd15a;
     --shadow:0 10px 34px rgba(3,14,22,.5);--lift:0 1px 4px rgba(3,14,22,.35);
   }
@@ -200,6 +202,7 @@ a.row-go{color:inherit;text-decoration:none}
 .sub .row-body{background:var(--field);padding-top:.9rem;padding-bottom:1.1rem;border-top:1px solid var(--line)}
 .sub .sub .row-body{background:none}
 .lines .foot{padding:.6rem 1.25rem .5rem}
+.lines>.row:last-child>.row-body>.sub:last-child>.row:last-child>.row-body{border-radius:0 0 20px 20px}
 .more>summary{list-style:none;cursor:pointer;width:fit-content;color:var(--ink-2);font-size:.9375rem;padding:.4rem 0}
 .more>summary::after{content:"";display:inline-block;width:.4rem;height:.4rem;margin:0 0 .2rem .6rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
 .more[open]>summary::after{transform:rotate(-135deg);margin-bottom:0}
@@ -282,6 +285,7 @@ a.row-go{color:inherit;text-decoration:none}
 .sub .bars i{background:color-mix(in srgb,var(--bar) 88%,var(--ink))}
 .bars .on dt{color:var(--ink);font-weight:700}.bars .on dd{font-weight:800}
 .bars .on i,.sub .bars .on i{background:var(--bar-on)}
+@container (max-width:14rem){.bars>div{grid-template-columns:4rem minmax(0,1fr) 4.4rem;gap:.4rem}}
 .led{display:grid}
 .led>div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.5rem 0 .35rem;border-bottom:1px solid var(--line);font-size:.9375rem}
 .led>div:last-child{border-bottom:0}
@@ -439,6 +443,36 @@ circle.s0{fill:var(--s0)}circle.s1{fill:var(--s1)}circle.s2{fill:var(--s2)}circl
 .move-bar .u{left:50%;background:var(--bar-on);border-radius:0 4px 4px 0}
 .move-bar .d{right:50%;background:var(--far);border-radius:4px 0 0 4px}
 .move b{text-align:right;font-variant-numeric:tabular-nums}
+/* how long to list: a bar for the share that sells */
+.lens tbody>*>*{white-space:nowrap}
+.lens .len-b{width:45%;vertical-align:middle;padding-bottom:.6rem}
+.lens td i{display:block;height:.6rem;border-radius:4px;background:var(--bar);width:calc(100% * var(--v));min-width:3px}
+.lens .on>*{font-weight:800}.lens .on i{background:var(--bar-on)}
+.lens tbody th,.lens-t tbody th{font-weight:400}
+.lens-t td{white-space:nowrap}
+@container (max-width:19rem){.lens .len-b{width:0;padding:0}.lens .len-b i{display:none}.lens td,.lens th+th{padding-left:.5rem}}
+@container (max-width:16rem){.lens{font-size:.875rem}.lens-t,.lens-t thead th{font-size:.75rem}.lens-t td,.lens-t th+th{padding-left:.4rem}}
+/* the week in prices: a box for every two hours, blue when it's cheap and orange when it's dear */
+.wk-box{position:relative}
+.wk{display:grid;grid-template-columns:2.5rem repeat(12,minmax(0,1fr));gap:2px;max-width:34rem;touch-action:pan-y pinch-zoom}
+.wk-h,.wk-d{font-size:.8125rem;line-height:1;color:var(--ink-2)}
+.wk-h{grid-column:span 3;padding-bottom:.3rem;white-space:nowrap}
+.wk-d{align-self:center;padding-top:.15em}
+.wk i{display:block;height:1.45rem;border-radius:3px}
+.wk i.at{box-shadow:inset 0 0 0 2px var(--ink)}
+.wk i.hot{outline:2px solid var(--ink);outline-offset:1px}
+.c3{background:var(--c3)}.c2{background:var(--c2)}.c1{background:var(--c1)}.c0{background:var(--c0)}.d1{background:var(--d1)}.d2{background:var(--d2)}.d3{background:var(--d3)}
+.wk-key{display:flex;align-items:center;gap:2px}
+.wk-key i{width:1.3rem;height:.8rem;border-radius:3px}
+.wk-key span:first-child{margin-right:.4rem}.wk-key span:last-child{margin-left:.4rem}
+#wk-root{display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem}
+.wk-seg .seg-box{padding-inline:.2rem}
+/* a trade's own week, inside its line: it runs to the line's edges */
+.week-fig{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem}
+.week-fig:empty{display:none}
+.week-fig .fig{margin:0}
+.row-body .week-fig .scene{margin:0 -1.25rem -.4rem}
+.row-body .scene .land{fill:none}
 .zone-bar{display:block;height:.45rem;margin-top:.35rem;border-radius:3px;background:var(--bar)}
 .zone-bar i{display:block;height:100%;border-radius:3px;background:var(--bar-on);width:calc(100% * var(--v))}
 .zone .row-text>.zone-bar{flex:1 1 100%}

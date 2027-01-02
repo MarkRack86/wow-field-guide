@@ -1,6 +1,27 @@
 {
-  "checked": "2027-01-01T05:10:00Z",
+  "checked": "2027-01-02T05:10:00Z",
   "notes": [
+    {
+      "ids": [7078, 1210, 6362, 251291, 250934, 250938, 247241, 6217],
+      "date": "2027-01-02",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 9 to 18 Dec don’t mention it, and nor do the unlisted changes reported since 21 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [14495, 254035, 4334, 249427],
+      "date": "2027-01-02",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 9 to 18 Dec don’t mention it, and nor do the unlisted changes reported since 21 Dec. This guide has tracked it only since Sat 12 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
+    {
+      "ids": [2289],
+      "date": "2027-01-02",
+      "text": "No hotfix has changed it lately: Blizzard’s hotfix notes from 9 to 18 Dec don’t mention it, and nor do the unlisted changes reported since 21 Dec. This guide has tracked it only since Wed 23 Dec.",
+      "source": "Blizzard",
+      "url": "https://news.blizzard.com/en-gb/article/24315281/wow-forever-hotfixes-december-18-2026"
+    },
     {
       "ids": [7971, 11144],
       "date": "2027-01-01",
@@ -1069,55 +1090,6 @@
       "ids": [13513, 18256, 4363, 4359, 6052, 4232],
       "date": "2026-12-03",
       "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 1 Dec notes, doesn’t mention it, and nor do the unlisted changes reported up to 3 Dec.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026"
-    },
-    {
-      "ids": [118, 858, 929, 1710, 3928, 13446, 4596, 247239, 247240, 247241, 247242, 2456, 18253],
-      "date": "2026-12-02",
-      "text": "Blizzard’s 1 Dec hotfixes made healing potions restore 25% more health, rejuvenation and discolored potions included. Food and bandages heal 25% more too.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026"
-    },
-    {
-      "ids": [1251, 2581, 3530, 3531, 6450, 6451, 8544, 8545, 14529, 14530],
-      "date": "2026-12-02",
-      "text": "Blizzard’s 1 Dec hotfixes made bandages heal 25% more, along with food and healing potions.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026"
-    },
-    {
-      "ids": [2681, 2684, 5478, 5527, 4594, 274976, 8364, 6887, 13932, 18254],
-      "date": "2026-12-02",
-      "text": "Blizzard’s 1 Dec hotfixes made food heal 25% more, along with bandages and healing potions.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026"
-    },
-    {
-      "ids": [2678],
-      "date": "2026-12-02",
-      "text": "Two Cooking recipes, Skywall Souffle and Pincer Bites, now need it instead of Simple Flour: Blizzard listed this in its 1 Dec hotfixes. ForeverChanges, a fan site that reads the game files, saw it from about 25 Nov. Vendors have paid only 1 copper for it since 5 Nov.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026"
-    },
-    {
-      "ids": [2589],
-      "date": "2026-12-02",
-      "text": "A new use: Blizzard’s 1 Dec hotfixes made two Engineering patterns, SAF-T Tabs and the SAF-T Copper Bomb, need Linen Cloth instead of a Linen Cloak.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026"
-    },
-    {
-      "ids": [13443],
-      "date": "2026-12-02",
-      "text": "No hotfix has changed it. Blizzard’s 1 Dec hotfixes give 25% more mana from drinks, but they don’t mention mana potions.",
-      "source": "Blizzard",
-      "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026"
-    },
-    {
-      "ids": [13510, 11139, 250332, 8846, 4625, 1210, 2996, 2605, 2604],
-      "date": "2026-12-02",
-      "text": "No hotfix has changed it. Blizzard’s hotfix list, up to its 1 Dec notes, doesn’t mention it, and nor do the unlisted changes reported up to 2 Dec.",
       "source": "Blizzard",
       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026"
     }
